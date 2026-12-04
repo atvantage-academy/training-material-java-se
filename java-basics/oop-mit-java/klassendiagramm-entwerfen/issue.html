@@ -4,7 +4,8 @@
   <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="skr-root" content="../../../">
-<script src="../../../skriptorium/skr.js?v=c06299bd"></script>
+<meta name="skr-scope" content="training-concept-java-se">
+<script src="../../../skriptorium/skr.js?v=597e5686"></script>
 <title>Ein Klassendiagramm zur Bank · ATVANTAGE Academy</title>
 <meta name="description" content="Lies einen Anforderungstext zur Bank und zeichne daraus ein einfaches UML-Klassendiagramm – Klassen, Eigenschaften, Fähigkeiten, Beziehungen mit Multiplizitäten.">
 
@@ -25,31 +26,33 @@
 <link rel="stylesheet" href="../../../skriptorium/tokens.css?v=28abf864">
 <link rel="stylesheet" href="../../../extensions/didaktikon/tokens.css?v=5966d76a">
 <link rel="stylesheet" href="../../../skriptorium/base.css?v=86e37c43">
-<link rel="stylesheet" href="../../../skriptorium/components.css?v=3a968127">
+<link rel="stylesheet" href="../../../skriptorium/components.css?v=84326c7a">
 <link rel="stylesheet" href="../../../skriptorium/doclinks.css?v=2ef23515">
 <link rel="stylesheet" href="../../../skriptorium/linkmarks.css?v=a6e38666">
-<link rel="stylesheet" href="../../../skriptorium/site.css?v=2a7f5baf">
+<link rel="stylesheet" href="../../../skriptorium/site.css?v=825d2514">
 <link rel="stylesheet" href="../../../skriptorium/logo.css?v=43a7fbaf">
-<link rel="stylesheet" href="../../../skriptorium/guide.css?v=1237e482">
-<link rel="stylesheet" media="print" href="../../../skriptorium/print.css?v=6c7ec44c">
-<meta name="generator" content="Skriptorium 2.0.0-rc.15">
-<script type="application/json" id="skr-build-info">{"audience":"learner","extensions":[{"name":"didaktikon","version":"2.0.0-rc.11"}],"internal":false,"languages":["de"],"skriptorium":"2.0.0-rc.15","theme":"didaktikon","themeOptions":["didaktikon"],"themes":[{"name":"didaktikon","version":"2.0.0-rc.11"},{"name":"atvantage","version":"2.2.0"},{"name":"default","version":"2.0.0-rc.15"}]}</script>
-<script type="application/json" id="skr-page-info">{"clientApi":"full","defaultLanguage":"de","description":"Lies einen Anforderungstext zur Bank und zeichne daraus ein einfaches UML-Klassendiagramm – Klassen, Eigenschaften, Fähigkeiten, Beziehungen mit Multiplizitäten.","duration":25,"fields":null,"language":"de","languages":["de"],"layout":"didaktikon.exercise","pageId":"oop-mit-java-klassendiagramm-entwerfen-uebung","runtimeFragments":null,"siteIndex":"/skriptorium/site.json","title":"Ein Klassendiagramm zur Bank","topics":["Objektorientierung","UML","Modellierung","Banking"],"untranslated":null,"url":"/java-basics/oop-mit-java/klassendiagramm-entwerfen/issue.html"}</script>
-<script type="application/json" id="skr-texts">{"didaktikon.capture":"Capture-Modus","didaktikon.captureExit":"beenden","didaktikon.captureText":"Text einblenden","didaktikon.crosswordAcross":"Waagerecht","didaktikon.crosswordCellAcross":"{number} waagerecht, Buchstabe {position}","didaktikon.crosswordCellDown":"{number} senkrecht, Buchstabe {position}","didaktikon.crosswordDown":"Senkrecht","didaktikon.crosswordHintLetter":"Tipp: Buchstabe","didaktikon.crosswordHintWord":"Tipp: Wort","didaktikon.crosswordRestart":"Neu beginnen","didaktikon.crosswordRestartText":"Deine Eingaben in diesem Rätsel werden gelöscht.","didaktikon.crosswordRestartTitle":"Kreuzworträtsel neu beginnen?","didaktikon.crosswordReveal":"Auflösen","didaktikon.crosswordRevealText":"Alle Felder werden ausgefüllt.","didaktikon.crosswordRevealTitle":"Kreuzworträtsel auflösen?","didaktikon.crosswordSolution":"Lösungswort","didaktikon.crosswordSolutionCell":"Lösungswort, Buchstabe {position}","didaktikon.crosswordSolved":"Gelöst – alle Begriffe stimmen.","didaktikon.doclinkCrossword":"Kreuzworträtsel","didaktikon.doclinkExercise":"Übung","didaktikon.doclinkQuiz":"Wissens-Check","didaktikon.doclinkSimulation":"Simulation","didaktikon.doclinkVisualization":"Visualisierung","didaktikon.exerciseObjectives":"Lernziele","didaktikon.exerciseQuestionsDone":"Du hast die Kontrollfragen beantwortet","didaktikon.exerciseReflectiveQuestions":"Reflexionsfragen","didaktikon.exerciseUserStory":"User Story","didaktikon.moduleBlock":"Grobthema: {block}","didaktikon.moduleDuration":"{minutes} Minuten","didaktikon.moduleMaterial":"Material","didaktikon.moduleMaterialOver":"Das Material dauert zusammen {material}′ – länger als das Modul mit {module}′.","didaktikon.quizAgain":"Noch einmal","didaktikon.quizCorrect":"Richtig.","didaktikon.quizCorrectCount":"{count} richtig","didaktikon.quizCorrectWouldBe":"Richtig wäre gewesen:","didaktikon.quizDone":"Fertig","didaktikon.quizEvaluate":"Auswertung","didaktikon.quizJump":"Zu Frage springen","didaktikon.quizNext":"Weiter","didaktikon.quizOverview":"Alle Fragen","didaktikon.quizOverviewClose":"Zurück zum Check","didaktikon.quizOverviewCorrect":"(richtig)","didaktikon.quizOverviewGoTo":"Zu dieser Frage","didaktikon.quizProgress":"Fortschritt","didaktikon.quizQuestionOf":"Frage {current} von {total}","didaktikon.quizRestart":"Neu beginnen","didaktikon.quizRestartText":"Deine Antworten in diesem Wissens-Check werden gelöscht.","didaktikon.quizRestartTitle":"Wissens-Check neu beginnen?","didaktikon.quizResult":"{correct} von {total} richtig","didaktikon.quizResultLong":"{correct} von {total} Fragen richtig","didaktikon.quizTrainerOnly":"Nur für Trainer:innen","didaktikon.quizWrong":"Nicht ganz.","didaktikon.scenarios":"Szenarien","didaktikon.simAllScenarios":"Alle Szenarien (Taste 0)","didaktikon.simControls":"Simulation steuern","didaktikon.simNext":"Schritt vor (→)","didaktikon.simNextAria":"Schritt vor","didaktikon.simOverview":"Übersicht","didaktikon.simPause":"Pause (Leertaste)","didaktikon.simPauseAria":"Pause","didaktikon.simPlay":"Abspielen (Leertaste)","didaktikon.simPlayAria":"Abspielen","didaktikon.simPrev":"Schritt zurück (←)","didaktikon.simPrevAria":"Schritt zurück","didaktikon.simPrintHint":"Diese Simulation lebt von der Bewegung. Auf Papier steht nur der gerade sichtbare Schritt – der QR-Code oben führt zurück zur laufenden Fassung.","didaktikon.simReset":"Zurück auf Anfang (Taste R)","didaktikon.simResetAria":"Zurück auf Anfang","didaktikon.simResize":"Breite der Erklärspalte (Pfeiltasten)","didaktikon.simScenarioCount":"{count} Szenarien","didaktikon.simScenarioKey":"{title} (Taste {number})","didaktikon.simScenarioTitle":"Szenario {number}","didaktikon.simSpeed":"Tempo wählen (Taste T)","didaktikon.simSpeedAria":"Tempo wählen","didaktikon.simSpeedMenu":"Tempo","didaktikon.simStepCount":"{count} Schritte","didaktikon.simStepCountOne":"{count} Schritt","didaktikon.simStepCounter":"Schritt {current} / {total}","didaktikon.speedFast":"zügig","didaktikon.speedNormal":"normal","didaktikon.speedSlow":"langsam","didaktikon.speedTurbo":"im Zeitraffer","didaktikon.speedValue":"{speed}×","didaktikon.stepNote":"Erklärung zum aktuellen Schritt","didaktikon.trainerNoteClose":"Schließen","didaktikon.trainerNoteOpen":"Hinweis für Trainer:innen anzeigen","didaktikon.trainerNoteTitle":"Hinweis für Trainer:innen","didaktikon.trainingCatalogEmpty":"Hier gibt es noch keine Schulung.","didaktikon.trainingCatalogTrainings":"Schulungen","didaktikon.trainingDays":"{days} Tage","didaktikon.trainingDaysOne":"{days} Tag","didaktikon.trainingHomeInfo":"Kursbeschreibung","didaktikon.trainingHomeManifest":"Didaktisches Manifest","didaktikon.trainingHomeSales":"Sales-Asset","didaktikon.trainingInfoAudience":"Zielgruppe","didaktikon.trainingInfoObjectives":"Lernziele","didaktikon.trainingInfoObjectivesLead":"Die Lernenden …","didaktikon.trainingInfoOverview":"Überblick","didaktikon.trainingInfoPrerequisites":"Voraussetzungen","didaktikon.trainingMaterials":"Kursmaterial","didaktikon.trainingMaterialsExercises":"Übungen","didaktikon.trainingMaterialsLead":"Links stehen die **Übungen**, an denen Du selbst arbeitest, rechts das **Material zum Nachschlagen**.","didaktikon.trainingMaterialsMore":"Weitere Themen","didaktikon.trainingMaterialsOther":"Sonstige Unterlagen","didaktikon.trainingMaterialsReference":"Zum Nachschlagen","didaktikon.trainingModules":"Module","didaktikon.trainingModulesBlock":"Grobthema","didaktikon.trainingModulesDuration":"Dauer","didaktikon.trainingModulesMaterial":"Material","didaktikon.trainingModulesModule":"Modul","didaktikon.trainingModulesOver":"länger als das Modul","didaktikon.trainingSalesBuyers":"Käufer","didaktikon.trainingSalesPitch":"Pitch","didaktikon.trainingSalesPricing":"Preisrahmen","didaktikon.trainingSalesUsp":"Unterscheidungsmerkmale","didaktikon.trainingSalesValueProposition":"Nutzenversprechen"}</script>
+<link rel="stylesheet" href="../../../skriptorium/guide.css?v=b1acb596">
+<link rel="stylesheet" media="print" href="../../../skriptorium/print.css?v=f344e618">
 
-<script src="../../../skriptorium/client.js?v=756a5d69" defer></script>
-<script src="../../../skriptorium/site.js?v=6472c794" defer></script>
-<script src="../../../skriptorium/search-trail.js?v=31279378" data-skr-search-trail
-        data-base="../../../" data-index="../../../skriptorium/search/de.json?v=672b8605" defer></script>
-<link rel="stylesheet" href="../../../skriptorium/highlight.css?v=f8a3fc05">
-<script type="module" src="../../../skriptorium/highlight.js?v=0b2d40aa" data-skr-highlight="[&#34;java&#34;,&#34;xml&#34;,&#34;bash&#34;,&#34;json&#34;,&#34;yaml&#34;]"></script>
+<meta name="generator" content="Skriptorium 2.0.0-rc.32">
+<script type="application/json" id="skr-build-info">{"audience":"learner","extensions":[{"name":"didaktikon","version":"2.0.0-rc.15"},{"name":"fill-table-share","version":null},{"name":"fill-table-choices","version":null}],"internal":false,"languages":["de"],"skriptorium":"2.0.0-rc.32","theme":"didaktikon","themeOptions":["didaktikon"],"themes":[{"name":"didaktikon","version":"2.0.0-rc.15"},{"name":"atvantage","version":"2.2.0"},{"name":"default","version":"2.0.0-rc.32"}]}</script>
+<script type="application/json" id="skr-page-info">{"clientApi":"full","defaultLanguage":"de","description":"Lies einen Anforderungstext zur Bank und zeichne daraus ein einfaches UML-Klassendiagramm – Klassen, Eigenschaften, Fähigkeiten, Beziehungen mit Multiplizitäten.","duration":25,"fields":null,"language":"de","languages":["de"],"layout":"didaktikon.exercise","pageId":"oop-mit-java-klassendiagramm-entwerfen-uebung","runtimeFragments":null,"siteIndex":"/skriptorium/site.json","title":"Ein Klassendiagramm zur Bank","topics":["Objektorientierung","UML","Modellierung","Banking"],"untranslated":null,"url":"/java-basics/oop-mit-java/klassendiagramm-entwerfen/issue.html"}</script>
+<script type="application/json" id="skr-texts">{"didaktikon.capture":"Capture-Modus","didaktikon.captureExit":"beenden","didaktikon.captureText":"Text einblenden","didaktikon.crosswordAcross":"Waagerecht","didaktikon.crosswordCellAcross":"{number} waagerecht, Buchstabe {position}","didaktikon.crosswordCellDown":"{number} senkrecht, Buchstabe {position}","didaktikon.crosswordDown":"Senkrecht","didaktikon.crosswordHintLetter":"Tipp: Buchstabe","didaktikon.crosswordHintWord":"Tipp: Wort","didaktikon.crosswordRestart":"Neu beginnen","didaktikon.crosswordRestartText":"Deine Eingaben in diesem Rätsel werden gelöscht.","didaktikon.crosswordRestartTitle":"Kreuzworträtsel neu beginnen?","didaktikon.crosswordReveal":"Auflösen","didaktikon.crosswordRevealText":"Alle Felder werden ausgefüllt.","didaktikon.crosswordRevealTitle":"Kreuzworträtsel auflösen?","didaktikon.crosswordSolution":"Lösungswort","didaktikon.crosswordSolutionCell":"Lösungswort, Buchstabe {position}","didaktikon.crosswordSolved":"Gelöst – alle Begriffe stimmen.","didaktikon.doclinkCrossword":"Kreuzworträtsel","didaktikon.doclinkExercise":"Übung","didaktikon.doclinkQuiz":"Wissens-Check","didaktikon.doclinkSimulation":"Simulation","didaktikon.doclinkVisualization":"Visualisierung","didaktikon.exerciseObjectives":"Lernziele","didaktikon.exerciseQuestionsDone":"Du hast die Kontrollfragen beantwortet","didaktikon.exerciseReflectiveQuestions":"Reflexionsfragen","didaktikon.exerciseUserStory":"User Story","didaktikon.fillTableCell":"{row}, {column}","didaktikon.fillTableClear":"Eingaben löschen","didaktikon.fillTableNoStorage":"Dein Browser speichert hier nichts – die Eingaben bleiben nur, solange die Seite offen ist.","didaktikon.moduleBlock":"Grobthema: {block}","didaktikon.moduleDuration":"{minutes} Minuten","didaktikon.moduleMaterial":"Material","didaktikon.moduleMaterialOver":"Das Material dauert zusammen {material}′ – länger als das Modul mit {module}′.","didaktikon.puzzleCancel":"Abbrechen","didaktikon.puzzleClear":"Alle Begriffe löschen","didaktikon.puzzleClearText":"Begriffe, Hinweise und Dein Stand im Rätsel werden gelöscht.","didaktikon.puzzleClearTitle":"Alle Begriffe löschen?","didaktikon.puzzleClue":"Hinweis","didaktikon.puzzleClueAria":"Hinweis zu Begriff {number}","didaktikon.puzzleCopied":"Kopiert!","didaktikon.puzzleDiscard":"Änderungen verwerfen","didaktikon.puzzleDiscardConfirm":"Verwerfen","didaktikon.puzzleDiscardText":"Was Du seit dem Öffnen des Editors an Begriffen und Hinweisen geändert hast, geht verloren.","didaktikon.puzzleDiscardTitle":"Änderungen verwerfen?","didaktikon.puzzleDuplicate":"„{term}“ steht doppelt.","didaktikon.puzzleExport":"Exportieren","didaktikon.puzzleExportLabel":"Code des Rätsels","didaktikon.puzzleExportManual":"Die Zwischenablage ist gesperrt – kopier den Code von Hand.","didaktikon.puzzleHelp":"Hilfe","didaktikon.puzzleImport":"Code importieren","didaktikon.puzzleImportContinue":"Weiter","didaktikon.puzzleImportLabel":"Code einfügen","didaktikon.puzzleImportLoad":"Laden","didaktikon.puzzleImportText":"Die aktuellen Fragen verfallen – das Rätsel aus dem Code ersetzt sie.","didaktikon.puzzleImportTitle":"Rätsel ersetzen?","didaktikon.puzzleImported":"Importiert: {count} Begriffe.","didaktikon.puzzleInvalid":"Dieser Code enthält kein Kreuzworträtsel mit mindestens zwei Begriffen.","didaktikon.puzzleModeEdit":"Bearbeiten","didaktikon.puzzleNoClue":"„{term}“ hat noch keinen Hinweis.","didaktikon.puzzleNoScript":"Das Kreuzworträtsel zum Selbstbauen braucht JavaScript.","didaktikon.puzzleNoSolution":"Das Lösungswort lässt sich nicht im Gitter legen – ein Buchstabe fehlt oder ist zu selten.","didaktikon.puzzlePanel":"Hinweise und Werkzeuge","didaktikon.puzzleRemoveAria":"Begriff {number} entfernen","didaktikon.puzzleSave":"Speichern","didaktikon.puzzleShort":"„{term}“ hat weniger als zwei Buchstaben.","didaktikon.puzzleSolution":"Lösungswort (optional)","didaktikon.puzzleSplitter":"Breite der Spalte","didaktikon.puzzleStartEdit":"Begriffe eingeben","didaktikon.puzzleStartText":"Denk Dir selbst Begriffe und Hinweise aus – oder lade das Rätsel von jemand anderem über einen Code.","didaktikon.puzzleStartTitle":"Noch kein Rätsel","didaktikon.puzzleTerm":"Begriff","didaktikon.puzzleTermAria":"Begriff {number}","didaktikon.puzzleTerms":"Begriffe und Hinweise","didaktikon.puzzleZoom":"Zoom","didaktikon.puzzleZoomFit":"Einpassen","didaktikon.puzzleZoomIn":"Vergrößern","didaktikon.puzzleZoomOut":"Verkleinern","didaktikon.quizAgain":"Noch einmal","didaktikon.quizCorrect":"Richtig.","didaktikon.quizCorrectCount":"{count} richtig","didaktikon.quizCorrectWouldBe":"Richtig wäre gewesen:","didaktikon.quizDone":"Fertig","didaktikon.quizEvaluate":"Auswertung","didaktikon.quizJump":"Zu Frage springen","didaktikon.quizNext":"Weiter","didaktikon.quizOverview":"Alle Fragen","didaktikon.quizOverviewClose":"Zurück zum Check","didaktikon.quizOverviewCorrect":"(richtig)","didaktikon.quizOverviewGoTo":"Zu dieser Frage","didaktikon.quizProgress":"Fortschritt","didaktikon.quizQuestionOf":"Frage {current} von {total}","didaktikon.quizRestart":"Neu beginnen","didaktikon.quizRestartText":"Deine Antworten in diesem Wissens-Check werden gelöscht.","didaktikon.quizRestartTitle":"Wissens-Check neu beginnen?","didaktikon.quizResult":"{correct} von {total} richtig","didaktikon.quizResultLong":"{correct} von {total} Fragen richtig","didaktikon.quizTrainerOnly":"Nur für Trainer:innen","didaktikon.quizWrong":"Nicht ganz.","didaktikon.scenarios":"Szenarien","didaktikon.simAllScenarios":"Alle Szenarien (Taste 0)","didaktikon.simNext":"Schritt vor (→)","didaktikon.simNextAria":"Schritt vor","didaktikon.simOverview":"Übersicht","didaktikon.simPause":"Pause (Leertaste)","didaktikon.simPauseAria":"Pause","didaktikon.simPlay":"Abspielen (Leertaste)","didaktikon.simPlayAria":"Abspielen","didaktikon.simPrev":"Schritt zurück (←)","didaktikon.simPrevAria":"Schritt zurück","didaktikon.simPrintHint":"Diese Simulation lebt von der Bewegung. Auf Papier steht nur der gerade sichtbare Schritt – der QR-Code oben führt zurück zur laufenden Fassung.","didaktikon.simReset":"Zurück auf Anfang (Taste R)","didaktikon.simResetAria":"Zurück auf Anfang","didaktikon.simResize":"Breite der Erklärspalte (Pfeiltasten)","didaktikon.simScenarioCount":"{count} Szenarien","didaktikon.simScenarioKey":"{title} (Taste {number})","didaktikon.simScenarioTitle":"Szenario {number}","didaktikon.simSpeed":"Tempo wählen (Taste T)","didaktikon.simSpeedAria":"Tempo wählen","didaktikon.simSpeedMenu":"Tempo","didaktikon.simStepCount":"{count} Schritte","didaktikon.simStepCountOne":"{count} Schritt","didaktikon.simStepCounter":"Schritt {current} / {total}","didaktikon.speedFast":"zügig","didaktikon.speedNormal":"normal","didaktikon.speedSlow":"langsam","didaktikon.speedTurbo":"im Zeitraffer","didaktikon.speedValue":"{speed}×","didaktikon.stepNote":"Erklärung zum aktuellen Schritt","didaktikon.trainerNoteClose":"Schließen","didaktikon.trainerNoteOpen":"Hinweis für Trainer:innen anzeigen","didaktikon.trainerNoteTitle":"Hinweis für Trainer:innen","didaktikon.trainingCatalogEmpty":"Hier gibt es noch keine Schulung.","didaktikon.trainingCatalogTrainings":"Schulungen","didaktikon.trainingDays":"{days} Tage","didaktikon.trainingDaysOne":"{days} Tag","didaktikon.trainingHomeInfo":"Kursbeschreibung","didaktikon.trainingHomeManifest":"Didaktisches Manifest","didaktikon.trainingHomeSales":"Sales-Asset","didaktikon.trainingInfoAudience":"Zielgruppe","didaktikon.trainingInfoContents":"Inhalte","didaktikon.trainingInfoObjectives":"Lernziele","didaktikon.trainingInfoObjectivesLead":"Die Lernenden …","didaktikon.trainingInfoOverview":"Überblick","didaktikon.trainingInfoPrerequisites":"Voraussetzungen","didaktikon.trainingMaterials":"Kursmaterial","didaktikon.trainingMaterialsExercises":"Übungen","didaktikon.trainingMaterialsLead":"Links stehen die **Übungen**, an denen Du selbst arbeitest, rechts das **Material zum Nachschlagen**.","didaktikon.trainingMaterialsMore":"Weitere Themen","didaktikon.trainingMaterialsOther":"Sonstige Unterlagen","didaktikon.trainingMaterialsReference":"Zum Nachschlagen","didaktikon.trainingModules":"Module","didaktikon.trainingModulesBlock":"Grobthema","didaktikon.trainingModulesDuration":"Dauer","didaktikon.trainingModulesMaterial":"Material","didaktikon.trainingModulesModule":"Modul","didaktikon.trainingModulesOver":"länger als das Modul","didaktikon.trainingSalesBuyers":"Käufer","didaktikon.trainingSalesPitch":"Pitch","didaktikon.trainingSalesPricing":"Preisrahmen","didaktikon.trainingSalesUsp":"Unterscheidungsmerkmale","didaktikon.trainingSalesValueProposition":"Nutzenversprechen","didaktikon.wheel":"Glücksrad","didaktikon.wheelAllDrawn":"Alle gezogen","didaktikon.wheelClear":"Leeren","didaktikon.wheelClearText":"Die Liste wird geleert, auch die Markierungen der Gezogenen.","didaktikon.wheelClearTitle":"Alle Einträge löschen?","didaktikon.wheelDecide":"Aus dem Rad nehmen?","didaktikon.wheelDrawnMark":"gezogen","didaktikon.wheelEmpty":"Noch keine Einträge","didaktikon.wheelEntries":"Einträge","didaktikon.wheelEntriesHint":"Ein Eintrag je Zeile – Namen, Themen, Gruppen.","didaktikon.wheelKeep":"Behalten","didaktikon.wheelKept":"{entry} bleibt im Rad.","didaktikon.wheelLabel":"Glücksrad mit {count} Einträgen","didaktikon.wheelPanel":"Einträge und Werkzeuge","didaktikon.wheelRemove":"Entfernen","didaktikon.wheelRemoved":"{entry} ist aus dem Rad.","didaktikon.wheelRestart":"Neu beginnen","didaktikon.wheelResult":"Gezogen: {entry}","didaktikon.wheelShuffle":"Mischen","didaktikon.wheelSound":"Ton","didaktikon.wheelSoundOff":"Ton aus","didaktikon.wheelSoundOn":"Ton an","didaktikon.wheelSpin":"Drehen","didaktikon.wheelSpinHint":"Drehen (Leertaste)","didaktikon.wheelVolume":"Lautstärke","fill-table-choices.armed":"„{term}“ gewählt – klicke ein Feld der Spalte „{column}“ an oder drücke darin Enter. Escape bricht ab.","fill-table-choices.cancelled":"Auswahl aufgehoben.","fill-table-choices.placed":"„{term}“ steht in der Zeile „{row}“.","fill-table-choices.removed":"Begriff in der Zeile „{row}“ entfernt.","fill-table-choices.solve":"Auflösen","fill-table-choices.solveTitle":"Trägt die Lösung in die Tabelle ein (nur für Trainer:innen).","fill-table-choices.solved":"Lösung eingetragen.","fill-table-choices.targetHint":"Nimmt nur Begriffe von oben an. Entf entfernt den Begriff.","fill-table-choices.terms":"Begriffe zum Zuordnen","fill-table-choices.termsHint":"Ziehe einen Begriff in ein Feld der Spalte „{column}“ – oder klicke ihn an und dann das Feld. Entf entfernt ihn wieder.","fill-table-choices.used":"{term} (vergeben)","fill-table-share.clear":"Eingaben löschen","fill-table-share.copied":"Als Markdown kopiert.","fill-table-share.copy":"Als Markdown kopieren","fill-table-share.copyManual":"Die Zwischenablage ist hier nicht erreichbar – kopiere den markierten Text von Hand.","fill-table-share.export":"Die Tabelle als Markdown","fill-table-share.pasted":"Übernommen: {count} Zeilen."}</script>
+
+<script src="../../../skriptorium/client.js?v=0722cc91" defer></script>
+<script src="../../../skriptorium/site.js?v=bf4672b2" defer></script>
+
+<script src="../../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
+        data-base="../../../" data-index="../../../skriptorium/search/de.json?v=585e3d6a" defer></script>
+<link rel="stylesheet" href="../../../skriptorium/highlight.css?v=b66fa35b">
+<script type="module" src="../../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../../themes/atvantage/assets/icon-180.png">
 <link rel="icon" sizes="32x32" href="../../../themes/atvantage/assets/icon-32.png">
 <link rel="icon" sizes="16x16" href="../../../themes/atvantage/assets/icon-16.png">
 
   <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
   <link rel="stylesheet" href="../../../skriptorium/page-transitions.css?v=716872f0">
-<link rel="stylesheet" href="../../../skriptorium/guide-layout.css?v=cc0ce1dd">
+<link rel="stylesheet" href="../../../skriptorium/guide-layout.css?v=ca7e6344">
 <link rel="stylesheet" href="../../../extensions/didaktikon/exercise.css?v=485b7c1d">
 <script src="../../../skriptorium/guide-layout.js?v=00fd0360" defer></script>
 
@@ -78,11 +81,19 @@
           <a role="menuitem" href="../../../intellij-umsteiger/">IntelliJ IDEA Ultimate für Umsteiger</a>
         </div>
       </div>
+      <div class="skr-header__group" data-skr-menu>
+        <button type="button" class="skr-header__grouptoggle"
+                aria-expanded="false" aria-haspopup="true">Allgemeines<span class="skr-header__caret" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M5 8h14l-7 9z"/></svg></span></button>
+        <div class="skr-header__submenu" role="menu">
+          <a role="menuitem" href="../../../allgemeines/wheel.html">Glücksrad</a>
+          <a role="menuitem" href="../../../allgemeines/crossword.html">Kreuzworträtsel</a>
+        </div>
+      </div>
   </nav>
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../../skriptorium/search/de.json?v=672b8605"
+     data-index="../../../skriptorium/search/de.json?v=585e3d6a"
      data-base="../../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -96,6 +107,20 @@
           <option value="">Alle</option>
         </select>
       </label>
+      <div class="skr-search__field skr-search__field--kind" hidden>
+        <span class="skr-search__label" id="skr-search-kind-label">Art</span>
+        <button type="button" class="skr-search__kind" aria-expanded="false" aria-controls="skr-search-kinds"
+                aria-labelledby="skr-search-kind-label skr-search-kind-value"
+                data-all="Alle Arten" data-count="{n} Arten"
+                data-none="Keine Art"><span
+                class="skr-search__kind-value" id="skr-search-kind-value">Alle Arten</span></button>
+      </div>
+      <fieldset class="skr-search__kinds" id="skr-search-kinds" hidden
+                data-label-only="nur" data-none-selected="Keine Art gewählt.">
+        <legend class="skr-visually-hidden">Art</legend>
+        <ul class="skr-search__kind-list"></ul>
+        <button type="button" class="skr-search__kind-all">Alle auswählen</button>
+      </fieldset>
       <label class="skr-search__field skr-search__field--query">
         <span class="skr-search__label">Suchbegriff</span>
         <input type="search" class="skr-search__input"
@@ -109,7 +134,7 @@
     <ul class="skr-search__results" data-skr-search-results aria-label="Suchergebnisse"></ul>
   </dialog>
 </div>
-<script src="../../../skriptorium/search.js?v=2be133a6" defer></script>
+<script src="../../../skriptorium/search.js?v=679c2a13" defer></script>
 <button type="button" class="skr-qr" data-skr-qr hidden
         title="Diese Seite auf Deinem Smartphone öffnen"
         aria-label="Diese Seite auf Deinem Smartphone öffnen"></button>
@@ -126,9 +151,6 @@
     <div class="skr-guide-hero__tags"><span class="skr-tag skr-tag--time">ca. 25 Minuten</span><span class="skr-tag">Objektorientierung</span><span class="skr-tag">UML</span><span class="skr-tag">Modellierung</span><span class="skr-tag">Banking</span>
     </div>
     <div class="skr-guide-hero__actions">
-      <button type="button" class="skr-btn skr-btn--ghost skr-copy-md"
-              data-skr-copy-md="#skr-md-source"
-              title="Markdown kopieren" aria-label="Markdown kopieren"></button>
     </div>
   </div><h1 id="skr-page-title">Ein Klassendiagramm zur Bank</h1>
 </section>
@@ -136,13 +158,13 @@
   <div class="skr-guide-layout">
     <main class="skr-guide-main" id="skr-content">
 <div class="skr-guide-panels" data-skr-arrangement="fold">
-<details class="skr-fold skr-didaktikon-guide-about" data-skr-slot="guide.about">
+<details id="user-story" class="skr-fold skr-didaktikon-guide-about" data-skr-slot="guide.about">
 <summary>User Story</summary>
 <div class="skr-didaktikon-user-story" data-skr-field="didaktikon.user_story">
 <p>Als Entwickler:in möchte ich aus einer Anforderung in Prosa die beteiligten Dinge herauslesen und als Klassendiagramm aufzeichnen, damit ich weiß, woher die Klassen in meinem Java-Code eigentlich kommen.</p>
 </div>
 </details>
-<details class="skr-fold skr-didaktikon-guide-about" data-skr-slot="guide.about">
+<details id="lernziele" class="skr-fold skr-didaktikon-guide-about" data-skr-slot="guide.about">
 <summary>Lernziele</summary>
 <div class="skr-didaktikon-objectives" data-skr-field="didaktikon.objectives">
 <ul>
@@ -155,7 +177,7 @@
 </ul>
 </div>
 </details>
-<details class="skr-fold">
+<details id="definition-of-done" class="skr-fold">
 <summary>Definition of Done</summary>
 <div class="skr-guide-done">
 <ul class="task-list">
@@ -303,211 +325,12 @@ von einer Trainerin oder einem Trainer geleitet.</p>
 </ul>
 </div>
 </div>
-<textarea id="skr-md-source" hidden aria-hidden="true"># Ein Klassendiagramm zur Bank
 
-&lt;div class=&#34;skr-guide-panels&#34; data-skr-arrangement=&#34;fold&#34; markdown=&#34;1&#34;&gt;
-
-&lt;details class=&#34;skr-fold skr-didaktikon-guide-about&#34; data-skr-slot=&#34;guide.about&#34; markdown=&#34;1&#34;&gt;
-&lt;summary markdown=&#34;span&#34;&gt;User Story&lt;/summary&gt;
-
-&lt;div class=&#34;skr-didaktikon-user-story&#34; data-skr-field=&#34;didaktikon.user_story&#34; markdown=&#34;1&#34;&gt;
-
-Als Entwickler:in möchte ich aus einer Anforderung in Prosa die beteiligten Dinge herauslesen und als Klassendiagramm aufzeichnen, damit ich weiß, woher die Klassen in meinem Java-Code eigentlich kommen.
-
-&lt;/div&gt;
-
-&lt;/details&gt;
-
-&lt;details class=&#34;skr-fold skr-didaktikon-guide-about&#34; data-skr-slot=&#34;guide.about&#34; markdown=&#34;1&#34;&gt;
-&lt;summary markdown=&#34;span&#34;&gt;Lernziele&lt;/summary&gt;
-
-&lt;div class=&#34;skr-didaktikon-objectives&#34; data-skr-field=&#34;didaktikon.objectives&#34; markdown=&#34;1&#34;&gt;
-
-- Du liest aus einem Anforderungstext Kandidaten für Klassen, Eigenschaften und Fähigkeiten heraus.
-- Du entscheidest begründet, ob ein Begriff eine eigene Klasse oder nur eine Eigenschaft wird.
-- Du zeichnest ein einfaches UML-Klassendiagramm mit Klassen, Eigenschaften, Fähigkeiten und Beziehungen.
-- Du gibst an den Beziehungen an, wie viele Objekte beteiligt sind (1:1, 1:n, n:m).
-- Du unterscheidest fachliche Aussagen von Umsetzungsentscheidungen.
-- Du benennst, was Du bewusst weggelassen hast.
-
-&lt;/div&gt;
-
-&lt;/details&gt;
-
-&lt;details class=&#34;skr-fold&#34; markdown=&#34;1&#34;&gt;
-&lt;summary markdown=&#34;span&#34;&gt;Definition of Done&lt;/summary&gt;
-
-&lt;div class=&#34;skr-guide-done&#34; markdown=&#34;1&#34;&gt;
-
-- [ ] Du hast den Text gelesen und die Begriffe markiert, die Dir wichtig erscheinen.
-- [ ] Dein Diagramm enthält **Klassen** mit **Eigenschaften** und mindestens je einer **Fähigkeit**.
-- [ ] **Beziehungen** zwischen den Klassen sind als Linie eingezeichnet, mit **Multiplizitäten** an beiden Enden (`1`, `*`, `0..1`).
-- [ ] Du kannst zu jeder Klasse sagen, **warum** sie eine eigene Klasse ist.
-- [ ] Du hast die Kontrollfragen beantwortet
-
-&lt;/div&gt;
-
-&lt;/details&gt;
-
-&lt;/div&gt;
-
-
-&gt; **Hinweis:** Hier wird **gezeichnet, nicht programmiert** – Papier und Stift
-&gt; genügen, ein UML-Werkzeug brauchst Du ausdrücklich nicht. Es gibt zu dieser
-&gt; Übung bewusst keine Musterlösung: Die Diagramme werden anschließend
-&gt; miteinander verglichen, und es gibt mehr als eine tragfähige Lösung.
-
-## Der Anforderungstext
-
-&gt; Eine Bank möchte ihre Konten verwalten.
-&gt;
-&gt; Zu jeder **Kundin und jedem Kunden** sind Name und Wohnort bekannt. Beim
-&gt; Anlegen vergibt die Bank eine eindeutige Kundennummer; zieht jemand um, wird
-&gt; der Wohnort geändert.
-&gt;
-&gt; Ein **Konto** hat eine IBAN und einen Kontostand und gehört genau einer Kundin
-&gt; oder einem Kunden – wer mehrere Konten braucht, bekommt mehrere. Auf ein Konto
-&gt; kann **eingezahlt** werden, und es kann **abgehoben** werden, allerdings nur,
-&gt; solange genug Guthaben vorhanden ist. Der aktuelle Kontostand lässt sich
-&gt; abfragen.
-&gt;
-&gt; Die **Bank** selbst kennt ihre Kundschaft und deren Konten und kann ein Konto
-&gt; anhand der IBAN heraussuchen.
-
-&gt; **Hinweis:** Alle Konten sind hier gleichartig – verschiedene Kontoarten (Giro,
-&gt; Spar, Kredit) lassen wir in diesem Modell bewusst weg. Wie man Gemeinsames und
-&gt; Unterschiedliches sauber trennt, kommt später im Kurs.
-
-## Arbeitsschritte
-
-### Den Text lesen und markieren
-
-Lies den Text einmal ganz und markiere dann:
-
-* **Substantive** – das sind Kandidaten für Klassen oder Eigenschaften.
-* **Verben** – das sind Kandidaten für Fähigkeiten.
-* **Sätze, die zwei Dinge verbinden** – daraus werden Beziehungen.
-
-&gt; **Hinweis:** Kandidat heißt Kandidat. Nicht jedes Substantiv wird eine Klasse –
-&gt; manches ist nur ein Wert an einer anderen Klasse.
-
-### Entscheiden, was eine eigene Klasse wird
-
-Geh Deine Kandidaten durch und entscheide für jeden: **eigene Klasse oder
-Eigenschaft?** Frag Dich dabei:
-
-* Hat das Ding eigene Daten *und* eigenes Verhalten?
-* Kommt es mehrfach und unabhängig vor?
-
-&gt; **Hinweis:** Denk bei Kundennummer, IBAN und Kontostand kurz nach: eigenes Ding
-&gt; – oder nur ein Wert an einer anderen Klasse?
-
-### Das Diagramm zeichnen
-
-Zeichne für jede Klasse ein **Kästchen** mit drei Bereichen:
-
-```
-┌───────────────────────────┐
-│ Konto                     │   ← Name
-├───────────────────────────┤
-│ iban                      │   ← Eigenschaften
-│ stand                     │
-├───────────────────────────┤
-│ einzahlen()               │   ← Fähigkeiten
-│ abheben()                 │
-└───────────────────────────┘
-```
-
-Verbinde Klassen, die etwas miteinander zu tun haben, mit einer **einfachen
-Linie**. Wenn Du möchtest, schreib an die Linie, worin die Beziehung besteht
-(z. B. „gehört zu“).
-
-**Schreib an beide Enden der Linie, wie viele es sein können** – daran erkennt man
-später den Unterschied zwischen 1:1, 1:n und n:m:
-
-```
-Kunde  1 ────────── *  Konto        ein Kunde hat beliebig viele Konten,
-                                    ein Konto gehört genau einem Kunden
-
-Kurs   * ────────── *  Mitglied     jeder Kurs hat viele Mitglieder,
-                                    jedes Mitglied besucht viele Kurse
-```
-
-Üblich sind `1` (genau eins), `*` (beliebig viele, auch keines) und `0..1`
-(höchstens eins).
-
-&gt; **Achtung:** Alles, was schon eine Aussage über die spätere Umsetzung wäre,
-&gt; lassen wir weg – **keine Pfeilspitzen**, keine Rauten, keine Vererbung. Ob eine
-&gt; Klasse die andere „kennt“ (und nicht umgekehrt), ist ein Implementierungsdetail
-&gt; und noch keine fachliche Aussage.
-
-### Prüfen, ob Dein Modell den Text trägt
-
-Geh den Text noch einmal durch und prüfe an ein, zwei Aussagen, ob Dein Diagramm
-sie hergibt – zum Beispiel: *„Abheben ist nur möglich, solange genug Guthaben
-vorhanden ist.“* An welcher Stelle Deines Modells könnte diese Regel geprüft
-werden? Und: *„Wer mehrere Konten braucht, bekommt mehrere.“* Woran sieht man das
-in Deinem Diagramm?
-
-&gt; **Hinweis:** Wenn Dir dabei etwas fehlt, ergänze es. Wenn Du etwas eingezeichnet
-&gt; hast, das der Text gar nicht erwähnt, streich es wieder – Modellieren heißt
-&gt; auch weglassen.
-
-&gt; **Hinweis:** Nicht jede Frage musst Du hier beantworten. Ob die Bank ihre Konten
-&gt; in einer Liste hält oder nach IBAN nachschlägt, ist eine Frage der Umsetzung –
-&gt; fachlich kennt die Bank einfach ihre Konten. Solche Entscheidungen fallen später
-&gt; im Code.
-
-### Für Schnelle: noch ein Text
-
-Das Vorgehen ist immer dasselbe – und genau das ist die gute Nachricht: Ab dem
-zweiten oder dritten Text läuft es fast von allein. Such Dir einen der folgenden
-Texte aus und zeichne auch dazu ein Diagramm.
-
-**Stadtbibliothek**
-
-&gt; Die Bibliothek besitzt Bücher mit Titel, Autor und ISBN. Von einem beliebten
-&gt; Buch stehen mehrere Exemplare im Regal, jedes mit eigener Inventarnummer und
-&gt; Standort; ein Exemplar kann ausgeliehen und zurückgegeben werden. Leserinnen
-&gt; und Leser melden sich mit Name und Adresse an und erhalten eine Ausweisnummer.
-&gt; Bei jeder Ausleihe wird festgehalten, wer welches Exemplar wann mitgenommen hat
-&gt; und bis wann es zurückzugeben ist; eine Ausleihe kann verlängert werden.
-
-**Kino**
-
-&gt; Ein Kino zeigt Filme mit Titel, Länge und Altersfreigabe. Eine Vorstellung
-&gt; findet in einem bestimmten Saal zu einer bestimmten Uhrzeit statt und zeigt
-&gt; genau einen Film. Ein Saal hat eine Bezeichnung und nummerierte Sitzplätze. Für
-&gt; eine Vorstellung lassen sich Plätze reservieren; eine Reservierung gehört zu
-&gt; einer Person mit Name und Telefonnummer und kann storniert werden.
-
-**Fitnessstudio**
-
-&gt; Mitglieder melden sich mit Name, Geburtsdatum und Mitgliedsnummer an. Das Studio
-&gt; bietet Kurse an, jeweils mit Titel, Wochentag, Uhrzeit und einer maximalen
-&gt; Teilnehmerzahl. Ein Mitglied kann sich für einen Kurs anmelden und wieder
-&gt; abmelden; ist der Kurs voll, ist keine Anmeldung mehr möglich. Jeder Kurs wird
-&gt; von einer Trainerin oder einem Trainer geleitet.
-
-
-&lt;div class=&#34;skr-didaktikon-guide-review&#34; data-skr-slot=&#34;guide.review&#34; markdown=&#34;1&#34;&gt;
-
-## Reflexionsfragen
-
-&lt;div class=&#34;skr-didaktikon-reflective-questions&#34; data-skr-field=&#34;didaktikon.reflective_questions&#34; markdown=&#34;1&#34;&gt;
-
-- Welche Substantive aus dem Text sind bei Dir **keine** Klasse geworden – und warum nicht?
-- Wo hast Du Verhalten eingezeichnet, und woran hast Du entschieden, an welche Klasse es gehört?
-- Was hast Du bewusst weggelassen?
-
-&lt;/div&gt;
-
-&lt;/div&gt;</textarea>
     </main><aside class="skr-guide-sidebar">
   <details class="skr-guide-side skr-guide-side--toc skr-fold" data-skr-toc-box
            data-skr-toc-limit="12" open>
     <summary class="skr-guide-side__label">Auf dieser Seite</summary>
-    <nav class="skr-toc skr-fold__body" data-skr-toc aria-label="Inhaltsverzeichnis"><a href="#der-anforderungstext">Der Anforderungstext</a><a href="#arbeitsschritte">Arbeitsschritte</a><a href="#den-text-lesen-und-markieren" class="skr-toc--h3">Den Text lesen und markieren</a><a href="#entscheiden-was-eine-eigene-klasse-wird" class="skr-toc--h3">Entscheiden, was eine eigene Klasse wird</a><a href="#das-diagramm-zeichnen" class="skr-toc--h3">Das Diagramm zeichnen</a><a href="#prüfen-ob-dein-modell-den-text-trägt" class="skr-toc--h3">Prüfen, ob Dein Modell den Text trägt</a><a href="#für-schnelle-noch-ein-text" class="skr-toc--h3">Für Schnelle: noch ein Text</a><a href="#reflexionsfragen">Reflexionsfragen</a></nav>
+    <nav class="skr-toc skr-fold__body" data-skr-toc aria-label="Inhaltsverzeichnis"><a href="#user-story">User Story</a><a href="#lernziele">Lernziele</a><a href="#definition-of-done">Definition of Done</a><a href="#der-anforderungstext">Der Anforderungstext</a><a href="#arbeitsschritte">Arbeitsschritte</a><a href="#den-text-lesen-und-markieren" class="skr-toc--h3">Den Text lesen und markieren</a><a href="#entscheiden-was-eine-eigene-klasse-wird" class="skr-toc--h3">Entscheiden, was eine eigene Klasse wird</a><a href="#das-diagramm-zeichnen" class="skr-toc--h3">Das Diagramm zeichnen</a><a href="#prüfen-ob-dein-modell-den-text-trägt" class="skr-toc--h3">Prüfen, ob Dein Modell den Text trägt</a><a href="#für-schnelle-noch-ein-text" class="skr-toc--h3">Für Schnelle: noch ein Text</a><a href="#reflexionsfragen">Reflexionsfragen</a></nav>
   </details>
   <section class="skr-guide-side skr-guide-side--bordered skr-guide-progress" data-skr-card="skriptorium.progress"
            aria-labelledby="skr-card-skriptorium-progress" data-skr-progress-text="{done} / {total} erledigt">

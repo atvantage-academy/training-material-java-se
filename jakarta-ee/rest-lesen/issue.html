@@ -4,7 +4,8 @@
   <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="skr-root" content="../../">
-<script src="../../skriptorium/skr.js?v=c06299bd"></script>
+<meta name="skr-scope" content="training-concept-java-se">
+<script src="../../skriptorium/skr.js?v=597e5686"></script>
 <title>Tickets nach der OpenAPI als REST-Ressource anbieten · ATVANTAGE Academy</title>
 <meta name="description" content="Biete die Tickets der Ticket-App nach der vorgegebenen OpenAPI als JSON an – alle, gefiltert nach Status und einzeln – und erlaube dem Frontend per CORS den Zugriff.">
 
@@ -25,31 +26,33 @@
 <link rel="stylesheet" href="../../skriptorium/tokens.css?v=28abf864">
 <link rel="stylesheet" href="../../extensions/didaktikon/tokens.css?v=5966d76a">
 <link rel="stylesheet" href="../../skriptorium/base.css?v=86e37c43">
-<link rel="stylesheet" href="../../skriptorium/components.css?v=3a968127">
+<link rel="stylesheet" href="../../skriptorium/components.css?v=84326c7a">
 <link rel="stylesheet" href="../../skriptorium/doclinks.css?v=2ef23515">
 <link rel="stylesheet" href="../../skriptorium/linkmarks.css?v=a6e38666">
-<link rel="stylesheet" href="../../skriptorium/site.css?v=2a7f5baf">
+<link rel="stylesheet" href="../../skriptorium/site.css?v=825d2514">
 <link rel="stylesheet" href="../../skriptorium/logo.css?v=43a7fbaf">
-<link rel="stylesheet" href="../../skriptorium/guide.css?v=1237e482">
-<link rel="stylesheet" media="print" href="../../skriptorium/print.css?v=6c7ec44c">
-<meta name="generator" content="Skriptorium 2.0.0-rc.15">
-<script type="application/json" id="skr-build-info">{"audience":"learner","extensions":[{"name":"didaktikon","version":"2.0.0-rc.11"}],"internal":false,"languages":["de"],"skriptorium":"2.0.0-rc.15","theme":"didaktikon","themeOptions":["didaktikon"],"themes":[{"name":"didaktikon","version":"2.0.0-rc.11"},{"name":"atvantage","version":"2.2.0"},{"name":"default","version":"2.0.0-rc.15"}]}</script>
-<script type="application/json" id="skr-page-info">{"clientApi":"full","defaultLanguage":"de","description":"Biete die Tickets der Ticket-App nach der vorgegebenen OpenAPI als JSON an – alle, gefiltert nach Status und einzeln – und erlaube dem Frontend per CORS den Zugriff.","duration":40,"fields":null,"language":"de","languages":["de"],"layout":"didaktikon.exercise","pageId":"jakarta-ee-rest-lesen-uebung","runtimeFragments":null,"siteIndex":"/skriptorium/site.json","title":"Tickets nach der OpenAPI als REST-Ressource anbieten","topics":["Jakarta REST","JSON-B","OpenAPI","CORS","Onion Architecture","Ticket-App"],"untranslated":null,"url":"/jakarta-ee/rest-lesen/issue.html"}</script>
-<script type="application/json" id="skr-texts">{"didaktikon.capture":"Capture-Modus","didaktikon.captureExit":"beenden","didaktikon.captureText":"Text einblenden","didaktikon.crosswordAcross":"Waagerecht","didaktikon.crosswordCellAcross":"{number} waagerecht, Buchstabe {position}","didaktikon.crosswordCellDown":"{number} senkrecht, Buchstabe {position}","didaktikon.crosswordDown":"Senkrecht","didaktikon.crosswordHintLetter":"Tipp: Buchstabe","didaktikon.crosswordHintWord":"Tipp: Wort","didaktikon.crosswordRestart":"Neu beginnen","didaktikon.crosswordRestartText":"Deine Eingaben in diesem Rätsel werden gelöscht.","didaktikon.crosswordRestartTitle":"Kreuzworträtsel neu beginnen?","didaktikon.crosswordReveal":"Auflösen","didaktikon.crosswordRevealText":"Alle Felder werden ausgefüllt.","didaktikon.crosswordRevealTitle":"Kreuzworträtsel auflösen?","didaktikon.crosswordSolution":"Lösungswort","didaktikon.crosswordSolutionCell":"Lösungswort, Buchstabe {position}","didaktikon.crosswordSolved":"Gelöst – alle Begriffe stimmen.","didaktikon.doclinkCrossword":"Kreuzworträtsel","didaktikon.doclinkExercise":"Übung","didaktikon.doclinkQuiz":"Wissens-Check","didaktikon.doclinkSimulation":"Simulation","didaktikon.doclinkVisualization":"Visualisierung","didaktikon.exerciseObjectives":"Lernziele","didaktikon.exerciseQuestionsDone":"Du hast die Kontrollfragen beantwortet","didaktikon.exerciseReflectiveQuestions":"Reflexionsfragen","didaktikon.exerciseUserStory":"User Story","didaktikon.moduleBlock":"Grobthema: {block}","didaktikon.moduleDuration":"{minutes} Minuten","didaktikon.moduleMaterial":"Material","didaktikon.moduleMaterialOver":"Das Material dauert zusammen {material}′ – länger als das Modul mit {module}′.","didaktikon.quizAgain":"Noch einmal","didaktikon.quizCorrect":"Richtig.","didaktikon.quizCorrectCount":"{count} richtig","didaktikon.quizCorrectWouldBe":"Richtig wäre gewesen:","didaktikon.quizDone":"Fertig","didaktikon.quizEvaluate":"Auswertung","didaktikon.quizJump":"Zu Frage springen","didaktikon.quizNext":"Weiter","didaktikon.quizOverview":"Alle Fragen","didaktikon.quizOverviewClose":"Zurück zum Check","didaktikon.quizOverviewCorrect":"(richtig)","didaktikon.quizOverviewGoTo":"Zu dieser Frage","didaktikon.quizProgress":"Fortschritt","didaktikon.quizQuestionOf":"Frage {current} von {total}","didaktikon.quizRestart":"Neu beginnen","didaktikon.quizRestartText":"Deine Antworten in diesem Wissens-Check werden gelöscht.","didaktikon.quizRestartTitle":"Wissens-Check neu beginnen?","didaktikon.quizResult":"{correct} von {total} richtig","didaktikon.quizResultLong":"{correct} von {total} Fragen richtig","didaktikon.quizTrainerOnly":"Nur für Trainer:innen","didaktikon.quizWrong":"Nicht ganz.","didaktikon.scenarios":"Szenarien","didaktikon.simAllScenarios":"Alle Szenarien (Taste 0)","didaktikon.simControls":"Simulation steuern","didaktikon.simNext":"Schritt vor (→)","didaktikon.simNextAria":"Schritt vor","didaktikon.simOverview":"Übersicht","didaktikon.simPause":"Pause (Leertaste)","didaktikon.simPauseAria":"Pause","didaktikon.simPlay":"Abspielen (Leertaste)","didaktikon.simPlayAria":"Abspielen","didaktikon.simPrev":"Schritt zurück (←)","didaktikon.simPrevAria":"Schritt zurück","didaktikon.simPrintHint":"Diese Simulation lebt von der Bewegung. Auf Papier steht nur der gerade sichtbare Schritt – der QR-Code oben führt zurück zur laufenden Fassung.","didaktikon.simReset":"Zurück auf Anfang (Taste R)","didaktikon.simResetAria":"Zurück auf Anfang","didaktikon.simResize":"Breite der Erklärspalte (Pfeiltasten)","didaktikon.simScenarioCount":"{count} Szenarien","didaktikon.simScenarioKey":"{title} (Taste {number})","didaktikon.simScenarioTitle":"Szenario {number}","didaktikon.simSpeed":"Tempo wählen (Taste T)","didaktikon.simSpeedAria":"Tempo wählen","didaktikon.simSpeedMenu":"Tempo","didaktikon.simStepCount":"{count} Schritte","didaktikon.simStepCountOne":"{count} Schritt","didaktikon.simStepCounter":"Schritt {current} / {total}","didaktikon.speedFast":"zügig","didaktikon.speedNormal":"normal","didaktikon.speedSlow":"langsam","didaktikon.speedTurbo":"im Zeitraffer","didaktikon.speedValue":"{speed}×","didaktikon.stepNote":"Erklärung zum aktuellen Schritt","didaktikon.trainerNoteClose":"Schließen","didaktikon.trainerNoteOpen":"Hinweis für Trainer:innen anzeigen","didaktikon.trainerNoteTitle":"Hinweis für Trainer:innen","didaktikon.trainingCatalogEmpty":"Hier gibt es noch keine Schulung.","didaktikon.trainingCatalogTrainings":"Schulungen","didaktikon.trainingDays":"{days} Tage","didaktikon.trainingDaysOne":"{days} Tag","didaktikon.trainingHomeInfo":"Kursbeschreibung","didaktikon.trainingHomeManifest":"Didaktisches Manifest","didaktikon.trainingHomeSales":"Sales-Asset","didaktikon.trainingInfoAudience":"Zielgruppe","didaktikon.trainingInfoObjectives":"Lernziele","didaktikon.trainingInfoObjectivesLead":"Die Lernenden …","didaktikon.trainingInfoOverview":"Überblick","didaktikon.trainingInfoPrerequisites":"Voraussetzungen","didaktikon.trainingMaterials":"Kursmaterial","didaktikon.trainingMaterialsExercises":"Übungen","didaktikon.trainingMaterialsLead":"Links stehen die **Übungen**, an denen Du selbst arbeitest, rechts das **Material zum Nachschlagen**.","didaktikon.trainingMaterialsMore":"Weitere Themen","didaktikon.trainingMaterialsOther":"Sonstige Unterlagen","didaktikon.trainingMaterialsReference":"Zum Nachschlagen","didaktikon.trainingModules":"Module","didaktikon.trainingModulesBlock":"Grobthema","didaktikon.trainingModulesDuration":"Dauer","didaktikon.trainingModulesMaterial":"Material","didaktikon.trainingModulesModule":"Modul","didaktikon.trainingModulesOver":"länger als das Modul","didaktikon.trainingSalesBuyers":"Käufer","didaktikon.trainingSalesPitch":"Pitch","didaktikon.trainingSalesPricing":"Preisrahmen","didaktikon.trainingSalesUsp":"Unterscheidungsmerkmale","didaktikon.trainingSalesValueProposition":"Nutzenversprechen"}</script>
+<link rel="stylesheet" href="../../skriptorium/guide.css?v=b1acb596">
+<link rel="stylesheet" media="print" href="../../skriptorium/print.css?v=f344e618">
 
-<script src="../../skriptorium/client.js?v=756a5d69" defer></script>
-<script src="../../skriptorium/site.js?v=6472c794" defer></script>
-<script src="../../skriptorium/search-trail.js?v=31279378" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=672b8605" defer></script>
-<link rel="stylesheet" href="../../skriptorium/highlight.css?v=f8a3fc05">
-<script type="module" src="../../skriptorium/highlight.js?v=0b2d40aa" data-skr-highlight="[&#34;java&#34;,&#34;xml&#34;,&#34;bash&#34;,&#34;json&#34;,&#34;yaml&#34;]"></script>
+<meta name="generator" content="Skriptorium 2.0.0-rc.32">
+<script type="application/json" id="skr-build-info">{"audience":"learner","extensions":[{"name":"didaktikon","version":"2.0.0-rc.15"},{"name":"fill-table-share","version":null},{"name":"fill-table-choices","version":null}],"internal":false,"languages":["de"],"skriptorium":"2.0.0-rc.32","theme":"didaktikon","themeOptions":["didaktikon"],"themes":[{"name":"didaktikon","version":"2.0.0-rc.15"},{"name":"atvantage","version":"2.2.0"},{"name":"default","version":"2.0.0-rc.32"}]}</script>
+<script type="application/json" id="skr-page-info">{"clientApi":"full","defaultLanguage":"de","description":"Biete die Tickets der Ticket-App nach der vorgegebenen OpenAPI als JSON an – alle, gefiltert nach Status und einzeln – und erlaube dem Frontend per CORS den Zugriff.","duration":40,"fields":null,"language":"de","languages":["de"],"layout":"didaktikon.exercise","pageId":"jakarta-ee-rest-lesen-uebung","runtimeFragments":null,"siteIndex":"/skriptorium/site.json","title":"Tickets nach der OpenAPI als REST-Ressource anbieten","topics":["Jakarta REST","JSON-B","OpenAPI","CORS","Onion Architecture","Ticket-App"],"untranslated":null,"url":"/jakarta-ee/rest-lesen/issue.html"}</script>
+<script type="application/json" id="skr-texts">{"didaktikon.capture":"Capture-Modus","didaktikon.captureExit":"beenden","didaktikon.captureText":"Text einblenden","didaktikon.crosswordAcross":"Waagerecht","didaktikon.crosswordCellAcross":"{number} waagerecht, Buchstabe {position}","didaktikon.crosswordCellDown":"{number} senkrecht, Buchstabe {position}","didaktikon.crosswordDown":"Senkrecht","didaktikon.crosswordHintLetter":"Tipp: Buchstabe","didaktikon.crosswordHintWord":"Tipp: Wort","didaktikon.crosswordRestart":"Neu beginnen","didaktikon.crosswordRestartText":"Deine Eingaben in diesem Rätsel werden gelöscht.","didaktikon.crosswordRestartTitle":"Kreuzworträtsel neu beginnen?","didaktikon.crosswordReveal":"Auflösen","didaktikon.crosswordRevealText":"Alle Felder werden ausgefüllt.","didaktikon.crosswordRevealTitle":"Kreuzworträtsel auflösen?","didaktikon.crosswordSolution":"Lösungswort","didaktikon.crosswordSolutionCell":"Lösungswort, Buchstabe {position}","didaktikon.crosswordSolved":"Gelöst – alle Begriffe stimmen.","didaktikon.doclinkCrossword":"Kreuzworträtsel","didaktikon.doclinkExercise":"Übung","didaktikon.doclinkQuiz":"Wissens-Check","didaktikon.doclinkSimulation":"Simulation","didaktikon.doclinkVisualization":"Visualisierung","didaktikon.exerciseObjectives":"Lernziele","didaktikon.exerciseQuestionsDone":"Du hast die Kontrollfragen beantwortet","didaktikon.exerciseReflectiveQuestions":"Reflexionsfragen","didaktikon.exerciseUserStory":"User Story","didaktikon.fillTableCell":"{row}, {column}","didaktikon.fillTableClear":"Eingaben löschen","didaktikon.fillTableNoStorage":"Dein Browser speichert hier nichts – die Eingaben bleiben nur, solange die Seite offen ist.","didaktikon.moduleBlock":"Grobthema: {block}","didaktikon.moduleDuration":"{minutes} Minuten","didaktikon.moduleMaterial":"Material","didaktikon.moduleMaterialOver":"Das Material dauert zusammen {material}′ – länger als das Modul mit {module}′.","didaktikon.puzzleCancel":"Abbrechen","didaktikon.puzzleClear":"Alle Begriffe löschen","didaktikon.puzzleClearText":"Begriffe, Hinweise und Dein Stand im Rätsel werden gelöscht.","didaktikon.puzzleClearTitle":"Alle Begriffe löschen?","didaktikon.puzzleClue":"Hinweis","didaktikon.puzzleClueAria":"Hinweis zu Begriff {number}","didaktikon.puzzleCopied":"Kopiert!","didaktikon.puzzleDiscard":"Änderungen verwerfen","didaktikon.puzzleDiscardConfirm":"Verwerfen","didaktikon.puzzleDiscardText":"Was Du seit dem Öffnen des Editors an Begriffen und Hinweisen geändert hast, geht verloren.","didaktikon.puzzleDiscardTitle":"Änderungen verwerfen?","didaktikon.puzzleDuplicate":"„{term}“ steht doppelt.","didaktikon.puzzleExport":"Exportieren","didaktikon.puzzleExportLabel":"Code des Rätsels","didaktikon.puzzleExportManual":"Die Zwischenablage ist gesperrt – kopier den Code von Hand.","didaktikon.puzzleHelp":"Hilfe","didaktikon.puzzleImport":"Code importieren","didaktikon.puzzleImportContinue":"Weiter","didaktikon.puzzleImportLabel":"Code einfügen","didaktikon.puzzleImportLoad":"Laden","didaktikon.puzzleImportText":"Die aktuellen Fragen verfallen – das Rätsel aus dem Code ersetzt sie.","didaktikon.puzzleImportTitle":"Rätsel ersetzen?","didaktikon.puzzleImported":"Importiert: {count} Begriffe.","didaktikon.puzzleInvalid":"Dieser Code enthält kein Kreuzworträtsel mit mindestens zwei Begriffen.","didaktikon.puzzleModeEdit":"Bearbeiten","didaktikon.puzzleNoClue":"„{term}“ hat noch keinen Hinweis.","didaktikon.puzzleNoScript":"Das Kreuzworträtsel zum Selbstbauen braucht JavaScript.","didaktikon.puzzleNoSolution":"Das Lösungswort lässt sich nicht im Gitter legen – ein Buchstabe fehlt oder ist zu selten.","didaktikon.puzzlePanel":"Hinweise und Werkzeuge","didaktikon.puzzleRemoveAria":"Begriff {number} entfernen","didaktikon.puzzleSave":"Speichern","didaktikon.puzzleShort":"„{term}“ hat weniger als zwei Buchstaben.","didaktikon.puzzleSolution":"Lösungswort (optional)","didaktikon.puzzleSplitter":"Breite der Spalte","didaktikon.puzzleStartEdit":"Begriffe eingeben","didaktikon.puzzleStartText":"Denk Dir selbst Begriffe und Hinweise aus – oder lade das Rätsel von jemand anderem über einen Code.","didaktikon.puzzleStartTitle":"Noch kein Rätsel","didaktikon.puzzleTerm":"Begriff","didaktikon.puzzleTermAria":"Begriff {number}","didaktikon.puzzleTerms":"Begriffe und Hinweise","didaktikon.puzzleZoom":"Zoom","didaktikon.puzzleZoomFit":"Einpassen","didaktikon.puzzleZoomIn":"Vergrößern","didaktikon.puzzleZoomOut":"Verkleinern","didaktikon.quizAgain":"Noch einmal","didaktikon.quizCorrect":"Richtig.","didaktikon.quizCorrectCount":"{count} richtig","didaktikon.quizCorrectWouldBe":"Richtig wäre gewesen:","didaktikon.quizDone":"Fertig","didaktikon.quizEvaluate":"Auswertung","didaktikon.quizJump":"Zu Frage springen","didaktikon.quizNext":"Weiter","didaktikon.quizOverview":"Alle Fragen","didaktikon.quizOverviewClose":"Zurück zum Check","didaktikon.quizOverviewCorrect":"(richtig)","didaktikon.quizOverviewGoTo":"Zu dieser Frage","didaktikon.quizProgress":"Fortschritt","didaktikon.quizQuestionOf":"Frage {current} von {total}","didaktikon.quizRestart":"Neu beginnen","didaktikon.quizRestartText":"Deine Antworten in diesem Wissens-Check werden gelöscht.","didaktikon.quizRestartTitle":"Wissens-Check neu beginnen?","didaktikon.quizResult":"{correct} von {total} richtig","didaktikon.quizResultLong":"{correct} von {total} Fragen richtig","didaktikon.quizTrainerOnly":"Nur für Trainer:innen","didaktikon.quizWrong":"Nicht ganz.","didaktikon.scenarios":"Szenarien","didaktikon.simAllScenarios":"Alle Szenarien (Taste 0)","didaktikon.simNext":"Schritt vor (→)","didaktikon.simNextAria":"Schritt vor","didaktikon.simOverview":"Übersicht","didaktikon.simPause":"Pause (Leertaste)","didaktikon.simPauseAria":"Pause","didaktikon.simPlay":"Abspielen (Leertaste)","didaktikon.simPlayAria":"Abspielen","didaktikon.simPrev":"Schritt zurück (←)","didaktikon.simPrevAria":"Schritt zurück","didaktikon.simPrintHint":"Diese Simulation lebt von der Bewegung. Auf Papier steht nur der gerade sichtbare Schritt – der QR-Code oben führt zurück zur laufenden Fassung.","didaktikon.simReset":"Zurück auf Anfang (Taste R)","didaktikon.simResetAria":"Zurück auf Anfang","didaktikon.simResize":"Breite der Erklärspalte (Pfeiltasten)","didaktikon.simScenarioCount":"{count} Szenarien","didaktikon.simScenarioKey":"{title} (Taste {number})","didaktikon.simScenarioTitle":"Szenario {number}","didaktikon.simSpeed":"Tempo wählen (Taste T)","didaktikon.simSpeedAria":"Tempo wählen","didaktikon.simSpeedMenu":"Tempo","didaktikon.simStepCount":"{count} Schritte","didaktikon.simStepCountOne":"{count} Schritt","didaktikon.simStepCounter":"Schritt {current} / {total}","didaktikon.speedFast":"zügig","didaktikon.speedNormal":"normal","didaktikon.speedSlow":"langsam","didaktikon.speedTurbo":"im Zeitraffer","didaktikon.speedValue":"{speed}×","didaktikon.stepNote":"Erklärung zum aktuellen Schritt","didaktikon.trainerNoteClose":"Schließen","didaktikon.trainerNoteOpen":"Hinweis für Trainer:innen anzeigen","didaktikon.trainerNoteTitle":"Hinweis für Trainer:innen","didaktikon.trainingCatalogEmpty":"Hier gibt es noch keine Schulung.","didaktikon.trainingCatalogTrainings":"Schulungen","didaktikon.trainingDays":"{days} Tage","didaktikon.trainingDaysOne":"{days} Tag","didaktikon.trainingHomeInfo":"Kursbeschreibung","didaktikon.trainingHomeManifest":"Didaktisches Manifest","didaktikon.trainingHomeSales":"Sales-Asset","didaktikon.trainingInfoAudience":"Zielgruppe","didaktikon.trainingInfoContents":"Inhalte","didaktikon.trainingInfoObjectives":"Lernziele","didaktikon.trainingInfoObjectivesLead":"Die Lernenden …","didaktikon.trainingInfoOverview":"Überblick","didaktikon.trainingInfoPrerequisites":"Voraussetzungen","didaktikon.trainingMaterials":"Kursmaterial","didaktikon.trainingMaterialsExercises":"Übungen","didaktikon.trainingMaterialsLead":"Links stehen die **Übungen**, an denen Du selbst arbeitest, rechts das **Material zum Nachschlagen**.","didaktikon.trainingMaterialsMore":"Weitere Themen","didaktikon.trainingMaterialsOther":"Sonstige Unterlagen","didaktikon.trainingMaterialsReference":"Zum Nachschlagen","didaktikon.trainingModules":"Module","didaktikon.trainingModulesBlock":"Grobthema","didaktikon.trainingModulesDuration":"Dauer","didaktikon.trainingModulesMaterial":"Material","didaktikon.trainingModulesModule":"Modul","didaktikon.trainingModulesOver":"länger als das Modul","didaktikon.trainingSalesBuyers":"Käufer","didaktikon.trainingSalesPitch":"Pitch","didaktikon.trainingSalesPricing":"Preisrahmen","didaktikon.trainingSalesUsp":"Unterscheidungsmerkmale","didaktikon.trainingSalesValueProposition":"Nutzenversprechen","didaktikon.wheel":"Glücksrad","didaktikon.wheelAllDrawn":"Alle gezogen","didaktikon.wheelClear":"Leeren","didaktikon.wheelClearText":"Die Liste wird geleert, auch die Markierungen der Gezogenen.","didaktikon.wheelClearTitle":"Alle Einträge löschen?","didaktikon.wheelDecide":"Aus dem Rad nehmen?","didaktikon.wheelDrawnMark":"gezogen","didaktikon.wheelEmpty":"Noch keine Einträge","didaktikon.wheelEntries":"Einträge","didaktikon.wheelEntriesHint":"Ein Eintrag je Zeile – Namen, Themen, Gruppen.","didaktikon.wheelKeep":"Behalten","didaktikon.wheelKept":"{entry} bleibt im Rad.","didaktikon.wheelLabel":"Glücksrad mit {count} Einträgen","didaktikon.wheelPanel":"Einträge und Werkzeuge","didaktikon.wheelRemove":"Entfernen","didaktikon.wheelRemoved":"{entry} ist aus dem Rad.","didaktikon.wheelRestart":"Neu beginnen","didaktikon.wheelResult":"Gezogen: {entry}","didaktikon.wheelShuffle":"Mischen","didaktikon.wheelSound":"Ton","didaktikon.wheelSoundOff":"Ton aus","didaktikon.wheelSoundOn":"Ton an","didaktikon.wheelSpin":"Drehen","didaktikon.wheelSpinHint":"Drehen (Leertaste)","didaktikon.wheelVolume":"Lautstärke","fill-table-choices.armed":"„{term}“ gewählt – klicke ein Feld der Spalte „{column}“ an oder drücke darin Enter. Escape bricht ab.","fill-table-choices.cancelled":"Auswahl aufgehoben.","fill-table-choices.placed":"„{term}“ steht in der Zeile „{row}“.","fill-table-choices.removed":"Begriff in der Zeile „{row}“ entfernt.","fill-table-choices.solve":"Auflösen","fill-table-choices.solveTitle":"Trägt die Lösung in die Tabelle ein (nur für Trainer:innen).","fill-table-choices.solved":"Lösung eingetragen.","fill-table-choices.targetHint":"Nimmt nur Begriffe von oben an. Entf entfernt den Begriff.","fill-table-choices.terms":"Begriffe zum Zuordnen","fill-table-choices.termsHint":"Ziehe einen Begriff in ein Feld der Spalte „{column}“ – oder klicke ihn an und dann das Feld. Entf entfernt ihn wieder.","fill-table-choices.used":"{term} (vergeben)","fill-table-share.clear":"Eingaben löschen","fill-table-share.copied":"Als Markdown kopiert.","fill-table-share.copy":"Als Markdown kopieren","fill-table-share.copyManual":"Die Zwischenablage ist hier nicht erreichbar – kopiere den markierten Text von Hand.","fill-table-share.export":"Die Tabelle als Markdown","fill-table-share.pasted":"Übernommen: {count} Zeilen."}</script>
+
+<script src="../../skriptorium/client.js?v=0722cc91" defer></script>
+<script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
+
+<script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=585e3d6a" defer></script>
+<link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
+<script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
 <link rel="icon" sizes="32x32" href="../../themes/atvantage/assets/icon-32.png">
 <link rel="icon" sizes="16x16" href="../../themes/atvantage/assets/icon-16.png">
 
   <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
   <link rel="stylesheet" href="../../skriptorium/page-transitions.css?v=716872f0">
-<link rel="stylesheet" href="../../skriptorium/guide-layout.css?v=cc0ce1dd">
+<link rel="stylesheet" href="../../skriptorium/guide-layout.css?v=ca7e6344">
 <link rel="stylesheet" href="../../extensions/didaktikon/exercise.css?v=485b7c1d">
 <script src="../../skriptorium/guide-layout.js?v=00fd0360" defer></script>
 
@@ -78,11 +81,19 @@
           <a role="menuitem" href="../../intellij-umsteiger/">IntelliJ IDEA Ultimate für Umsteiger</a>
         </div>
       </div>
+      <div class="skr-header__group" data-skr-menu>
+        <button type="button" class="skr-header__grouptoggle"
+                aria-expanded="false" aria-haspopup="true">Allgemeines<span class="skr-header__caret" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M5 8h14l-7 9z"/></svg></span></button>
+        <div class="skr-header__submenu" role="menu">
+          <a role="menuitem" href="../../allgemeines/wheel.html">Glücksrad</a>
+          <a role="menuitem" href="../../allgemeines/crossword.html">Kreuzworträtsel</a>
+        </div>
+      </div>
   </nav>
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=672b8605"
+     data-index="../../skriptorium/search/de.json?v=585e3d6a"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -96,6 +107,20 @@
           <option value="">Alle</option>
         </select>
       </label>
+      <div class="skr-search__field skr-search__field--kind" hidden>
+        <span class="skr-search__label" id="skr-search-kind-label">Art</span>
+        <button type="button" class="skr-search__kind" aria-expanded="false" aria-controls="skr-search-kinds"
+                aria-labelledby="skr-search-kind-label skr-search-kind-value"
+                data-all="Alle Arten" data-count="{n} Arten"
+                data-none="Keine Art"><span
+                class="skr-search__kind-value" id="skr-search-kind-value">Alle Arten</span></button>
+      </div>
+      <fieldset class="skr-search__kinds" id="skr-search-kinds" hidden
+                data-label-only="nur" data-none-selected="Keine Art gewählt.">
+        <legend class="skr-visually-hidden">Art</legend>
+        <ul class="skr-search__kind-list"></ul>
+        <button type="button" class="skr-search__kind-all">Alle auswählen</button>
+      </fieldset>
       <label class="skr-search__field skr-search__field--query">
         <span class="skr-search__label">Suchbegriff</span>
         <input type="search" class="skr-search__input"
@@ -109,7 +134,7 @@
     <ul class="skr-search__results" data-skr-search-results aria-label="Suchergebnisse"></ul>
   </dialog>
 </div>
-<script src="../../skriptorium/search.js?v=2be133a6" defer></script>
+<script src="../../skriptorium/search.js?v=679c2a13" defer></script>
 <button type="button" class="skr-qr" data-skr-qr hidden
         title="Diese Seite auf Deinem Smartphone öffnen"
         aria-label="Diese Seite auf Deinem Smartphone öffnen"></button>
@@ -126,9 +151,6 @@
     <div class="skr-guide-hero__tags"><span class="skr-tag skr-tag--time">ca. 40 Minuten</span><span class="skr-tag">Jakarta REST</span><span class="skr-tag">JSON-B</span><span class="skr-tag">OpenAPI</span><span class="skr-tag">CORS</span><span class="skr-tag">Onion Architecture</span><span class="skr-tag">Ticket-App</span>
     </div>
     <div class="skr-guide-hero__actions">
-      <button type="button" class="skr-btn skr-btn--ghost skr-copy-md"
-              data-skr-copy-md="#skr-md-source"
-              title="Markdown kopieren" aria-label="Markdown kopieren"></button>
     </div>
   </div><h1 id="skr-page-title">Tickets nach der OpenAPI als REST-Ressource anbieten</h1>
 </section>
@@ -136,13 +158,13 @@
   <div class="skr-guide-layout">
     <main class="skr-guide-main" id="skr-content">
 <div class="skr-guide-panels" data-skr-arrangement="fold">
-<details class="skr-fold skr-didaktikon-guide-about" data-skr-slot="guide.about">
+<details id="user-story" class="skr-fold skr-didaktikon-guide-about" data-skr-slot="guide.about">
 <summary>User Story</summary>
 <div class="skr-didaktikon-user-story" data-skr-field="didaktikon.user_story">
 <p>Als Mitglied des Teams möchte ich die Tickets im neuen Board-Frontend sehen, damit ich auf einen Blick erkenne, was offen, in Arbeit und erledigt ist.</p>
 </div>
 </details>
-<details class="skr-fold skr-didaktikon-guide-about" data-skr-slot="guide.about">
+<details id="lernziele" class="skr-fold skr-didaktikon-guide-about" data-skr-slot="guide.about">
 <summary>Lernziele</summary>
 <div class="skr-didaktikon-objectives" data-skr-field="didaktikon.objectives">
 <ul>
@@ -153,7 +175,7 @@
 </ul>
 </div>
 </details>
-<details class="skr-fold">
+<details id="definition-of-done" class="skr-fold">
 <summary>Definition of Done</summary>
 <div class="skr-guide-done">
 <h3 id="rest-api">REST-API</h3>
@@ -165,7 +187,7 @@
 </ul>
 <h3 id="frontend">Frontend</h3>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Die server.xml erlaubt dem Ursprung http://localhost:8000 per CORS den Zugriff auf /api." disabled="disabled"> Die <code>server.xml</code> erlaubt dem Ursprung <code>http://localhost:8000</code> per CORS den Zugriff auf <code>/api</code>.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Die Ticket-App erlaubt dem Ursprung http://localhost:8000 per CORS den Zugriff auf /api – über die server.xml bzw. unter WildFly über die undertow-handlers.conf." disabled="disabled"> Die Ticket-App erlaubt dem Ursprung <code>http://localhost:8000</code> per CORS den Zugriff auf <code>/api</code> – über die <code>server.xml</code> bzw. unter WildFly über die <code>undertow-handlers.conf</code>.</li>
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Das Frontend unter http://localhost:8000 zeigt die Tickets Deiner App in den Spalten ihres Status." disabled="disabled"> Das Frontend unter <code>http://localhost:8000</code> zeigt die Tickets Deiner App in den Spalten ihres Status.</li>
 </ul>
 <h3 id="tests">Tests</h3>
@@ -200,10 +222,24 @@ Such Dir die beiden Operationen heraus, um die es heute geht: <code>findTickets<
 <p>Schau Dir das Schema <code>Ticket</code> an: Welche Felder hat es, und in welcher Form stehen Status und
 Priorität darin?</p>
 <h3 id="jakarta-rest-aktivieren">Jakarta REST aktivieren</h3>
+<div class="skr-tabs" data-skr-tabs-group="server">
+<details class="skr-tabs__panel" name="rest-aktivieren" open>
+<summary>Open Liberty</summary>
 <p>Ergänze in der <code>server.xml</code> im <code>featureManager</code> die Features für REST und JSON:</p>
 <pre><code class="language-xml">&lt;feature&gt;restfulWS-4.0&lt;/feature&gt;
 &lt;feature&gt;jsonb-3.0&lt;/feature&gt;
 </code></pre>
+</details>
+<details class="skr-tabs__panel" name="rest-aktivieren">
+<summary>WildFly</summary>
+<p>Ergänze im Profil <code>wildfly</code> der <code>pom.xml</code> in den <code>layers</code> die Layer für REST und JSON:</p>
+<pre><code class="language-xml">&lt;layer&gt;jaxrs&lt;/layer&gt;
+&lt;layer&gt;jsonb&lt;/layer&gt;
+</code></pre>
+<p>Beende den Dev-Modus und starte ihn neu, damit das Plugin den Server mit den neuen Layern
+zusammenstellt.</p>
+</details>
+</div>
 <p>Leg das Package <code>de.schulung.tickets.boundary.rest</code> an und darin die Klasse, die Jakarta REST
 unter <code>/api</code> aktiviert:</p>
 <pre><code class="language-java">package de.schulung.tickets.boundary.rest;
@@ -275,6 +311,9 @@ den absoluten Pfad zu Deinem Ordner:</p>
 <p>Öffne <code>http://localhost:8000</code> im Browser und die Konsole der Entwicklerwerkzeuge (F12). Was
 meldet sie, und warum bekommt <code>curl</code> die Tickets trotzdem?</p>
 <h3 id="dem-frontend-den-zugriff-erlauben">Dem Frontend den Zugriff erlauben</h3>
+<div class="skr-tabs" data-skr-tabs-group="server">
+<details class="skr-tabs__panel" name="cors" open>
+<summary>Open Liberty</summary>
 <p>Ergänze in der <code>server.xml</code> vor dem Element <code>webApplication</code>:</p>
 <pre><code class="language-xml">&lt;!-- CORS: The frontend (jwebserver on port 8000) runs under a different origin
      and may call the API. --&gt;
@@ -285,6 +324,20 @@ meldet sie, und warum bekommt <code>curl</code> die Tickets trotzdem?</p>
       exposeHeaders=&quot;Location&quot;
       maxAge=&quot;3600&quot;/&gt;
 </code></pre>
+</details>
+<details class="skr-tabs__panel" name="cors">
+<summary>WildFly</summary>
+<p>Unter WildFly regelt CORS der Webserver Undertow über Regeln in einer Datei
+<code>undertow-handlers.conf</code>, die er aus <code>WEB-INF/</code> liest. Leg sie unter
+<code>src/main/config/wildfly/</code> an – das Profil <code>wildfly</code> packt den Ordner ins WAR:</p>
+<pre><code class="language-text"># CORS under WildFly: the counterpart of the cors element in Liberty's server.xml.
+# The frontend (jwebserver on port 8000) runs under a different origin and may call the API.
+# The first rule sets the headers of every response, the second answers the preflight (OPTIONS) itself.
+path-prefix('/api') and equals(%{i,Origin}, 'http://localhost:8000') -&gt; { set(attribute='%{o,Access-Control-Allow-Origin}', value='http://localhost:8000'); set(attribute='%{o,Access-Control-Expose-Headers}', value='Location') }
+path-prefix('/api') and equals(%{i,Origin}, 'http://localhost:8000') and method(OPTIONS) -&gt; { set(attribute='%{o,Access-Control-Allow-Methods}', value='GET, POST, PATCH, DELETE, OPTIONS'); set(attribute='%{o,Access-Control-Allow-Headers}', value='Accept, Content-Type'); set(attribute='%{o,Access-Control-Max-Age}', value='3600'); response-code(204) }
+</code></pre>
+</details>
+</div>
 <p>Lade das Frontend neu. Das Board zeigt jetzt Deine Tickets in den Spalten ihres Status.</p>
 <blockquote>
 <p><strong>Hinweis:</strong> Anlegen funktioniert im Frontend noch nicht, und Verschieben und Löschen meldet
@@ -357,7 +410,21 @@ class TicketsResourceIT {
   // TODO: the response carries Access-Control-Allow-Origin for the frontend origin
 }
 </code></pre>
-<p>Schreib die Tests für die <code>TODO</code>s und drück im Dev-Modus die Eingabetaste.</p>
+<p>Schreib die Tests für die <code>TODO</code>s und führe sie aus.</p>
+<div class="skr-tabs" data-skr-tabs-group="server">
+<details class="skr-tabs__panel" name="tests" open>
+<summary>Open Liberty</summary>
+<p>Drück im Dev-Modus die Eingabetaste.</p>
+</details>
+<details class="skr-tabs__panel" name="tests">
+<summary>WildFly</summary>
+<p>Der Dev-Modus von WildFly startet die Tests nicht auf Tastendruck. Beende ihn mit <strong>Strg+C</strong>,
+damit Port 9080 frei wird, und führe alle Tests im Build aus – Maven startet dafür einen
+eigenen WildFly:</p>
+<pre><code class="language-bash">mvn -Pwildfly verify
+</code></pre>
+</details>
+</div>
 <blockquote>
 <p><strong>Hinweis:</strong> Dass beim Filtern jedes Ticket den Status <code>OPEN</code> hat, prüft
 <code>.body(&quot;status&quot;, everyItem(equalTo(&quot;OPEN&quot;)))</code>. Für den CORS-Test schickst Du die Kopfzeile
@@ -375,329 +442,12 @@ Antwort.</p>
 </ul>
 </div>
 </div>
-<textarea id="skr-md-source" hidden aria-hidden="true"># Tickets nach der OpenAPI als REST-Ressource anbieten
 
-&lt;div class=&#34;skr-guide-panels&#34; data-skr-arrangement=&#34;fold&#34; markdown=&#34;1&#34;&gt;
-
-&lt;details class=&#34;skr-fold skr-didaktikon-guide-about&#34; data-skr-slot=&#34;guide.about&#34; markdown=&#34;1&#34;&gt;
-&lt;summary markdown=&#34;span&#34;&gt;User Story&lt;/summary&gt;
-
-&lt;div class=&#34;skr-didaktikon-user-story&#34; data-skr-field=&#34;didaktikon.user_story&#34; markdown=&#34;1&#34;&gt;
-
-Als Mitglied des Teams möchte ich die Tickets im neuen Board-Frontend sehen, damit ich auf einen Blick erkenne, was offen, in Arbeit und erledigt ist.
-
-&lt;/div&gt;
-
-&lt;/details&gt;
-
-&lt;details class=&#34;skr-fold skr-didaktikon-guide-about&#34; data-skr-slot=&#34;guide.about&#34; markdown=&#34;1&#34;&gt;
-&lt;summary markdown=&#34;span&#34;&gt;Lernziele&lt;/summary&gt;
-
-&lt;div class=&#34;skr-didaktikon-objectives&#34; data-skr-field=&#34;didaktikon.objectives&#34; markdown=&#34;1&#34;&gt;
-
-- Du liest aus einer vorgegebenen OpenAPI ab, welche Pfade, Parameter, Antworten und Statuscodes Deine API liefern muss.
-- Du setzt eine REST-Ressource mit Jakarta REST um, die JSON liefert und mit 400 und 404 antwortet, wo die OpenAPI es verlangt.
-- Du legst die REST-API als zweite Boundary mit eigenem DTO und Mapper an, ohne die Domäne zu ändern.
-- Du erlaubst einem Frontend unter einem anderen Ursprung per CORS den Zugriff auf die API.
-
-&lt;/div&gt;
-
-&lt;/details&gt;
-
-&lt;details class=&#34;skr-fold&#34; markdown=&#34;1&#34;&gt;
-&lt;summary markdown=&#34;span&#34;&gt;Definition of Done&lt;/summary&gt;
-
-&lt;div class=&#34;skr-guide-done&#34; markdown=&#34;1&#34;&gt;
-
-### REST-API
-
-- [ ] `GET /api/tickets` liefert alle Tickets als JSON-Array mit den Feldern des Schemas `Ticket`.
-- [ ] `GET /api/tickets?status=OPEN` liefert nur offene Tickets, `?status=SOMETIMES` antwortet mit 400.
-- [ ] `GET /api/tickets/{id}` liefert ein Ticket und antwortet mit 404, wenn es die ID nicht gibt.
-- [ ] `TicketsResource`, `TicketDto` und `TicketDtoMapper` liegen in `boundary.rest`; in `domain` hat sich nichts geändert.
-
-### Frontend
-
-- [ ] Die `server.xml` erlaubt dem Ursprung `http://localhost:8000` per CORS den Zugriff auf `/api`.
-- [ ] Das Frontend unter `http://localhost:8000` zeigt die Tickets Deiner App in den Spalten ihres Status.
-
-### Tests
-
-- [ ] `TicketsResourceIT` prüft die Liste, den Filter, 400 bei unbekanntem Status, ein einzelnes Ticket, 404 und den CORS-Header.
-- [ ] Alle Unit- und Integrationstests laufen grün.
-
-### Für die ganze Seite
-
-- [ ] Du hast die Kontrollfragen beantwortet
-
-&lt;/div&gt;
-
-&lt;/details&gt;
-
-&lt;/div&gt;
-
-
-Das Team bekommt ein neues Frontend: ein Board mit einer Spalte je Status, fertig gebaut mit
-HTML, CSS und JavaScript. Es spricht kein HTML, sondern **JSON**, über eine Schnittstelle, die
-schon feststeht – die vorgegebene OpenAPI der Ticket-App. Deine Servlets helfen ihm nicht.
-
-Du baust die REST-API als zweite Boundary neben den Servlets. Sie nutzt denselben
-`TicketService`; die Domäne bleibt, wie sie ist. In dieser Übung geht es ums Lesen – Anlegen
-kommt in der nächsten.
-
-## Arbeitsschritte
-
-### Die vorgegebene API lesen
-
-Öffne die
-[OpenAPI der Ticket-App](https://github.com/atvantage-academy/code-template-jakarta-ee/blob/main/vorlagen/openapi.yaml).
-Such Dir die beiden Operationen heraus, um die es heute geht: `findTickets` und
-`findTicketById`. Notier für jede:
-
-- Pfad und Methode, ausgehend von der Server-Adresse `http://localhost:9080/api`,
-- die Parameter und ihren Typ,
-- die Antworten mit Statuscode und Schema.
-
-Schau Dir das Schema `Ticket` an: Welche Felder hat es, und in welcher Form stehen Status und
-Priorität darin?
-
-### Jakarta REST aktivieren
-
-Ergänze in der `server.xml` im `featureManager` die Features für REST und JSON:
-
-```xml
-&lt;feature&gt;restfulWS-4.0&lt;/feature&gt;
-&lt;feature&gt;jsonb-3.0&lt;/feature&gt;
-```
-
-Leg das Package `de.schulung.tickets.boundary.rest` an und darin die Klasse, die Jakarta REST
-unter `/api` aktiviert:
-
-```java
-package de.schulung.tickets.boundary.rest;
-
-import jakarta.ws.rs.ApplicationPath;
-import jakarta.ws.rs.core.Application;
-
-/**
- * Activates Jakarta REST: all resources live under /api.
- */
-@ApplicationPath(&#34;api&#34;)
-public class TicketsApplication extends Application {
-}
-```
-
-### Beschreiben, was nach außen geht
-
-Leg in `boundary.rest` den Record `TicketDto` an. Er hat genau die Felder des Schemas `Ticket`
-der OpenAPI. Status und Priorität sind die Enums der Domäne – die API spricht in Codes wie
-`OPEN`, nicht in Bezeichnungen wie „Offen“.
-
-Schreib dazu die CDI-Bean `TicketDtoMapper` mit einer Methode `TicketDto toDto(Ticket ticket)`.
-
-&gt; **Hinweis:** Das `TicketWebDto` der JSP verwendest Du bewusst nicht wieder. Jede Boundary hat
-&gt; ihr eigenes Modell.
-
-### Alle Tickets liefern und nach Status filtern
-
-Leg in `boundary.rest` die Klasse `TicketsResource` an: `@Path(&#34;tickets&#34;)`, sie liefert JSON
-und bekommt `TicketService` und `TicketDtoMapper` per `@Inject`. Gib ihr die Annotation
-`@RequestScoped`.
-
-Schreib eine Methode `findTickets` für `GET /api/tickets`. Ohne Parameter liefert sie alle
-Tickets, mit `?status=…` nur die mit diesem Status – immer als Liste von `TicketDto`.
-
-&gt; **Hinweis:** Nimm den Parameter als `@QueryParam(&#34;status&#34;) String status` entgegen, nicht als
-&gt; `TicketStatus`. Mit einem Enum antwortet Jakarta REST auf einen unbekannten Wert mit 404 – so
-&gt; legt es die Spezifikation fest. Die OpenAPI verspricht aber 400. Wandle deshalb selbst um und
-&gt; wirf bei einem unbekannten Wert eine `BadRequestException`.
-
-Ruf die Liste im Browser auf: `http://localhost:9080/api/tickets`.
-
-### Ein einzelnes Ticket liefern
-
-Schreib eine Methode `findTicketById` für `GET /api/tickets/{id}`. Gibt es das Ticket nicht,
-antwortet sie mit 404.
-
-&gt; **Hinweis:** Für 404 genügt `throw new NotFoundException()`. Ein `Optional` aus dem Service
-&gt; wird so zu `….orElseThrow(NotFoundException::new)`.
-
-### Die API mit curl prüfen
-
-Ruf die Liste mit den Kopfzeilen der Antwort ab:
-
-```bash
-curl -i http://localhost:9080/api/tickets
-```
-
-Filtere nach offenen Tickets:
-
-```bash
-curl -i &#34;http://localhost:9080/api/tickets?status=OPEN&#34;
-```
-
-Prüf, dass ein unbekannter Status mit 400 abgelehnt wird:
-
-```bash
-curl -i &#34;http://localhost:9080/api/tickets?status=SOMETIMES&#34;
-```
-
-Ruf ein einzelnes Ticket ab:
-
-```bash
-curl -i http://localhost:9080/api/tickets/1
-```
-
-Prüf, dass eine unbekannte ID mit 404 beantwortet wird:
-
-```bash
-curl -i http://localhost:9080/api/tickets/999999
-```
-
-### Das Frontend starten
-
-Lade die vier Dateien des 
-[Frontends](https://github.com/atvantage-academy/code-template-jakarta-ee/tree/main/vorlagen/frontend)
-in einen eigenen Ordner herunter, außerhalb Deines Projekts – etwa `ticket-frontend`. Die
-Adresse der API steht in `config.js`; sie passt, wenn Deine App auf Port 9080 läuft.
-
-Starte in einem zweiten Terminal den Webserver des JDK. Ersetze dabei `«absoluter Pfad»` durch
-den absoluten Pfad zu Deinem Ordner:
-
-```bash
-jwebserver -d «absoluter Pfad» -p 8000
-```
-
-Öffne `http://localhost:8000` im Browser und die Konsole der Entwicklerwerkzeuge (F12). Was
-meldet sie, und warum bekommt `curl` die Tickets trotzdem?
-
-### Dem Frontend den Zugriff erlauben
-
-Ergänze in der `server.xml` vor dem Element `webApplication`:
-
-```xml
-&lt;!-- CORS: The frontend (jwebserver on port 8000) runs under a different origin
-     and may call the API. --&gt;
-&lt;cors domain=&#34;/api&#34;
-      allowedOrigins=&#34;http://localhost:8000&#34;
-      allowedMethods=&#34;GET, POST, PATCH, DELETE, OPTIONS&#34;
-      allowedHeaders=&#34;Accept, Content-Type&#34;
-      exposeHeaders=&#34;Location&#34;
-      maxAge=&#34;3600&#34;/&gt;
-```
-
-Lade das Frontend neu. Das Board zeigt jetzt Deine Tickets in den Spalten ihres Status.
-
-&gt; **Hinweis:** Anlegen funktioniert im Frontend noch nicht, und Verschieben und Löschen meldet
-&gt; es als nicht vorhanden. Das ist erwartet.
-
-### Die API mit Integrationstests absichern
-
-Für JSON-Antworten braucht REST Assured seit Version 6 ein eigenes Artefakt. Ergänze in den
-`dependencies`:
-
-```xml
-&lt;dependency&gt;
-  &lt;groupId&gt;io.rest-assured&lt;/groupId&gt;
-  &lt;artifactId&gt;json-path&lt;/artifactId&gt;
-  &lt;version&gt;${rest-assured.version}&lt;/version&gt;
-  &lt;scope&gt;test&lt;/scope&gt;
-&lt;/dependency&gt;
-```
-
-Leg unter `src/test/java` im Package `de.schulung.tickets` die Klasse `TicketsResourceIT` an.
-Das Gerüst mit einem fertigen Test – angelegt wird noch über das Formular, weil die API das noch
-nicht kann:
-
-```java
-package de.schulung.tickets;
-
-import io.restassured.RestAssured;
-import io.restassured.http.ContentType;
-import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.Test;
-
-import java.util.UUID;
-
-import static io.restassured.RestAssured.given;
-import static org.hamcrest.Matchers.hasItem;
-
-class TicketsResourceIT {
-
-  @BeforeAll
-  static void setUp() {
-    RestAssured.baseURI = System.getProperty(&#34;app.url&#34;, &#34;http://localhost:9080&#34;);
-  }
-
-  // Creates a ticket over the form (the API cannot create yet) and returns its id.
-  private static long createTicket(String title) {
-    given()
-        .formParam(&#34;title&#34;, title)
-        .when()
-        .post(&#34;/create-ticket&#34;);
-    return given()
-        .accept(ContentType.JSON)
-        .when()
-        .get(&#34;/api/tickets&#34;)
-        .then()
-        .extract()
-        .jsonPath()
-        .getLong(&#34;find { it.title == &#39;&#34; &#43; title &#43; &#34;&#39; }.id&#34;);
-  }
-
-  @Test
-  void listReturnsJson() {
-    String title = &#34;Test &#34; &#43; UUID.randomUUID();
-    createTicket(title);
-
-    given()
-        .accept(ContentType.JSON)
-        .when()
-        .get(&#34;/api/tickets&#34;)
-        .then()
-        .statusCode(200)
-        .contentType(ContentType.JSON)
-        .body(&#34;title&#34;, hasItem(title));
-  }
-
-  // TODO: filter by status, unknown status (400), single ticket, unknown ticket (404)
-  // TODO: the response carries Access-Control-Allow-Origin for the frontend origin
-}
-```
-
-Schreib die Tests für die `TODO`s und drück im Dev-Modus die Eingabetaste.
-
-&gt; **Hinweis:** Dass beim Filtern jedes Ticket den Status `OPEN` hat, prüft
-&gt; `.body(&#34;status&#34;, everyItem(equalTo(&#34;OPEN&#34;)))`. Für den CORS-Test schickst Du die Kopfzeile
-&gt; `Origin: http://localhost:8000` mit und prüfst die Kopfzeile `Access-Control-Allow-Origin` der
-&gt; Antwort.
-
-
-&lt;div class=&#34;skr-didaktikon-guide-review&#34; data-skr-slot=&#34;guide.review&#34; markdown=&#34;1&#34;&gt;
-
-## Reflexionsfragen
-
-&lt;div class=&#34;skr-didaktikon-reflective-questions&#34; data-skr-field=&#34;didaktikon.reflective_questions&#34; markdown=&#34;1&#34;&gt;
-
-- Welche Klasse der Domäne hast Du für die REST-API geändert – und was sagt das über den Umbau von gestern?
-- Warum hat die REST-API ein eigenes `TicketDto`, statt das `TicketWebDto` der JSP wiederzuverwenden?
-- Warum nimmst Du den Status als `String` entgegen und nicht als `TicketStatus`?
-- Warum bekommt `curl` die Tickets auch ohne CORS-Eintrag, das Frontend im Browser aber nicht?
-
-&lt;/div&gt;
-
-&lt;/div&gt;
-## Weiterführende Informationen
-- [Open Liberty: Creating a RESTful web service](https://openliberty.io/guides/rest-intro.html)
-- [Jakarta RESTful Web Services 4.0 (Spezifikation)](https://jakarta.ee/specifications/restful-ws/4.0/)
-- [Open Liberty: Enabling Cross-Origin Resource Sharing (CORS)](https://openliberty.io/guides/cors.html)
-- [Jakarta JSON Binding 3.0 (Spezifikation)](https://jakarta.ee/specifications/jsonb/3.0/)
-</textarea>
     </main><aside class="skr-guide-sidebar">
   <details class="skr-guide-side skr-guide-side--toc skr-fold" data-skr-toc-box
-           data-skr-toc-limit="12" open>
+           data-skr-toc-limit="12">
     <summary class="skr-guide-side__label">Auf dieser Seite</summary>
-    <nav class="skr-toc skr-fold__body" data-skr-toc aria-label="Inhaltsverzeichnis"><a href="#arbeitsschritte">Arbeitsschritte</a><a href="#die-vorgegebene-api-lesen" class="skr-toc--h3">Die vorgegebene API lesen</a><a href="#jakarta-rest-aktivieren" class="skr-toc--h3">Jakarta REST aktivieren</a><a href="#beschreiben-was-nach-außen-geht" class="skr-toc--h3">Beschreiben, was nach außen geht</a><a href="#alle-tickets-liefern-und-nach-status-filtern" class="skr-toc--h3">Alle Tickets liefern und nach Status filtern</a><a href="#ein-einzelnes-ticket-liefern" class="skr-toc--h3">Ein einzelnes Ticket liefern</a><a href="#die-api-mit-curl-prüfen" class="skr-toc--h3">Die API mit curl prüfen</a><a href="#das-frontend-starten" class="skr-toc--h3">Das Frontend starten</a><a href="#dem-frontend-den-zugriff-erlauben" class="skr-toc--h3">Dem Frontend den Zugriff erlauben</a><a href="#die-api-mit-integrationstests-absichern" class="skr-toc--h3">Die API mit Integrationstests absichern</a><a href="#reflexionsfragen">Reflexionsfragen</a></nav>
+    <nav class="skr-toc skr-fold__body" data-skr-toc aria-label="Inhaltsverzeichnis"><a href="#user-story">User Story</a><a href="#lernziele">Lernziele</a><a href="#definition-of-done">Definition of Done</a><a href="#arbeitsschritte">Arbeitsschritte</a><a href="#die-vorgegebene-api-lesen" class="skr-toc--h3">Die vorgegebene API lesen</a><a href="#jakarta-rest-aktivieren" class="skr-toc--h3">Jakarta REST aktivieren</a><a href="#beschreiben-was-nach-außen-geht" class="skr-toc--h3">Beschreiben, was nach außen geht</a><a href="#alle-tickets-liefern-und-nach-status-filtern" class="skr-toc--h3">Alle Tickets liefern und nach Status filtern</a><a href="#ein-einzelnes-ticket-liefern" class="skr-toc--h3">Ein einzelnes Ticket liefern</a><a href="#die-api-mit-curl-prüfen" class="skr-toc--h3">Die API mit curl prüfen</a><a href="#das-frontend-starten" class="skr-toc--h3">Das Frontend starten</a><a href="#dem-frontend-den-zugriff-erlauben" class="skr-toc--h3">Dem Frontend den Zugriff erlauben</a><a href="#die-api-mit-integrationstests-absichern" class="skr-toc--h3">Die API mit Integrationstests absichern</a><a href="#reflexionsfragen">Reflexionsfragen</a></nav>
   </details>
   <section class="skr-guide-side skr-guide-side--bordered skr-guide-progress" data-skr-card="skriptorium.progress"
            aria-labelledby="skr-card-skriptorium-progress" data-skr-progress-text="{done} / {total} erledigt">

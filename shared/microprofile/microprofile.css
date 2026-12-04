@@ -1,0 +1,17 @@
+/* MicroProfile – Präfix mp-, Farben aus den Tokens des Skriptoriums */
+.mp-lead{font-size:1.05rem;color:var(--skr-color-ink-muted);margin:0 0 1rem;}
+.mp-karten{margin:1rem 0;}
+/* Karten im Raster dürfen schmaler werden als ihr breitester Codeblock – der scrollt dann. */
+.mp-karte{min-width:0;}
+.mp-karte pre{max-width:100%;overflow-x:auto;}
+.mp-karte h3{margin-top:0;}
+.mp-feature{font-size:.8rem;color:var(--skr-color-ink-muted);margin:0 0 .5rem;}
+.mp-kurs{font-size:.85rem;margin:.6rem 0 0;}
+.mp-karte pre{font-size:.8rem;}
+.mp-tabelle{font-size:.85rem;min-width:44rem;}
+.mp-tabelle th,.mp-tabelle td{text-align:center;padding:.3rem .45rem;}
+.mp-tabelle th:first-child,.mp-tabelle td:first-child{text-align:left;}
+/* Spalte 7.1: die Ausgabe des Kurses */
+.mp-tabelle tr > :nth-child(9){background:var(--skr-color-bg-subtle);font-weight:700;}
+.mp-merksatz{margin-top:2rem;}
+@media print{.mp-tabelle{min-width:0;font-size:8pt;}}

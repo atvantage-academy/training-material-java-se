@@ -141,9 +141,16 @@
     if (window.skr && window.skr.highlight) return window.skr.highlight.code(zeile, "java");
     return esc(zeile);
   }
-  if (!(window.skr && window.skr.highlight)) {
-    document.addEventListener("skr-highlight-ready", function () { if (aktuell >= 0) zeichnen(); }, { once: true });
+  // Die Hervorhebung lädt je Seite nur die Sprachen ihrer Codeblöcke (Skriptorium ab
+  // 2.0.0-rc.26). Java fügt dieses Skript selbst ein – deshalb hier nachladen und neu
+  // zeichnen, sobald die Grammatik da ist. Vor DOMContentLoaded zeichnet `start` ohnehin.
+  function javaLaden() {
+    const h = window.skr && window.skr.highlight;
+    if (!(h && h.load)) return;
+    h.load("java").then(function () { if (document.readyState !== "loading") { if (aktuell >= 0) zeichnen(); } });
   }
+  if (window.skr && window.skr.highlight) javaLaden();
+  else document.addEventListener("skr-highlight-ready", javaLaden, { once: true });
 
   function aufbauen() {
     const box = document.getElementById("pme-stufen");

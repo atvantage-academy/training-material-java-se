@@ -4,7 +4,8 @@
   <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="skr-root" content="../../">
-<script src="../../skriptorium/skr.js?v=c06299bd"></script>
+<meta name="skr-scope" content="training-concept-java-se">
+<script src="../../skriptorium/skr.js?v=597e5686"></script>
 <title>Tickets über die REST-API anlegen und Fehler nach RFC 9457 melden · ATVANTAGE Academy</title>
 <meta name="description" content="Nimm neue Tickets per POST als JSON an, antworte mit 201 und Location, prüfe die Eingabe mit Deinen eigenen Constraints und beschreibe Fehler als Problem Details.">
 
@@ -25,31 +26,33 @@
 <link rel="stylesheet" href="../../skriptorium/tokens.css?v=28abf864">
 <link rel="stylesheet" href="../../extensions/didaktikon/tokens.css?v=5966d76a">
 <link rel="stylesheet" href="../../skriptorium/base.css?v=86e37c43">
-<link rel="stylesheet" href="../../skriptorium/components.css?v=3a968127">
+<link rel="stylesheet" href="../../skriptorium/components.css?v=84326c7a">
 <link rel="stylesheet" href="../../skriptorium/doclinks.css?v=2ef23515">
 <link rel="stylesheet" href="../../skriptorium/linkmarks.css?v=a6e38666">
-<link rel="stylesheet" href="../../skriptorium/site.css?v=2a7f5baf">
+<link rel="stylesheet" href="../../skriptorium/site.css?v=825d2514">
 <link rel="stylesheet" href="../../skriptorium/logo.css?v=43a7fbaf">
-<link rel="stylesheet" href="../../skriptorium/guide.css?v=1237e482">
-<link rel="stylesheet" media="print" href="../../skriptorium/print.css?v=6c7ec44c">
-<meta name="generator" content="Skriptorium 2.0.0-rc.15">
-<script type="application/json" id="skr-build-info">{"audience":"learner","extensions":[{"name":"didaktikon","version":"2.0.0-rc.11"}],"internal":false,"languages":["de"],"skriptorium":"2.0.0-rc.15","theme":"didaktikon","themeOptions":["didaktikon"],"themes":[{"name":"didaktikon","version":"2.0.0-rc.11"},{"name":"atvantage","version":"2.2.0"},{"name":"default","version":"2.0.0-rc.15"}]}</script>
-<script type="application/json" id="skr-page-info">{"clientApi":"full","defaultLanguage":"de","description":"Nimm neue Tickets per POST als JSON an, antworte mit 201 und Location, prüfe die Eingabe mit Deinen eigenen Constraints und beschreibe Fehler als Problem Details.","duration":40,"fields":null,"language":"de","languages":["de"],"layout":"didaktikon.exercise","pageId":"jakarta-ee-rest-anlegen-uebung","runtimeFragments":null,"siteIndex":"/skriptorium/site.json","title":"Tickets über die REST-API anlegen und Fehler nach RFC 9457 melden","topics":["Jakarta REST","Bean Validation","Problem Details","Onion Architecture","Ticket-App"],"untranslated":null,"url":"/jakarta-ee/rest-anlegen/issue.html"}</script>
-<script type="application/json" id="skr-texts">{"didaktikon.capture":"Capture-Modus","didaktikon.captureExit":"beenden","didaktikon.captureText":"Text einblenden","didaktikon.crosswordAcross":"Waagerecht","didaktikon.crosswordCellAcross":"{number} waagerecht, Buchstabe {position}","didaktikon.crosswordCellDown":"{number} senkrecht, Buchstabe {position}","didaktikon.crosswordDown":"Senkrecht","didaktikon.crosswordHintLetter":"Tipp: Buchstabe","didaktikon.crosswordHintWord":"Tipp: Wort","didaktikon.crosswordRestart":"Neu beginnen","didaktikon.crosswordRestartText":"Deine Eingaben in diesem Rätsel werden gelöscht.","didaktikon.crosswordRestartTitle":"Kreuzworträtsel neu beginnen?","didaktikon.crosswordReveal":"Auflösen","didaktikon.crosswordRevealText":"Alle Felder werden ausgefüllt.","didaktikon.crosswordRevealTitle":"Kreuzworträtsel auflösen?","didaktikon.crosswordSolution":"Lösungswort","didaktikon.crosswordSolutionCell":"Lösungswort, Buchstabe {position}","didaktikon.crosswordSolved":"Gelöst – alle Begriffe stimmen.","didaktikon.doclinkCrossword":"Kreuzworträtsel","didaktikon.doclinkExercise":"Übung","didaktikon.doclinkQuiz":"Wissens-Check","didaktikon.doclinkSimulation":"Simulation","didaktikon.doclinkVisualization":"Visualisierung","didaktikon.exerciseObjectives":"Lernziele","didaktikon.exerciseQuestionsDone":"Du hast die Kontrollfragen beantwortet","didaktikon.exerciseReflectiveQuestions":"Reflexionsfragen","didaktikon.exerciseUserStory":"User Story","didaktikon.moduleBlock":"Grobthema: {block}","didaktikon.moduleDuration":"{minutes} Minuten","didaktikon.moduleMaterial":"Material","didaktikon.moduleMaterialOver":"Das Material dauert zusammen {material}′ – länger als das Modul mit {module}′.","didaktikon.quizAgain":"Noch einmal","didaktikon.quizCorrect":"Richtig.","didaktikon.quizCorrectCount":"{count} richtig","didaktikon.quizCorrectWouldBe":"Richtig wäre gewesen:","didaktikon.quizDone":"Fertig","didaktikon.quizEvaluate":"Auswertung","didaktikon.quizJump":"Zu Frage springen","didaktikon.quizNext":"Weiter","didaktikon.quizOverview":"Alle Fragen","didaktikon.quizOverviewClose":"Zurück zum Check","didaktikon.quizOverviewCorrect":"(richtig)","didaktikon.quizOverviewGoTo":"Zu dieser Frage","didaktikon.quizProgress":"Fortschritt","didaktikon.quizQuestionOf":"Frage {current} von {total}","didaktikon.quizRestart":"Neu beginnen","didaktikon.quizRestartText":"Deine Antworten in diesem Wissens-Check werden gelöscht.","didaktikon.quizRestartTitle":"Wissens-Check neu beginnen?","didaktikon.quizResult":"{correct} von {total} richtig","didaktikon.quizResultLong":"{correct} von {total} Fragen richtig","didaktikon.quizTrainerOnly":"Nur für Trainer:innen","didaktikon.quizWrong":"Nicht ganz.","didaktikon.scenarios":"Szenarien","didaktikon.simAllScenarios":"Alle Szenarien (Taste 0)","didaktikon.simControls":"Simulation steuern","didaktikon.simNext":"Schritt vor (→)","didaktikon.simNextAria":"Schritt vor","didaktikon.simOverview":"Übersicht","didaktikon.simPause":"Pause (Leertaste)","didaktikon.simPauseAria":"Pause","didaktikon.simPlay":"Abspielen (Leertaste)","didaktikon.simPlayAria":"Abspielen","didaktikon.simPrev":"Schritt zurück (←)","didaktikon.simPrevAria":"Schritt zurück","didaktikon.simPrintHint":"Diese Simulation lebt von der Bewegung. Auf Papier steht nur der gerade sichtbare Schritt – der QR-Code oben führt zurück zur laufenden Fassung.","didaktikon.simReset":"Zurück auf Anfang (Taste R)","didaktikon.simResetAria":"Zurück auf Anfang","didaktikon.simResize":"Breite der Erklärspalte (Pfeiltasten)","didaktikon.simScenarioCount":"{count} Szenarien","didaktikon.simScenarioKey":"{title} (Taste {number})","didaktikon.simScenarioTitle":"Szenario {number}","didaktikon.simSpeed":"Tempo wählen (Taste T)","didaktikon.simSpeedAria":"Tempo wählen","didaktikon.simSpeedMenu":"Tempo","didaktikon.simStepCount":"{count} Schritte","didaktikon.simStepCountOne":"{count} Schritt","didaktikon.simStepCounter":"Schritt {current} / {total}","didaktikon.speedFast":"zügig","didaktikon.speedNormal":"normal","didaktikon.speedSlow":"langsam","didaktikon.speedTurbo":"im Zeitraffer","didaktikon.speedValue":"{speed}×","didaktikon.stepNote":"Erklärung zum aktuellen Schritt","didaktikon.trainerNoteClose":"Schließen","didaktikon.trainerNoteOpen":"Hinweis für Trainer:innen anzeigen","didaktikon.trainerNoteTitle":"Hinweis für Trainer:innen","didaktikon.trainingCatalogEmpty":"Hier gibt es noch keine Schulung.","didaktikon.trainingCatalogTrainings":"Schulungen","didaktikon.trainingDays":"{days} Tage","didaktikon.trainingDaysOne":"{days} Tag","didaktikon.trainingHomeInfo":"Kursbeschreibung","didaktikon.trainingHomeManifest":"Didaktisches Manifest","didaktikon.trainingHomeSales":"Sales-Asset","didaktikon.trainingInfoAudience":"Zielgruppe","didaktikon.trainingInfoObjectives":"Lernziele","didaktikon.trainingInfoObjectivesLead":"Die Lernenden …","didaktikon.trainingInfoOverview":"Überblick","didaktikon.trainingInfoPrerequisites":"Voraussetzungen","didaktikon.trainingMaterials":"Kursmaterial","didaktikon.trainingMaterialsExercises":"Übungen","didaktikon.trainingMaterialsLead":"Links stehen die **Übungen**, an denen Du selbst arbeitest, rechts das **Material zum Nachschlagen**.","didaktikon.trainingMaterialsMore":"Weitere Themen","didaktikon.trainingMaterialsOther":"Sonstige Unterlagen","didaktikon.trainingMaterialsReference":"Zum Nachschlagen","didaktikon.trainingModules":"Module","didaktikon.trainingModulesBlock":"Grobthema","didaktikon.trainingModulesDuration":"Dauer","didaktikon.trainingModulesMaterial":"Material","didaktikon.trainingModulesModule":"Modul","didaktikon.trainingModulesOver":"länger als das Modul","didaktikon.trainingSalesBuyers":"Käufer","didaktikon.trainingSalesPitch":"Pitch","didaktikon.trainingSalesPricing":"Preisrahmen","didaktikon.trainingSalesUsp":"Unterscheidungsmerkmale","didaktikon.trainingSalesValueProposition":"Nutzenversprechen"}</script>
+<link rel="stylesheet" href="../../skriptorium/guide.css?v=b1acb596">
+<link rel="stylesheet" media="print" href="../../skriptorium/print.css?v=f344e618">
 
-<script src="../../skriptorium/client.js?v=756a5d69" defer></script>
-<script src="../../skriptorium/site.js?v=6472c794" defer></script>
-<script src="../../skriptorium/search-trail.js?v=31279378" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=672b8605" defer></script>
-<link rel="stylesheet" href="../../skriptorium/highlight.css?v=f8a3fc05">
-<script type="module" src="../../skriptorium/highlight.js?v=0b2d40aa" data-skr-highlight="[&#34;java&#34;,&#34;xml&#34;,&#34;bash&#34;,&#34;json&#34;,&#34;yaml&#34;]"></script>
+<meta name="generator" content="Skriptorium 2.0.0-rc.32">
+<script type="application/json" id="skr-build-info">{"audience":"learner","extensions":[{"name":"didaktikon","version":"2.0.0-rc.15"},{"name":"fill-table-share","version":null},{"name":"fill-table-choices","version":null}],"internal":false,"languages":["de"],"skriptorium":"2.0.0-rc.32","theme":"didaktikon","themeOptions":["didaktikon"],"themes":[{"name":"didaktikon","version":"2.0.0-rc.15"},{"name":"atvantage","version":"2.2.0"},{"name":"default","version":"2.0.0-rc.32"}]}</script>
+<script type="application/json" id="skr-page-info">{"clientApi":"full","defaultLanguage":"de","description":"Nimm neue Tickets per POST als JSON an, antworte mit 201 und Location, prüfe die Eingabe mit Deinen eigenen Constraints und beschreibe Fehler als Problem Details.","duration":40,"fields":null,"language":"de","languages":["de"],"layout":"didaktikon.exercise","pageId":"jakarta-ee-rest-anlegen-uebung","runtimeFragments":null,"siteIndex":"/skriptorium/site.json","title":"Tickets über die REST-API anlegen und Fehler nach RFC 9457 melden","topics":["Jakarta REST","Bean Validation","Problem Details","Onion Architecture","Ticket-App"],"untranslated":null,"url":"/jakarta-ee/rest-anlegen/issue.html"}</script>
+<script type="application/json" id="skr-texts">{"didaktikon.capture":"Capture-Modus","didaktikon.captureExit":"beenden","didaktikon.captureText":"Text einblenden","didaktikon.crosswordAcross":"Waagerecht","didaktikon.crosswordCellAcross":"{number} waagerecht, Buchstabe {position}","didaktikon.crosswordCellDown":"{number} senkrecht, Buchstabe {position}","didaktikon.crosswordDown":"Senkrecht","didaktikon.crosswordHintLetter":"Tipp: Buchstabe","didaktikon.crosswordHintWord":"Tipp: Wort","didaktikon.crosswordRestart":"Neu beginnen","didaktikon.crosswordRestartText":"Deine Eingaben in diesem Rätsel werden gelöscht.","didaktikon.crosswordRestartTitle":"Kreuzworträtsel neu beginnen?","didaktikon.crosswordReveal":"Auflösen","didaktikon.crosswordRevealText":"Alle Felder werden ausgefüllt.","didaktikon.crosswordRevealTitle":"Kreuzworträtsel auflösen?","didaktikon.crosswordSolution":"Lösungswort","didaktikon.crosswordSolutionCell":"Lösungswort, Buchstabe {position}","didaktikon.crosswordSolved":"Gelöst – alle Begriffe stimmen.","didaktikon.doclinkCrossword":"Kreuzworträtsel","didaktikon.doclinkExercise":"Übung","didaktikon.doclinkQuiz":"Wissens-Check","didaktikon.doclinkSimulation":"Simulation","didaktikon.doclinkVisualization":"Visualisierung","didaktikon.exerciseObjectives":"Lernziele","didaktikon.exerciseQuestionsDone":"Du hast die Kontrollfragen beantwortet","didaktikon.exerciseReflectiveQuestions":"Reflexionsfragen","didaktikon.exerciseUserStory":"User Story","didaktikon.fillTableCell":"{row}, {column}","didaktikon.fillTableClear":"Eingaben löschen","didaktikon.fillTableNoStorage":"Dein Browser speichert hier nichts – die Eingaben bleiben nur, solange die Seite offen ist.","didaktikon.moduleBlock":"Grobthema: {block}","didaktikon.moduleDuration":"{minutes} Minuten","didaktikon.moduleMaterial":"Material","didaktikon.moduleMaterialOver":"Das Material dauert zusammen {material}′ – länger als das Modul mit {module}′.","didaktikon.puzzleCancel":"Abbrechen","didaktikon.puzzleClear":"Alle Begriffe löschen","didaktikon.puzzleClearText":"Begriffe, Hinweise und Dein Stand im Rätsel werden gelöscht.","didaktikon.puzzleClearTitle":"Alle Begriffe löschen?","didaktikon.puzzleClue":"Hinweis","didaktikon.puzzleClueAria":"Hinweis zu Begriff {number}","didaktikon.puzzleCopied":"Kopiert!","didaktikon.puzzleDiscard":"Änderungen verwerfen","didaktikon.puzzleDiscardConfirm":"Verwerfen","didaktikon.puzzleDiscardText":"Was Du seit dem Öffnen des Editors an Begriffen und Hinweisen geändert hast, geht verloren.","didaktikon.puzzleDiscardTitle":"Änderungen verwerfen?","didaktikon.puzzleDuplicate":"„{term}“ steht doppelt.","didaktikon.puzzleExport":"Exportieren","didaktikon.puzzleExportLabel":"Code des Rätsels","didaktikon.puzzleExportManual":"Die Zwischenablage ist gesperrt – kopier den Code von Hand.","didaktikon.puzzleHelp":"Hilfe","didaktikon.puzzleImport":"Code importieren","didaktikon.puzzleImportContinue":"Weiter","didaktikon.puzzleImportLabel":"Code einfügen","didaktikon.puzzleImportLoad":"Laden","didaktikon.puzzleImportText":"Die aktuellen Fragen verfallen – das Rätsel aus dem Code ersetzt sie.","didaktikon.puzzleImportTitle":"Rätsel ersetzen?","didaktikon.puzzleImported":"Importiert: {count} Begriffe.","didaktikon.puzzleInvalid":"Dieser Code enthält kein Kreuzworträtsel mit mindestens zwei Begriffen.","didaktikon.puzzleModeEdit":"Bearbeiten","didaktikon.puzzleNoClue":"„{term}“ hat noch keinen Hinweis.","didaktikon.puzzleNoScript":"Das Kreuzworträtsel zum Selbstbauen braucht JavaScript.","didaktikon.puzzleNoSolution":"Das Lösungswort lässt sich nicht im Gitter legen – ein Buchstabe fehlt oder ist zu selten.","didaktikon.puzzlePanel":"Hinweise und Werkzeuge","didaktikon.puzzleRemoveAria":"Begriff {number} entfernen","didaktikon.puzzleSave":"Speichern","didaktikon.puzzleShort":"„{term}“ hat weniger als zwei Buchstaben.","didaktikon.puzzleSolution":"Lösungswort (optional)","didaktikon.puzzleSplitter":"Breite der Spalte","didaktikon.puzzleStartEdit":"Begriffe eingeben","didaktikon.puzzleStartText":"Denk Dir selbst Begriffe und Hinweise aus – oder lade das Rätsel von jemand anderem über einen Code.","didaktikon.puzzleStartTitle":"Noch kein Rätsel","didaktikon.puzzleTerm":"Begriff","didaktikon.puzzleTermAria":"Begriff {number}","didaktikon.puzzleTerms":"Begriffe und Hinweise","didaktikon.puzzleZoom":"Zoom","didaktikon.puzzleZoomFit":"Einpassen","didaktikon.puzzleZoomIn":"Vergrößern","didaktikon.puzzleZoomOut":"Verkleinern","didaktikon.quizAgain":"Noch einmal","didaktikon.quizCorrect":"Richtig.","didaktikon.quizCorrectCount":"{count} richtig","didaktikon.quizCorrectWouldBe":"Richtig wäre gewesen:","didaktikon.quizDone":"Fertig","didaktikon.quizEvaluate":"Auswertung","didaktikon.quizJump":"Zu Frage springen","didaktikon.quizNext":"Weiter","didaktikon.quizOverview":"Alle Fragen","didaktikon.quizOverviewClose":"Zurück zum Check","didaktikon.quizOverviewCorrect":"(richtig)","didaktikon.quizOverviewGoTo":"Zu dieser Frage","didaktikon.quizProgress":"Fortschritt","didaktikon.quizQuestionOf":"Frage {current} von {total}","didaktikon.quizRestart":"Neu beginnen","didaktikon.quizRestartText":"Deine Antworten in diesem Wissens-Check werden gelöscht.","didaktikon.quizRestartTitle":"Wissens-Check neu beginnen?","didaktikon.quizResult":"{correct} von {total} richtig","didaktikon.quizResultLong":"{correct} von {total} Fragen richtig","didaktikon.quizTrainerOnly":"Nur für Trainer:innen","didaktikon.quizWrong":"Nicht ganz.","didaktikon.scenarios":"Szenarien","didaktikon.simAllScenarios":"Alle Szenarien (Taste 0)","didaktikon.simNext":"Schritt vor (→)","didaktikon.simNextAria":"Schritt vor","didaktikon.simOverview":"Übersicht","didaktikon.simPause":"Pause (Leertaste)","didaktikon.simPauseAria":"Pause","didaktikon.simPlay":"Abspielen (Leertaste)","didaktikon.simPlayAria":"Abspielen","didaktikon.simPrev":"Schritt zurück (←)","didaktikon.simPrevAria":"Schritt zurück","didaktikon.simPrintHint":"Diese Simulation lebt von der Bewegung. Auf Papier steht nur der gerade sichtbare Schritt – der QR-Code oben führt zurück zur laufenden Fassung.","didaktikon.simReset":"Zurück auf Anfang (Taste R)","didaktikon.simResetAria":"Zurück auf Anfang","didaktikon.simResize":"Breite der Erklärspalte (Pfeiltasten)","didaktikon.simScenarioCount":"{count} Szenarien","didaktikon.simScenarioKey":"{title} (Taste {number})","didaktikon.simScenarioTitle":"Szenario {number}","didaktikon.simSpeed":"Tempo wählen (Taste T)","didaktikon.simSpeedAria":"Tempo wählen","didaktikon.simSpeedMenu":"Tempo","didaktikon.simStepCount":"{count} Schritte","didaktikon.simStepCountOne":"{count} Schritt","didaktikon.simStepCounter":"Schritt {current} / {total}","didaktikon.speedFast":"zügig","didaktikon.speedNormal":"normal","didaktikon.speedSlow":"langsam","didaktikon.speedTurbo":"im Zeitraffer","didaktikon.speedValue":"{speed}×","didaktikon.stepNote":"Erklärung zum aktuellen Schritt","didaktikon.trainerNoteClose":"Schließen","didaktikon.trainerNoteOpen":"Hinweis für Trainer:innen anzeigen","didaktikon.trainerNoteTitle":"Hinweis für Trainer:innen","didaktikon.trainingCatalogEmpty":"Hier gibt es noch keine Schulung.","didaktikon.trainingCatalogTrainings":"Schulungen","didaktikon.trainingDays":"{days} Tage","didaktikon.trainingDaysOne":"{days} Tag","didaktikon.trainingHomeInfo":"Kursbeschreibung","didaktikon.trainingHomeManifest":"Didaktisches Manifest","didaktikon.trainingHomeSales":"Sales-Asset","didaktikon.trainingInfoAudience":"Zielgruppe","didaktikon.trainingInfoContents":"Inhalte","didaktikon.trainingInfoObjectives":"Lernziele","didaktikon.trainingInfoObjectivesLead":"Die Lernenden …","didaktikon.trainingInfoOverview":"Überblick","didaktikon.trainingInfoPrerequisites":"Voraussetzungen","didaktikon.trainingMaterials":"Kursmaterial","didaktikon.trainingMaterialsExercises":"Übungen","didaktikon.trainingMaterialsLead":"Links stehen die **Übungen**, an denen Du selbst arbeitest, rechts das **Material zum Nachschlagen**.","didaktikon.trainingMaterialsMore":"Weitere Themen","didaktikon.trainingMaterialsOther":"Sonstige Unterlagen","didaktikon.trainingMaterialsReference":"Zum Nachschlagen","didaktikon.trainingModules":"Module","didaktikon.trainingModulesBlock":"Grobthema","didaktikon.trainingModulesDuration":"Dauer","didaktikon.trainingModulesMaterial":"Material","didaktikon.trainingModulesModule":"Modul","didaktikon.trainingModulesOver":"länger als das Modul","didaktikon.trainingSalesBuyers":"Käufer","didaktikon.trainingSalesPitch":"Pitch","didaktikon.trainingSalesPricing":"Preisrahmen","didaktikon.trainingSalesUsp":"Unterscheidungsmerkmale","didaktikon.trainingSalesValueProposition":"Nutzenversprechen","didaktikon.wheel":"Glücksrad","didaktikon.wheelAllDrawn":"Alle gezogen","didaktikon.wheelClear":"Leeren","didaktikon.wheelClearText":"Die Liste wird geleert, auch die Markierungen der Gezogenen.","didaktikon.wheelClearTitle":"Alle Einträge löschen?","didaktikon.wheelDecide":"Aus dem Rad nehmen?","didaktikon.wheelDrawnMark":"gezogen","didaktikon.wheelEmpty":"Noch keine Einträge","didaktikon.wheelEntries":"Einträge","didaktikon.wheelEntriesHint":"Ein Eintrag je Zeile – Namen, Themen, Gruppen.","didaktikon.wheelKeep":"Behalten","didaktikon.wheelKept":"{entry} bleibt im Rad.","didaktikon.wheelLabel":"Glücksrad mit {count} Einträgen","didaktikon.wheelPanel":"Einträge und Werkzeuge","didaktikon.wheelRemove":"Entfernen","didaktikon.wheelRemoved":"{entry} ist aus dem Rad.","didaktikon.wheelRestart":"Neu beginnen","didaktikon.wheelResult":"Gezogen: {entry}","didaktikon.wheelShuffle":"Mischen","didaktikon.wheelSound":"Ton","didaktikon.wheelSoundOff":"Ton aus","didaktikon.wheelSoundOn":"Ton an","didaktikon.wheelSpin":"Drehen","didaktikon.wheelSpinHint":"Drehen (Leertaste)","didaktikon.wheelVolume":"Lautstärke","fill-table-choices.armed":"„{term}“ gewählt – klicke ein Feld der Spalte „{column}“ an oder drücke darin Enter. Escape bricht ab.","fill-table-choices.cancelled":"Auswahl aufgehoben.","fill-table-choices.placed":"„{term}“ steht in der Zeile „{row}“.","fill-table-choices.removed":"Begriff in der Zeile „{row}“ entfernt.","fill-table-choices.solve":"Auflösen","fill-table-choices.solveTitle":"Trägt die Lösung in die Tabelle ein (nur für Trainer:innen).","fill-table-choices.solved":"Lösung eingetragen.","fill-table-choices.targetHint":"Nimmt nur Begriffe von oben an. Entf entfernt den Begriff.","fill-table-choices.terms":"Begriffe zum Zuordnen","fill-table-choices.termsHint":"Ziehe einen Begriff in ein Feld der Spalte „{column}“ – oder klicke ihn an und dann das Feld. Entf entfernt ihn wieder.","fill-table-choices.used":"{term} (vergeben)","fill-table-share.clear":"Eingaben löschen","fill-table-share.copied":"Als Markdown kopiert.","fill-table-share.copy":"Als Markdown kopieren","fill-table-share.copyManual":"Die Zwischenablage ist hier nicht erreichbar – kopiere den markierten Text von Hand.","fill-table-share.export":"Die Tabelle als Markdown","fill-table-share.pasted":"Übernommen: {count} Zeilen."}</script>
+
+<script src="../../skriptorium/client.js?v=0722cc91" defer></script>
+<script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
+
+<script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=585e3d6a" defer></script>
+<link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
+<script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
 <link rel="icon" sizes="32x32" href="../../themes/atvantage/assets/icon-32.png">
 <link rel="icon" sizes="16x16" href="../../themes/atvantage/assets/icon-16.png">
 
   <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
   <link rel="stylesheet" href="../../skriptorium/page-transitions.css?v=716872f0">
-<link rel="stylesheet" href="../../skriptorium/guide-layout.css?v=cc0ce1dd">
+<link rel="stylesheet" href="../../skriptorium/guide-layout.css?v=ca7e6344">
 <link rel="stylesheet" href="../../extensions/didaktikon/exercise.css?v=485b7c1d">
 <script src="../../skriptorium/guide-layout.js?v=00fd0360" defer></script>
 
@@ -78,11 +81,19 @@
           <a role="menuitem" href="../../intellij-umsteiger/">IntelliJ IDEA Ultimate für Umsteiger</a>
         </div>
       </div>
+      <div class="skr-header__group" data-skr-menu>
+        <button type="button" class="skr-header__grouptoggle"
+                aria-expanded="false" aria-haspopup="true">Allgemeines<span class="skr-header__caret" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M5 8h14l-7 9z"/></svg></span></button>
+        <div class="skr-header__submenu" role="menu">
+          <a role="menuitem" href="../../allgemeines/wheel.html">Glücksrad</a>
+          <a role="menuitem" href="../../allgemeines/crossword.html">Kreuzworträtsel</a>
+        </div>
+      </div>
   </nav>
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=672b8605"
+     data-index="../../skriptorium/search/de.json?v=585e3d6a"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -96,6 +107,20 @@
           <option value="">Alle</option>
         </select>
       </label>
+      <div class="skr-search__field skr-search__field--kind" hidden>
+        <span class="skr-search__label" id="skr-search-kind-label">Art</span>
+        <button type="button" class="skr-search__kind" aria-expanded="false" aria-controls="skr-search-kinds"
+                aria-labelledby="skr-search-kind-label skr-search-kind-value"
+                data-all="Alle Arten" data-count="{n} Arten"
+                data-none="Keine Art"><span
+                class="skr-search__kind-value" id="skr-search-kind-value">Alle Arten</span></button>
+      </div>
+      <fieldset class="skr-search__kinds" id="skr-search-kinds" hidden
+                data-label-only="nur" data-none-selected="Keine Art gewählt.">
+        <legend class="skr-visually-hidden">Art</legend>
+        <ul class="skr-search__kind-list"></ul>
+        <button type="button" class="skr-search__kind-all">Alle auswählen</button>
+      </fieldset>
       <label class="skr-search__field skr-search__field--query">
         <span class="skr-search__label">Suchbegriff</span>
         <input type="search" class="skr-search__input"
@@ -109,7 +134,7 @@
     <ul class="skr-search__results" data-skr-search-results aria-label="Suchergebnisse"></ul>
   </dialog>
 </div>
-<script src="../../skriptorium/search.js?v=2be133a6" defer></script>
+<script src="../../skriptorium/search.js?v=679c2a13" defer></script>
 <button type="button" class="skr-qr" data-skr-qr hidden
         title="Diese Seite auf Deinem Smartphone öffnen"
         aria-label="Diese Seite auf Deinem Smartphone öffnen"></button>
@@ -126,9 +151,6 @@
     <div class="skr-guide-hero__tags"><span class="skr-tag skr-tag--time">ca. 40 Minuten</span><span class="skr-tag">Jakarta REST</span><span class="skr-tag">Bean Validation</span><span class="skr-tag">Problem Details</span><span class="skr-tag">Onion Architecture</span><span class="skr-tag">Ticket-App</span>
     </div>
     <div class="skr-guide-hero__actions">
-      <button type="button" class="skr-btn skr-btn--ghost skr-copy-md"
-              data-skr-copy-md="#skr-md-source"
-              title="Markdown kopieren" aria-label="Markdown kopieren"></button>
     </div>
   </div><h1 id="skr-page-title">Tickets über die REST-API anlegen und Fehler nach RFC 9457 melden</h1>
 </section>
@@ -136,13 +158,13 @@
   <div class="skr-guide-layout">
     <main class="skr-guide-main" id="skr-content">
 <div class="skr-guide-panels" data-skr-arrangement="fold">
-<details class="skr-fold skr-didaktikon-guide-about" data-skr-slot="guide.about">
+<details id="user-story" class="skr-fold skr-didaktikon-guide-about" data-skr-slot="guide.about">
 <summary>User Story</summary>
 <div class="skr-didaktikon-user-story" data-skr-field="didaktikon.user_story">
 <p>Als Mitglied des Teams möchte ich im Board-Frontend neue Tickets anlegen und bei einer falschen Eingabe sehen, welches Feld nicht passt, damit ich Tickets erfassen kann, ohne die alte Seite zu öffnen.</p>
 </div>
 </details>
-<details class="skr-fold skr-didaktikon-guide-about" data-skr-slot="guide.about">
+<details id="lernziele" class="skr-fold skr-didaktikon-guide-about" data-skr-slot="guide.about">
 <summary>Lernziele</summary>
 <div class="skr-didaktikon-objectives" data-skr-field="didaktikon.objectives">
 <ul>
@@ -153,7 +175,7 @@
 </ul>
 </div>
 </details>
-<details class="skr-fold">
+<details id="definition-of-done" class="skr-fold">
 <summary>Definition of Done</summary>
 <div class="skr-guide-done">
 <h3 id="anlegen">Anlegen</h3>
@@ -288,7 +310,21 @@ angelegt, der Körper nennt Titel, Status <code>OPEN</code> und Priorität; ein 
 ergibt 400 mit <code>application/problem+json</code>, und <code>violations.field</code> enthält <code>title</code> und
 <code>dueDate</code>.</li>
 </ul>
-<p>Drück im Dev-Modus die Eingabetaste, um alle Tests laufen zu lassen.</p>
+<p>Lass alle Tests laufen.</p>
+<div class="skr-tabs" data-skr-tabs-group="server">
+<details class="skr-tabs__panel" name="tests" open>
+<summary>Open Liberty</summary>
+<p>Drück im Dev-Modus die Eingabetaste.</p>
+</details>
+<details class="skr-tabs__panel" name="tests">
+<summary>WildFly</summary>
+<p>Der Dev-Modus von WildFly startet die Tests nicht auf Tastendruck. Beende ihn mit <strong>Strg+C</strong>,
+damit Port 9080 frei wird, und führe alle Tests im Build aus – Maven startet dafür einen
+eigenen WildFly:</p>
+<pre><code class="language-bash">mvn -Pwildfly verify
+</code></pre>
+</details>
+</div>
 <div class="skr-didaktikon-guide-review" data-skr-slot="guide.review">
 <h2 id="reflexionsfragen">Reflexionsfragen</h2>
 <div class="skr-didaktikon-reflective-questions" data-skr-field="didaktikon.reflective_questions">
@@ -300,229 +336,12 @@ ergibt 400 mit <code>application/problem+json</code>, und <code>violations.field
 </ul>
 </div>
 </div>
-<textarea id="skr-md-source" hidden aria-hidden="true"># Tickets über die REST-API anlegen und Fehler nach RFC 9457 melden
 
-&lt;div class=&#34;skr-guide-panels&#34; data-skr-arrangement=&#34;fold&#34; markdown=&#34;1&#34;&gt;
-
-&lt;details class=&#34;skr-fold skr-didaktikon-guide-about&#34; data-skr-slot=&#34;guide.about&#34; markdown=&#34;1&#34;&gt;
-&lt;summary markdown=&#34;span&#34;&gt;User Story&lt;/summary&gt;
-
-&lt;div class=&#34;skr-didaktikon-user-story&#34; data-skr-field=&#34;didaktikon.user_story&#34; markdown=&#34;1&#34;&gt;
-
-Als Mitglied des Teams möchte ich im Board-Frontend neue Tickets anlegen und bei einer falschen Eingabe sehen, welches Feld nicht passt, damit ich Tickets erfassen kann, ohne die alte Seite zu öffnen.
-
-&lt;/div&gt;
-
-&lt;/details&gt;
-
-&lt;details class=&#34;skr-fold skr-didaktikon-guide-about&#34; data-skr-slot=&#34;guide.about&#34; markdown=&#34;1&#34;&gt;
-&lt;summary markdown=&#34;span&#34;&gt;Lernziele&lt;/summary&gt;
-
-&lt;div class=&#34;skr-didaktikon-objectives&#34; data-skr-field=&#34;didaktikon.objectives&#34; markdown=&#34;1&#34;&gt;
-
-- Du nimmst mit Jakarta REST einen JSON-Körper als Record entgegen und antwortest mit 201, dem Header `Location` und dem angelegten Ticket.
-- Du verwendest Deine eigenen Constraints in einem Eingabemodell der Boundary wieder, statt die Regeln zu kopieren.
-- Du übersetzt Exceptions mit `ExceptionMapper` in Fehlerantworten nach RFC 9457.
-- Du prüfst mit Integrationstests, dass die API ihren Vertrag aus der OpenAPI einhält.
-
-&lt;/div&gt;
-
-&lt;/details&gt;
-
-&lt;details class=&#34;skr-fold&#34; markdown=&#34;1&#34;&gt;
-&lt;summary markdown=&#34;span&#34;&gt;Definition of Done&lt;/summary&gt;
-
-&lt;div class=&#34;skr-guide-done&#34; markdown=&#34;1&#34;&gt;
-
-### Anlegen
-
-- [ ] `NewTicketDto` in `boundary.rest` trägt `@TicketTitle`, `@Size(max = 1000)`, `@FutureOrPresent` und `@MaximumFuture` aus `domain.validation`.
-- [ ] `POST /api/tickets` antwortet mit 201, der Adresse des neuen Tickets im Header `Location` und dem Ticket als JSON; ein neues Ticket ist offen.
-- [ ] Ohne Priorität bekommt ein neues Ticket `MEDIUM`.
-- [ ] Im Frontend lässt sich ein Ticket anlegen und erscheint in der Spalte „Offen“.
-
-### Fehler
-
-- [ ] Ein ungültiges Ticket ergibt 400 mit `application/problem&#43;json` und je ungültigem Feld einen Eintrag in `violations`.
-- [ ] Eine unbekannte ID unter `GET /api/tickets/{id}` ergibt 404 mit einem Körper nach RFC 9457.
-- [ ] Im Frontend erscheint bei einem Titel „ab“ Deine Meldung neben dem Feld.
-
-### Tests
-
-- [ ] `TicketsResourceIT` legt Tickets über die API an und prüft 201 mit `Location`, die Standardpriorität und 400 mit den ungültigen Feldern.
-- [ ] Alle Unit- und Integrationstests laufen grün.
-
-### Für die ganze Seite
-
-- [ ] Du hast die Kontrollfragen beantwortet
-
-&lt;/div&gt;
-
-&lt;/details&gt;
-
-&lt;/div&gt;
-
-
-Das Board-Frontend zeigt Deine Tickets, aber sein Formular „Neues Ticket“ endet in einer
-Fehlermeldung. Die OpenAPI beschreibt, was fehlt: Tickets per `POST` anlegen und ungültige
-Eingaben so beschreiben, dass das Frontend die Meldung neben das richtige Feld schreiben kann.
-
-Die Regeln für Titel und Fälligkeit hast Du gestern als eigene Constraints geschrieben. Heute
-verwendest Du sie in der REST-API wieder.
-
-## Arbeitsschritte
-
-### Die Operation zum Anlegen lesen
-
-Such in der OpenAPI der Ticket-App die Operation `createTicket`. Notier:
-
-- welche Felder das Schema `NewTicket` hat und welches davon Pflicht ist,
-- was bei Erfolg zurückkommt – Statuscode, Header und Körper,
-- wie ein Fehler aussieht: das Schema `Problem` und sein Medientyp.
-
-### Die Eingabe beschreiben
-
-Leg in `boundary.rest` den Record `NewTicketDto` an, mit den Feldern des Schemas `NewTicket`:
-`title`, `description`, `priority` (das Enum der Domäne) und `dueDate`. Versieh die Felder mit
-denselben Regeln wie das `Ticket` der Domäne.
-
-&gt; **Hinweis:** Kopier keine Regeln – nutze `@TicketTitle` und `@MaximumFuture` aus
-&gt; `domain.validation`. Die REST-Boundary darf sie verwenden, weil sie nach innen zeigt.
-
-Ergänze den `TicketDtoMapper` um eine Methode `Ticket toDomain(NewTicketDto dto)`. Ein neues
-Ticket ist immer offen (`OPEN`); ohne Priorität gilt `MEDIUM`.
-
-### Tickets per POST annehmen
-
-Ergänze die `TicketsResource` um eine Methode `createTicket` für `POST /api/tickets`. Sie nimmt
-JSON entgegen, lässt das Ticket über den `TicketService` anlegen und antwortet mit 201, der
-Adresse des neuen Tickets im Header `Location` und dem Ticket als `TicketDto`.
-
-&gt; **Hinweis:** `@Valid @NotNull` am Parameter lässt Jakarta REST den Körper prüfen, bevor die
-&gt; Methode läuft. Die Adresse baust Du aus `@Context UriInfo uriInfo`:
-&gt; `uriInfo.getAbsolutePathBuilder().path(String.valueOf(id)).build()`. Die Antwort entsteht mit
-&gt; `Response.created(location).entity(…).build()`.
-
-Leg ein Ticket an und lass Dir die Kopfzeilen der Antwort zeigen:
-
-```bash
-curl -i -X POST -H &#34;Content-Type: application/json&#34; -d &#39;{&#34;title&#34;:&#34;Drucker im 2. OG druckt nicht&#34;,&#34;priority&#34;:&#34;HIGH&#34;}&#39; http://localhost:9080/api/tickets
-```
-
-Ruf die Adresse aus dem Header `Location` mit `curl -i` auf – sie liefert das neue Ticket.
-
-Probier dann ein ungültiges Ticket:
-
-```bash
-curl -i -X POST -H &#34;Content-Type: application/json&#34; -d &#39;{&#34;title&#34;:&#34;ab&#34;}&#39; http://localhost:9080/api/tickets
-```
-
-Die Antwort ist 400 – aber ihr Körper hilft keinem Frontend.
-
-&gt; **Hinweis:** In der Windows-PowerShell ist `curl` ein anderes Programm. Ruf dort `curl.exe`
-&gt; auf oder nutze die Git Bash.
-
-### Fehler nach RFC 9457 beschreiben
-
-Leg in `boundary.rest` den Record an, der das Schema `Problem` der OpenAPI abbildet:
-
-```java
-package de.schulung.tickets.boundary.rest;
-
-import java.util.List;
-
-/**
- * An error description in the format of RFC 9457 (Problem Details).
- */
-public record Problem(
-    String type,
-    String title,
-    int status,
-    String detail,
-    List&lt;Violation&gt; violations
-) {
-
-  public static final String MEDIA_TYPE = &#34;application/problem&#43;json&#34;;
-
-  public record Violation(String field, String message) {
-  }
-}
-```
-
-Schreib zwei Klassen, die `ExceptionMapper` implementieren und `@Provider` tragen:
-
-- `ConstraintViolationExceptionMapper` macht aus einer `ConstraintViolationException` die
-  Antwort 400 mit einem `Problem`, das je Verstoß Feld und Meldung nennt, sortiert nach Feld.
-- `NotFoundExceptionMapper` macht aus einer `NotFoundException` die Antwort 404 mit einem
-  `Problem`.
-
-Beide setzen als `type` den Wert `about:blank` und als Medientyp `Problem.MEDIA_TYPE`.
-
-&gt; **Hinweis:** Der Pfad eines Verstoßes (`getPropertyPath()`) lautet etwa
-&gt; `createTicket.ticket.title`. Das Feld ist sein **letzter** Knoten; der Pfad lässt sich mit
-&gt; einer Schleife über `Path.Node` durchlaufen.
-
-Schick das ungültige Ticket noch einmal ab. Jetzt nennt die Antwort das Feld `title` und Deine
-Meldung aus `ValidationMessages.properties`.
-
-### Im Frontend anlegen
-
-Leg im Frontend ein Ticket an: Es erscheint in der Spalte „Offen“. Versuch dann einen Titel „ab“
-und eine Fälligkeit in zwei Jahren – die Meldungen stehen neben den Feldern.
-
-### Das Anlegen mit Integrationstests absichern
-
-Stell in `TicketsResourceIT` die Hilfsmethode `createTicket` auf die API um: Sie schickt
-`{ &#34;title&#34;: &#34;…&#34; }` per `POST` an `/api/tickets`, erwartet 201 und liest die ID aus dem Körper
-der Antwort.
-
-Den JSON-Körper schreibst Du am lesbarsten als Textblock:
-
-```java
-given()
-    .contentType(ContentType.JSON)
-    .body(&#34;&#34;&#34;
-        { &#34;title&#34;: &#34;%s&#34; }
-        &#34;&#34;&#34;.formatted(title))
-```
-
-Ergänze dann diese Tests:
-
-- `createReturnsLocationAndTicket`: Ein Ticket mit Priorität und Fälligkeit wird mit 201
-  angelegt, der Körper nennt Titel, Status `OPEN` und Priorität; ein `GET` auf die Adresse aus
-  `Location` liefert dasselbe Ticket.
-- `createWithoutPriorityUsesMedium`: Ein Ticket nur mit Titel bekommt `MEDIUM`.
-- `invalidTicketIsBadRequestWithViolations`: Ein Titel „ab“ mit einer Fälligkeit in zwei Jahren
-  ergibt 400 mit `application/problem&#43;json`, und `violations.field` enthält `title` und
-  `dueDate`.
-
-Drück im Dev-Modus die Eingabetaste, um alle Tests laufen zu lassen.
-
-
-&lt;div class=&#34;skr-didaktikon-guide-review&#34; data-skr-slot=&#34;guide.review&#34; markdown=&#34;1&#34;&gt;
-
-## Reflexionsfragen
-
-&lt;div class=&#34;skr-didaktikon-reflective-questions&#34; data-skr-field=&#34;didaktikon.reflective_questions&#34; markdown=&#34;1&#34;&gt;
-
-- Warum hat das Anlegen ein eigenes Eingabemodell `NewTicketDto`, statt das `TicketDto` der Ausgabe wiederzuverwenden?
-- Das `NewTicketDto` und das `Ticket` der Domäne werden beide validiert. Ist das doppelt – und warum bleibt es trotzdem so?
-- Wie viele Stellen änderst Du, wenn ein Titel künftig 120 Zeichen haben darf?
-- Warum beschreibt die API Fehler in einem Standardformat wie RFC 9457 statt mit einem eigenen?
-
-&lt;/div&gt;
-
-&lt;/div&gt;
-## Weiterführende Informationen
-- [Jakarta RESTful Web Services 4.0 (Spezifikation)](https://jakarta.ee/specifications/restful-ws/4.0/)
-- [RFC 9457: Problem Details for HTTP APIs](https://www.rfc-editor.org/rfc/rfc9457)
-- [Open Liberty: Validating constraints with Jakarta Bean Validation](https://openliberty.io/guides/bean-validation.html)
-</textarea>
     </main><aside class="skr-guide-sidebar">
   <details class="skr-guide-side skr-guide-side--toc skr-fold" data-skr-toc-box
            data-skr-toc-limit="12" open>
     <summary class="skr-guide-side__label">Auf dieser Seite</summary>
-    <nav class="skr-toc skr-fold__body" data-skr-toc aria-label="Inhaltsverzeichnis"><a href="#arbeitsschritte">Arbeitsschritte</a><a href="#die-operation-zum-anlegen-lesen" class="skr-toc--h3">Die Operation zum Anlegen lesen</a><a href="#die-eingabe-beschreiben" class="skr-toc--h3">Die Eingabe beschreiben</a><a href="#tickets-per-post-annehmen" class="skr-toc--h3">Tickets per POST annehmen</a><a href="#fehler-nach-rfc-9457-beschreiben" class="skr-toc--h3">Fehler nach RFC 9457 beschreiben</a><a href="#im-frontend-anlegen" class="skr-toc--h3">Im Frontend anlegen</a><a href="#das-anlegen-mit-integrationstests-absichern" class="skr-toc--h3">Das Anlegen mit Integrationstests absichern</a><a href="#reflexionsfragen">Reflexionsfragen</a></nav>
+    <nav class="skr-toc skr-fold__body" data-skr-toc aria-label="Inhaltsverzeichnis"><a href="#user-story">User Story</a><a href="#lernziele">Lernziele</a><a href="#definition-of-done">Definition of Done</a><a href="#arbeitsschritte">Arbeitsschritte</a><a href="#die-operation-zum-anlegen-lesen" class="skr-toc--h3">Die Operation zum Anlegen lesen</a><a href="#die-eingabe-beschreiben" class="skr-toc--h3">Die Eingabe beschreiben</a><a href="#tickets-per-post-annehmen" class="skr-toc--h3">Tickets per POST annehmen</a><a href="#fehler-nach-rfc-9457-beschreiben" class="skr-toc--h3">Fehler nach RFC 9457 beschreiben</a><a href="#im-frontend-anlegen" class="skr-toc--h3">Im Frontend anlegen</a><a href="#das-anlegen-mit-integrationstests-absichern" class="skr-toc--h3">Das Anlegen mit Integrationstests absichern</a><a href="#reflexionsfragen">Reflexionsfragen</a></nav>
   </details>
   <section class="skr-guide-side skr-guide-side--bordered skr-guide-progress" data-skr-card="skriptorium.progress"
            aria-labelledby="skr-card-skriptorium-progress" data-skr-progress-text="{done} / {total} erledigt">

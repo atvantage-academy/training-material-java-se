@@ -42,11 +42,3 @@
   .di-panel[hidden]{display:block !important;}
   .di-panel{break-inside:avoid;}
 }
-
-/* Abstand über den Markdown-Überschriften: Das Theme setzt jede Überschrift auf margin-top 0,
-   und das Layout visualization ergänzt – anders als guide – keinen Rhythmus. Ohne diese Regel
-   klebt eine Überschrift am Block darüber. Nur direkte Kinder von main, damit Überschriften in
-   Karten und Panels bleiben, wie sie sind. Workaround, siehe ABWEICHUNGEN.md, Eintrag A-035. */
-body .skr-stage__main > h2{margin-top:var(--skr-rhythm-section,3.75rem);margin-bottom:var(--skr-rhythm-heading,1.5rem);}
-body .skr-stage__main > h3{margin-top:var(--skr-rhythm-subsection,2.5rem);margin-bottom:var(--skr-rhythm-heading,1.5rem);}
-body .skr-stage__main > .di-marken + h2{margin-top:var(--skr-rhythm-subsection,2.5rem);}

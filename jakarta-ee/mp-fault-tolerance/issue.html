@@ -4,7 +4,8 @@
   <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="skr-root" content="../../">
-<script src="../../skriptorium/skr.js?v=c06299bd"></script>
+<meta name="skr-scope" content="training-concept-java-se">
+<script src="../../skriptorium/skr.js?v=597e5686"></script>
 <title>Die Ticket-App mit MicroProfile Fault Tolerance gegen einen langsamen users-service absichern · ATVANTAGE Academy</title>
 <meta name="description" content="Mach den Aufruf des users-service robust – mit Timeout, Retry, Circuit Breaker und Fallback – und miss selbst, warum der REST Client zusätzlich eigene Zeitlimits braucht.">
 
@@ -25,31 +26,33 @@
 <link rel="stylesheet" href="../../skriptorium/tokens.css?v=28abf864">
 <link rel="stylesheet" href="../../extensions/didaktikon/tokens.css?v=5966d76a">
 <link rel="stylesheet" href="../../skriptorium/base.css?v=86e37c43">
-<link rel="stylesheet" href="../../skriptorium/components.css?v=3a968127">
+<link rel="stylesheet" href="../../skriptorium/components.css?v=84326c7a">
 <link rel="stylesheet" href="../../skriptorium/doclinks.css?v=2ef23515">
 <link rel="stylesheet" href="../../skriptorium/linkmarks.css?v=a6e38666">
-<link rel="stylesheet" href="../../skriptorium/site.css?v=2a7f5baf">
+<link rel="stylesheet" href="../../skriptorium/site.css?v=825d2514">
 <link rel="stylesheet" href="../../skriptorium/logo.css?v=43a7fbaf">
-<link rel="stylesheet" href="../../skriptorium/guide.css?v=1237e482">
-<link rel="stylesheet" media="print" href="../../skriptorium/print.css?v=6c7ec44c">
-<meta name="generator" content="Skriptorium 2.0.0-rc.15">
-<script type="application/json" id="skr-build-info">{"audience":"learner","extensions":[{"name":"didaktikon","version":"2.0.0-rc.11"}],"internal":false,"languages":["de"],"skriptorium":"2.0.0-rc.15","theme":"didaktikon","themeOptions":["didaktikon"],"themes":[{"name":"didaktikon","version":"2.0.0-rc.11"},{"name":"atvantage","version":"2.2.0"},{"name":"default","version":"2.0.0-rc.15"}]}</script>
-<script type="application/json" id="skr-page-info">{"clientApi":"full","defaultLanguage":"de","description":"Mach den Aufruf des users-service robust – mit Timeout, Retry, Circuit Breaker und Fallback – und miss selbst, warum der REST Client zusätzlich eigene Zeitlimits braucht.","duration":30,"fields":null,"language":"de","languages":["de"],"layout":"didaktikon.exercise","pageId":"jakarta-ee-mp-fault-tolerance-uebung","runtimeFragments":null,"siteIndex":"/skriptorium/site.json","title":"Die Ticket-App mit MicroProfile Fault Tolerance gegen einen langsamen users-service absichern","topics":["MicroProfile","MicroProfile Fault Tolerance","MicroProfile REST Client","WireMock","Ticket-App"],"untranslated":null,"url":"/jakarta-ee/mp-fault-tolerance/issue.html"}</script>
-<script type="application/json" id="skr-texts">{"didaktikon.capture":"Capture-Modus","didaktikon.captureExit":"beenden","didaktikon.captureText":"Text einblenden","didaktikon.crosswordAcross":"Waagerecht","didaktikon.crosswordCellAcross":"{number} waagerecht, Buchstabe {position}","didaktikon.crosswordCellDown":"{number} senkrecht, Buchstabe {position}","didaktikon.crosswordDown":"Senkrecht","didaktikon.crosswordHintLetter":"Tipp: Buchstabe","didaktikon.crosswordHintWord":"Tipp: Wort","didaktikon.crosswordRestart":"Neu beginnen","didaktikon.crosswordRestartText":"Deine Eingaben in diesem Rätsel werden gelöscht.","didaktikon.crosswordRestartTitle":"Kreuzworträtsel neu beginnen?","didaktikon.crosswordReveal":"Auflösen","didaktikon.crosswordRevealText":"Alle Felder werden ausgefüllt.","didaktikon.crosswordRevealTitle":"Kreuzworträtsel auflösen?","didaktikon.crosswordSolution":"Lösungswort","didaktikon.crosswordSolutionCell":"Lösungswort, Buchstabe {position}","didaktikon.crosswordSolved":"Gelöst – alle Begriffe stimmen.","didaktikon.doclinkCrossword":"Kreuzworträtsel","didaktikon.doclinkExercise":"Übung","didaktikon.doclinkQuiz":"Wissens-Check","didaktikon.doclinkSimulation":"Simulation","didaktikon.doclinkVisualization":"Visualisierung","didaktikon.exerciseObjectives":"Lernziele","didaktikon.exerciseQuestionsDone":"Du hast die Kontrollfragen beantwortet","didaktikon.exerciseReflectiveQuestions":"Reflexionsfragen","didaktikon.exerciseUserStory":"User Story","didaktikon.moduleBlock":"Grobthema: {block}","didaktikon.moduleDuration":"{minutes} Minuten","didaktikon.moduleMaterial":"Material","didaktikon.moduleMaterialOver":"Das Material dauert zusammen {material}′ – länger als das Modul mit {module}′.","didaktikon.quizAgain":"Noch einmal","didaktikon.quizCorrect":"Richtig.","didaktikon.quizCorrectCount":"{count} richtig","didaktikon.quizCorrectWouldBe":"Richtig wäre gewesen:","didaktikon.quizDone":"Fertig","didaktikon.quizEvaluate":"Auswertung","didaktikon.quizJump":"Zu Frage springen","didaktikon.quizNext":"Weiter","didaktikon.quizOverview":"Alle Fragen","didaktikon.quizOverviewClose":"Zurück zum Check","didaktikon.quizOverviewCorrect":"(richtig)","didaktikon.quizOverviewGoTo":"Zu dieser Frage","didaktikon.quizProgress":"Fortschritt","didaktikon.quizQuestionOf":"Frage {current} von {total}","didaktikon.quizRestart":"Neu beginnen","didaktikon.quizRestartText":"Deine Antworten in diesem Wissens-Check werden gelöscht.","didaktikon.quizRestartTitle":"Wissens-Check neu beginnen?","didaktikon.quizResult":"{correct} von {total} richtig","didaktikon.quizResultLong":"{correct} von {total} Fragen richtig","didaktikon.quizTrainerOnly":"Nur für Trainer:innen","didaktikon.quizWrong":"Nicht ganz.","didaktikon.scenarios":"Szenarien","didaktikon.simAllScenarios":"Alle Szenarien (Taste 0)","didaktikon.simControls":"Simulation steuern","didaktikon.simNext":"Schritt vor (→)","didaktikon.simNextAria":"Schritt vor","didaktikon.simOverview":"Übersicht","didaktikon.simPause":"Pause (Leertaste)","didaktikon.simPauseAria":"Pause","didaktikon.simPlay":"Abspielen (Leertaste)","didaktikon.simPlayAria":"Abspielen","didaktikon.simPrev":"Schritt zurück (←)","didaktikon.simPrevAria":"Schritt zurück","didaktikon.simPrintHint":"Diese Simulation lebt von der Bewegung. Auf Papier steht nur der gerade sichtbare Schritt – der QR-Code oben führt zurück zur laufenden Fassung.","didaktikon.simReset":"Zurück auf Anfang (Taste R)","didaktikon.simResetAria":"Zurück auf Anfang","didaktikon.simResize":"Breite der Erklärspalte (Pfeiltasten)","didaktikon.simScenarioCount":"{count} Szenarien","didaktikon.simScenarioKey":"{title} (Taste {number})","didaktikon.simScenarioTitle":"Szenario {number}","didaktikon.simSpeed":"Tempo wählen (Taste T)","didaktikon.simSpeedAria":"Tempo wählen","didaktikon.simSpeedMenu":"Tempo","didaktikon.simStepCount":"{count} Schritte","didaktikon.simStepCountOne":"{count} Schritt","didaktikon.simStepCounter":"Schritt {current} / {total}","didaktikon.speedFast":"zügig","didaktikon.speedNormal":"normal","didaktikon.speedSlow":"langsam","didaktikon.speedTurbo":"im Zeitraffer","didaktikon.speedValue":"{speed}×","didaktikon.stepNote":"Erklärung zum aktuellen Schritt","didaktikon.trainerNoteClose":"Schließen","didaktikon.trainerNoteOpen":"Hinweis für Trainer:innen anzeigen","didaktikon.trainerNoteTitle":"Hinweis für Trainer:innen","didaktikon.trainingCatalogEmpty":"Hier gibt es noch keine Schulung.","didaktikon.trainingCatalogTrainings":"Schulungen","didaktikon.trainingDays":"{days} Tage","didaktikon.trainingDaysOne":"{days} Tag","didaktikon.trainingHomeInfo":"Kursbeschreibung","didaktikon.trainingHomeManifest":"Didaktisches Manifest","didaktikon.trainingHomeSales":"Sales-Asset","didaktikon.trainingInfoAudience":"Zielgruppe","didaktikon.trainingInfoObjectives":"Lernziele","didaktikon.trainingInfoObjectivesLead":"Die Lernenden …","didaktikon.trainingInfoOverview":"Überblick","didaktikon.trainingInfoPrerequisites":"Voraussetzungen","didaktikon.trainingMaterials":"Kursmaterial","didaktikon.trainingMaterialsExercises":"Übungen","didaktikon.trainingMaterialsLead":"Links stehen die **Übungen**, an denen Du selbst arbeitest, rechts das **Material zum Nachschlagen**.","didaktikon.trainingMaterialsMore":"Weitere Themen","didaktikon.trainingMaterialsOther":"Sonstige Unterlagen","didaktikon.trainingMaterialsReference":"Zum Nachschlagen","didaktikon.trainingModules":"Module","didaktikon.trainingModulesBlock":"Grobthema","didaktikon.trainingModulesDuration":"Dauer","didaktikon.trainingModulesMaterial":"Material","didaktikon.trainingModulesModule":"Modul","didaktikon.trainingModulesOver":"länger als das Modul","didaktikon.trainingSalesBuyers":"Käufer","didaktikon.trainingSalesPitch":"Pitch","didaktikon.trainingSalesPricing":"Preisrahmen","didaktikon.trainingSalesUsp":"Unterscheidungsmerkmale","didaktikon.trainingSalesValueProposition":"Nutzenversprechen"}</script>
+<link rel="stylesheet" href="../../skriptorium/guide.css?v=b1acb596">
+<link rel="stylesheet" media="print" href="../../skriptorium/print.css?v=f344e618">
 
-<script src="../../skriptorium/client.js?v=756a5d69" defer></script>
-<script src="../../skriptorium/site.js?v=6472c794" defer></script>
-<script src="../../skriptorium/search-trail.js?v=31279378" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=672b8605" defer></script>
-<link rel="stylesheet" href="../../skriptorium/highlight.css?v=f8a3fc05">
-<script type="module" src="../../skriptorium/highlight.js?v=0b2d40aa" data-skr-highlight="[&#34;java&#34;,&#34;xml&#34;,&#34;bash&#34;,&#34;json&#34;,&#34;yaml&#34;]"></script>
+<meta name="generator" content="Skriptorium 2.0.0-rc.32">
+<script type="application/json" id="skr-build-info">{"audience":"learner","extensions":[{"name":"didaktikon","version":"2.0.0-rc.15"},{"name":"fill-table-share","version":null},{"name":"fill-table-choices","version":null}],"internal":false,"languages":["de"],"skriptorium":"2.0.0-rc.32","theme":"didaktikon","themeOptions":["didaktikon"],"themes":[{"name":"didaktikon","version":"2.0.0-rc.15"},{"name":"atvantage","version":"2.2.0"},{"name":"default","version":"2.0.0-rc.32"}]}</script>
+<script type="application/json" id="skr-page-info">{"clientApi":"full","defaultLanguage":"de","description":"Mach den Aufruf des users-service robust – mit Timeout, Retry, Circuit Breaker und Fallback – und miss selbst, warum der REST Client zusätzlich eigene Zeitlimits braucht.","duration":30,"fields":null,"language":"de","languages":["de"],"layout":"didaktikon.exercise","pageId":"jakarta-ee-mp-fault-tolerance-uebung","runtimeFragments":null,"siteIndex":"/skriptorium/site.json","title":"Die Ticket-App mit MicroProfile Fault Tolerance gegen einen langsamen users-service absichern","topics":["MicroProfile","MicroProfile Fault Tolerance","MicroProfile REST Client","WireMock","Ticket-App"],"untranslated":null,"url":"/jakarta-ee/mp-fault-tolerance/issue.html"}</script>
+<script type="application/json" id="skr-texts">{"didaktikon.capture":"Capture-Modus","didaktikon.captureExit":"beenden","didaktikon.captureText":"Text einblenden","didaktikon.crosswordAcross":"Waagerecht","didaktikon.crosswordCellAcross":"{number} waagerecht, Buchstabe {position}","didaktikon.crosswordCellDown":"{number} senkrecht, Buchstabe {position}","didaktikon.crosswordDown":"Senkrecht","didaktikon.crosswordHintLetter":"Tipp: Buchstabe","didaktikon.crosswordHintWord":"Tipp: Wort","didaktikon.crosswordRestart":"Neu beginnen","didaktikon.crosswordRestartText":"Deine Eingaben in diesem Rätsel werden gelöscht.","didaktikon.crosswordRestartTitle":"Kreuzworträtsel neu beginnen?","didaktikon.crosswordReveal":"Auflösen","didaktikon.crosswordRevealText":"Alle Felder werden ausgefüllt.","didaktikon.crosswordRevealTitle":"Kreuzworträtsel auflösen?","didaktikon.crosswordSolution":"Lösungswort","didaktikon.crosswordSolutionCell":"Lösungswort, Buchstabe {position}","didaktikon.crosswordSolved":"Gelöst – alle Begriffe stimmen.","didaktikon.doclinkCrossword":"Kreuzworträtsel","didaktikon.doclinkExercise":"Übung","didaktikon.doclinkQuiz":"Wissens-Check","didaktikon.doclinkSimulation":"Simulation","didaktikon.doclinkVisualization":"Visualisierung","didaktikon.exerciseObjectives":"Lernziele","didaktikon.exerciseQuestionsDone":"Du hast die Kontrollfragen beantwortet","didaktikon.exerciseReflectiveQuestions":"Reflexionsfragen","didaktikon.exerciseUserStory":"User Story","didaktikon.fillTableCell":"{row}, {column}","didaktikon.fillTableClear":"Eingaben löschen","didaktikon.fillTableNoStorage":"Dein Browser speichert hier nichts – die Eingaben bleiben nur, solange die Seite offen ist.","didaktikon.moduleBlock":"Grobthema: {block}","didaktikon.moduleDuration":"{minutes} Minuten","didaktikon.moduleMaterial":"Material","didaktikon.moduleMaterialOver":"Das Material dauert zusammen {material}′ – länger als das Modul mit {module}′.","didaktikon.puzzleCancel":"Abbrechen","didaktikon.puzzleClear":"Alle Begriffe löschen","didaktikon.puzzleClearText":"Begriffe, Hinweise und Dein Stand im Rätsel werden gelöscht.","didaktikon.puzzleClearTitle":"Alle Begriffe löschen?","didaktikon.puzzleClue":"Hinweis","didaktikon.puzzleClueAria":"Hinweis zu Begriff {number}","didaktikon.puzzleCopied":"Kopiert!","didaktikon.puzzleDiscard":"Änderungen verwerfen","didaktikon.puzzleDiscardConfirm":"Verwerfen","didaktikon.puzzleDiscardText":"Was Du seit dem Öffnen des Editors an Begriffen und Hinweisen geändert hast, geht verloren.","didaktikon.puzzleDiscardTitle":"Änderungen verwerfen?","didaktikon.puzzleDuplicate":"„{term}“ steht doppelt.","didaktikon.puzzleExport":"Exportieren","didaktikon.puzzleExportLabel":"Code des Rätsels","didaktikon.puzzleExportManual":"Die Zwischenablage ist gesperrt – kopier den Code von Hand.","didaktikon.puzzleHelp":"Hilfe","didaktikon.puzzleImport":"Code importieren","didaktikon.puzzleImportContinue":"Weiter","didaktikon.puzzleImportLabel":"Code einfügen","didaktikon.puzzleImportLoad":"Laden","didaktikon.puzzleImportText":"Die aktuellen Fragen verfallen – das Rätsel aus dem Code ersetzt sie.","didaktikon.puzzleImportTitle":"Rätsel ersetzen?","didaktikon.puzzleImported":"Importiert: {count} Begriffe.","didaktikon.puzzleInvalid":"Dieser Code enthält kein Kreuzworträtsel mit mindestens zwei Begriffen.","didaktikon.puzzleModeEdit":"Bearbeiten","didaktikon.puzzleNoClue":"„{term}“ hat noch keinen Hinweis.","didaktikon.puzzleNoScript":"Das Kreuzworträtsel zum Selbstbauen braucht JavaScript.","didaktikon.puzzleNoSolution":"Das Lösungswort lässt sich nicht im Gitter legen – ein Buchstabe fehlt oder ist zu selten.","didaktikon.puzzlePanel":"Hinweise und Werkzeuge","didaktikon.puzzleRemoveAria":"Begriff {number} entfernen","didaktikon.puzzleSave":"Speichern","didaktikon.puzzleShort":"„{term}“ hat weniger als zwei Buchstaben.","didaktikon.puzzleSolution":"Lösungswort (optional)","didaktikon.puzzleSplitter":"Breite der Spalte","didaktikon.puzzleStartEdit":"Begriffe eingeben","didaktikon.puzzleStartText":"Denk Dir selbst Begriffe und Hinweise aus – oder lade das Rätsel von jemand anderem über einen Code.","didaktikon.puzzleStartTitle":"Noch kein Rätsel","didaktikon.puzzleTerm":"Begriff","didaktikon.puzzleTermAria":"Begriff {number}","didaktikon.puzzleTerms":"Begriffe und Hinweise","didaktikon.puzzleZoom":"Zoom","didaktikon.puzzleZoomFit":"Einpassen","didaktikon.puzzleZoomIn":"Vergrößern","didaktikon.puzzleZoomOut":"Verkleinern","didaktikon.quizAgain":"Noch einmal","didaktikon.quizCorrect":"Richtig.","didaktikon.quizCorrectCount":"{count} richtig","didaktikon.quizCorrectWouldBe":"Richtig wäre gewesen:","didaktikon.quizDone":"Fertig","didaktikon.quizEvaluate":"Auswertung","didaktikon.quizJump":"Zu Frage springen","didaktikon.quizNext":"Weiter","didaktikon.quizOverview":"Alle Fragen","didaktikon.quizOverviewClose":"Zurück zum Check","didaktikon.quizOverviewCorrect":"(richtig)","didaktikon.quizOverviewGoTo":"Zu dieser Frage","didaktikon.quizProgress":"Fortschritt","didaktikon.quizQuestionOf":"Frage {current} von {total}","didaktikon.quizRestart":"Neu beginnen","didaktikon.quizRestartText":"Deine Antworten in diesem Wissens-Check werden gelöscht.","didaktikon.quizRestartTitle":"Wissens-Check neu beginnen?","didaktikon.quizResult":"{correct} von {total} richtig","didaktikon.quizResultLong":"{correct} von {total} Fragen richtig","didaktikon.quizTrainerOnly":"Nur für Trainer:innen","didaktikon.quizWrong":"Nicht ganz.","didaktikon.scenarios":"Szenarien","didaktikon.simAllScenarios":"Alle Szenarien (Taste 0)","didaktikon.simNext":"Schritt vor (→)","didaktikon.simNextAria":"Schritt vor","didaktikon.simOverview":"Übersicht","didaktikon.simPause":"Pause (Leertaste)","didaktikon.simPauseAria":"Pause","didaktikon.simPlay":"Abspielen (Leertaste)","didaktikon.simPlayAria":"Abspielen","didaktikon.simPrev":"Schritt zurück (←)","didaktikon.simPrevAria":"Schritt zurück","didaktikon.simPrintHint":"Diese Simulation lebt von der Bewegung. Auf Papier steht nur der gerade sichtbare Schritt – der QR-Code oben führt zurück zur laufenden Fassung.","didaktikon.simReset":"Zurück auf Anfang (Taste R)","didaktikon.simResetAria":"Zurück auf Anfang","didaktikon.simResize":"Breite der Erklärspalte (Pfeiltasten)","didaktikon.simScenarioCount":"{count} Szenarien","didaktikon.simScenarioKey":"{title} (Taste {number})","didaktikon.simScenarioTitle":"Szenario {number}","didaktikon.simSpeed":"Tempo wählen (Taste T)","didaktikon.simSpeedAria":"Tempo wählen","didaktikon.simSpeedMenu":"Tempo","didaktikon.simStepCount":"{count} Schritte","didaktikon.simStepCountOne":"{count} Schritt","didaktikon.simStepCounter":"Schritt {current} / {total}","didaktikon.speedFast":"zügig","didaktikon.speedNormal":"normal","didaktikon.speedSlow":"langsam","didaktikon.speedTurbo":"im Zeitraffer","didaktikon.speedValue":"{speed}×","didaktikon.stepNote":"Erklärung zum aktuellen Schritt","didaktikon.trainerNoteClose":"Schließen","didaktikon.trainerNoteOpen":"Hinweis für Trainer:innen anzeigen","didaktikon.trainerNoteTitle":"Hinweis für Trainer:innen","didaktikon.trainingCatalogEmpty":"Hier gibt es noch keine Schulung.","didaktikon.trainingCatalogTrainings":"Schulungen","didaktikon.trainingDays":"{days} Tage","didaktikon.trainingDaysOne":"{days} Tag","didaktikon.trainingHomeInfo":"Kursbeschreibung","didaktikon.trainingHomeManifest":"Didaktisches Manifest","didaktikon.trainingHomeSales":"Sales-Asset","didaktikon.trainingInfoAudience":"Zielgruppe","didaktikon.trainingInfoContents":"Inhalte","didaktikon.trainingInfoObjectives":"Lernziele","didaktikon.trainingInfoObjectivesLead":"Die Lernenden …","didaktikon.trainingInfoOverview":"Überblick","didaktikon.trainingInfoPrerequisites":"Voraussetzungen","didaktikon.trainingMaterials":"Kursmaterial","didaktikon.trainingMaterialsExercises":"Übungen","didaktikon.trainingMaterialsLead":"Links stehen die **Übungen**, an denen Du selbst arbeitest, rechts das **Material zum Nachschlagen**.","didaktikon.trainingMaterialsMore":"Weitere Themen","didaktikon.trainingMaterialsOther":"Sonstige Unterlagen","didaktikon.trainingMaterialsReference":"Zum Nachschlagen","didaktikon.trainingModules":"Module","didaktikon.trainingModulesBlock":"Grobthema","didaktikon.trainingModulesDuration":"Dauer","didaktikon.trainingModulesMaterial":"Material","didaktikon.trainingModulesModule":"Modul","didaktikon.trainingModulesOver":"länger als das Modul","didaktikon.trainingSalesBuyers":"Käufer","didaktikon.trainingSalesPitch":"Pitch","didaktikon.trainingSalesPricing":"Preisrahmen","didaktikon.trainingSalesUsp":"Unterscheidungsmerkmale","didaktikon.trainingSalesValueProposition":"Nutzenversprechen","didaktikon.wheel":"Glücksrad","didaktikon.wheelAllDrawn":"Alle gezogen","didaktikon.wheelClear":"Leeren","didaktikon.wheelClearText":"Die Liste wird geleert, auch die Markierungen der Gezogenen.","didaktikon.wheelClearTitle":"Alle Einträge löschen?","didaktikon.wheelDecide":"Aus dem Rad nehmen?","didaktikon.wheelDrawnMark":"gezogen","didaktikon.wheelEmpty":"Noch keine Einträge","didaktikon.wheelEntries":"Einträge","didaktikon.wheelEntriesHint":"Ein Eintrag je Zeile – Namen, Themen, Gruppen.","didaktikon.wheelKeep":"Behalten","didaktikon.wheelKept":"{entry} bleibt im Rad.","didaktikon.wheelLabel":"Glücksrad mit {count} Einträgen","didaktikon.wheelPanel":"Einträge und Werkzeuge","didaktikon.wheelRemove":"Entfernen","didaktikon.wheelRemoved":"{entry} ist aus dem Rad.","didaktikon.wheelRestart":"Neu beginnen","didaktikon.wheelResult":"Gezogen: {entry}","didaktikon.wheelShuffle":"Mischen","didaktikon.wheelSound":"Ton","didaktikon.wheelSoundOff":"Ton aus","didaktikon.wheelSoundOn":"Ton an","didaktikon.wheelSpin":"Drehen","didaktikon.wheelSpinHint":"Drehen (Leertaste)","didaktikon.wheelVolume":"Lautstärke","fill-table-choices.armed":"„{term}“ gewählt – klicke ein Feld der Spalte „{column}“ an oder drücke darin Enter. Escape bricht ab.","fill-table-choices.cancelled":"Auswahl aufgehoben.","fill-table-choices.placed":"„{term}“ steht in der Zeile „{row}“.","fill-table-choices.removed":"Begriff in der Zeile „{row}“ entfernt.","fill-table-choices.solve":"Auflösen","fill-table-choices.solveTitle":"Trägt die Lösung in die Tabelle ein (nur für Trainer:innen).","fill-table-choices.solved":"Lösung eingetragen.","fill-table-choices.targetHint":"Nimmt nur Begriffe von oben an. Entf entfernt den Begriff.","fill-table-choices.terms":"Begriffe zum Zuordnen","fill-table-choices.termsHint":"Ziehe einen Begriff in ein Feld der Spalte „{column}“ – oder klicke ihn an und dann das Feld. Entf entfernt ihn wieder.","fill-table-choices.used":"{term} (vergeben)","fill-table-share.clear":"Eingaben löschen","fill-table-share.copied":"Als Markdown kopiert.","fill-table-share.copy":"Als Markdown kopieren","fill-table-share.copyManual":"Die Zwischenablage ist hier nicht erreichbar – kopiere den markierten Text von Hand.","fill-table-share.export":"Die Tabelle als Markdown","fill-table-share.pasted":"Übernommen: {count} Zeilen."}</script>
+
+<script src="../../skriptorium/client.js?v=0722cc91" defer></script>
+<script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
+
+<script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=585e3d6a" defer></script>
+<link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
+<script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
 <link rel="icon" sizes="32x32" href="../../themes/atvantage/assets/icon-32.png">
 <link rel="icon" sizes="16x16" href="../../themes/atvantage/assets/icon-16.png">
 
   <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
   <link rel="stylesheet" href="../../skriptorium/page-transitions.css?v=716872f0">
-<link rel="stylesheet" href="../../skriptorium/guide-layout.css?v=cc0ce1dd">
+<link rel="stylesheet" href="../../skriptorium/guide-layout.css?v=ca7e6344">
 <link rel="stylesheet" href="../../extensions/didaktikon/exercise.css?v=485b7c1d">
 <script src="../../skriptorium/guide-layout.js?v=00fd0360" defer></script>
 
@@ -78,11 +81,19 @@
           <a role="menuitem" href="../../intellij-umsteiger/">IntelliJ IDEA Ultimate für Umsteiger</a>
         </div>
       </div>
+      <div class="skr-header__group" data-skr-menu>
+        <button type="button" class="skr-header__grouptoggle"
+                aria-expanded="false" aria-haspopup="true">Allgemeines<span class="skr-header__caret" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M5 8h14l-7 9z"/></svg></span></button>
+        <div class="skr-header__submenu" role="menu">
+          <a role="menuitem" href="../../allgemeines/wheel.html">Glücksrad</a>
+          <a role="menuitem" href="../../allgemeines/crossword.html">Kreuzworträtsel</a>
+        </div>
+      </div>
   </nav>
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=672b8605"
+     data-index="../../skriptorium/search/de.json?v=585e3d6a"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -96,6 +107,20 @@
           <option value="">Alle</option>
         </select>
       </label>
+      <div class="skr-search__field skr-search__field--kind" hidden>
+        <span class="skr-search__label" id="skr-search-kind-label">Art</span>
+        <button type="button" class="skr-search__kind" aria-expanded="false" aria-controls="skr-search-kinds"
+                aria-labelledby="skr-search-kind-label skr-search-kind-value"
+                data-all="Alle Arten" data-count="{n} Arten"
+                data-none="Keine Art"><span
+                class="skr-search__kind-value" id="skr-search-kind-value">Alle Arten</span></button>
+      </div>
+      <fieldset class="skr-search__kinds" id="skr-search-kinds" hidden
+                data-label-only="nur" data-none-selected="Keine Art gewählt.">
+        <legend class="skr-visually-hidden">Art</legend>
+        <ul class="skr-search__kind-list"></ul>
+        <button type="button" class="skr-search__kind-all">Alle auswählen</button>
+      </fieldset>
       <label class="skr-search__field skr-search__field--query">
         <span class="skr-search__label">Suchbegriff</span>
         <input type="search" class="skr-search__input"
@@ -109,7 +134,7 @@
     <ul class="skr-search__results" data-skr-search-results aria-label="Suchergebnisse"></ul>
   </dialog>
 </div>
-<script src="../../skriptorium/search.js?v=2be133a6" defer></script>
+<script src="../../skriptorium/search.js?v=679c2a13" defer></script>
 <button type="button" class="skr-qr" data-skr-qr hidden
         title="Diese Seite auf Deinem Smartphone öffnen"
         aria-label="Diese Seite auf Deinem Smartphone öffnen"></button>
@@ -126,22 +151,19 @@
     <div class="skr-guide-hero__tags"><span class="skr-tag skr-tag--time">ca. 30 Minuten</span><span class="skr-tag">MicroProfile</span><span class="skr-tag">MicroProfile Fault Tolerance</span><span class="skr-tag">MicroProfile REST Client</span><span class="skr-tag">WireMock</span><span class="skr-tag">Ticket-App</span>
     </div>
     <div class="skr-guide-hero__actions">
-      <button type="button" class="skr-btn skr-btn--ghost skr-copy-md"
-              data-skr-copy-md="#skr-md-source"
-              title="Markdown kopieren" aria-label="Markdown kopieren"></button>
     </div>
   </div><h1 id="skr-page-title">Die Ticket-App mit MicroProfile Fault Tolerance gegen einen langsamen users-service absichern</h1>
 </section>
 
   <div class="skr-guide-layout">
     <main class="skr-guide-main" id="skr-content"><div class="skr-guide-panels" data-skr-arrangement="fold">
-<details class="skr-fold skr-didaktikon-guide-about" data-skr-slot="guide.about">
+<details id="user-story" class="skr-fold skr-didaktikon-guide-about" data-skr-slot="guide.about">
 <summary>User Story</summary>
 <div class="skr-didaktikon-user-story" data-skr-field="didaktikon.user_story">
 <p>Als Mitglied des Teams möchte ich auch dann zügig Tickets anlegen können, wenn der users-service langsam ist oder ausfällt, damit ein Problem nebenan nicht meine Arbeit blockiert.</p>
 </div>
 </details>
-<details class="skr-fold skr-didaktikon-guide-about" data-skr-slot="guide.about">
+<details id="lernziele" class="skr-fold skr-didaktikon-guide-about" data-skr-slot="guide.about">
 <summary>Lernziele</summary>
 <div class="skr-didaktikon-objectives" data-skr-field="didaktikon.objectives">
 <ul>
@@ -152,24 +174,24 @@
 </ul>
 </div>
 </details>
-<details class="skr-fold">
+<details id="definition-of-done" class="skr-fold">
 <summary>Definition of Done</summary>
 <div class="skr-guide-done">
 <h3 id="ausgangsstand">Ausgangsstand</h3>
 <ul class="task-list">
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Der users-service läuft im Dev-Modus auf Port 9081; seine Verzögerung und Fehlerrate lassen sich in seiner microprofile-config.properties einstellen." disabled="disabled"> Der <code>users-service</code> läuft im Dev-Modus auf Port 9081; seine Verzögerung und Fehlerrate lassen sich in seiner <code>microprofile-config.properties</code> einstellen.</li>
-<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Die Ticket-App prüft beim Anlegen über die REST-API die zuständige Person beim users-service; mvn verify der Ticket-App ist grün." disabled="disabled"> Die Ticket-App prüft beim Anlegen über die REST-API die zuständige Person beim <code>users-service</code>; <code>mvn verify</code> der Ticket-App ist grün.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Die Ticket-App prüft beim Anlegen über die REST-API die zuständige Person beim users-service; mvn verify bzw. mvn -Pwildfly verify der Ticket-App ist grün." disabled="disabled"> Die Ticket-App prüft beim Anlegen über die REST-API die zuständige Person beim <code>users-service</code>; <code>mvn verify</code> bzw. <code>mvn -Pwildfly verify</code> der Ticket-App ist grün.</li>
 </ul>
 <h3 id="fault-tolerance">Fault Tolerance</h3>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="In der server.xml steht mpFaultTolerance-4.1, in der pom.xml die Abhängigkeit microprofile-fault-tolerance-api mit Version als Property." disabled="disabled"> In der <code>server.xml</code> steht <code>mpFaultTolerance-4.1</code>, in der <code>pom.xml</code> die Abhängigkeit <code>microprofile-fault-tolerance-api</code> mit Version als Property.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="In der server.xml steht mpFaultTolerance-4.1 (unter WildFly im Profil wildfly der Layer microprofile-fault-tolerance), in der pom.xml die Abhängigkeit microprofile-fault-tolerance-api mit Version als Property." disabled="disabled"> In der <code>server.xml</code> steht <code>mpFaultTolerance-4.1</code> (unter WildFly im Profil <code>wildfly</code> der Layer <code>microprofile-fault-tolerance</code>), in der <code>pom.xml</code> die Abhängigkeit <code>microprofile-fault-tolerance-api</code> mit Version als Property.</li>
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="RestUserDirectory.exists trägt @Timeout(500), @Retry(maxRetries = 2, delay = 100), einen @CircuitBreaker und einen @Fallback auf assumeExists, das eine Warnung loggt und true liefert." disabled="disabled"> <code>RestUserDirectory.exists</code> trägt <code>@Timeout(500)</code>, <code>@Retry(maxRetries = 2, delay = 100)</code>, einen <code>@CircuitBreaker</code> und einen <code>@Fallback</code> auf <code>assumeExists</code>, das eine Warnung loggt und <code>true</code> liefert.</li>
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="users-api/mp-rest/connectTimeout und users-api/mp-rest/readTimeout stehen auf 500." disabled="disabled"> <code>users-api/mp-rest/connectTimeout</code> und <code>users-api/mp-rest/readTimeout</code> stehen auf 500.</li>
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Bei users.delay-ms=5000 antwortet die Ticket-App auf ein neues Ticket für alice mit 201 in unter zwei Sekunden." disabled="disabled"> Bei <code>users.delay-ms=5000</code> antwortet die Ticket-App auf ein neues Ticket für <code>alice</code> mit 201 in unter zwei Sekunden.</li>
 </ul>
 <h3 id="test">Test</h3>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="FaultToleranceIT stellt mit WireMock einen Dienst nach, der fünf Sekunden braucht, und prüft 201 in weniger als vier Sekunden; mvn verify ist grün." disabled="disabled"> <code>FaultToleranceIT</code> stellt mit WireMock einen Dienst nach, der fünf Sekunden braucht, und prüft 201 in weniger als vier Sekunden; <code>mvn verify</code> ist grün.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="FaultToleranceIT stellt mit WireMock einen Dienst nach, der fünf Sekunden braucht, und prüft 201 in weniger als vier Sekunden; mvn verify bzw. mvn -Pwildfly verify ist grün." disabled="disabled"> <code>FaultToleranceIT</code> stellt mit WireMock einen Dienst nach, der fünf Sekunden braucht, und prüft 201 in weniger als vier Sekunden; <code>mvn verify</code> bzw. <code>mvn -Pwildfly verify</code> ist grün.</li>
 </ul>
 <h3 id="fr-die-ganze-seite">Für die ganze Seite</h3>
 <ul class="task-list">
@@ -189,11 +211,13 @@ bereit – Du brauchst die Übung zu <em>REST Client</em> dafür nicht.</p>
 <h3 id="den-ausgangsstand-übernehmen">Den Ausgangsstand übernehmen</h3>
 <blockquote>
 <p><strong>Hinweis:</strong> Hast Du die Übung zu <em>REST Client</em> gemacht, übernimm aus diesem Schritt nur
-den <code>users-service</code> in der Fassung hier: <code>pom.xml</code> und <code>server.xml</code> mit MicroProfile Config,
+den <code>users-service</code> in der Fassung hier: <code>pom.xml</code> (mit dem Layer <code>microprofile-config</code> im
+Profil <code>wildfly</code>) und <code>server.xml</code> mit MicroProfile Config,
 die neue <code>UsersResource</code> und seine <code>microprofile-config.properties</code>.</p>
 </blockquote>
 <p><strong>Der users-service.</strong> Leg neben <code>ticket-app</code> einen Ordner <code>users-service</code> an – ein eigenes
-Maven-Projekt, das die Benutzer kennt und sich zum Ausprobieren verlangsamen lässt.</p>
+Maven-Projekt, das die Benutzer kennt und sich zum Ausprobieren verlangsamen lässt. Wie die
+Ticket-App kennt seine <code>pom.xml</code> die Profile <code>liberty</code> und <code>wildfly</code>.</p>
 <p><code>users-service/pom.xml</code>:</p>
 <pre><code class="language-xml">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
 &lt;project xmlns=&quot;http://maven.apache.org/POM/4.0.0&quot;
@@ -218,6 +242,9 @@ Maven-Projekt, das die Benutzer kennt und sich zum Ausprobieren verlangsamen lä
     &lt;maven-war-plugin.version&gt;3.5.1&lt;/maven-war-plugin.version&gt;
     &lt;liberty-maven-plugin.version&gt;3.12.5&lt;/liberty-maven-plugin.version&gt;
     &lt;liberty.runtime.version&gt;26.0.0.11&lt;/liberty.runtime.version&gt;
+    &lt;wildfly-maven-plugin.version&gt;6.2.1.Final&lt;/wildfly-maven-plugin.version&gt;
+    &lt;!-- The version of WildFly that the wildfly-maven-plugin provisions --&gt;
+    &lt;wildfly.version&gt;42.0.1.Final&lt;/wildfly.version&gt;
   &lt;/properties&gt;
 
   &lt;dependencies&gt;
@@ -249,18 +276,94 @@ Maven-Projekt, das die Benutzer kennt und sich zum Ausprobieren verlangsamen lä
           &lt;artifactId&gt;liberty-maven-plugin&lt;/artifactId&gt;
           &lt;version&gt;${liberty-maven-plugin.version}&lt;/version&gt;
         &lt;/plugin&gt;
+        &lt;plugin&gt;
+          &lt;groupId&gt;org.wildfly.plugins&lt;/groupId&gt;
+          &lt;artifactId&gt;wildfly-maven-plugin&lt;/artifactId&gt;
+          &lt;version&gt;${wildfly-maven-plugin.version}&lt;/version&gt;
+        &lt;/plugin&gt;
       &lt;/plugins&gt;
     &lt;/pluginManagement&gt;
-    &lt;plugins&gt;
-      &lt;plugin&gt;
-        &lt;groupId&gt;io.openliberty.tools&lt;/groupId&gt;
-        &lt;artifactId&gt;liberty-maven-plugin&lt;/artifactId&gt;
-      &lt;/plugin&gt;
-    &lt;/plugins&gt;
   &lt;/build&gt;
+
+  &lt;profiles&gt;
+    &lt;!-- Open Liberty: the default, without -P --&gt;
+    &lt;profile&gt;
+      &lt;id&gt;liberty&lt;/id&gt;
+      &lt;activation&gt;
+        &lt;activeByDefault&gt;true&lt;/activeByDefault&gt;
+      &lt;/activation&gt;
+      &lt;build&gt;
+        &lt;plugins&gt;
+          &lt;plugin&gt;
+            &lt;groupId&gt;io.openliberty.tools&lt;/groupId&gt;
+            &lt;artifactId&gt;liberty-maven-plugin&lt;/artifactId&gt;
+            &lt;configuration&gt;
+              &lt;!-- The server.xml and everything that belongs to it --&gt;
+              &lt;configDirectory&gt;src/main/config/liberty&lt;/configDirectory&gt;
+            &lt;/configuration&gt;
+          &lt;/plugin&gt;
+        &lt;/plugins&gt;
+      &lt;/build&gt;
+    &lt;/profile&gt;
+    &lt;!-- WildFly: with -Pwildfly --&gt;
+    &lt;profile&gt;
+      &lt;id&gt;wildfly&lt;/id&gt;
+      &lt;build&gt;
+        &lt;plugins&gt;
+          &lt;!-- mvn -Pwildfly wildfly:dev starts the server in dev mode,
+               mvn -Pwildfly package wildfly:run in the foreground --&gt;
+          &lt;plugin&gt;
+            &lt;groupId&gt;org.wildfly.plugins&lt;/groupId&gt;
+            &lt;artifactId&gt;wildfly-maven-plugin&lt;/artifactId&gt;
+            &lt;configuration&gt;
+              &lt;feature-packs&gt;
+                &lt;feature-pack&gt;
+                  &lt;location&gt;org.wildfly:wildfly-galleon-pack:${wildfly.version}&lt;/location&gt;
+                &lt;/feature-pack&gt;
+              &lt;/feature-packs&gt;
+              &lt;!-- Only the layers the application needs - the counterpart of the features
+                   in the server.xml; Maven controls the server via management --&gt;
+              &lt;layers&gt;
+                &lt;layer&gt;jaxrs&lt;/layer&gt;
+                &lt;layer&gt;jsonb&lt;/layer&gt;
+                &lt;layer&gt;cdi&lt;/layer&gt;
+                &lt;layer&gt;microprofile-config&lt;/layer&gt;
+                &lt;layer&gt;management&lt;/layer&gt;
+              &lt;/layers&gt;
+              &lt;!-- As ROOT.war the application lives at / - like contextRoot=&quot;/&quot; in Liberty --&gt;
+              &lt;name&gt;ROOT.war&lt;/name&gt;
+              &lt;!-- The provisioned server lives here; start, run and shutdown use it --&gt;
+              &lt;jboss-home&gt;${project.build.directory}/server&lt;/jboss-home&gt;
+              &lt;!-- The management port Maven uses to control the server --&gt;
+              &lt;port&gt;9991&lt;/port&gt;
+              &lt;java-opts&gt;
+                &lt;!-- The same port as with Liberty; HTTPS and management next to those of the ticket app --&gt;
+                &lt;java-opt&gt;-Djboss.http.port=9081&lt;/java-opt&gt;
+                &lt;java-opt&gt;-Djboss.https.port=8444&lt;/java-opt&gt;
+                &lt;java-opt&gt;-Djboss.management.http.port=9991&lt;/java-opt&gt;
+              &lt;/java-opts&gt;
+            &lt;/configuration&gt;
+            &lt;executions&gt;
+              &lt;!-- mvn -Pwildfly package: provision the server from the layers, including the application --&gt;
+              &lt;execution&gt;
+                &lt;id&gt;provision-server&lt;/id&gt;
+                &lt;phase&gt;package&lt;/phase&gt;
+                &lt;goals&gt;
+                  &lt;goal&gt;package&lt;/goal&gt;
+                &lt;/goals&gt;
+              &lt;/execution&gt;
+            &lt;/executions&gt;
+          &lt;/plugin&gt;
+        &lt;/plugins&gt;
+      &lt;/build&gt;
+    &lt;/profile&gt;
+  &lt;/profiles&gt;
 &lt;/project&gt;
 </code></pre>
-<p><code>users-service/src/main/liberty/config/server.xml</code>:</p>
+<div class="skr-tabs" data-skr-tabs-group="server">
+<details class="skr-tabs__panel" name="users-service-konfigurieren" open>
+<summary>Open Liberty</summary>
+<p><code>users-service/src/main/config/liberty/server.xml</code>:</p>
 <pre><code class="language-xml">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
 &lt;server description=&quot;Users-Service&quot;&gt;
 
@@ -278,9 +381,18 @@ Maven-Projekt, das die Benutzer kennt und sich zum Ausprobieren verlangsamen lä
 
 &lt;/server&gt;
 </code></pre>
+</details>
+<details class="skr-tabs__panel" name="users-service-konfigurieren">
+<summary>WildFly</summary>
+<p>Eine eigene Datei brauchst Du nicht: Die Layer <code>jaxrs</code>, <code>jsonb</code>, <code>cdi</code> und
+<code>microprofile-config</code> im Profil <code>wildfly</code> übernehmen die Rolle der Features. Damit der
+<code>users-service</code> neben der Ticket-App laufen kann, setzt das Profil eigene Ports – 9081 für
+HTTP, 8444 für HTTPS und 9991 für die Verwaltung.</p>
+</details>
+</div>
 <p><code>users-service/src/main/resources/META-INF/microprofile-config.properties</code>:</p>
 <pre><code class="language-properties"># Disturbances to try out Fault Tolerance - in dev mode, changing them here is enough.
-# From outside, e.g. in server.env: USERS_DELAY_MS=2000, USERS_FAILURE_RATE=0.5
+# From outside, e.g. as environment variables: USERS_DELAY_MS=2000, USERS_FAILURE_RATE=0.5
 
 # Every answer waits this long (milliseconds)
 users.delay-ms=0
@@ -378,9 +490,20 @@ Test-Abhängigkeiten WireMock:</p>
   &lt;scope&gt;test&lt;/scope&gt;
 &lt;/dependency&gt;
 </code></pre>
+<div class="skr-tabs" data-skr-tabs-group="server">
+<details class="skr-tabs__panel" name="rest-client-feature" open>
+<summary>Open Liberty</summary>
 <p>Ergänze in der <code>server.xml</code> im <code>featureManager</code>:</p>
 <pre><code class="language-xml">&lt;feature&gt;mpRestClient-4.0&lt;/feature&gt;
 </code></pre>
+</details>
+<details class="skr-tabs__panel" name="rest-client-feature">
+<summary>WildFly</summary>
+<p>Ergänze im Profil <code>wildfly</code> der <code>pom.xml</code> unter <code>layers</code>:</p>
+<pre><code class="language-xml">&lt;layer&gt;microprofile-rest-client&lt;/layer&gt;
+</code></pre>
+</details>
+</div>
 <p>Ergänze in der <code>microprofile-config.properties</code>:</p>
 <pre><code class="language-properties"># MicroProfile REST Client: where the users-service runs (configuration key users-api)
 users-api/mp-rest/url=http://localhost:9081/api
@@ -569,12 +692,26 @@ startest – im Ordner <code>ticket-app</code>:</p>
 </code></pre>
 </blockquote>
 <h3 id="beide-dienste-starten-und-das-problem-messen">Beide Dienste starten und das Problem messen</h3>
+<div class="skr-tabs" data-skr-tabs-group="server">
+<details class="skr-tabs__panel" name="dienste-starten" open>
+<summary>Open Liberty</summary>
 <p>Starte den <code>users-service</code> im Dev-Modus, in einem eigenen Terminal im Ordner <code>users-service</code>:</p>
 <pre><code class="language-bash">mvn liberty:dev
 </code></pre>
 <p>Starte die Ticket-App im Dev-Modus, in einem weiteren Terminal im Ordner <code>ticket-app</code>:</p>
 <pre><code class="language-bash">mvn liberty:dev
 </code></pre>
+</details>
+<details class="skr-tabs__panel" name="dienste-starten">
+<summary>WildFly</summary>
+<p>Starte den <code>users-service</code> im Dev-Modus, in einem eigenen Terminal im Ordner <code>users-service</code>:</p>
+<pre><code class="language-bash">mvn -Pwildfly wildfly:dev
+</code></pre>
+<p>Starte die Ticket-App im Dev-Modus, in einem weiteren Terminal im Ordner <code>ticket-app</code>:</p>
+<pre><code class="language-bash">mvn -Pwildfly wildfly:dev
+</code></pre>
+</details>
+</div>
 <p>Leg ein Ticket für <code>alice</code> an und lass Dir Status und Dauer ausgeben:</p>
 <pre><code class="language-bash">curl -s -o /dev/null -w &quot;%{http_code} %{time_total}s\n&quot; -H &quot;Content-Type: application/json&quot; -d '{&quot;title&quot;:&quot;Printer is broken&quot;,&quot;assignee&quot;:&quot;alice&quot;}' http://localhost:9080/api/tickets
 </code></pre>
@@ -593,9 +730,20 @@ braucht über fünf Sekunden – sie wartet einfach mit.</p>
   &lt;scope&gt;provided&lt;/scope&gt;
 &lt;/dependency&gt;
 </code></pre>
+<div class="skr-tabs" data-skr-tabs-group="server">
+<details class="skr-tabs__panel" name="fault-tolerance-feature" open>
+<summary>Open Liberty</summary>
 <p>Ergänze in der <code>server.xml</code> im <code>featureManager</code>:</p>
 <pre><code class="language-xml">&lt;feature&gt;mpFaultTolerance-4.1&lt;/feature&gt;
 </code></pre>
+</details>
+<details class="skr-tabs__panel" name="fault-tolerance-feature">
+<summary>WildFly</summary>
+<p>Ergänze im Profil <code>wildfly</code> der <code>pom.xml</code> unter <code>layers</code>:</p>
+<pre><code class="language-xml">&lt;layer&gt;microprofile-fault-tolerance&lt;/layer&gt;
+</code></pre>
+</details>
+</div>
 <p>Sichere <code>RestUserDirectory.exists</code> ab:</p>
 <ul>
 <li>Jeder Versuch bekommt höchstens 500 ms.</li>
@@ -704,11 +852,25 @@ als 4000 ms.</p>
 <p><strong>Hinweis:</strong> REST Assured prüft die Dauer mit <code>.time(lessThan(4000L))</code>. Drei Versuche zu je
 500 ms passen locker hinein, die fünf Sekunden von WireMock nicht.</p>
 </blockquote>
+<div class="skr-tabs" data-skr-tabs-group="server">
+<details class="skr-tabs__panel" name="tests" open>
+<summary>Open Liberty</summary>
 <p>Beende den <code>users-service</code> mit <code>q</code>, damit WireMock den Port bekommt. Lass die Tests im
 Dev-Modus der Ticket-App mit der Eingabetaste laufen. Beende ihn mit <code>q</code> und lass zum Schluss
 alle Tests laufen:</p>
 <pre><code class="language-bash">mvn verify
 </code></pre>
+</details>
+<details class="skr-tabs__panel" name="tests">
+<summary>WildFly</summary>
+<p>Beende den <code>users-service</code> mit Strg+C, damit WireMock den Port bekommt. Der Dev-Modus von
+WildFly startet die Tests nicht auf Tastendruck: Beende auch den Dev-Modus der Ticket-App mit
+Strg+C und lass alle Tests laufen – Maven startet dafür einen eigenen WildFly, Port 9080
+muss frei sein:</p>
+<pre><code class="language-bash">mvn -Pwildfly verify
+</code></pre>
+</details>
+</div>
 <div class="skr-didaktikon-guide-review" data-skr-slot="guide.review">
 <h2 id="reflexionsfragen">Reflexionsfragen</h2>
 <div class="skr-didaktikon-reflective-questions" data-skr-field="didaktikon.reflective_questions">
@@ -720,723 +882,12 @@ alle Tests laufen:</p>
 </ul>
 </div>
 </div>
-<textarea id="skr-md-source" hidden aria-hidden="true"># Die Ticket-App mit MicroProfile Fault Tolerance gegen einen langsamen users-service absichern
-&lt;div class=&#34;skr-guide-panels&#34; data-skr-arrangement=&#34;fold&#34; markdown=&#34;1&#34;&gt;
 
-&lt;details class=&#34;skr-fold skr-didaktikon-guide-about&#34; data-skr-slot=&#34;guide.about&#34; markdown=&#34;1&#34;&gt;
-&lt;summary markdown=&#34;span&#34;&gt;User Story&lt;/summary&gt;
-
-&lt;div class=&#34;skr-didaktikon-user-story&#34; data-skr-field=&#34;didaktikon.user_story&#34; markdown=&#34;1&#34;&gt;
-
-Als Mitglied des Teams möchte ich auch dann zügig Tickets anlegen können, wenn der users-service langsam ist oder ausfällt, damit ein Problem nebenan nicht meine Arbeit blockiert.
-
-&lt;/div&gt;
-
-&lt;/details&gt;
-
-&lt;details class=&#34;skr-fold skr-didaktikon-guide-about&#34; data-skr-slot=&#34;guide.about&#34; markdown=&#34;1&#34;&gt;
-&lt;summary markdown=&#34;span&#34;&gt;Lernziele&lt;/summary&gt;
-
-&lt;div class=&#34;skr-didaktikon-objectives&#34; data-skr-field=&#34;didaktikon.objectives&#34; markdown=&#34;1&#34;&gt;
-
-- Du sicherst den Aufruf eines anderen Dienstes mit `@Timeout`, `@Retry`, `@CircuitBreaker` und `@Fallback` ab.
-- Du misst die Antwortzeit und erkennst, dass `@Timeout` einen blockierenden HTTP-Aufruf nicht abbricht.
-- Du setzt die Zeitlimits des REST Clients über MicroProfile Config.
-- Du prüfst mit WireMock, dass die Ticket-App trotz eines viel zu langsamen Nachbardienstes schnell antwortet.
-
-&lt;/div&gt;
-
-&lt;/details&gt;
-
-&lt;details class=&#34;skr-fold&#34; markdown=&#34;1&#34;&gt;
-&lt;summary markdown=&#34;span&#34;&gt;Definition of Done&lt;/summary&gt;
-
-&lt;div class=&#34;skr-guide-done&#34; markdown=&#34;1&#34;&gt;
-
-### Ausgangsstand
-
-- [ ] Der `users-service` läuft im Dev-Modus auf Port 9081; seine Verzögerung und Fehlerrate lassen sich in seiner `microprofile-config.properties` einstellen.
-- [ ] Die Ticket-App prüft beim Anlegen über die REST-API die zuständige Person beim `users-service`; `mvn verify` der Ticket-App ist grün.
-
-### Fault Tolerance
-
-- [ ] In der `server.xml` steht `mpFaultTolerance-4.1`, in der `pom.xml` die Abhängigkeit `microprofile-fault-tolerance-api` mit Version als Property.
-- [ ] `RestUserDirectory.exists` trägt `@Timeout(500)`, `@Retry(maxRetries = 2, delay = 100)`, einen `@CircuitBreaker` und einen `@Fallback` auf `assumeExists`, das eine Warnung loggt und `true` liefert.
-- [ ] `users-api/mp-rest/connectTimeout` und `users-api/mp-rest/readTimeout` stehen auf 500.
-- [ ] Bei `users.delay-ms=5000` antwortet die Ticket-App auf ein neues Ticket für `alice` mit 201 in unter zwei Sekunden.
-
-### Test
-
-- [ ] `FaultToleranceIT` stellt mit WireMock einen Dienst nach, der fünf Sekunden braucht, und prüft 201 in weniger als vier Sekunden; `mvn verify` ist grün.
-
-### Für die ganze Seite
-
-- [ ] Du hast die Kontrollfragen beantwortet
-
-&lt;/div&gt;
-
-&lt;/details&gt;
-
-&lt;/div&gt;
-
-
-
-
-
-
-Beim Anlegen eines Tickets fragt die Ticket-App den `users-service`, ob es die zuständige
-Person gibt. Antwortet er langsam, wartet die Ticket-App mit – und hängt bei genug Last ganz,
-obwohl ihr selbst nichts fehlt. Mit **MicroProfile Fault Tolerance** legst Du fest, wie lange
-sie wartet, wie oft sie es versucht und was sie tut, wenn alles scheitert.
-
-Du arbeitest in Deinem Projekt `ticket-app` weiter, auf dem Stand nach *MicroProfile Config*.
-Der `users-service` und der REST Client der Ticket-App stehen im ersten Schritt zum Kopieren
-bereit – Du brauchst die Übung zu *REST Client* dafür nicht.
-
-## Arbeitsschritte
-
-### Den Ausgangsstand übernehmen
-
-&gt; **Hinweis:** Hast Du die Übung zu *REST Client* gemacht, übernimm aus diesem Schritt nur
-&gt; den `users-service` in der Fassung hier: `pom.xml` und `server.xml` mit MicroProfile Config,
-&gt; die neue `UsersResource` und seine `microprofile-config.properties`.
-
-**Der users-service.** Leg neben `ticket-app` einen Ordner `users-service` an – ein eigenes
-Maven-Projekt, das die Benutzer kennt und sich zum Ausprobieren verlangsamen lässt.
-
-`users-service/pom.xml`:
-
-```xml
-&lt;?xml version=&#34;1.0&#34; encoding=&#34;UTF-8&#34;?&gt;
-&lt;project xmlns=&#34;http://maven.apache.org/POM/4.0.0&#34;
-         xmlns:xsi=&#34;http://www.w3.org/2001/XMLSchema-instance&#34;
-         xsi:schemaLocation=&#34;http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd&#34;&gt;
-  &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
-
-  &lt;!-- A second, deliberately small service: it knows the users tickets may be assigned to.
-       The ticket app calls it with MicroProfile REST Client. --&gt;
-  &lt;groupId&gt;de.schulung.jakartaee&lt;/groupId&gt;
-  &lt;artifactId&gt;users-service&lt;/artifactId&gt;
-  &lt;version&gt;1.0-SNAPSHOT&lt;/version&gt;
-  &lt;packaging&gt;war&lt;/packaging&gt;
-
-  &lt;properties&gt;
-    &lt;maven.compiler.release&gt;21&lt;/maven.compiler.release&gt;
-    &lt;project.build.sourceEncoding&gt;UTF-8&lt;/project.build.sourceEncoding&gt;
-
-    &lt;jakartaee-api.version&gt;11.0.0&lt;/jakartaee-api.version&gt;
-    &lt;microprofile-config-api.version&gt;3.1&lt;/microprofile-config-api.version&gt;
-
-    &lt;maven-war-plugin.version&gt;3.5.1&lt;/maven-war-plugin.version&gt;
-    &lt;liberty-maven-plugin.version&gt;3.12.5&lt;/liberty-maven-plugin.version&gt;
-    &lt;liberty.runtime.version&gt;26.0.0.11&lt;/liberty.runtime.version&gt;
-  &lt;/properties&gt;
-
-  &lt;dependencies&gt;
-    &lt;dependency&gt;
-      &lt;groupId&gt;jakarta.platform&lt;/groupId&gt;
-      &lt;artifactId&gt;jakarta.jakartaee-api&lt;/artifactId&gt;
-      &lt;version&gt;${jakartaee-api.version}&lt;/version&gt;
-      &lt;scope&gt;provided&lt;/scope&gt;
-    &lt;/dependency&gt;
-    &lt;dependency&gt;
-      &lt;groupId&gt;org.eclipse.microprofile.config&lt;/groupId&gt;
-      &lt;artifactId&gt;microprofile-config-api&lt;/artifactId&gt;
-      &lt;version&gt;${microprofile-config-api.version}&lt;/version&gt;
-      &lt;scope&gt;provided&lt;/scope&gt;
-    &lt;/dependency&gt;
-  &lt;/dependencies&gt;
-
-  &lt;build&gt;
-    &lt;finalName&gt;users-service&lt;/finalName&gt;
-    &lt;pluginManagement&gt;
-      &lt;plugins&gt;
-        &lt;plugin&gt;
-          &lt;groupId&gt;org.apache.maven.plugins&lt;/groupId&gt;
-          &lt;artifactId&gt;maven-war-plugin&lt;/artifactId&gt;
-          &lt;version&gt;${maven-war-plugin.version}&lt;/version&gt;
-        &lt;/plugin&gt;
-        &lt;plugin&gt;
-          &lt;groupId&gt;io.openliberty.tools&lt;/groupId&gt;
-          &lt;artifactId&gt;liberty-maven-plugin&lt;/artifactId&gt;
-          &lt;version&gt;${liberty-maven-plugin.version}&lt;/version&gt;
-        &lt;/plugin&gt;
-      &lt;/plugins&gt;
-    &lt;/pluginManagement&gt;
-    &lt;plugins&gt;
-      &lt;plugin&gt;
-        &lt;groupId&gt;io.openliberty.tools&lt;/groupId&gt;
-        &lt;artifactId&gt;liberty-maven-plugin&lt;/artifactId&gt;
-      &lt;/plugin&gt;
-    &lt;/plugins&gt;
-  &lt;/build&gt;
-&lt;/project&gt;
-```
-
-`users-service/src/main/liberty/config/server.xml`:
-
-```xml
-&lt;?xml version=&#34;1.0&#34; encoding=&#34;UTF-8&#34;?&gt;
-&lt;server description=&#34;Users-Service&#34;&gt;
-
-  &lt;featureManager&gt;
-    &lt;feature&gt;restfulWS-4.0&lt;/feature&gt;
-    &lt;feature&gt;jsonb-3.0&lt;/feature&gt;
-    &lt;feature&gt;cdi-4.1&lt;/feature&gt;
-    &lt;feature&gt;mpConfig-3.1&lt;/feature&gt;
-  &lt;/featureManager&gt;
-
-  &lt;!-- Another port than the ticket app (9080), so both can run side by side --&gt;
-  &lt;httpEndpoint id=&#34;defaultHttpEndpoint&#34; host=&#34;*&#34; httpPort=&#34;9081&#34; httpsPort=&#34;9444&#34;/&gt;
-
-  &lt;webApplication location=&#34;users-service.war&#34; contextRoot=&#34;/&#34;/&gt;
-
-&lt;/server&gt;
-```
-
-`users-service/src/main/resources/META-INF/microprofile-config.properties`:
-
-```properties
-# Disturbances to try out Fault Tolerance - in dev mode, changing them here is enough.
-# From outside, e.g. in server.env: USERS_DELAY_MS=2000, USERS_FAILURE_RATE=0.5
-
-# Every answer waits this long (milliseconds)
-users.delay-ms=0
-# This share of requests (0.0 to 1.0) fails with 503
-users.failure-rate=0.0
-```
-
-`users-service/src/main/java/de/schulung/users/User.java`:
-
-```java
-package de.schulung.users;
-
-public record User(String login, String name) {
-}
-```
-
-`users-service/src/main/java/de/schulung/users/UsersApplication.java`:
-
-```java
-package de.schulung.users;
-
-import jakarta.ws.rs.ApplicationPath;
-import jakarta.ws.rs.core.Application;
-
-@ApplicationPath(&#34;api&#34;)
-public class UsersApplication extends Application {
-}
-```
-
-`users-service/src/main/java/de/schulung/users/UsersResource.java`:
-
-```java
-package de.schulung.users;
-
-import jakarta.enterprise.context.RequestScoped;
-import jakarta.inject.Inject;
-import jakarta.ws.rs.GET;
-import jakarta.ws.rs.NotFoundException;
-import jakarta.ws.rs.Path;
-import jakarta.ws.rs.PathParam;
-import jakarta.ws.rs.Produces;
-import jakarta.ws.rs.ServiceUnavailableException;
-import jakarta.ws.rs.core.MediaType;
-import org.eclipse.microprofile.config.inject.ConfigProperty;
-
-import java.util.Map;
-import java.util.Optional;
-import java.util.concurrent.ThreadLocalRandom;
-
-/**
- * GET /api/users/{login} - the user with this login, 404 if there is none.
- * For the exercise on Fault Tolerance, it can answer slowly or fail (users.delay-ms,
- * users.failure-rate). Request-scoped, so each request reads the current configuration.
- */
-@Path(&#34;users&#34;)
-@Produces(MediaType.APPLICATION_JSON)
-@RequestScoped
-public class UsersResource {
-
-  private static final Map&lt;String, User&gt; USERS = Map.of(
-      &#34;alice&#34;, new User(&#34;alice&#34;, &#34;Alice Adams&#34;),
-      &#34;bob&#34;, new User(&#34;bob&#34;, &#34;Bob Brown&#34;),
-      &#34;carol&#34;, new User(&#34;carol&#34;, &#34;Carol Clark&#34;)
-  );
-
-  @Inject
-  @ConfigProperty(name = &#34;users.delay-ms&#34;, defaultValue = &#34;0&#34;)
-  long delayMillis;
-  @Inject
-  @ConfigProperty(name = &#34;users.failure-rate&#34;, defaultValue = &#34;0.0&#34;)
-  double failureRate;
-
-  @GET
-  @Path(&#34;{login}&#34;)
-  public User findUser(@PathParam(&#34;login&#34;) String login) throws InterruptedException {
-    Thread.sleep(delayMillis);
-    if (ThreadLocalRandom.current().nextDouble() &lt; failureRate) {
-      throw new ServiceUnavailableException(&#34;Simulated failure&#34;);
-    }
-    return Optional.ofNullable(USERS.get(login))
-        .orElseThrow(NotFoundException::new);
-  }
-}
-```
-
-**Der REST Client der Ticket-App.** Ergänze in der `pom.xml` der Ticket-App die Versionen
-als Properties:
-
-```xml
-&lt;microprofile-rest-client-api.version&gt;4.0&lt;/microprofile-rest-client-api.version&gt;
-&lt;wiremock.version&gt;3.13.2&lt;/wiremock.version&gt;
-```
-
-Ergänze in `dependencies` unter `microprofile-config-api` den REST Client und bei den
-Test-Abhängigkeiten WireMock:
-
-```xml
-&lt;dependency&gt;
-  &lt;groupId&gt;org.eclipse.microprofile.rest.client&lt;/groupId&gt;
-  &lt;artifactId&gt;microprofile-rest-client-api&lt;/artifactId&gt;
-  &lt;version&gt;${microprofile-rest-client-api.version}&lt;/version&gt;
-  &lt;scope&gt;provided&lt;/scope&gt;
-&lt;/dependency&gt;
-```
-
-```xml
-&lt;!-- Stands in for the users-service in tests, without starting it --&gt;
-&lt;dependency&gt;
-  &lt;groupId&gt;org.wiremock&lt;/groupId&gt;
-  &lt;artifactId&gt;wiremock-standalone&lt;/artifactId&gt;
-  &lt;version&gt;${wiremock.version}&lt;/version&gt;
-  &lt;scope&gt;test&lt;/scope&gt;
-&lt;/dependency&gt;
-```
-
-Ergänze in der `server.xml` im `featureManager`:
-
-```xml
-&lt;feature&gt;mpRestClient-4.0&lt;/feature&gt;
-```
-
-Ergänze in der `microprofile-config.properties`:
-
-```properties
-# MicroProfile REST Client: where the users-service runs (configuration key users-api)
-users-api/mp-rest/url=http://localhost:9081/api
-```
-
-Leg in der Domäne (`de.schulung.tickets.domain`) zwei Typen an:
-
-```java
-package de.schulung.tickets.domain;
-
-/**
- * What the domain needs to know about users - without knowing where they come from.
- * The domain defines this interface; an adapter in the outer ring implements it.
- */
-public interface UserDirectory {
-
-  boolean exists(String login);
-}
-```
-
-```java
-package de.schulung.tickets.domain;
-
-/**
- * A ticket must not be assigned to someone the user directory does not know.
- */
-public class UnknownAssigneeException extends RuntimeException {
-
-  private final String assignee;
-
-  public UnknownAssigneeException(String assignee) {
-    super(&#34;Unknown assignee: &#34; &#43; assignee);
-    this.assignee = assignee;
-  }
-
-  public String getAssignee() {
-    return assignee;
-  }
-}
-```
-
-Ergänze im Domänenmodell `Ticket` das Feld samt Getter und Setter:
-
-```java
-// The login of the person the ticket is assigned to - optional, checked against the user directory.
-@Size(max = 50)
-private String assignee;
-```
-
-Ändere im `TicketService` den Konstruktor und `create`:
-
-```java
-private final TicketSink sink;
-private final UserDirectory userDirectory;
-private final TicketPriority defaultPriority;
-
-@Inject
-public TicketService(TicketSink sink,
-                     UserDirectory userDirectory,
-                     @ConfigProperty(name = &#34;tickets.default-priority&#34;, defaultValue = &#34;MEDIUM&#34;)
-                     TicketPriority defaultPriority) {
-  this.sink = sink;
-  this.userDirectory = userDirectory;
-  this.defaultPriority = defaultPriority;
-}
-
-protected TicketService() {
-  this(null, null, null);
-}
-
-public Ticket create(@Valid @NotNull Ticket ticket) {
-  if (ticket.getAssignee() != null &amp;&amp; !userDirectory.exists(ticket.getAssignee())) {
-    throw new UnknownAssigneeException(ticket.getAssignee());
-  }
-  ticket.setCreatedAt(LocalDateTime.now());
-  if (ticket.getPriority() == null) {
-    ticket.setPriority(defaultPriority);
-  }
-  return sink.save(ticket);
-}
-```
-
-Im `TicketServiceTest` bekommt der Konstruktor einen Mock mehr:
-
-```java
-@Mock
-UserDirectory userDirectory;
-```
-
-```java
-service = new TicketService(sink, userDirectory, TicketPriority.LOW);
-```
-
-Leg im neuen Paket `de.schulung.tickets.integration` drei Typen an:
-
-```java
-package de.schulung.tickets.integration;
-
-/**
- * A user as the users-service returns it.
- */
-public record UserDto(String login, String name) {
-}
-```
-
-```java
-package de.schulung.tickets.integration;
-
-import jakarta.ws.rs.GET;
-import jakarta.ws.rs.Path;
-import jakarta.ws.rs.PathParam;
-import jakarta.ws.rs.Produces;
-import jakarta.ws.rs.core.MediaType;
-import org.eclipse.microprofile.rest.client.inject.RegisterRestClient;
-
-/**
- * The REST API of the users-service - as a Java interface. MicroProfile REST Client
- * generates the implementation; the base URL comes from the configuration
- * (users-api/mp-rest/url).
- */
-@RegisterRestClient(configKey = &#34;users-api&#34;)
-@Path(&#34;users&#34;)
-@Produces(MediaType.APPLICATION_JSON)
-public interface UsersClient {
-
-  // A status of 400 or above arrives as a WebApplicationException.
-  @GET
-  @Path(&#34;{login}&#34;)
-  UserDto findUser(@PathParam(&#34;login&#34;) String login);
-}
-```
-
-```java
-package de.schulung.tickets.integration;
-
-import de.schulung.tickets.domain.UserDirectory;
-import jakarta.enterprise.context.ApplicationScoped;
-import jakarta.inject.Inject;
-import jakarta.ws.rs.WebApplicationException;
-import jakarta.ws.rs.core.Response;
-import org.eclipse.microprofile.rest.client.inject.RestClient;
-
-/**
- * Implements the UserDirectory of the domain by calling the users-service.
- * The domain does not know that there is a REST call behind it.
- */
-@ApplicationScoped
-public class RestUserDirectory implements UserDirectory {
-
-  @Inject
-  @RestClient
-  UsersClient usersClient;
-
-  @Override
-  public boolean exists(String login) {
-    try {
-      usersClient.findUser(login);
-      return true;
-    } catch (WebApplicationException e) {
-      if (e.getResponse().getStatus() == Response.Status.NOT_FOUND.getStatusCode()) {
-        return false;
-      }
-      throw e;
-    }
-  }
-}
-```
-
-Reich das Feld `assignee` (ein `String`) durch Persistenz und REST-API: Ergänze es in
-`TicketEntity` samt Getter und Setter und in beiden Richtungen des `TicketEntityMapper`, als
-letzte Komponente in `TicketDto` und – mit `@Size(max = 50)` – in `NewTicketDto`, und in
-beiden Richtungen des `TicketDtoMapper`.
-
-Leg in `de.schulung.tickets.boundary.rest` den Mapper für die neue Ausnahme an:
-
-```java
-package de.schulung.tickets.boundary.rest;
-
-import de.schulung.tickets.domain.UnknownAssigneeException;
-import jakarta.ws.rs.core.Response;
-import jakarta.ws.rs.ext.ExceptionMapper;
-import jakarta.ws.rs.ext.Provider;
-
-import java.util.List;
-
-/**
- * An unknown assignee is an invalid request: 400 with the field, like a failed validation.
- */
-@Provider
-public class UnknownAssigneeExceptionMapper implements ExceptionMapper&lt;UnknownAssigneeException&gt; {
-
-  @Override
-  public Response toResponse(UnknownAssigneeException exception) {
-    Problem problem = new Problem(
-        &#34;about:blank&#34;,
-        &#34;Invalid ticket&#34;,
-        Response.Status.BAD_REQUEST.getStatusCode(),
-        exception.getMessage(),
-        List.of(new Problem.Violation(&#34;assignee&#34;, &#34;unbekannter Benutzer&#34;))
-    );
-    return Response.status(Response.Status.BAD_REQUEST)
-        .type(Problem.MEDIA_TYPE)
-        .entity(problem)
-        .build();
-  }
-}
-```
-
-&gt; **Hinweis:** Die Tabelle `TICKET` gibt es schon, und `create` in der `persistence.xml` legt
-&gt; keine neuen Spalten an. Lösch deshalb einmal die Datei-DB der Ticket-App, bevor Du sie
-&gt; startest – im Ordner `ticket-app`:
-&gt;
-&gt; ```bash
-&gt; mvn clean
-&gt; ```
-
-### Beide Dienste starten und das Problem messen
-
-Starte den `users-service` im Dev-Modus, in einem eigenen Terminal im Ordner `users-service`:
-
-```bash
-mvn liberty:dev
-```
-
-Starte die Ticket-App im Dev-Modus, in einem weiteren Terminal im Ordner `ticket-app`:
-
-```bash
-mvn liberty:dev
-```
-
-Leg ein Ticket für `alice` an und lass Dir Status und Dauer ausgeben:
-
-```bash
-curl -s -o /dev/null -w &#34;%{http_code} %{time_total}s\n&#34; -H &#34;Content-Type: application/json&#34; -d &#39;{&#34;title&#34;:&#34;Printer is broken&#34;,&#34;assignee&#34;:&#34;alice&#34;}&#39; http://localhost:9080/api/tickets
-```
-
-Die Antwort ist 201, schnell. Setz jetzt in der `microprofile-config.properties` des
-`users-service` `users.delay-ms=5000` und schick dieselbe Anfrage noch einmal: Die Ticket-App
-braucht über fünf Sekunden – sie wartet einfach mit.
-
-### Den Aufruf mit Fault Tolerance absichern
-
-Ergänze in der `pom.xml` der Ticket-App die Version als Property:
-
-```xml
-&lt;microprofile-fault-tolerance-api.version&gt;4.1&lt;/microprofile-fault-tolerance-api.version&gt;
-```
-
-Ergänze die Abhängigkeit unter `microprofile-rest-client-api`:
-
-```xml
-&lt;dependency&gt;
-  &lt;groupId&gt;org.eclipse.microprofile.fault-tolerance&lt;/groupId&gt;
-  &lt;artifactId&gt;microprofile-fault-tolerance-api&lt;/artifactId&gt;
-  &lt;version&gt;${microprofile-fault-tolerance-api.version}&lt;/version&gt;
-  &lt;scope&gt;provided&lt;/scope&gt;
-&lt;/dependency&gt;
-```
-
-Ergänze in der `server.xml` im `featureManager`:
-
-```xml
-&lt;feature&gt;mpFaultTolerance-4.1&lt;/feature&gt;
-```
-
-Sichere `RestUserDirectory.exists` ab:
-
-- Jeder Versuch bekommt höchstens 500 ms.
-- Scheitert er, versucht es die Ticket-App höchstens zweimal mehr, mit 100 ms Abstand.
-- Scheitert die Hälfte von zehn Aufrufen, fragt sie fünf Sekunden lang gar nicht mehr.
-- Scheitert alles, entscheidet die Methode `assumeExists`: Sie loggt eine Warnung und nimmt
-  die zuständige Person ungeprüft an.
-
-&gt; **Hinweis:** Die Annotationen kommen aus `org.eclipse.microprofile.faulttolerance`:
-&gt; `@Timeout`, `@Retry`, `@CircuitBreaker` (`requestVolumeThreshold`, `failureRatio`, `delay`)
-&gt; und `@Fallback(fallbackMethod = &#34;…&#34;)`.
-
-&gt; **Hinweis:** Die Fallback-Methode hat dieselbe Signatur wie `exists`: ein `String`, Rückgabe
-&gt; `boolean`. Für die Warnung genügt `java.util.logging.Logger`.
-
-Schick die Anfrage von oben noch einmal – der `users-service` braucht weiter fünf Sekunden.
-Notier Dir die Dauer. Ist sie so kurz, wie Du erwartet hast?
-
-### Dem REST Client ein eigenes Zeitlimit geben
-
-Die Antwort dauert jetzt sogar länger als vorher. `@Timeout` meldet die Zeitüberschreitung,
-kann aber einen Thread, der in einem blockierenden HTTP-Aufruf steckt, nicht befreien – jeder
-Versuch wartet die vollen fünf Sekunden, und `@Retry` versucht es dreimal. Der Client selbst
-muss aufgeben.
-
-Ergänze in der `microprofile-config.properties` der Ticket-App:
-
-```properties
-# A blocking HTTP call cannot be cancelled by @Timeout - the client itself has to give up.
-# Hence the same limit here (milliseconds).
-users-api/mp-rest/connectTimeout=500
-users-api/mp-rest/readTimeout=500
-```
-
-Schick die Anfrage noch einmal: 201 in unter zwei Sekunden, und im Log der Ticket-App steht
-die Warnung aus dem Fallback.
-
-&gt; **Hinweis:** Willst Du den Circuit Breaker sehen, schick die Anfrage mehrmals hintereinander.
-&gt; Nach etwa zehn Aufrufen steht im Log nur noch die Warnung, und die Antwort kommt sofort – die
-&gt; Ticket-App fragt gar nicht mehr. Setz danach `users.delay-ms=0` zurück.
-
-### Den langsamen Dienst im Integrationstest nachstellen
-
-Leg `src/test/java/de/schulung/tickets/FaultToleranceIT.java` mit diesem Gerüst an:
-
-```java
-package de.schulung.tickets;
-
-import com.github.tomakehurst.wiremock.WireMockServer;
-import io.restassured.RestAssured;
-import io.restassured.http.ContentType;
-import org.junit.jupiter.api.AfterAll;
-import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.Test;
-
-import java.io.IOException;
-import java.net.ServerSocket;
-import java.util.UUID;
-
-import static com.github.tomakehurst.wiremock.client.WireMock.get;
-import static com.github.tomakehurst.wiremock.client.WireMock.okJson;
-import static com.github.tomakehurst.wiremock.client.WireMock.urlEqualTo;
-import static com.github.tomakehurst.wiremock.core.WireMockConfiguration.options;
-import static io.restassured.RestAssured.given;
-import static org.hamcrest.Matchers.equalTo;
-import static org.hamcrest.Matchers.lessThan;
-import static org.junit.jupiter.api.Assumptions.assumeTrue;
-
-/**
- * WireMock stands in for a users-service that answers far too slowly. The ticket app must
- * still answer quickly - timeout, retries and fallback take effect.
- */
-class FaultToleranceIT {
-
-  private static final int USERS_PORT = 9081;
-  private static WireMockServer usersService;
-
-  @BeforeAll
-  static void setUp() {
-    RestAssured.baseURI = System.getProperty(&#34;app.url&#34;, &#34;http://localhost:9080&#34;);
-    // Needs port 9081 for WireMock - skipped while the real users-service runs there.
-    assumeTrue(portIsFree(USERS_PORT), &#34;users-service is running on port &#34; &#43; USERS_PORT);
-    usersService = new WireMockServer(options().port(USERS_PORT));
-    usersService.start();
-    usersService.stubFor(get(urlEqualTo(&#34;/api/users/slowpoke&#34;))
-        .willReturn(okJson(&#34;&#34;&#34;
-            { &#34;login&#34;: &#34;slowpoke&#34;, &#34;name&#34;: &#34;Sid Slow&#34; }
-            &#34;&#34;&#34;).withFixedDelay(5000)));
-  }
-
-  @AfterAll
-  static void tearDown() {
-    if (usersService != null) {
-      usersService.stop();
-    }
-  }
-
-  private static boolean portIsFree(int port) {
-    try (ServerSocket ignored = new ServerSocket(port)) {
-      return true;
-    } catch (IOException e) {
-      return false;
-    }
-  }
-
-  // TODO slowUsersServiceDoesNotBlockTheTicketApp
-}
-```
-
-Schreib den Test `slowUsersServiceDoesNotBlockTheTicketApp`: Ein Ticket mit eindeutigem Titel
-für `slowpoke` anlegen; die Antwort ist 201, `assignee` ist `slowpoke`, und sie kommt in weniger
-als 4000 ms.
-
-&gt; **Hinweis:** REST Assured prüft die Dauer mit `.time(lessThan(4000L))`. Drei Versuche zu je
-&gt; 500 ms passen locker hinein, die fünf Sekunden von WireMock nicht.
-
-Beende den `users-service` mit `q`, damit WireMock den Port bekommt. Lass die Tests im
-Dev-Modus der Ticket-App mit der Eingabetaste laufen. Beende ihn mit `q` und lass zum Schluss
-alle Tests laufen:
-
-```bash
-mvn verify
-```
-
-
-&lt;div class=&#34;skr-didaktikon-guide-review&#34; data-skr-slot=&#34;guide.review&#34; markdown=&#34;1&#34;&gt;
-
-## Reflexionsfragen
-
-&lt;div class=&#34;skr-didaktikon-reflective-questions&#34; data-skr-field=&#34;didaktikon.reflective_questions&#34; markdown=&#34;1&#34;&gt;
-
-- Mit den Annotationen, aber ohne `connectTimeout`/`readTimeout` dauerte die Antwort länger als vorher. Warum?
-- Der Fallback nimmt die zuständige Person ungeprüft an. Ist das richtig? Was wäre die Alternative?
-- Wozu ein Circuit Breaker, wenn es schon Timeout und Retry gibt?
-- Warum wirkt Fault Tolerance nicht, wenn `RestUserDirectory` `exists` aus einer eigenen Methode heraus aufruft?
-
-&lt;/div&gt;
-
-&lt;/div&gt;
-## Weiterführende Informationen
-- [Open Liberty: Failing fast and recovering from errors (Guide)](https://openliberty.io/guides/circuit-breaker.html)
-- [Open Liberty: Building fault-tolerant microservices with the @Fallback annotation (Guide)](https://openliberty.io/guides/microprofile-fallback.html)
-- [Open Liberty: Feature MicroProfile Fault Tolerance 4.1](https://openliberty.io/docs/latest/reference/feature/mpFaultTolerance-4.1.html)
-- [MicroProfile Fault Tolerance: Spezifikation und API](https://github.com/eclipse/microprofile-fault-tolerance)
-</textarea>
     </main><aside class="skr-guide-sidebar">
   <details class="skr-guide-side skr-guide-side--toc skr-fold" data-skr-toc-box
            data-skr-toc-limit="12" open>
     <summary class="skr-guide-side__label">Auf dieser Seite</summary>
-    <nav class="skr-toc skr-fold__body" data-skr-toc aria-label="Inhaltsverzeichnis"><a href="#arbeitsschritte">Arbeitsschritte</a><a href="#den-ausgangsstand-übernehmen" class="skr-toc--h3">Den Ausgangsstand übernehmen</a><a href="#beide-dienste-starten-und-das-problem-messen" class="skr-toc--h3">Beide Dienste starten und das Problem messen</a><a href="#den-aufruf-mit-fault-tolerance-absichern" class="skr-toc--h3">Den Aufruf mit Fault Tolerance absichern</a><a href="#dem-rest-client-ein-eigenes-zeitlimit-geben" class="skr-toc--h3">Dem REST Client ein eigenes Zeitlimit geben</a><a href="#den-langsamen-dienst-im-integrationstest-nachstellen" class="skr-toc--h3">Den langsamen Dienst im Integrationstest nachstellen</a><a href="#reflexionsfragen">Reflexionsfragen</a></nav>
+    <nav class="skr-toc skr-fold__body" data-skr-toc aria-label="Inhaltsverzeichnis"><a href="#user-story">User Story</a><a href="#lernziele">Lernziele</a><a href="#definition-of-done">Definition of Done</a><a href="#arbeitsschritte">Arbeitsschritte</a><a href="#den-ausgangsstand-übernehmen" class="skr-toc--h3">Den Ausgangsstand übernehmen</a><a href="#beide-dienste-starten-und-das-problem-messen" class="skr-toc--h3">Beide Dienste starten und das Problem messen</a><a href="#den-aufruf-mit-fault-tolerance-absichern" class="skr-toc--h3">Den Aufruf mit Fault Tolerance absichern</a><a href="#dem-rest-client-ein-eigenes-zeitlimit-geben" class="skr-toc--h3">Dem REST Client ein eigenes Zeitlimit geben</a><a href="#den-langsamen-dienst-im-integrationstest-nachstellen" class="skr-toc--h3">Den langsamen Dienst im Integrationstest nachstellen</a><a href="#reflexionsfragen">Reflexionsfragen</a></nav>
   </details>
   <section class="skr-guide-side skr-guide-side--bordered skr-guide-progress" data-skr-card="skriptorium.progress"
            aria-labelledby="skr-card-skriptorium-progress" data-skr-progress-text="{done} / {total} erledigt">

@@ -4,7 +4,8 @@
   <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="skr-root" content="../../../">
-<script src="../../../skriptorium/skr.js?v=c06299bd"></script>
+<meta name="skr-scope" content="training-concept-java-se">
+<script src="../../../skriptorium/skr.js?v=597e5686"></script>
 <title>Modulsystem: die Raumbuchung in Module schneiden · ATVANTAGE Academy</title>
 <meta name="description" content="Baue eine kleine Raumbuchung aus drei Java-Modulen, übersetze und starte sie auf dem Modulpfad und sag voraus, was das Modulsystem bei jedem Eingriff meldet.">
 
@@ -25,31 +26,33 @@
 <link rel="stylesheet" href="../../../skriptorium/tokens.css?v=28abf864">
 <link rel="stylesheet" href="../../../extensions/didaktikon/tokens.css?v=5966d76a">
 <link rel="stylesheet" href="../../../skriptorium/base.css?v=86e37c43">
-<link rel="stylesheet" href="../../../skriptorium/components.css?v=3a968127">
+<link rel="stylesheet" href="../../../skriptorium/components.css?v=84326c7a">
 <link rel="stylesheet" href="../../../skriptorium/doclinks.css?v=2ef23515">
 <link rel="stylesheet" href="../../../skriptorium/linkmarks.css?v=a6e38666">
-<link rel="stylesheet" href="../../../skriptorium/site.css?v=2a7f5baf">
+<link rel="stylesheet" href="../../../skriptorium/site.css?v=825d2514">
 <link rel="stylesheet" href="../../../skriptorium/logo.css?v=43a7fbaf">
-<link rel="stylesheet" href="../../../skriptorium/guide.css?v=1237e482">
-<link rel="stylesheet" media="print" href="../../../skriptorium/print.css?v=6c7ec44c">
-<meta name="generator" content="Skriptorium 2.0.0-rc.15">
-<script type="application/json" id="skr-build-info">{"audience":"learner","extensions":[{"name":"didaktikon","version":"2.0.0-rc.11"}],"internal":false,"languages":["de"],"skriptorium":"2.0.0-rc.15","theme":"didaktikon","themeOptions":["didaktikon"],"themes":[{"name":"didaktikon","version":"2.0.0-rc.11"},{"name":"atvantage","version":"2.2.0"},{"name":"default","version":"2.0.0-rc.15"}]}</script>
-<script type="application/json" id="skr-page-info">{"clientApi":"full","defaultLanguage":"de","description":"Baue eine kleine Raumbuchung aus drei Java-Modulen, übersetze und starte sie auf dem Modulpfad und sag voraus, was das Modulsystem bei jedem Eingriff meldet.","duration":25,"fields":null,"language":"de","languages":["de"],"layout":"didaktikon.exercise","pageId":"java-aufbau-modulsystem-uebung","runtimeFragments":null,"siteIndex":"/skriptorium/site.json","title":"Modulsystem: die Raumbuchung in Module schneiden","topics":["Modulsystem","module-info.java","ServiceLoader","Reflection","Raumbuchung"],"untranslated":null,"url":"/java-basics/java-aufbau/modulsystem/issue.html"}</script>
-<script type="application/json" id="skr-texts">{"didaktikon.capture":"Capture-Modus","didaktikon.captureExit":"beenden","didaktikon.captureText":"Text einblenden","didaktikon.crosswordAcross":"Waagerecht","didaktikon.crosswordCellAcross":"{number} waagerecht, Buchstabe {position}","didaktikon.crosswordCellDown":"{number} senkrecht, Buchstabe {position}","didaktikon.crosswordDown":"Senkrecht","didaktikon.crosswordHintLetter":"Tipp: Buchstabe","didaktikon.crosswordHintWord":"Tipp: Wort","didaktikon.crosswordRestart":"Neu beginnen","didaktikon.crosswordRestartText":"Deine Eingaben in diesem Rätsel werden gelöscht.","didaktikon.crosswordRestartTitle":"Kreuzworträtsel neu beginnen?","didaktikon.crosswordReveal":"Auflösen","didaktikon.crosswordRevealText":"Alle Felder werden ausgefüllt.","didaktikon.crosswordRevealTitle":"Kreuzworträtsel auflösen?","didaktikon.crosswordSolution":"Lösungswort","didaktikon.crosswordSolutionCell":"Lösungswort, Buchstabe {position}","didaktikon.crosswordSolved":"Gelöst – alle Begriffe stimmen.","didaktikon.doclinkCrossword":"Kreuzworträtsel","didaktikon.doclinkExercise":"Übung","didaktikon.doclinkQuiz":"Wissens-Check","didaktikon.doclinkSimulation":"Simulation","didaktikon.doclinkVisualization":"Visualisierung","didaktikon.exerciseObjectives":"Lernziele","didaktikon.exerciseQuestionsDone":"Du hast die Kontrollfragen beantwortet","didaktikon.exerciseReflectiveQuestions":"Reflexionsfragen","didaktikon.exerciseUserStory":"User Story","didaktikon.moduleBlock":"Grobthema: {block}","didaktikon.moduleDuration":"{minutes} Minuten","didaktikon.moduleMaterial":"Material","didaktikon.moduleMaterialOver":"Das Material dauert zusammen {material}′ – länger als das Modul mit {module}′.","didaktikon.quizAgain":"Noch einmal","didaktikon.quizCorrect":"Richtig.","didaktikon.quizCorrectCount":"{count} richtig","didaktikon.quizCorrectWouldBe":"Richtig wäre gewesen:","didaktikon.quizDone":"Fertig","didaktikon.quizEvaluate":"Auswertung","didaktikon.quizJump":"Zu Frage springen","didaktikon.quizNext":"Weiter","didaktikon.quizOverview":"Alle Fragen","didaktikon.quizOverviewClose":"Zurück zum Check","didaktikon.quizOverviewCorrect":"(richtig)","didaktikon.quizOverviewGoTo":"Zu dieser Frage","didaktikon.quizProgress":"Fortschritt","didaktikon.quizQuestionOf":"Frage {current} von {total}","didaktikon.quizRestart":"Neu beginnen","didaktikon.quizRestartText":"Deine Antworten in diesem Wissens-Check werden gelöscht.","didaktikon.quizRestartTitle":"Wissens-Check neu beginnen?","didaktikon.quizResult":"{correct} von {total} richtig","didaktikon.quizResultLong":"{correct} von {total} Fragen richtig","didaktikon.quizTrainerOnly":"Nur für Trainer:innen","didaktikon.quizWrong":"Nicht ganz.","didaktikon.scenarios":"Szenarien","didaktikon.simAllScenarios":"Alle Szenarien (Taste 0)","didaktikon.simControls":"Simulation steuern","didaktikon.simNext":"Schritt vor (→)","didaktikon.simNextAria":"Schritt vor","didaktikon.simOverview":"Übersicht","didaktikon.simPause":"Pause (Leertaste)","didaktikon.simPauseAria":"Pause","didaktikon.simPlay":"Abspielen (Leertaste)","didaktikon.simPlayAria":"Abspielen","didaktikon.simPrev":"Schritt zurück (←)","didaktikon.simPrevAria":"Schritt zurück","didaktikon.simPrintHint":"Diese Simulation lebt von der Bewegung. Auf Papier steht nur der gerade sichtbare Schritt – der QR-Code oben führt zurück zur laufenden Fassung.","didaktikon.simReset":"Zurück auf Anfang (Taste R)","didaktikon.simResetAria":"Zurück auf Anfang","didaktikon.simResize":"Breite der Erklärspalte (Pfeiltasten)","didaktikon.simScenarioCount":"{count} Szenarien","didaktikon.simScenarioKey":"{title} (Taste {number})","didaktikon.simScenarioTitle":"Szenario {number}","didaktikon.simSpeed":"Tempo wählen (Taste T)","didaktikon.simSpeedAria":"Tempo wählen","didaktikon.simSpeedMenu":"Tempo","didaktikon.simStepCount":"{count} Schritte","didaktikon.simStepCountOne":"{count} Schritt","didaktikon.simStepCounter":"Schritt {current} / {total}","didaktikon.speedFast":"zügig","didaktikon.speedNormal":"normal","didaktikon.speedSlow":"langsam","didaktikon.speedTurbo":"im Zeitraffer","didaktikon.speedValue":"{speed}×","didaktikon.stepNote":"Erklärung zum aktuellen Schritt","didaktikon.trainerNoteClose":"Schließen","didaktikon.trainerNoteOpen":"Hinweis für Trainer:innen anzeigen","didaktikon.trainerNoteTitle":"Hinweis für Trainer:innen","didaktikon.trainingCatalogEmpty":"Hier gibt es noch keine Schulung.","didaktikon.trainingCatalogTrainings":"Schulungen","didaktikon.trainingDays":"{days} Tage","didaktikon.trainingDaysOne":"{days} Tag","didaktikon.trainingHomeInfo":"Kursbeschreibung","didaktikon.trainingHomeManifest":"Didaktisches Manifest","didaktikon.trainingHomeSales":"Sales-Asset","didaktikon.trainingInfoAudience":"Zielgruppe","didaktikon.trainingInfoObjectives":"Lernziele","didaktikon.trainingInfoObjectivesLead":"Die Lernenden …","didaktikon.trainingInfoOverview":"Überblick","didaktikon.trainingInfoPrerequisites":"Voraussetzungen","didaktikon.trainingMaterials":"Kursmaterial","didaktikon.trainingMaterialsExercises":"Übungen","didaktikon.trainingMaterialsLead":"Links stehen die **Übungen**, an denen Du selbst arbeitest, rechts das **Material zum Nachschlagen**.","didaktikon.trainingMaterialsMore":"Weitere Themen","didaktikon.trainingMaterialsOther":"Sonstige Unterlagen","didaktikon.trainingMaterialsReference":"Zum Nachschlagen","didaktikon.trainingModules":"Module","didaktikon.trainingModulesBlock":"Grobthema","didaktikon.trainingModulesDuration":"Dauer","didaktikon.trainingModulesMaterial":"Material","didaktikon.trainingModulesModule":"Modul","didaktikon.trainingModulesOver":"länger als das Modul","didaktikon.trainingSalesBuyers":"Käufer","didaktikon.trainingSalesPitch":"Pitch","didaktikon.trainingSalesPricing":"Preisrahmen","didaktikon.trainingSalesUsp":"Unterscheidungsmerkmale","didaktikon.trainingSalesValueProposition":"Nutzenversprechen"}</script>
+<link rel="stylesheet" href="../../../skriptorium/guide.css?v=b1acb596">
+<link rel="stylesheet" media="print" href="../../../skriptorium/print.css?v=f344e618">
 
-<script src="../../../skriptorium/client.js?v=756a5d69" defer></script>
-<script src="../../../skriptorium/site.js?v=6472c794" defer></script>
-<script src="../../../skriptorium/search-trail.js?v=31279378" data-skr-search-trail
-        data-base="../../../" data-index="../../../skriptorium/search/de.json?v=672b8605" defer></script>
-<link rel="stylesheet" href="../../../skriptorium/highlight.css?v=f8a3fc05">
-<script type="module" src="../../../skriptorium/highlight.js?v=0b2d40aa" data-skr-highlight="[&#34;java&#34;,&#34;xml&#34;,&#34;bash&#34;,&#34;json&#34;,&#34;yaml&#34;]"></script>
+<meta name="generator" content="Skriptorium 2.0.0-rc.32">
+<script type="application/json" id="skr-build-info">{"audience":"learner","extensions":[{"name":"didaktikon","version":"2.0.0-rc.15"},{"name":"fill-table-share","version":null},{"name":"fill-table-choices","version":null}],"internal":false,"languages":["de"],"skriptorium":"2.0.0-rc.32","theme":"didaktikon","themeOptions":["didaktikon"],"themes":[{"name":"didaktikon","version":"2.0.0-rc.15"},{"name":"atvantage","version":"2.2.0"},{"name":"default","version":"2.0.0-rc.32"}]}</script>
+<script type="application/json" id="skr-page-info">{"clientApi":"full","defaultLanguage":"de","description":"Baue eine kleine Raumbuchung aus drei Java-Modulen, übersetze und starte sie auf dem Modulpfad und sag voraus, was das Modulsystem bei jedem Eingriff meldet.","duration":25,"fields":null,"language":"de","languages":["de"],"layout":"didaktikon.exercise","pageId":"java-aufbau-modulsystem-uebung","runtimeFragments":null,"siteIndex":"/skriptorium/site.json","title":"Modulsystem: die Raumbuchung in Module schneiden","topics":["Modulsystem","module-info.java","ServiceLoader","Reflection","Raumbuchung"],"untranslated":null,"url":"/java-basics/java-aufbau/modulsystem/issue.html"}</script>
+<script type="application/json" id="skr-texts">{"didaktikon.capture":"Capture-Modus","didaktikon.captureExit":"beenden","didaktikon.captureText":"Text einblenden","didaktikon.crosswordAcross":"Waagerecht","didaktikon.crosswordCellAcross":"{number} waagerecht, Buchstabe {position}","didaktikon.crosswordCellDown":"{number} senkrecht, Buchstabe {position}","didaktikon.crosswordDown":"Senkrecht","didaktikon.crosswordHintLetter":"Tipp: Buchstabe","didaktikon.crosswordHintWord":"Tipp: Wort","didaktikon.crosswordRestart":"Neu beginnen","didaktikon.crosswordRestartText":"Deine Eingaben in diesem Rätsel werden gelöscht.","didaktikon.crosswordRestartTitle":"Kreuzworträtsel neu beginnen?","didaktikon.crosswordReveal":"Auflösen","didaktikon.crosswordRevealText":"Alle Felder werden ausgefüllt.","didaktikon.crosswordRevealTitle":"Kreuzworträtsel auflösen?","didaktikon.crosswordSolution":"Lösungswort","didaktikon.crosswordSolutionCell":"Lösungswort, Buchstabe {position}","didaktikon.crosswordSolved":"Gelöst – alle Begriffe stimmen.","didaktikon.doclinkCrossword":"Kreuzworträtsel","didaktikon.doclinkExercise":"Übung","didaktikon.doclinkQuiz":"Wissens-Check","didaktikon.doclinkSimulation":"Simulation","didaktikon.doclinkVisualization":"Visualisierung","didaktikon.exerciseObjectives":"Lernziele","didaktikon.exerciseQuestionsDone":"Du hast die Kontrollfragen beantwortet","didaktikon.exerciseReflectiveQuestions":"Reflexionsfragen","didaktikon.exerciseUserStory":"User Story","didaktikon.fillTableCell":"{row}, {column}","didaktikon.fillTableClear":"Eingaben löschen","didaktikon.fillTableNoStorage":"Dein Browser speichert hier nichts – die Eingaben bleiben nur, solange die Seite offen ist.","didaktikon.moduleBlock":"Grobthema: {block}","didaktikon.moduleDuration":"{minutes} Minuten","didaktikon.moduleMaterial":"Material","didaktikon.moduleMaterialOver":"Das Material dauert zusammen {material}′ – länger als das Modul mit {module}′.","didaktikon.puzzleCancel":"Abbrechen","didaktikon.puzzleClear":"Alle Begriffe löschen","didaktikon.puzzleClearText":"Begriffe, Hinweise und Dein Stand im Rätsel werden gelöscht.","didaktikon.puzzleClearTitle":"Alle Begriffe löschen?","didaktikon.puzzleClue":"Hinweis","didaktikon.puzzleClueAria":"Hinweis zu Begriff {number}","didaktikon.puzzleCopied":"Kopiert!","didaktikon.puzzleDiscard":"Änderungen verwerfen","didaktikon.puzzleDiscardConfirm":"Verwerfen","didaktikon.puzzleDiscardText":"Was Du seit dem Öffnen des Editors an Begriffen und Hinweisen geändert hast, geht verloren.","didaktikon.puzzleDiscardTitle":"Änderungen verwerfen?","didaktikon.puzzleDuplicate":"„{term}“ steht doppelt.","didaktikon.puzzleExport":"Exportieren","didaktikon.puzzleExportLabel":"Code des Rätsels","didaktikon.puzzleExportManual":"Die Zwischenablage ist gesperrt – kopier den Code von Hand.","didaktikon.puzzleHelp":"Hilfe","didaktikon.puzzleImport":"Code importieren","didaktikon.puzzleImportContinue":"Weiter","didaktikon.puzzleImportLabel":"Code einfügen","didaktikon.puzzleImportLoad":"Laden","didaktikon.puzzleImportText":"Die aktuellen Fragen verfallen – das Rätsel aus dem Code ersetzt sie.","didaktikon.puzzleImportTitle":"Rätsel ersetzen?","didaktikon.puzzleImported":"Importiert: {count} Begriffe.","didaktikon.puzzleInvalid":"Dieser Code enthält kein Kreuzworträtsel mit mindestens zwei Begriffen.","didaktikon.puzzleModeEdit":"Bearbeiten","didaktikon.puzzleNoClue":"„{term}“ hat noch keinen Hinweis.","didaktikon.puzzleNoScript":"Das Kreuzworträtsel zum Selbstbauen braucht JavaScript.","didaktikon.puzzleNoSolution":"Das Lösungswort lässt sich nicht im Gitter legen – ein Buchstabe fehlt oder ist zu selten.","didaktikon.puzzlePanel":"Hinweise und Werkzeuge","didaktikon.puzzleRemoveAria":"Begriff {number} entfernen","didaktikon.puzzleSave":"Speichern","didaktikon.puzzleShort":"„{term}“ hat weniger als zwei Buchstaben.","didaktikon.puzzleSolution":"Lösungswort (optional)","didaktikon.puzzleSplitter":"Breite der Spalte","didaktikon.puzzleStartEdit":"Begriffe eingeben","didaktikon.puzzleStartText":"Denk Dir selbst Begriffe und Hinweise aus – oder lade das Rätsel von jemand anderem über einen Code.","didaktikon.puzzleStartTitle":"Noch kein Rätsel","didaktikon.puzzleTerm":"Begriff","didaktikon.puzzleTermAria":"Begriff {number}","didaktikon.puzzleTerms":"Begriffe und Hinweise","didaktikon.puzzleZoom":"Zoom","didaktikon.puzzleZoomFit":"Einpassen","didaktikon.puzzleZoomIn":"Vergrößern","didaktikon.puzzleZoomOut":"Verkleinern","didaktikon.quizAgain":"Noch einmal","didaktikon.quizCorrect":"Richtig.","didaktikon.quizCorrectCount":"{count} richtig","didaktikon.quizCorrectWouldBe":"Richtig wäre gewesen:","didaktikon.quizDone":"Fertig","didaktikon.quizEvaluate":"Auswertung","didaktikon.quizJump":"Zu Frage springen","didaktikon.quizNext":"Weiter","didaktikon.quizOverview":"Alle Fragen","didaktikon.quizOverviewClose":"Zurück zum Check","didaktikon.quizOverviewCorrect":"(richtig)","didaktikon.quizOverviewGoTo":"Zu dieser Frage","didaktikon.quizProgress":"Fortschritt","didaktikon.quizQuestionOf":"Frage {current} von {total}","didaktikon.quizRestart":"Neu beginnen","didaktikon.quizRestartText":"Deine Antworten in diesem Wissens-Check werden gelöscht.","didaktikon.quizRestartTitle":"Wissens-Check neu beginnen?","didaktikon.quizResult":"{correct} von {total} richtig","didaktikon.quizResultLong":"{correct} von {total} Fragen richtig","didaktikon.quizTrainerOnly":"Nur für Trainer:innen","didaktikon.quizWrong":"Nicht ganz.","didaktikon.scenarios":"Szenarien","didaktikon.simAllScenarios":"Alle Szenarien (Taste 0)","didaktikon.simNext":"Schritt vor (→)","didaktikon.simNextAria":"Schritt vor","didaktikon.simOverview":"Übersicht","didaktikon.simPause":"Pause (Leertaste)","didaktikon.simPauseAria":"Pause","didaktikon.simPlay":"Abspielen (Leertaste)","didaktikon.simPlayAria":"Abspielen","didaktikon.simPrev":"Schritt zurück (←)","didaktikon.simPrevAria":"Schritt zurück","didaktikon.simPrintHint":"Diese Simulation lebt von der Bewegung. Auf Papier steht nur der gerade sichtbare Schritt – der QR-Code oben führt zurück zur laufenden Fassung.","didaktikon.simReset":"Zurück auf Anfang (Taste R)","didaktikon.simResetAria":"Zurück auf Anfang","didaktikon.simResize":"Breite der Erklärspalte (Pfeiltasten)","didaktikon.simScenarioCount":"{count} Szenarien","didaktikon.simScenarioKey":"{title} (Taste {number})","didaktikon.simScenarioTitle":"Szenario {number}","didaktikon.simSpeed":"Tempo wählen (Taste T)","didaktikon.simSpeedAria":"Tempo wählen","didaktikon.simSpeedMenu":"Tempo","didaktikon.simStepCount":"{count} Schritte","didaktikon.simStepCountOne":"{count} Schritt","didaktikon.simStepCounter":"Schritt {current} / {total}","didaktikon.speedFast":"zügig","didaktikon.speedNormal":"normal","didaktikon.speedSlow":"langsam","didaktikon.speedTurbo":"im Zeitraffer","didaktikon.speedValue":"{speed}×","didaktikon.stepNote":"Erklärung zum aktuellen Schritt","didaktikon.trainerNoteClose":"Schließen","didaktikon.trainerNoteOpen":"Hinweis für Trainer:innen anzeigen","didaktikon.trainerNoteTitle":"Hinweis für Trainer:innen","didaktikon.trainingCatalogEmpty":"Hier gibt es noch keine Schulung.","didaktikon.trainingCatalogTrainings":"Schulungen","didaktikon.trainingDays":"{days} Tage","didaktikon.trainingDaysOne":"{days} Tag","didaktikon.trainingHomeInfo":"Kursbeschreibung","didaktikon.trainingHomeManifest":"Didaktisches Manifest","didaktikon.trainingHomeSales":"Sales-Asset","didaktikon.trainingInfoAudience":"Zielgruppe","didaktikon.trainingInfoContents":"Inhalte","didaktikon.trainingInfoObjectives":"Lernziele","didaktikon.trainingInfoObjectivesLead":"Die Lernenden …","didaktikon.trainingInfoOverview":"Überblick","didaktikon.trainingInfoPrerequisites":"Voraussetzungen","didaktikon.trainingMaterials":"Kursmaterial","didaktikon.trainingMaterialsExercises":"Übungen","didaktikon.trainingMaterialsLead":"Links stehen die **Übungen**, an denen Du selbst arbeitest, rechts das **Material zum Nachschlagen**.","didaktikon.trainingMaterialsMore":"Weitere Themen","didaktikon.trainingMaterialsOther":"Sonstige Unterlagen","didaktikon.trainingMaterialsReference":"Zum Nachschlagen","didaktikon.trainingModules":"Module","didaktikon.trainingModulesBlock":"Grobthema","didaktikon.trainingModulesDuration":"Dauer","didaktikon.trainingModulesMaterial":"Material","didaktikon.trainingModulesModule":"Modul","didaktikon.trainingModulesOver":"länger als das Modul","didaktikon.trainingSalesBuyers":"Käufer","didaktikon.trainingSalesPitch":"Pitch","didaktikon.trainingSalesPricing":"Preisrahmen","didaktikon.trainingSalesUsp":"Unterscheidungsmerkmale","didaktikon.trainingSalesValueProposition":"Nutzenversprechen","didaktikon.wheel":"Glücksrad","didaktikon.wheelAllDrawn":"Alle gezogen","didaktikon.wheelClear":"Leeren","didaktikon.wheelClearText":"Die Liste wird geleert, auch die Markierungen der Gezogenen.","didaktikon.wheelClearTitle":"Alle Einträge löschen?","didaktikon.wheelDecide":"Aus dem Rad nehmen?","didaktikon.wheelDrawnMark":"gezogen","didaktikon.wheelEmpty":"Noch keine Einträge","didaktikon.wheelEntries":"Einträge","didaktikon.wheelEntriesHint":"Ein Eintrag je Zeile – Namen, Themen, Gruppen.","didaktikon.wheelKeep":"Behalten","didaktikon.wheelKept":"{entry} bleibt im Rad.","didaktikon.wheelLabel":"Glücksrad mit {count} Einträgen","didaktikon.wheelPanel":"Einträge und Werkzeuge","didaktikon.wheelRemove":"Entfernen","didaktikon.wheelRemoved":"{entry} ist aus dem Rad.","didaktikon.wheelRestart":"Neu beginnen","didaktikon.wheelResult":"Gezogen: {entry}","didaktikon.wheelShuffle":"Mischen","didaktikon.wheelSound":"Ton","didaktikon.wheelSoundOff":"Ton aus","didaktikon.wheelSoundOn":"Ton an","didaktikon.wheelSpin":"Drehen","didaktikon.wheelSpinHint":"Drehen (Leertaste)","didaktikon.wheelVolume":"Lautstärke","fill-table-choices.armed":"„{term}“ gewählt – klicke ein Feld der Spalte „{column}“ an oder drücke darin Enter. Escape bricht ab.","fill-table-choices.cancelled":"Auswahl aufgehoben.","fill-table-choices.placed":"„{term}“ steht in der Zeile „{row}“.","fill-table-choices.removed":"Begriff in der Zeile „{row}“ entfernt.","fill-table-choices.solve":"Auflösen","fill-table-choices.solveTitle":"Trägt die Lösung in die Tabelle ein (nur für Trainer:innen).","fill-table-choices.solved":"Lösung eingetragen.","fill-table-choices.targetHint":"Nimmt nur Begriffe von oben an. Entf entfernt den Begriff.","fill-table-choices.terms":"Begriffe zum Zuordnen","fill-table-choices.termsHint":"Ziehe einen Begriff in ein Feld der Spalte „{column}“ – oder klicke ihn an und dann das Feld. Entf entfernt ihn wieder.","fill-table-choices.used":"{term} (vergeben)","fill-table-share.clear":"Eingaben löschen","fill-table-share.copied":"Als Markdown kopiert.","fill-table-share.copy":"Als Markdown kopieren","fill-table-share.copyManual":"Die Zwischenablage ist hier nicht erreichbar – kopiere den markierten Text von Hand.","fill-table-share.export":"Die Tabelle als Markdown","fill-table-share.pasted":"Übernommen: {count} Zeilen."}</script>
+
+<script src="../../../skriptorium/client.js?v=0722cc91" defer></script>
+<script src="../../../skriptorium/site.js?v=bf4672b2" defer></script>
+
+<script src="../../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
+        data-base="../../../" data-index="../../../skriptorium/search/de.json?v=585e3d6a" defer></script>
+<link rel="stylesheet" href="../../../skriptorium/highlight.css?v=b66fa35b">
+<script type="module" src="../../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../../themes/atvantage/assets/icon-180.png">
 <link rel="icon" sizes="32x32" href="../../../themes/atvantage/assets/icon-32.png">
 <link rel="icon" sizes="16x16" href="../../../themes/atvantage/assets/icon-16.png">
 
   <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
   <link rel="stylesheet" href="../../../skriptorium/page-transitions.css?v=716872f0">
-<link rel="stylesheet" href="../../../skriptorium/guide-layout.css?v=cc0ce1dd">
+<link rel="stylesheet" href="../../../skriptorium/guide-layout.css?v=ca7e6344">
 <link rel="stylesheet" href="../../../extensions/didaktikon/exercise.css?v=485b7c1d">
 <script src="../../../skriptorium/guide-layout.js?v=00fd0360" defer></script>
 
@@ -78,11 +81,19 @@
           <a role="menuitem" href="../../../intellij-umsteiger/">IntelliJ IDEA Ultimate für Umsteiger</a>
         </div>
       </div>
+      <div class="skr-header__group" data-skr-menu>
+        <button type="button" class="skr-header__grouptoggle"
+                aria-expanded="false" aria-haspopup="true">Allgemeines<span class="skr-header__caret" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M5 8h14l-7 9z"/></svg></span></button>
+        <div class="skr-header__submenu" role="menu">
+          <a role="menuitem" href="../../../allgemeines/wheel.html">Glücksrad</a>
+          <a role="menuitem" href="../../../allgemeines/crossword.html">Kreuzworträtsel</a>
+        </div>
+      </div>
   </nav>
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../../skriptorium/search/de.json?v=672b8605"
+     data-index="../../../skriptorium/search/de.json?v=585e3d6a"
      data-base="../../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -96,6 +107,20 @@
           <option value="">Alle</option>
         </select>
       </label>
+      <div class="skr-search__field skr-search__field--kind" hidden>
+        <span class="skr-search__label" id="skr-search-kind-label">Art</span>
+        <button type="button" class="skr-search__kind" aria-expanded="false" aria-controls="skr-search-kinds"
+                aria-labelledby="skr-search-kind-label skr-search-kind-value"
+                data-all="Alle Arten" data-count="{n} Arten"
+                data-none="Keine Art"><span
+                class="skr-search__kind-value" id="skr-search-kind-value">Alle Arten</span></button>
+      </div>
+      <fieldset class="skr-search__kinds" id="skr-search-kinds" hidden
+                data-label-only="nur" data-none-selected="Keine Art gewählt.">
+        <legend class="skr-visually-hidden">Art</legend>
+        <ul class="skr-search__kind-list"></ul>
+        <button type="button" class="skr-search__kind-all">Alle auswählen</button>
+      </fieldset>
       <label class="skr-search__field skr-search__field--query">
         <span class="skr-search__label">Suchbegriff</span>
         <input type="search" class="skr-search__input"
@@ -109,7 +134,7 @@
     <ul class="skr-search__results" data-skr-search-results aria-label="Suchergebnisse"></ul>
   </dialog>
 </div>
-<script src="../../../skriptorium/search.js?v=2be133a6" defer></script>
+<script src="../../../skriptorium/search.js?v=679c2a13" defer></script>
 <button type="button" class="skr-qr" data-skr-qr hidden
         title="Diese Seite auf Deinem Smartphone öffnen"
         aria-label="Diese Seite auf Deinem Smartphone öffnen"></button>
@@ -126,9 +151,6 @@
     <div class="skr-guide-hero__tags"><span class="skr-tag skr-tag--time">ca. 25 Minuten</span><span class="skr-tag">Modulsystem</span><span class="skr-tag">module-info.java</span><span class="skr-tag">ServiceLoader</span><span class="skr-tag">Reflection</span><span class="skr-tag">Raumbuchung</span>
     </div>
     <div class="skr-guide-hero__actions">
-      <button type="button" class="skr-btn skr-btn--ghost skr-copy-md"
-              data-skr-copy-md="#skr-md-source"
-              title="Markdown kopieren" aria-label="Markdown kopieren"></button>
     </div>
   </div><h1 id="skr-page-title">Modulsystem: die Raumbuchung in Module schneiden</h1>
 </section>
@@ -136,13 +158,13 @@
   <div class="skr-guide-layout">
     <main class="skr-guide-main" id="skr-content">
 <div class="skr-guide-panels" data-skr-arrangement="fold">
-<details class="skr-fold skr-didaktikon-guide-about" data-skr-slot="guide.about">
+<details id="user-story" class="skr-fold skr-didaktikon-guide-about" data-skr-slot="guide.about">
 <summary>User Story</summary>
 <div class="skr-didaktikon-user-story" data-skr-field="didaktikon.user_story">
 <p>Als Entwickler:in möchte ich festlegen, welche Pakete meines Codes andere verwenden dürfen, damit interne Klassen intern bleiben und fehlende Abhängigkeiten schon beim Übersetzen auffallen.</p>
 </div>
 </details>
-<details class="skr-fold skr-didaktikon-guide-about" data-skr-slot="guide.about">
+<details id="lernziele" class="skr-fold skr-didaktikon-guide-about" data-skr-slot="guide.about">
 <summary>Lernziele</summary>
 <div class="skr-didaktikon-objectives" data-skr-field="didaktikon.objectives">
 <ul>
@@ -155,7 +177,7 @@
 </ul>
 </div>
 </details>
-<details class="skr-fold">
+<details id="definition-of-done" class="skr-fold">
 <summary>Definition of Done</summary>
 <div class="skr-guide-done">
 <h3 id="module">Module</h3>
@@ -422,399 +444,12 @@ bleibt von den <code>module-info.class</code>-Dateien übrig?</li>
 </ul>
 </div>
 </div>
-<textarea id="skr-md-source" hidden aria-hidden="true"># Modulsystem: die Raumbuchung in Module schneiden
 
-&lt;div class=&#34;skr-guide-panels&#34; data-skr-arrangement=&#34;fold&#34; markdown=&#34;1&#34;&gt;
-
-&lt;details class=&#34;skr-fold skr-didaktikon-guide-about&#34; data-skr-slot=&#34;guide.about&#34; markdown=&#34;1&#34;&gt;
-&lt;summary markdown=&#34;span&#34;&gt;User Story&lt;/summary&gt;
-
-&lt;div class=&#34;skr-didaktikon-user-story&#34; data-skr-field=&#34;didaktikon.user_story&#34; markdown=&#34;1&#34;&gt;
-
-Als Entwickler:in möchte ich festlegen, welche Pakete meines Codes andere verwenden dürfen, damit interne Klassen intern bleiben und fehlende Abhängigkeiten schon beim Übersetzen auffallen.
-
-&lt;/div&gt;
-
-&lt;/details&gt;
-
-&lt;details class=&#34;skr-fold skr-didaktikon-guide-about&#34; data-skr-slot=&#34;guide.about&#34; markdown=&#34;1&#34;&gt;
-&lt;summary markdown=&#34;span&#34;&gt;Lernziele&lt;/summary&gt;
-
-&lt;div class=&#34;skr-didaktikon-objectives&#34; data-skr-field=&#34;didaktikon.objectives&#34; markdown=&#34;1&#34;&gt;
-
-- Du schreibst für drei Module je eine `module-info.java` mit `requires` und `exports`.
-- Du übersetzt die Module mit `javac --module-source-path` und startest sie mit `java --module-path`.
-- Du sagst voraus, was der Compiler bei einem nicht exportierten Paket und einem fehlenden `requires transitive` meldet.
-- Du erklärst, warum Reflection auf private Felder ein `opens` braucht.
-- Du meldest einen Service mit `provides … with` an und lädst ihn mit `uses` über den `ServiceLoader`.
-- Du schlägst mit `--list-modules`, `--describe-module` und `jdeps` nach, was ein Modul anbietet und braucht.
-
-&lt;/div&gt;
-
-&lt;/details&gt;
-
-&lt;details class=&#34;skr-fold&#34; markdown=&#34;1&#34;&gt;
-&lt;summary markdown=&#34;span&#34;&gt;Definition of Done&lt;/summary&gt;
-
-&lt;div class=&#34;skr-guide-done&#34; markdown=&#34;1&#34;&gt;
-
-### Module
-
-- [ ] `booking.api`, `booking.core` und `booking.app` übersetzen mit einem einzigen `javac`-Aufruf nach `out`.
-- [ ] `BookingApp` läuft auf dem Modulpfad und verschickt die Buchung über `EmailChannel`.
-
-### Kapselung
-
-- [ ] Du hast die Meldungen zum nicht exportierten Paket und zum fehlenden `requires transitive` gesehen und erklären können.
-- [ ] `ChannelInspector` läuft mit `opens booking.core to booking.app` und gibt die Zahl der Kanäle aus.
-
-### Service und Nachschlagen
-
-- [ ] Du hast gesehen, was ohne `provides` und was ohne `uses` passiert, und beides wieder eingetragen.
-- [ ] `--describe-module` zeigt für `booking.core` alle Direktiven, `jdeps` die Abhängigkeiten von `booking.app`.
-
-### Für die ganze Seite
-
-- [ ] Du hast die Kontrollfragen beantwortet
-
-&lt;/div&gt;
-
-&lt;/details&gt;
-
-&lt;/div&gt;
-
-
-Die Raumbuchung besteht aus drei Teilen: der API mit `Room` und dem Interface für
-Benachrichtigungskanäle, dem Kern mit dem `BookingService` und einem internen
-E-Mail-Kanal, und der Anwendung, die bucht. Du machst aus jedem Teil ein Java-Modul und
-übersetzt alles direkt mit `javac` – ohne Maven.
-
-## Arbeitsschritte
-
-### Die Module anlegen
-
-Leg **neben** Deinem Projekt `java-aufbau` einen Ordner `java-aufbau-modules` an. Darin entsteht
-diese Struktur – unter `src` je Modul ein Ordner mit dem Namen des Moduls, darin die
-`module-info.java` und die Paketordner:
-
-```text
-java-aufbau-modules/
-└── src/
-    ├── booking.api/
-    │   ├── module-info.java
-    │   └── booking/api/
-    │       ├── NotificationChannel.java
-    │       └── Room.java
-    ├── booking.core/
-    │   ├── module-info.java
-    │   └── booking/core/
-    │       ├── BookingService.java
-    │       └── internal/
-    │           └── EmailChannel.java
-    └── booking.app/
-        ├── module-info.java
-        └── booking/app/
-            ├── BookingApp.java
-            └── ChannelInspector.java
-```
-
-**Modul `booking.api`** – exportiert sein einziges Paket.
-`src/booking.api/module-info.java`:
-
-```java
-module booking.api {
-    exports booking.api;
-}
-```
-
-`src/booking.api/booking/api/Room.java`:
-
-```java
-package booking.api;
-
-public record Room(String id, int capacity) {
-}
-```
-
-`src/booking.api/booking/api/NotificationChannel.java`:
-
-```java
-package booking.api;
-
-public interface NotificationChannel {
-
-    String name();
-
-    void send(String message);
-}
-```
-
-**Modul `booking.core`** – braucht die API, exportiert nur `booking.core`, lädt
-Kanäle und bietet selbst einen an. `src/booking.core/module-info.java`:
-
-```java
-module booking.core {
-    requires transitive booking.api;
-    exports booking.core;
-    uses booking.api.NotificationChannel;
-    provides booking.api.NotificationChannel with booking.core.internal.EmailChannel;
-}
-```
-
-`src/booking.core/booking/core/BookingService.java`:
-
-```java
-package booking.core;
-
-import booking.api.NotificationChannel;
-import booking.api.Room;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.ServiceLoader;
-
-public class BookingService {
-
-    private final List&lt;NotificationChannel&gt; channels = new ArrayList&lt;&gt;();
-
-    public BookingService() {
-        for (NotificationChannel channel : ServiceLoader.load(NotificationChannel.class)) {
-            channels.add(channel);
-        }
-    }
-
-    public boolean book(Room room, int attendees) {
-        if (room.capacity() &lt; attendees) {
-            return false;
-        }
-        String message = &#34;Room &#34; &#43; room.id() &#43; &#34; booked for &#34; &#43; attendees &#43; &#34; people&#34;;
-        for (NotificationChannel channel : channels) {
-            channel.send(message);
-        }
-        return true;
-    }
-}
-```
-
-`src/booking.core/booking/core/internal/EmailChannel.java`:
-
-```java
-package booking.core.internal;
-
-import booking.api.NotificationChannel;
-
-public class EmailChannel implements NotificationChannel {
-
-    @Override
-    public String name() {
-        return &#34;email&#34;;
-    }
-
-    @Override
-    public void send(String message) {
-        // Imagine a real e-mail to the facility management here.
-        System.out.println(&#34;[email] &#34; &#43; message);
-    }
-}
-```
-
-**Modul `booking.app`** – braucht nur den Kern. `src/booking.app/module-info.java`:
-
-```java
-module booking.app {
-    requires booking.core;
-}
-```
-
-`src/booking.app/booking/app/BookingApp.java`:
-
-```java
-package booking.app;
-
-import booking.api.Room;
-import booking.core.BookingService;
-
-public class BookingApp {
-
-    public static void main(String[] args) {
-        BookingService service = new BookingService();
-        boolean booked = service.book(new Room(&#34;R1&#34;, 4), 3);
-        System.out.println(&#34;Booked: &#34; &#43; booked);
-    }
-}
-```
-
-`src/booking.app/booking/app/ChannelInspector.java` – sie liest per Reflection ein
-privates Feld des Service:
-
-```java
-package booking.app;
-
-import booking.core.BookingService;
-import java.lang.reflect.Field;
-import java.util.List;
-
-public class ChannelInspector {
-
-    public static void main(String[] args) throws Exception {
-        BookingService service = new BookingService();
-
-        Field field = BookingService.class.getDeclaredField(&#34;channels&#34;);
-        field.setAccessible(true);
-        List&lt;?&gt; channels = (List&lt;?&gt;) field.get(service);
-
-        System.out.println(&#34;Channels inside the service: &#34; &#43; channels.size());
-    }
-}
-```
-
-### Übersetzen und starten
-
-Alle folgenden Befehle laufen im Ordner `java-aufbau-modules`, unter Windows genauso wie
-unter macOS und Linux.
-
-Übersetze alle drei Module in einem Aufruf nach `out` – `--module-source-path` sagt
-`javac`, wo die Modulordner liegen, `--module` nennt die Module:
-
-```shell
-javac -d out --module-source-path src --module booking.api,booking.core,booking.app
-```
-
-Sieh Dir den Ordner `out` an: Je Modul ist ein Ordner entstanden, jeder mit einer
-`module-info.class`.
-
-Starte `BookingApp` auf dem Modulpfad – `-m` nennt Modul und Klasse:
-
-```shell
-java --module-path out -m booking.app/booking.app.BookingApp
-```
-
-Die Buchung geht per E-Mail hinaus, und `Booked: true` steht darunter – obwohl
-`booking.app` den `EmailChannel` nirgends nennt.
-
-### Ein internes Paket verwenden
-
-Leg in `booking.app` eine Klasse an, die den E-Mail-Kanal direkt verwendet,
-`src/booking.app/booking/app/DirectEmail.java`:
-
-```java
-package booking.app;
-
-import booking.core.internal.EmailChannel;
-
-public class DirectEmail {
-
-    public static void main(String[] args) {
-        new EmailChannel().send(&#34;Hello&#34;);
-    }
-}
-```
-
-**Vorhersage:** `EmailChannel` ist `public`. Übersetzt das? Notier Deine Erwartung und
-übersetze wie oben. Lösche `DirectEmail.java` danach wieder.
-
-### Die API weiterreichen
-
-Ändere in `booking.core/module-info.java` die Zeile `requires transitive booking.api;`
-in `requires booking.api;`.
-
-**Vorhersage:** `booking.app` nennt `booking.api` in seiner `module-info.java` gar nicht,
-`BookingApp` verwendet aber `Room`. Was meldet der Compiler jetzt – und an welcher Stelle?
-Übersetze, vergleiche und stell `requires transitive` wieder her.
-
-### Reflection auf ein privates Feld
-
-**Vorhersage:** `booking.core` exportiert das Paket `booking.core`. Kann
-`ChannelInspector` das private Feld `channels` lesen? Notier Deine Erwartung und starte:
-
-```shell
-java --module-path out -m booking.app/booking.app.ChannelInspector
-```
-
-Erklär die Meldung. Ergänze dann in `booking.core/module-info.java` unter `exports` die
-Zeile:
-
-```java
-opens booking.core to booking.app;
-```
-
-Übersetze und starte `ChannelInspector` erneut.
-
-### Den Service anmelden
-
-Nimm in `booking.core/module-info.java` die Zeile mit `provides` heraus, übersetze und
-starte `BookingApp`. Was fehlt in der Ausgabe?
-
-**Vorhersage:** Stell `provides` wieder her und nimm stattdessen die Zeile mit `uses`
-heraus. Übersetzt das noch – und was passiert beim Start? Prüf Deine Erwartung und stell
-die Zeile danach wieder her.
-
-### Nachschlagen
-
-Liste die Module Deines JDK auf:
-
-```shell
-java --list-modules
-```
-
-Lass Dir den Deskriptor von `booking.core` zeigen, wie die JVM ihn liest:
-
-```shell
-java --module-path out --describe-module booking.core
-```
-
-Dasselbe geht für jedes Modul des JDK. Sieh Dir `java.sql` an und such die Zeile mit
-`uses`:
-
-```shell
-java --describe-module java.sql
-```
-
-Lass Dir von `jdeps` zusammenfassen, welche Module `booking.app` braucht:
-
-```shell
-jdeps --module-path out -s --module booking.app
-```
-
-### Für Schnelle
-
-- **Ein Kanal als eigenes Modul:** Leg ein Modul `booking.chat` an, das
-  `booking.api` liest und mit `provides … with` eine Klasse `booking.chat.ChatChannel`
-  anbietet. Übersetze mit `--module booking.api,booking.core,booking.app,booking.chat`
-  und starte `BookingApp` – ohne eine Zeile in `booking.core` oder `booking.app` zu
-  ändern.
-- **Opens von außen:** Nimm `opens` wieder heraus und starte `ChannelInspector` mit der
-  Option `--add-opens booking.core/booking.core=booking.app` vor `-m`. Genau so öffnen
-  Start-Skripte Pakete des JDK für Frameworks.
-- **Zurück auf den Klassenpfad:** Starte `BookingApp` und `ChannelInspector` mit
-  `-cp out/booking.api:out/booking.core:out/booking.app` statt Modulpfad (unter Windows
-  mit `;` getrennt und in Anführungszeichen) und mit dem Klassennamen statt `-m`. Was
-  bleibt von den `module-info.class`-Dateien übrig?
-
-
-&lt;div class=&#34;skr-didaktikon-guide-review&#34; data-skr-slot=&#34;guide.review&#34; markdown=&#34;1&#34;&gt;
-
-## Reflexionsfragen
-
-&lt;div class=&#34;skr-didaktikon-reflective-questions&#34; data-skr-field=&#34;didaktikon.reflective_questions&#34; markdown=&#34;1&#34;&gt;
-
-- `EmailChannel` ist `public`. Warum kann `booking.app` die Klasse trotzdem nicht verwenden?
-- Warum braucht `booking.app` kein `requires booking.api`, obwohl `BookingApp` die Klasse `Room` verwendet?
-- Warum genügt `exports booking.core` nicht, damit `ChannelInspector` das private Feld lesen kann?
-- Was ändert sich, wenn ein Modul ohne `provides` gestartet wird, und was, wenn `uses` fehlt?
-
-&lt;/div&gt;
-
-&lt;/div&gt;
-## Weiterführende Informationen
-- [Java Language Specification 17: Module Declarations](https://docs.oracle.com/javase/specs/jls/se17/html/jls-7.html#jls-7.7)
-- [JDK 17: Das Werkzeug java (Optionen zum Modulpfad)](https://docs.oracle.com/en/java/javase/17/docs/specs/man/java.html)
-- [JDK 17: Das Werkzeug jdeps](https://docs.oracle.com/en/java/javase/17/docs/specs/man/jdeps.html)
-</textarea>
     </main><aside class="skr-guide-sidebar">
   <details class="skr-guide-side skr-guide-side--toc skr-fold" data-skr-toc-box
-           data-skr-toc-limit="12" open>
+           data-skr-toc-limit="12">
     <summary class="skr-guide-side__label">Auf dieser Seite</summary>
-    <nav class="skr-toc skr-fold__body" data-skr-toc aria-label="Inhaltsverzeichnis"><a href="#arbeitsschritte">Arbeitsschritte</a><a href="#die-module-anlegen" class="skr-toc--h3">Die Module anlegen</a><a href="#übersetzen-und-starten" class="skr-toc--h3">Übersetzen und starten</a><a href="#ein-internes-paket-verwenden" class="skr-toc--h3">Ein internes Paket verwenden</a><a href="#die-api-weiterreichen" class="skr-toc--h3">Die API weiterreichen</a><a href="#reflection-auf-ein-privates-feld" class="skr-toc--h3">Reflection auf ein privates Feld</a><a href="#den-service-anmelden" class="skr-toc--h3">Den Service anmelden</a><a href="#nachschlagen" class="skr-toc--h3">Nachschlagen</a><a href="#für-schnelle" class="skr-toc--h3">Für Schnelle</a><a href="#reflexionsfragen">Reflexionsfragen</a></nav>
+    <nav class="skr-toc skr-fold__body" data-skr-toc aria-label="Inhaltsverzeichnis"><a href="#user-story">User Story</a><a href="#lernziele">Lernziele</a><a href="#definition-of-done">Definition of Done</a><a href="#arbeitsschritte">Arbeitsschritte</a><a href="#die-module-anlegen" class="skr-toc--h3">Die Module anlegen</a><a href="#übersetzen-und-starten" class="skr-toc--h3">Übersetzen und starten</a><a href="#ein-internes-paket-verwenden" class="skr-toc--h3">Ein internes Paket verwenden</a><a href="#die-api-weiterreichen" class="skr-toc--h3">Die API weiterreichen</a><a href="#reflection-auf-ein-privates-feld" class="skr-toc--h3">Reflection auf ein privates Feld</a><a href="#den-service-anmelden" class="skr-toc--h3">Den Service anmelden</a><a href="#nachschlagen" class="skr-toc--h3">Nachschlagen</a><a href="#für-schnelle" class="skr-toc--h3">Für Schnelle</a><a href="#reflexionsfragen">Reflexionsfragen</a></nav>
   </details>
   <section class="skr-guide-side skr-guide-side--bordered skr-guide-progress" data-skr-card="skriptorium.progress"
            aria-labelledby="skr-card-skriptorium-progress" data-skr-progress-text="{done} / {total} erledigt">

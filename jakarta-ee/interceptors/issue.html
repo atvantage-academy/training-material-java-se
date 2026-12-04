@@ -4,7 +4,8 @@
   <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="skr-root" content="../../">
-<script src="../../skriptorium/skr.js?v=c06299bd"></script>
+<meta name="skr-scope" content="training-concept-java-se">
+<script src="../../skriptorium/skr.js?v=597e5686"></script>
 <title>Die Laufzeit der Service-Methoden mit einem Interceptor messen · ATVANTAGE Academy</title>
 <meta name="description" content="Baue ein Interceptor-Binding @LogPerformance, das die Laufzeit jeder Methode des TicketService protokolliert, und teste den Interceptor mit weld-junit5 ohne Liberty.">
 
@@ -25,31 +26,33 @@
 <link rel="stylesheet" href="../../skriptorium/tokens.css?v=28abf864">
 <link rel="stylesheet" href="../../extensions/didaktikon/tokens.css?v=5966d76a">
 <link rel="stylesheet" href="../../skriptorium/base.css?v=86e37c43">
-<link rel="stylesheet" href="../../skriptorium/components.css?v=3a968127">
+<link rel="stylesheet" href="../../skriptorium/components.css?v=84326c7a">
 <link rel="stylesheet" href="../../skriptorium/doclinks.css?v=2ef23515">
 <link rel="stylesheet" href="../../skriptorium/linkmarks.css?v=a6e38666">
-<link rel="stylesheet" href="../../skriptorium/site.css?v=2a7f5baf">
+<link rel="stylesheet" href="../../skriptorium/site.css?v=825d2514">
 <link rel="stylesheet" href="../../skriptorium/logo.css?v=43a7fbaf">
-<link rel="stylesheet" href="../../skriptorium/guide.css?v=1237e482">
-<link rel="stylesheet" media="print" href="../../skriptorium/print.css?v=6c7ec44c">
-<meta name="generator" content="Skriptorium 2.0.0-rc.15">
-<script type="application/json" id="skr-build-info">{"audience":"learner","extensions":[{"name":"didaktikon","version":"2.0.0-rc.11"}],"internal":false,"languages":["de"],"skriptorium":"2.0.0-rc.15","theme":"didaktikon","themeOptions":["didaktikon"],"themes":[{"name":"didaktikon","version":"2.0.0-rc.11"},{"name":"atvantage","version":"2.2.0"},{"name":"default","version":"2.0.0-rc.15"}]}</script>
-<script type="application/json" id="skr-page-info">{"clientApi":"full","defaultLanguage":"de","description":"Baue ein Interceptor-Binding @LogPerformance, das die Laufzeit jeder Methode des TicketService protokolliert, und teste den Interceptor mit weld-junit5 ohne Liberty.","duration":40,"fields":null,"language":"de","languages":["de"],"layout":"didaktikon.exercise","pageId":"jakarta-ee-interceptors-uebung","runtimeFragments":null,"siteIndex":"/skriptorium/site.json","title":"Die Laufzeit der Service-Methoden mit einem Interceptor messen","topics":["Jakarta EE","CDI","Interceptors","weld-junit5","Ticket-App"],"untranslated":null,"url":"/jakarta-ee/interceptors/issue.html"}</script>
-<script type="application/json" id="skr-texts">{"didaktikon.capture":"Capture-Modus","didaktikon.captureExit":"beenden","didaktikon.captureText":"Text einblenden","didaktikon.crosswordAcross":"Waagerecht","didaktikon.crosswordCellAcross":"{number} waagerecht, Buchstabe {position}","didaktikon.crosswordCellDown":"{number} senkrecht, Buchstabe {position}","didaktikon.crosswordDown":"Senkrecht","didaktikon.crosswordHintLetter":"Tipp: Buchstabe","didaktikon.crosswordHintWord":"Tipp: Wort","didaktikon.crosswordRestart":"Neu beginnen","didaktikon.crosswordRestartText":"Deine Eingaben in diesem Rätsel werden gelöscht.","didaktikon.crosswordRestartTitle":"Kreuzworträtsel neu beginnen?","didaktikon.crosswordReveal":"Auflösen","didaktikon.crosswordRevealText":"Alle Felder werden ausgefüllt.","didaktikon.crosswordRevealTitle":"Kreuzworträtsel auflösen?","didaktikon.crosswordSolution":"Lösungswort","didaktikon.crosswordSolutionCell":"Lösungswort, Buchstabe {position}","didaktikon.crosswordSolved":"Gelöst – alle Begriffe stimmen.","didaktikon.doclinkCrossword":"Kreuzworträtsel","didaktikon.doclinkExercise":"Übung","didaktikon.doclinkQuiz":"Wissens-Check","didaktikon.doclinkSimulation":"Simulation","didaktikon.doclinkVisualization":"Visualisierung","didaktikon.exerciseObjectives":"Lernziele","didaktikon.exerciseQuestionsDone":"Du hast die Kontrollfragen beantwortet","didaktikon.exerciseReflectiveQuestions":"Reflexionsfragen","didaktikon.exerciseUserStory":"User Story","didaktikon.moduleBlock":"Grobthema: {block}","didaktikon.moduleDuration":"{minutes} Minuten","didaktikon.moduleMaterial":"Material","didaktikon.moduleMaterialOver":"Das Material dauert zusammen {material}′ – länger als das Modul mit {module}′.","didaktikon.quizAgain":"Noch einmal","didaktikon.quizCorrect":"Richtig.","didaktikon.quizCorrectCount":"{count} richtig","didaktikon.quizCorrectWouldBe":"Richtig wäre gewesen:","didaktikon.quizDone":"Fertig","didaktikon.quizEvaluate":"Auswertung","didaktikon.quizJump":"Zu Frage springen","didaktikon.quizNext":"Weiter","didaktikon.quizOverview":"Alle Fragen","didaktikon.quizOverviewClose":"Zurück zum Check","didaktikon.quizOverviewCorrect":"(richtig)","didaktikon.quizOverviewGoTo":"Zu dieser Frage","didaktikon.quizProgress":"Fortschritt","didaktikon.quizQuestionOf":"Frage {current} von {total}","didaktikon.quizRestart":"Neu beginnen","didaktikon.quizRestartText":"Deine Antworten in diesem Wissens-Check werden gelöscht.","didaktikon.quizRestartTitle":"Wissens-Check neu beginnen?","didaktikon.quizResult":"{correct} von {total} richtig","didaktikon.quizResultLong":"{correct} von {total} Fragen richtig","didaktikon.quizTrainerOnly":"Nur für Trainer:innen","didaktikon.quizWrong":"Nicht ganz.","didaktikon.scenarios":"Szenarien","didaktikon.simAllScenarios":"Alle Szenarien (Taste 0)","didaktikon.simControls":"Simulation steuern","didaktikon.simNext":"Schritt vor (→)","didaktikon.simNextAria":"Schritt vor","didaktikon.simOverview":"Übersicht","didaktikon.simPause":"Pause (Leertaste)","didaktikon.simPauseAria":"Pause","didaktikon.simPlay":"Abspielen (Leertaste)","didaktikon.simPlayAria":"Abspielen","didaktikon.simPrev":"Schritt zurück (←)","didaktikon.simPrevAria":"Schritt zurück","didaktikon.simPrintHint":"Diese Simulation lebt von der Bewegung. Auf Papier steht nur der gerade sichtbare Schritt – der QR-Code oben führt zurück zur laufenden Fassung.","didaktikon.simReset":"Zurück auf Anfang (Taste R)","didaktikon.simResetAria":"Zurück auf Anfang","didaktikon.simResize":"Breite der Erklärspalte (Pfeiltasten)","didaktikon.simScenarioCount":"{count} Szenarien","didaktikon.simScenarioKey":"{title} (Taste {number})","didaktikon.simScenarioTitle":"Szenario {number}","didaktikon.simSpeed":"Tempo wählen (Taste T)","didaktikon.simSpeedAria":"Tempo wählen","didaktikon.simSpeedMenu":"Tempo","didaktikon.simStepCount":"{count} Schritte","didaktikon.simStepCountOne":"{count} Schritt","didaktikon.simStepCounter":"Schritt {current} / {total}","didaktikon.speedFast":"zügig","didaktikon.speedNormal":"normal","didaktikon.speedSlow":"langsam","didaktikon.speedTurbo":"im Zeitraffer","didaktikon.speedValue":"{speed}×","didaktikon.stepNote":"Erklärung zum aktuellen Schritt","didaktikon.trainerNoteClose":"Schließen","didaktikon.trainerNoteOpen":"Hinweis für Trainer:innen anzeigen","didaktikon.trainerNoteTitle":"Hinweis für Trainer:innen","didaktikon.trainingCatalogEmpty":"Hier gibt es noch keine Schulung.","didaktikon.trainingCatalogTrainings":"Schulungen","didaktikon.trainingDays":"{days} Tage","didaktikon.trainingDaysOne":"{days} Tag","didaktikon.trainingHomeInfo":"Kursbeschreibung","didaktikon.trainingHomeManifest":"Didaktisches Manifest","didaktikon.trainingHomeSales":"Sales-Asset","didaktikon.trainingInfoAudience":"Zielgruppe","didaktikon.trainingInfoObjectives":"Lernziele","didaktikon.trainingInfoObjectivesLead":"Die Lernenden …","didaktikon.trainingInfoOverview":"Überblick","didaktikon.trainingInfoPrerequisites":"Voraussetzungen","didaktikon.trainingMaterials":"Kursmaterial","didaktikon.trainingMaterialsExercises":"Übungen","didaktikon.trainingMaterialsLead":"Links stehen die **Übungen**, an denen Du selbst arbeitest, rechts das **Material zum Nachschlagen**.","didaktikon.trainingMaterialsMore":"Weitere Themen","didaktikon.trainingMaterialsOther":"Sonstige Unterlagen","didaktikon.trainingMaterialsReference":"Zum Nachschlagen","didaktikon.trainingModules":"Module","didaktikon.trainingModulesBlock":"Grobthema","didaktikon.trainingModulesDuration":"Dauer","didaktikon.trainingModulesMaterial":"Material","didaktikon.trainingModulesModule":"Modul","didaktikon.trainingModulesOver":"länger als das Modul","didaktikon.trainingSalesBuyers":"Käufer","didaktikon.trainingSalesPitch":"Pitch","didaktikon.trainingSalesPricing":"Preisrahmen","didaktikon.trainingSalesUsp":"Unterscheidungsmerkmale","didaktikon.trainingSalesValueProposition":"Nutzenversprechen"}</script>
+<link rel="stylesheet" href="../../skriptorium/guide.css?v=b1acb596">
+<link rel="stylesheet" media="print" href="../../skriptorium/print.css?v=f344e618">
 
-<script src="../../skriptorium/client.js?v=756a5d69" defer></script>
-<script src="../../skriptorium/site.js?v=6472c794" defer></script>
-<script src="../../skriptorium/search-trail.js?v=31279378" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=672b8605" defer></script>
-<link rel="stylesheet" href="../../skriptorium/highlight.css?v=f8a3fc05">
-<script type="module" src="../../skriptorium/highlight.js?v=0b2d40aa" data-skr-highlight="[&#34;java&#34;,&#34;xml&#34;,&#34;bash&#34;,&#34;json&#34;,&#34;yaml&#34;]"></script>
+<meta name="generator" content="Skriptorium 2.0.0-rc.32">
+<script type="application/json" id="skr-build-info">{"audience":"learner","extensions":[{"name":"didaktikon","version":"2.0.0-rc.15"},{"name":"fill-table-share","version":null},{"name":"fill-table-choices","version":null}],"internal":false,"languages":["de"],"skriptorium":"2.0.0-rc.32","theme":"didaktikon","themeOptions":["didaktikon"],"themes":[{"name":"didaktikon","version":"2.0.0-rc.15"},{"name":"atvantage","version":"2.2.0"},{"name":"default","version":"2.0.0-rc.32"}]}</script>
+<script type="application/json" id="skr-page-info">{"clientApi":"full","defaultLanguage":"de","description":"Baue ein Interceptor-Binding @LogPerformance, das die Laufzeit jeder Methode des TicketService protokolliert, und teste den Interceptor mit weld-junit5 ohne Liberty.","duration":40,"fields":null,"language":"de","languages":["de"],"layout":"didaktikon.exercise","pageId":"jakarta-ee-interceptors-uebung","runtimeFragments":null,"siteIndex":"/skriptorium/site.json","title":"Die Laufzeit der Service-Methoden mit einem Interceptor messen","topics":["Jakarta EE","CDI","Interceptors","weld-junit5","Ticket-App"],"untranslated":null,"url":"/jakarta-ee/interceptors/issue.html"}</script>
+<script type="application/json" id="skr-texts">{"didaktikon.capture":"Capture-Modus","didaktikon.captureExit":"beenden","didaktikon.captureText":"Text einblenden","didaktikon.crosswordAcross":"Waagerecht","didaktikon.crosswordCellAcross":"{number} waagerecht, Buchstabe {position}","didaktikon.crosswordCellDown":"{number} senkrecht, Buchstabe {position}","didaktikon.crosswordDown":"Senkrecht","didaktikon.crosswordHintLetter":"Tipp: Buchstabe","didaktikon.crosswordHintWord":"Tipp: Wort","didaktikon.crosswordRestart":"Neu beginnen","didaktikon.crosswordRestartText":"Deine Eingaben in diesem Rätsel werden gelöscht.","didaktikon.crosswordRestartTitle":"Kreuzworträtsel neu beginnen?","didaktikon.crosswordReveal":"Auflösen","didaktikon.crosswordRevealText":"Alle Felder werden ausgefüllt.","didaktikon.crosswordRevealTitle":"Kreuzworträtsel auflösen?","didaktikon.crosswordSolution":"Lösungswort","didaktikon.crosswordSolutionCell":"Lösungswort, Buchstabe {position}","didaktikon.crosswordSolved":"Gelöst – alle Begriffe stimmen.","didaktikon.doclinkCrossword":"Kreuzworträtsel","didaktikon.doclinkExercise":"Übung","didaktikon.doclinkQuiz":"Wissens-Check","didaktikon.doclinkSimulation":"Simulation","didaktikon.doclinkVisualization":"Visualisierung","didaktikon.exerciseObjectives":"Lernziele","didaktikon.exerciseQuestionsDone":"Du hast die Kontrollfragen beantwortet","didaktikon.exerciseReflectiveQuestions":"Reflexionsfragen","didaktikon.exerciseUserStory":"User Story","didaktikon.fillTableCell":"{row}, {column}","didaktikon.fillTableClear":"Eingaben löschen","didaktikon.fillTableNoStorage":"Dein Browser speichert hier nichts – die Eingaben bleiben nur, solange die Seite offen ist.","didaktikon.moduleBlock":"Grobthema: {block}","didaktikon.moduleDuration":"{minutes} Minuten","didaktikon.moduleMaterial":"Material","didaktikon.moduleMaterialOver":"Das Material dauert zusammen {material}′ – länger als das Modul mit {module}′.","didaktikon.puzzleCancel":"Abbrechen","didaktikon.puzzleClear":"Alle Begriffe löschen","didaktikon.puzzleClearText":"Begriffe, Hinweise und Dein Stand im Rätsel werden gelöscht.","didaktikon.puzzleClearTitle":"Alle Begriffe löschen?","didaktikon.puzzleClue":"Hinweis","didaktikon.puzzleClueAria":"Hinweis zu Begriff {number}","didaktikon.puzzleCopied":"Kopiert!","didaktikon.puzzleDiscard":"Änderungen verwerfen","didaktikon.puzzleDiscardConfirm":"Verwerfen","didaktikon.puzzleDiscardText":"Was Du seit dem Öffnen des Editors an Begriffen und Hinweisen geändert hast, geht verloren.","didaktikon.puzzleDiscardTitle":"Änderungen verwerfen?","didaktikon.puzzleDuplicate":"„{term}“ steht doppelt.","didaktikon.puzzleExport":"Exportieren","didaktikon.puzzleExportLabel":"Code des Rätsels","didaktikon.puzzleExportManual":"Die Zwischenablage ist gesperrt – kopier den Code von Hand.","didaktikon.puzzleHelp":"Hilfe","didaktikon.puzzleImport":"Code importieren","didaktikon.puzzleImportContinue":"Weiter","didaktikon.puzzleImportLabel":"Code einfügen","didaktikon.puzzleImportLoad":"Laden","didaktikon.puzzleImportText":"Die aktuellen Fragen verfallen – das Rätsel aus dem Code ersetzt sie.","didaktikon.puzzleImportTitle":"Rätsel ersetzen?","didaktikon.puzzleImported":"Importiert: {count} Begriffe.","didaktikon.puzzleInvalid":"Dieser Code enthält kein Kreuzworträtsel mit mindestens zwei Begriffen.","didaktikon.puzzleModeEdit":"Bearbeiten","didaktikon.puzzleNoClue":"„{term}“ hat noch keinen Hinweis.","didaktikon.puzzleNoScript":"Das Kreuzworträtsel zum Selbstbauen braucht JavaScript.","didaktikon.puzzleNoSolution":"Das Lösungswort lässt sich nicht im Gitter legen – ein Buchstabe fehlt oder ist zu selten.","didaktikon.puzzlePanel":"Hinweise und Werkzeuge","didaktikon.puzzleRemoveAria":"Begriff {number} entfernen","didaktikon.puzzleSave":"Speichern","didaktikon.puzzleShort":"„{term}“ hat weniger als zwei Buchstaben.","didaktikon.puzzleSolution":"Lösungswort (optional)","didaktikon.puzzleSplitter":"Breite der Spalte","didaktikon.puzzleStartEdit":"Begriffe eingeben","didaktikon.puzzleStartText":"Denk Dir selbst Begriffe und Hinweise aus – oder lade das Rätsel von jemand anderem über einen Code.","didaktikon.puzzleStartTitle":"Noch kein Rätsel","didaktikon.puzzleTerm":"Begriff","didaktikon.puzzleTermAria":"Begriff {number}","didaktikon.puzzleTerms":"Begriffe und Hinweise","didaktikon.puzzleZoom":"Zoom","didaktikon.puzzleZoomFit":"Einpassen","didaktikon.puzzleZoomIn":"Vergrößern","didaktikon.puzzleZoomOut":"Verkleinern","didaktikon.quizAgain":"Noch einmal","didaktikon.quizCorrect":"Richtig.","didaktikon.quizCorrectCount":"{count} richtig","didaktikon.quizCorrectWouldBe":"Richtig wäre gewesen:","didaktikon.quizDone":"Fertig","didaktikon.quizEvaluate":"Auswertung","didaktikon.quizJump":"Zu Frage springen","didaktikon.quizNext":"Weiter","didaktikon.quizOverview":"Alle Fragen","didaktikon.quizOverviewClose":"Zurück zum Check","didaktikon.quizOverviewCorrect":"(richtig)","didaktikon.quizOverviewGoTo":"Zu dieser Frage","didaktikon.quizProgress":"Fortschritt","didaktikon.quizQuestionOf":"Frage {current} von {total}","didaktikon.quizRestart":"Neu beginnen","didaktikon.quizRestartText":"Deine Antworten in diesem Wissens-Check werden gelöscht.","didaktikon.quizRestartTitle":"Wissens-Check neu beginnen?","didaktikon.quizResult":"{correct} von {total} richtig","didaktikon.quizResultLong":"{correct} von {total} Fragen richtig","didaktikon.quizTrainerOnly":"Nur für Trainer:innen","didaktikon.quizWrong":"Nicht ganz.","didaktikon.scenarios":"Szenarien","didaktikon.simAllScenarios":"Alle Szenarien (Taste 0)","didaktikon.simNext":"Schritt vor (→)","didaktikon.simNextAria":"Schritt vor","didaktikon.simOverview":"Übersicht","didaktikon.simPause":"Pause (Leertaste)","didaktikon.simPauseAria":"Pause","didaktikon.simPlay":"Abspielen (Leertaste)","didaktikon.simPlayAria":"Abspielen","didaktikon.simPrev":"Schritt zurück (←)","didaktikon.simPrevAria":"Schritt zurück","didaktikon.simPrintHint":"Diese Simulation lebt von der Bewegung. Auf Papier steht nur der gerade sichtbare Schritt – der QR-Code oben führt zurück zur laufenden Fassung.","didaktikon.simReset":"Zurück auf Anfang (Taste R)","didaktikon.simResetAria":"Zurück auf Anfang","didaktikon.simResize":"Breite der Erklärspalte (Pfeiltasten)","didaktikon.simScenarioCount":"{count} Szenarien","didaktikon.simScenarioKey":"{title} (Taste {number})","didaktikon.simScenarioTitle":"Szenario {number}","didaktikon.simSpeed":"Tempo wählen (Taste T)","didaktikon.simSpeedAria":"Tempo wählen","didaktikon.simSpeedMenu":"Tempo","didaktikon.simStepCount":"{count} Schritte","didaktikon.simStepCountOne":"{count} Schritt","didaktikon.simStepCounter":"Schritt {current} / {total}","didaktikon.speedFast":"zügig","didaktikon.speedNormal":"normal","didaktikon.speedSlow":"langsam","didaktikon.speedTurbo":"im Zeitraffer","didaktikon.speedValue":"{speed}×","didaktikon.stepNote":"Erklärung zum aktuellen Schritt","didaktikon.trainerNoteClose":"Schließen","didaktikon.trainerNoteOpen":"Hinweis für Trainer:innen anzeigen","didaktikon.trainerNoteTitle":"Hinweis für Trainer:innen","didaktikon.trainingCatalogEmpty":"Hier gibt es noch keine Schulung.","didaktikon.trainingCatalogTrainings":"Schulungen","didaktikon.trainingDays":"{days} Tage","didaktikon.trainingDaysOne":"{days} Tag","didaktikon.trainingHomeInfo":"Kursbeschreibung","didaktikon.trainingHomeManifest":"Didaktisches Manifest","didaktikon.trainingHomeSales":"Sales-Asset","didaktikon.trainingInfoAudience":"Zielgruppe","didaktikon.trainingInfoContents":"Inhalte","didaktikon.trainingInfoObjectives":"Lernziele","didaktikon.trainingInfoObjectivesLead":"Die Lernenden …","didaktikon.trainingInfoOverview":"Überblick","didaktikon.trainingInfoPrerequisites":"Voraussetzungen","didaktikon.trainingMaterials":"Kursmaterial","didaktikon.trainingMaterialsExercises":"Übungen","didaktikon.trainingMaterialsLead":"Links stehen die **Übungen**, an denen Du selbst arbeitest, rechts das **Material zum Nachschlagen**.","didaktikon.trainingMaterialsMore":"Weitere Themen","didaktikon.trainingMaterialsOther":"Sonstige Unterlagen","didaktikon.trainingMaterialsReference":"Zum Nachschlagen","didaktikon.trainingModules":"Module","didaktikon.trainingModulesBlock":"Grobthema","didaktikon.trainingModulesDuration":"Dauer","didaktikon.trainingModulesMaterial":"Material","didaktikon.trainingModulesModule":"Modul","didaktikon.trainingModulesOver":"länger als das Modul","didaktikon.trainingSalesBuyers":"Käufer","didaktikon.trainingSalesPitch":"Pitch","didaktikon.trainingSalesPricing":"Preisrahmen","didaktikon.trainingSalesUsp":"Unterscheidungsmerkmale","didaktikon.trainingSalesValueProposition":"Nutzenversprechen","didaktikon.wheel":"Glücksrad","didaktikon.wheelAllDrawn":"Alle gezogen","didaktikon.wheelClear":"Leeren","didaktikon.wheelClearText":"Die Liste wird geleert, auch die Markierungen der Gezogenen.","didaktikon.wheelClearTitle":"Alle Einträge löschen?","didaktikon.wheelDecide":"Aus dem Rad nehmen?","didaktikon.wheelDrawnMark":"gezogen","didaktikon.wheelEmpty":"Noch keine Einträge","didaktikon.wheelEntries":"Einträge","didaktikon.wheelEntriesHint":"Ein Eintrag je Zeile – Namen, Themen, Gruppen.","didaktikon.wheelKeep":"Behalten","didaktikon.wheelKept":"{entry} bleibt im Rad.","didaktikon.wheelLabel":"Glücksrad mit {count} Einträgen","didaktikon.wheelPanel":"Einträge und Werkzeuge","didaktikon.wheelRemove":"Entfernen","didaktikon.wheelRemoved":"{entry} ist aus dem Rad.","didaktikon.wheelRestart":"Neu beginnen","didaktikon.wheelResult":"Gezogen: {entry}","didaktikon.wheelShuffle":"Mischen","didaktikon.wheelSound":"Ton","didaktikon.wheelSoundOff":"Ton aus","didaktikon.wheelSoundOn":"Ton an","didaktikon.wheelSpin":"Drehen","didaktikon.wheelSpinHint":"Drehen (Leertaste)","didaktikon.wheelVolume":"Lautstärke","fill-table-choices.armed":"„{term}“ gewählt – klicke ein Feld der Spalte „{column}“ an oder drücke darin Enter. Escape bricht ab.","fill-table-choices.cancelled":"Auswahl aufgehoben.","fill-table-choices.placed":"„{term}“ steht in der Zeile „{row}“.","fill-table-choices.removed":"Begriff in der Zeile „{row}“ entfernt.","fill-table-choices.solve":"Auflösen","fill-table-choices.solveTitle":"Trägt die Lösung in die Tabelle ein (nur für Trainer:innen).","fill-table-choices.solved":"Lösung eingetragen.","fill-table-choices.targetHint":"Nimmt nur Begriffe von oben an. Entf entfernt den Begriff.","fill-table-choices.terms":"Begriffe zum Zuordnen","fill-table-choices.termsHint":"Ziehe einen Begriff in ein Feld der Spalte „{column}“ – oder klicke ihn an und dann das Feld. Entf entfernt ihn wieder.","fill-table-choices.used":"{term} (vergeben)","fill-table-share.clear":"Eingaben löschen","fill-table-share.copied":"Als Markdown kopiert.","fill-table-share.copy":"Als Markdown kopieren","fill-table-share.copyManual":"Die Zwischenablage ist hier nicht erreichbar – kopiere den markierten Text von Hand.","fill-table-share.export":"Die Tabelle als Markdown","fill-table-share.pasted":"Übernommen: {count} Zeilen."}</script>
+
+<script src="../../skriptorium/client.js?v=0722cc91" defer></script>
+<script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
+
+<script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=585e3d6a" defer></script>
+<link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
+<script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
 <link rel="icon" sizes="32x32" href="../../themes/atvantage/assets/icon-32.png">
 <link rel="icon" sizes="16x16" href="../../themes/atvantage/assets/icon-16.png">
 
   <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
   <link rel="stylesheet" href="../../skriptorium/page-transitions.css?v=716872f0">
-<link rel="stylesheet" href="../../skriptorium/guide-layout.css?v=cc0ce1dd">
+<link rel="stylesheet" href="../../skriptorium/guide-layout.css?v=ca7e6344">
 <link rel="stylesheet" href="../../extensions/didaktikon/exercise.css?v=485b7c1d">
 <script src="../../skriptorium/guide-layout.js?v=00fd0360" defer></script>
 
@@ -78,11 +81,19 @@
           <a role="menuitem" href="../../intellij-umsteiger/">IntelliJ IDEA Ultimate für Umsteiger</a>
         </div>
       </div>
+      <div class="skr-header__group" data-skr-menu>
+        <button type="button" class="skr-header__grouptoggle"
+                aria-expanded="false" aria-haspopup="true">Allgemeines<span class="skr-header__caret" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M5 8h14l-7 9z"/></svg></span></button>
+        <div class="skr-header__submenu" role="menu">
+          <a role="menuitem" href="../../allgemeines/wheel.html">Glücksrad</a>
+          <a role="menuitem" href="../../allgemeines/crossword.html">Kreuzworträtsel</a>
+        </div>
+      </div>
   </nav>
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=672b8605"
+     data-index="../../skriptorium/search/de.json?v=585e3d6a"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -96,6 +107,20 @@
           <option value="">Alle</option>
         </select>
       </label>
+      <div class="skr-search__field skr-search__field--kind" hidden>
+        <span class="skr-search__label" id="skr-search-kind-label">Art</span>
+        <button type="button" class="skr-search__kind" aria-expanded="false" aria-controls="skr-search-kinds"
+                aria-labelledby="skr-search-kind-label skr-search-kind-value"
+                data-all="Alle Arten" data-count="{n} Arten"
+                data-none="Keine Art"><span
+                class="skr-search__kind-value" id="skr-search-kind-value">Alle Arten</span></button>
+      </div>
+      <fieldset class="skr-search__kinds" id="skr-search-kinds" hidden
+                data-label-only="nur" data-none-selected="Keine Art gewählt.">
+        <legend class="skr-visually-hidden">Art</legend>
+        <ul class="skr-search__kind-list"></ul>
+        <button type="button" class="skr-search__kind-all">Alle auswählen</button>
+      </fieldset>
       <label class="skr-search__field skr-search__field--query">
         <span class="skr-search__label">Suchbegriff</span>
         <input type="search" class="skr-search__input"
@@ -109,7 +134,7 @@
     <ul class="skr-search__results" data-skr-search-results aria-label="Suchergebnisse"></ul>
   </dialog>
 </div>
-<script src="../../skriptorium/search.js?v=2be133a6" defer></script>
+<script src="../../skriptorium/search.js?v=679c2a13" defer></script>
 <button type="button" class="skr-qr" data-skr-qr hidden
         title="Diese Seite auf Deinem Smartphone öffnen"
         aria-label="Diese Seite auf Deinem Smartphone öffnen"></button>
@@ -126,40 +151,37 @@
     <div class="skr-guide-hero__tags"><span class="skr-tag skr-tag--time">ca. 40 Minuten</span><span class="skr-tag">Jakarta EE</span><span class="skr-tag">CDI</span><span class="skr-tag">Interceptors</span><span class="skr-tag">weld-junit5</span><span class="skr-tag">Ticket-App</span>
     </div>
     <div class="skr-guide-hero__actions">
-      <button type="button" class="skr-btn skr-btn--ghost skr-copy-md"
-              data-skr-copy-md="#skr-md-source"
-              title="Markdown kopieren" aria-label="Markdown kopieren"></button>
     </div>
   </div><h1 id="skr-page-title">Die Laufzeit der Service-Methoden mit einem Interceptor messen</h1>
 </section>
 
   <div class="skr-guide-layout">
     <main class="skr-guide-main" id="skr-content"><div class="skr-guide-panels" data-skr-arrangement="fold">
-<details class="skr-fold skr-didaktikon-guide-about" data-skr-slot="guide.about">
+<details id="user-story" class="skr-fold skr-didaktikon-guide-about" data-skr-slot="guide.about">
 <summary>User Story</summary>
 <div class="skr-didaktikon-user-story" data-skr-field="didaktikon.user_story">
 <p>Als Entwickler:in der Ticket-App möchte ich sehen, wie lange jede Methode des <code>TicketService</code> braucht, ohne in jede Methode eine Zeitmessung zu schreiben, damit ich langsame Stellen finde und der Service von Tickets handelt und nicht von Uhren.</p>
 </div>
 </details>
-<details class="skr-fold skr-didaktikon-guide-about" data-skr-slot="guide.about">
+<details id="lernziele" class="skr-fold skr-didaktikon-guide-about" data-skr-slot="guide.about">
 <summary>Lernziele</summary>
 <div class="skr-didaktikon-objectives" data-skr-field="didaktikon.objectives">
 <ul>
 <li>Du definierst ein Interceptor-Binding und einen Interceptor mit <code>@AroundInvoke</code>.</li>
 <li>Du schaltest den Interceptor mit <code>@Priority</code> für die ganze Anwendung ein.</li>
-<li>Du setzt die Annotation an den <code>TicketService</code> und findest die Messwerte im Log des Liberty.</li>
-<li>Du testest den Interceptor mit weld-junit5 in einem CDI-Container ohne Liberty.</li>
+<li>Du setzt die Annotation an den <code>TicketService</code> und findest die Messwerte im Log des Servers.</li>
+<li>Du testest den Interceptor mit weld-junit5 in einem CDI-Container ohne laufenden Server.</li>
 </ul>
 </div>
 </details>
-<details class="skr-fold">
+<details id="definition-of-done" class="skr-fold">
 <summary>Definition of Done</summary>
 <div class="skr-guide-done">
 <h3 id="interceptor">Interceptor</h3>
 <ul class="task-list">
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Im Paket de.schulung.tickets.shared.interceptors liegen die Annotation @LogPerformance und der LogPerformanceInterceptor." disabled="disabled"> Im Paket <code>de.schulung.tickets.shared.interceptors</code> liegen die Annotation <code>@LogPerformance</code> und der <code>LogPerformanceInterceptor</code>.</li>
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Am TicketService steht @LogPerformance; in seinen Methoden steht keine Zeile Zeitmessung." disabled="disabled"> Am <code>TicketService</code> steht <code>@LogPerformance</code>; in seinen Methoden steht keine Zeile Zeitmessung.</li>
-<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Nach einem Aufruf der Ticket-Liste steht im messages.log eine Zeile wie „TicketService.findAll took 2 ms“." disabled="disabled"> Nach einem Aufruf der Ticket-Liste steht im <code>messages.log</code> eine Zeile wie „TicketService.findAll took 2 ms“.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Nach einem Aufruf der Ticket-Liste steht im Log des Servers (messages.log bzw. server.log) eine Zeile wie „TicketService.findAll took 2 ms“." disabled="disabled"> Nach einem Aufruf der Ticket-Liste steht im Log des Servers (<code>messages.log</code> bzw. <code>server.log</code>) eine Zeile wie „TicketService.findAll took 2 ms“.</li>
 </ul>
 <h3 id="test">Test</h3>
 <ul class="task-list">
@@ -209,16 +231,33 @@ an der Klasse schaltet ihn für die ganze Anwendung ein – ohne <code>beans.xml
 </blockquote>
 <h3 id="den-ticketservice-messen-lassen">Den TicketService messen lassen</h3>
 <p>Setze <code>@LogPerformance</code> an die Klasse <code>TicketService</code>. Starte den Server im Dev-Modus,
-falls er nicht läuft:</p>
+falls er nicht läuft, rufe die Ticket-Liste im Browser auf und lege ein Ticket an. Sieh
+danach in das Log des Servers.</p>
+<div class="skr-tabs" data-skr-tabs-group="server">
+<details class="skr-tabs__panel" name="log" open>
+<summary>Open Liberty</summary>
+<p>Starte den Dev-Modus:</p>
 <pre><code class="language-bash">mvn liberty:dev
 </code></pre>
-<p>Rufe die Ticket-Liste im Browser auf und lege ein Ticket an. Sieh danach in das Log des
-Servers unter <code>target/liberty/wlp/usr/servers/defaultServer/logs/messages.log</code>.</p>
+<p>Das Log liegt unter <code>target/liberty/wlp/usr/servers/defaultServer/logs/messages.log</code>.</p>
 <blockquote>
 <p><strong>Hinweis:</strong> Meldungen der Stufe INFO zeigt der Liberty nicht auf der Konsole, sondern nur
 im <code>messages.log</code>. Steht dort nichts, prüfe, ob der Interceptor <code>@Priority</code> und
 <code>@LogPerformance</code> trägt.</p>
 </blockquote>
+</details>
+<details class="skr-tabs__panel" name="log">
+<summary>WildFly</summary>
+<p>Starte den Dev-Modus:</p>
+<pre><code class="language-bash">mvn -Pwildfly wildfly:dev
+</code></pre>
+<p>Das Log liegt unter <code>target/server/standalone/log/server.log</code>.</p>
+<blockquote>
+<p><strong>Hinweis:</strong> Steht dort nichts, prüfe, ob der Interceptor <code>@Priority</code> und
+<code>@LogPerformance</code> trägt.</p>
+</blockquote>
+</details>
+</div>
 <p>Lies den Kommentar am parameterlosen Konstruktor des <code>TicketService</code> noch einmal, den Du
 in <em>Onion Architecture 2/3</em> übernommen hast. Ergänze ihn so, dass er sagt, wofür der
 Stellvertreter noch gebraucht wird.</p>
@@ -322,10 +361,23 @@ Klasse, die <code>context.getMethod()</code> deklariert. Wie Du die Werte prüfs
 Du die Meldung baust: Mit Platzhaltern (<code>{0}.{1} took {2} ms</code>) stehen Klasse und Methode
 in <code>getParameters()</code> des <code>LogRecord</code>, sonst im Text aus <code>getMessage()</code>.</p>
 </blockquote>
+<div class="skr-tabs" data-skr-tabs-group="server">
+<details class="skr-tabs__panel" name="tests" open>
+<summary>Open Liberty</summary>
 <p>Drücke im Dev-Modus die Eingabetaste – er führt die Tests dann aus. Zum Abschluss beende den
 Dev-Modus mit <code>q</code> (sonst ist Port 9080 belegt) und führe alle Tests im Build aus:</p>
 <pre><code class="language-bash">mvn verify
 </code></pre>
+</details>
+<details class="skr-tabs__panel" name="tests">
+<summary>WildFly</summary>
+<p>Der Dev-Modus von WildFly startet die Tests nicht auf Tastendruck. Beende ihn mit <strong>Strg+C</strong>
+(sonst ist Port 9080 belegt) und führe alle Tests im Build aus – Maven startet dafür einen
+eigenen WildFly:</p>
+<pre><code class="language-bash">mvn -Pwildfly verify
+</code></pre>
+</details>
+</div>
 <div class="skr-didaktikon-guide-review" data-skr-slot="guide.review">
 <h2 id="reflexionsfragen">Reflexionsfragen</h2>
 <div class="skr-didaktikon-reflective-questions" data-skr-field="didaktikon.reflective_questions">
@@ -338,267 +390,12 @@ Dev-Modus mit <code>q</code> (sonst ist Port 9080 belegt) und führe alle Tests 
 </ul>
 </div>
 </div>
-<textarea id="skr-md-source" hidden aria-hidden="true"># Die Laufzeit der Service-Methoden mit einem Interceptor messen
-&lt;div class=&#34;skr-guide-panels&#34; data-skr-arrangement=&#34;fold&#34; markdown=&#34;1&#34;&gt;
 
-&lt;details class=&#34;skr-fold skr-didaktikon-guide-about&#34; data-skr-slot=&#34;guide.about&#34; markdown=&#34;1&#34;&gt;
-&lt;summary markdown=&#34;span&#34;&gt;User Story&lt;/summary&gt;
-
-&lt;div class=&#34;skr-didaktikon-user-story&#34; data-skr-field=&#34;didaktikon.user_story&#34; markdown=&#34;1&#34;&gt;
-
-Als Entwickler:in der Ticket-App möchte ich sehen, wie lange jede Methode des `TicketService` braucht, ohne in jede Methode eine Zeitmessung zu schreiben, damit ich langsame Stellen finde und der Service von Tickets handelt und nicht von Uhren.
-
-&lt;/div&gt;
-
-&lt;/details&gt;
-
-&lt;details class=&#34;skr-fold skr-didaktikon-guide-about&#34; data-skr-slot=&#34;guide.about&#34; markdown=&#34;1&#34;&gt;
-&lt;summary markdown=&#34;span&#34;&gt;Lernziele&lt;/summary&gt;
-
-&lt;div class=&#34;skr-didaktikon-objectives&#34; data-skr-field=&#34;didaktikon.objectives&#34; markdown=&#34;1&#34;&gt;
-
-- Du definierst ein Interceptor-Binding und einen Interceptor mit `@AroundInvoke`.
-- Du schaltest den Interceptor mit `@Priority` für die ganze Anwendung ein.
-- Du setzt die Annotation an den `TicketService` und findest die Messwerte im Log des Liberty.
-- Du testest den Interceptor mit weld-junit5 in einem CDI-Container ohne Liberty.
-
-&lt;/div&gt;
-
-&lt;/details&gt;
-
-&lt;details class=&#34;skr-fold&#34; markdown=&#34;1&#34;&gt;
-&lt;summary markdown=&#34;span&#34;&gt;Definition of Done&lt;/summary&gt;
-
-&lt;div class=&#34;skr-guide-done&#34; markdown=&#34;1&#34;&gt;
-
-### Interceptor
-
-- [ ] Im Paket `de.schulung.tickets.shared.interceptors` liegen die Annotation `@LogPerformance` und der `LogPerformanceInterceptor`.
-- [ ] Am `TicketService` steht `@LogPerformance`; in seinen Methoden steht keine Zeile Zeitmessung.
-- [ ] Nach einem Aufruf der Ticket-Liste steht im `messages.log` eine Zeile wie „TicketService.findAll took 2 ms“.
-
-### Test
-
-- [ ] `LogPerformanceInterceptorTest` startet mit weld-junit5 einen CDI-Container und prüft, dass ein Aufruf protokolliert wird und das Ergebnis unverändert ankommt.
-- [ ] `mvn verify` ist grün – mit allen Tests aus den Modulen davor.
-
-### Für die ganze Seite
-
-- [ ] Du hast die Kontrollfragen beantwortet
-
-&lt;/div&gt;
-
-&lt;/details&gt;
-
-&lt;/div&gt;
-
-
-
-
-
-
-Die Ticket-App hat zwei Boundaries, und beide rufen den `TicketService`. Du willst wissen,
-welche seiner Methoden wie lange brauchen. Statt in jede Methode eine Zeitmessung zu
-schreiben, legst Du sie einmal um alle Methoden herum – mit einem **Interceptor**. Wie ein
-Aufruf durch einen Stellvertreter läuft, zeigt die Visualisierung
-[Dynamic Proxy](../../shared/dynamic-proxy/dynamic-proxy.md).
-
-Du arbeitest in Deinem Projekt `ticket-app` weiter.
-
-## Arbeitsschritte
-
-### Das Interceptor-Binding anlegen
-
-Lege das Paket `de.schulung.tickets.shared.interceptors` an und darin die Annotation
-`@LogPerformance`. Sie soll an Klassen und an Methoden stehen dürfen und zur Laufzeit
-sichtbar sein.
-
-&gt; **Hinweis:** Eine Annotation wird zum Interceptor-Binding, wenn sie selbst
-&gt; `@InterceptorBinding` aus `jakarta.interceptor` trägt. Dazu kommen `@Target` mit
-&gt; `ElementType.TYPE` und `ElementType.METHOD` und `@Retention(RetentionPolicy.RUNTIME)`.
-&gt; `@Inherited` sorgt dafür, dass die Annotation auch für Unterklassen gilt – also auch für
-&gt; den Stellvertreter, den der Container erzeugt.
-
-### Den Interceptor schreiben
-
-Lege im selben Paket die Klasse `LogPerformanceInterceptor` an. Ihre Methode
-`logPerformance` misst die Zeit eines Aufrufs und schreibt sie mit `java.util.logging` ins
-Log, etwa so: `TicketService.create took 3 ms`.
-
-&gt; **Hinweis:** Die Klasse trägt `@Interceptor` und `@LogPerformance` – so weiß der Container,
-&gt; zu welchem Binding sie gehört. Die Methode trägt `@AroundInvoke`, bekommt einen
-&gt; `InvocationContext` und gibt `Object` zurück. `context.proceed()` ruft die eigentliche
-&gt; Methode auf; ihr Ergebnis gibst Du zurück. Miss mit `System.nanoTime()` und schreib die
-&gt; Zeile in einem `finally`-Block, damit auch ein Aufruf mit Exception gemessen wird.
-&gt; Klasse und Methode liefert `context.getMethod()`.
-
-&gt; **Hinweis:** Ein Interceptor ist zunächst ausgeschaltet. `@Priority(Interceptor.Priority.APPLICATION)`
-&gt; an der Klasse schaltet ihn für die ganze Anwendung ein – ohne `beans.xml`.
-
-### Den TicketService messen lassen
-
-Setze `@LogPerformance` an die Klasse `TicketService`. Starte den Server im Dev-Modus,
-falls er nicht läuft:
-
-```bash
-mvn liberty:dev
-```
-
-Rufe die Ticket-Liste im Browser auf und lege ein Ticket an. Sieh danach in das Log des
-Servers unter `target/liberty/wlp/usr/servers/defaultServer/logs/messages.log`.
-
-&gt; **Hinweis:** Meldungen der Stufe INFO zeigt der Liberty nicht auf der Konsole, sondern nur
-&gt; im `messages.log`. Steht dort nichts, prüfe, ob der Interceptor `@Priority` und
-&gt; `@LogPerformance` trägt.
-
-Lies den Kommentar am parameterlosen Konstruktor des `TicketService` noch einmal, den Du
-in *Onion Architecture 2/3* übernommen hast. Ergänze ihn so, dass er sagt, wofür der
-Stellvertreter noch gebraucht wird.
-
-### weld-junit5 einbinden
-
-Ergänze in der `pom.xml` die Version als Property:
-
-```xml
-&lt;weld-junit5.version&gt;5.0.3.Final&lt;/weld-junit5.version&gt;
-```
-
-Ergänze die Abhängigkeit in `dependencies`:
-
-```xml
-&lt;!-- Ein CDI-Container (Weld) für Tests ohne Liberty --&gt;
-&lt;dependency&gt;
-  &lt;groupId&gt;org.jboss.weld&lt;/groupId&gt;
-  &lt;artifactId&gt;weld-junit5&lt;/artifactId&gt;
-  &lt;version&gt;${weld-junit5.version}&lt;/version&gt;
-  &lt;scope&gt;test&lt;/scope&gt;
-&lt;/dependency&gt;
-```
-
-&gt; **Hinweis:** Die Linie 5.0.x passt zu CDI 4.1 (Jakarta EE 11). Ab 6.0 heißt das Artefakt
-&gt; `weld-junit-jupiter` und zielt auf CDI 5.
-
-### Den Interceptor testen
-
-Lege unter `src/test/java` im Paket `de.schulung.tickets.shared.interceptors` den Test
-`LogPerformanceInterceptorTest` an. Das Gerüst startet einen CDI-Container mit einer kleinen
-Bean, die nur für den Test da ist, und fängt die Log-Einträge ab:
-
-```java
-package de.schulung.tickets.shared.interceptors;
-
-import jakarta.enterprise.context.ApplicationScoped;
-import jakarta.inject.Inject;
-import org.jboss.weld.junit5.auto.AddBeanClasses;
-import org.jboss.weld.junit5.auto.AddEnabledInterceptors;
-import org.jboss.weld.junit5.auto.EnableAutoWeld;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.logging.Handler;
-import java.util.logging.LogRecord;
-import java.util.logging.Logger;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-
-/**
- * Tests the interceptor with a real CDI container (Weld) in the test JVM - without Liberty.
- * A small bean in the test carries the annotation, so the test does not depend on the app.
- */
-@EnableAutoWeld
-@AddBeanClasses(LogPerformanceInterceptorTest.SampleBean.class)
-@AddEnabledInterceptors(LogPerformanceInterceptor.class)
-class LogPerformanceInterceptorTest {
-
-  @ApplicationScoped
-  @LogPerformance
-  static class SampleBean {
-    String work() {
-      return &#34;done&#34;;
-    }
-  }
-
-  @Inject
-  SampleBean bean;
-
-  private final List&lt;LogRecord&gt; records = new ArrayList&lt;&gt;();
-  private final Logger logger = Logger.getLogger(SampleBean.class.getName());
-  private final Handler handler = new Handler() {
-    @Override
-    public void publish(LogRecord record) {
-      records.add(record);
-    }
-
-    @Override
-    public void flush() {
-    }
-
-    @Override
-    public void close() {
-    }
-  };
-
-  @BeforeEach
-  void captureLog() {
-    logger.addHandler(handler);
-  }
-
-  @AfterEach
-  void releaseLog() {
-    logger.removeHandler(handler);
-  }
-
-  // TODO: call bean.work() and check the result and the log records
-}
-```
-
-Schreibe die Testmethode: Sie ruft `bean.work()` auf und prüft, dass das Ergebnis `&#34;done&#34;`
-unverändert ankommt und dass genau ein Log-Eintrag entstanden ist, der die Klasse
-`SampleBean` und die Methode `work` nennt.
-
-&gt; **Hinweis:** Das Gerüst hängt den Handler an den Logger der Klasse `SampleBean`. Schreibt
-&gt; Dein Interceptor unter einem anderen Logger, kommt im Test nichts an – nimm den Namen der
-&gt; Klasse, die `context.getMethod()` deklariert. Wie Du die Werte prüfst, hängt davon ab, wie
-&gt; Du die Meldung baust: Mit Platzhaltern (`{0}.{1} took {2} ms`) stehen Klasse und Methode
-&gt; in `getParameters()` des `LogRecord`, sonst im Text aus `getMessage()`.
-
-Drücke im Dev-Modus die Eingabetaste – er führt die Tests dann aus. Zum Abschluss beende den
-Dev-Modus mit `q` (sonst ist Port 9080 belegt) und führe alle Tests im Build aus:
-
-```bash
-mvn verify
-```
-
-
-&lt;div class=&#34;skr-didaktikon-guide-review&#34; data-skr-slot=&#34;guide.review&#34; markdown=&#34;1&#34;&gt;
-
-## Reflexionsfragen
-
-&lt;div class=&#34;skr-didaktikon-reflective-questions&#34; data-skr-field=&#34;didaktikon.reflective_questions&#34; markdown=&#34;1&#34;&gt;
-
-- Im `TicketService` hat sich nur eine Zeile geändert. Wer sorgt dafür, dass Dein Interceptor trotzdem bei jedem Aufruf läuft?
-- Wozu braucht der `TicketService` seit *Onion Architecture 2/3* den parameterlosen Konstruktor?
-- Im `TicketServiceTest` erzeugst Du den Service mit `new`. Läuft dort der Interceptor mit – und ist das ein Problem?
-- Warum liegt der Interceptor nicht im Paket `domain`, obwohl die Annotation am `TicketService` steht?
-- Welche Annotation aus den Modulen davor arbeitet nach demselben Prinzip wie `@LogPerformance`?
-
-&lt;/div&gt;
-
-&lt;/div&gt;
-## Weiterführende Informationen
-- [Jakarta Interceptors 2.2: Spezifikation](https://jakarta.ee/specifications/interceptors/2.2/)
-- [Jakarta CDI 4.1: Spezifikation (Interceptor-Bindings, Client-Proxies)](https://jakarta.ee/specifications/cdi/4.1/)
-- [Open Liberty: Injecting dependencies into microservices (Guide)](https://openliberty.io/guides/cdi-intro.html)
-- [Weld Testing: weld-junit5](https://github.com/weld/weld-testing)
-</textarea>
     </main><aside class="skr-guide-sidebar">
   <details class="skr-guide-side skr-guide-side--toc skr-fold" data-skr-toc-box
            data-skr-toc-limit="12" open>
     <summary class="skr-guide-side__label">Auf dieser Seite</summary>
-    <nav class="skr-toc skr-fold__body" data-skr-toc aria-label="Inhaltsverzeichnis"><a href="#arbeitsschritte">Arbeitsschritte</a><a href="#das-interceptor-binding-anlegen" class="skr-toc--h3">Das Interceptor-Binding anlegen</a><a href="#den-interceptor-schreiben" class="skr-toc--h3">Den Interceptor schreiben</a><a href="#den-ticketservice-messen-lassen" class="skr-toc--h3">Den TicketService messen lassen</a><a href="#weld-junit5-einbinden" class="skr-toc--h3">weld-junit5 einbinden</a><a href="#den-interceptor-testen" class="skr-toc--h3">Den Interceptor testen</a><a href="#reflexionsfragen">Reflexionsfragen</a></nav>
+    <nav class="skr-toc skr-fold__body" data-skr-toc aria-label="Inhaltsverzeichnis"><a href="#user-story">User Story</a><a href="#lernziele">Lernziele</a><a href="#definition-of-done">Definition of Done</a><a href="#arbeitsschritte">Arbeitsschritte</a><a href="#das-interceptor-binding-anlegen" class="skr-toc--h3">Das Interceptor-Binding anlegen</a><a href="#den-interceptor-schreiben" class="skr-toc--h3">Den Interceptor schreiben</a><a href="#den-ticketservice-messen-lassen" class="skr-toc--h3">Den TicketService messen lassen</a><a href="#weld-junit5-einbinden" class="skr-toc--h3">weld-junit5 einbinden</a><a href="#den-interceptor-testen" class="skr-toc--h3">Den Interceptor testen</a><a href="#reflexionsfragen">Reflexionsfragen</a></nav>
   </details>
   <section class="skr-guide-side skr-guide-side--bordered skr-guide-progress" data-skr-card="skriptorium.progress"
            aria-labelledby="skr-card-skriptorium-progress" data-skr-progress-text="{done} / {total} erledigt">

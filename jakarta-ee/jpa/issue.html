@@ -4,7 +4,8 @@
   <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="skr-root" content="../../">
-<script src="../../skriptorium/skr.js?v=c06299bd"></script>
+<meta name="skr-scope" content="training-concept-java-se">
+<script src="../../skriptorium/skr.js?v=597e5686"></script>
 <title>Tickets mit Jakarta Persistence in H2 speichern · ATVANTAGE Academy</title>
 <meta name="description" content="Binde H2 als Datei an Open Liberty an, mach das Ticket zur Entity und stelle den TicketService auf den EntityManager um – damit die Tickets einen Neustart überleben.">
 
@@ -25,31 +26,33 @@
 <link rel="stylesheet" href="../../skriptorium/tokens.css?v=28abf864">
 <link rel="stylesheet" href="../../extensions/didaktikon/tokens.css?v=5966d76a">
 <link rel="stylesheet" href="../../skriptorium/base.css?v=86e37c43">
-<link rel="stylesheet" href="../../skriptorium/components.css?v=3a968127">
+<link rel="stylesheet" href="../../skriptorium/components.css?v=84326c7a">
 <link rel="stylesheet" href="../../skriptorium/doclinks.css?v=2ef23515">
 <link rel="stylesheet" href="../../skriptorium/linkmarks.css?v=a6e38666">
-<link rel="stylesheet" href="../../skriptorium/site.css?v=2a7f5baf">
+<link rel="stylesheet" href="../../skriptorium/site.css?v=825d2514">
 <link rel="stylesheet" href="../../skriptorium/logo.css?v=43a7fbaf">
-<link rel="stylesheet" href="../../skriptorium/guide.css?v=1237e482">
-<link rel="stylesheet" media="print" href="../../skriptorium/print.css?v=6c7ec44c">
-<meta name="generator" content="Skriptorium 2.0.0-rc.15">
-<script type="application/json" id="skr-build-info">{"audience":"learner","extensions":[{"name":"didaktikon","version":"2.0.0-rc.11"}],"internal":false,"languages":["de"],"skriptorium":"2.0.0-rc.15","theme":"didaktikon","themeOptions":["didaktikon"],"themes":[{"name":"didaktikon","version":"2.0.0-rc.11"},{"name":"atvantage","version":"2.2.0"},{"name":"default","version":"2.0.0-rc.15"}]}</script>
-<script type="application/json" id="skr-page-info">{"clientApi":"full","defaultLanguage":"de","description":"Binde H2 als Datei an Open Liberty an, mach das Ticket zur Entity und stelle den TicketService auf den EntityManager um – damit die Tickets einen Neustart überleben.","duration":55,"fields":null,"language":"de","languages":["de"],"layout":"didaktikon.exercise","pageId":"jakarta-ee-jpa-uebung","runtimeFragments":null,"siteIndex":"/skriptorium/site.json","title":"Tickets mit Jakarta Persistence in H2 speichern","topics":["Jakarta Persistence","JPA","Jakarta Transactions","H2","Open Liberty","Ticket-App"],"untranslated":null,"url":"/jakarta-ee/jpa/issue.html"}</script>
-<script type="application/json" id="skr-texts">{"didaktikon.capture":"Capture-Modus","didaktikon.captureExit":"beenden","didaktikon.captureText":"Text einblenden","didaktikon.crosswordAcross":"Waagerecht","didaktikon.crosswordCellAcross":"{number} waagerecht, Buchstabe {position}","didaktikon.crosswordCellDown":"{number} senkrecht, Buchstabe {position}","didaktikon.crosswordDown":"Senkrecht","didaktikon.crosswordHintLetter":"Tipp: Buchstabe","didaktikon.crosswordHintWord":"Tipp: Wort","didaktikon.crosswordRestart":"Neu beginnen","didaktikon.crosswordRestartText":"Deine Eingaben in diesem Rätsel werden gelöscht.","didaktikon.crosswordRestartTitle":"Kreuzworträtsel neu beginnen?","didaktikon.crosswordReveal":"Auflösen","didaktikon.crosswordRevealText":"Alle Felder werden ausgefüllt.","didaktikon.crosswordRevealTitle":"Kreuzworträtsel auflösen?","didaktikon.crosswordSolution":"Lösungswort","didaktikon.crosswordSolutionCell":"Lösungswort, Buchstabe {position}","didaktikon.crosswordSolved":"Gelöst – alle Begriffe stimmen.","didaktikon.doclinkCrossword":"Kreuzworträtsel","didaktikon.doclinkExercise":"Übung","didaktikon.doclinkQuiz":"Wissens-Check","didaktikon.doclinkSimulation":"Simulation","didaktikon.doclinkVisualization":"Visualisierung","didaktikon.exerciseObjectives":"Lernziele","didaktikon.exerciseQuestionsDone":"Du hast die Kontrollfragen beantwortet","didaktikon.exerciseReflectiveQuestions":"Reflexionsfragen","didaktikon.exerciseUserStory":"User Story","didaktikon.moduleBlock":"Grobthema: {block}","didaktikon.moduleDuration":"{minutes} Minuten","didaktikon.moduleMaterial":"Material","didaktikon.moduleMaterialOver":"Das Material dauert zusammen {material}′ – länger als das Modul mit {module}′.","didaktikon.quizAgain":"Noch einmal","didaktikon.quizCorrect":"Richtig.","didaktikon.quizCorrectCount":"{count} richtig","didaktikon.quizCorrectWouldBe":"Richtig wäre gewesen:","didaktikon.quizDone":"Fertig","didaktikon.quizEvaluate":"Auswertung","didaktikon.quizJump":"Zu Frage springen","didaktikon.quizNext":"Weiter","didaktikon.quizOverview":"Alle Fragen","didaktikon.quizOverviewClose":"Zurück zum Check","didaktikon.quizOverviewCorrect":"(richtig)","didaktikon.quizOverviewGoTo":"Zu dieser Frage","didaktikon.quizProgress":"Fortschritt","didaktikon.quizQuestionOf":"Frage {current} von {total}","didaktikon.quizRestart":"Neu beginnen","didaktikon.quizRestartText":"Deine Antworten in diesem Wissens-Check werden gelöscht.","didaktikon.quizRestartTitle":"Wissens-Check neu beginnen?","didaktikon.quizResult":"{correct} von {total} richtig","didaktikon.quizResultLong":"{correct} von {total} Fragen richtig","didaktikon.quizTrainerOnly":"Nur für Trainer:innen","didaktikon.quizWrong":"Nicht ganz.","didaktikon.scenarios":"Szenarien","didaktikon.simAllScenarios":"Alle Szenarien (Taste 0)","didaktikon.simControls":"Simulation steuern","didaktikon.simNext":"Schritt vor (→)","didaktikon.simNextAria":"Schritt vor","didaktikon.simOverview":"Übersicht","didaktikon.simPause":"Pause (Leertaste)","didaktikon.simPauseAria":"Pause","didaktikon.simPlay":"Abspielen (Leertaste)","didaktikon.simPlayAria":"Abspielen","didaktikon.simPrev":"Schritt zurück (←)","didaktikon.simPrevAria":"Schritt zurück","didaktikon.simPrintHint":"Diese Simulation lebt von der Bewegung. Auf Papier steht nur der gerade sichtbare Schritt – der QR-Code oben führt zurück zur laufenden Fassung.","didaktikon.simReset":"Zurück auf Anfang (Taste R)","didaktikon.simResetAria":"Zurück auf Anfang","didaktikon.simResize":"Breite der Erklärspalte (Pfeiltasten)","didaktikon.simScenarioCount":"{count} Szenarien","didaktikon.simScenarioKey":"{title} (Taste {number})","didaktikon.simScenarioTitle":"Szenario {number}","didaktikon.simSpeed":"Tempo wählen (Taste T)","didaktikon.simSpeedAria":"Tempo wählen","didaktikon.simSpeedMenu":"Tempo","didaktikon.simStepCount":"{count} Schritte","didaktikon.simStepCountOne":"{count} Schritt","didaktikon.simStepCounter":"Schritt {current} / {total}","didaktikon.speedFast":"zügig","didaktikon.speedNormal":"normal","didaktikon.speedSlow":"langsam","didaktikon.speedTurbo":"im Zeitraffer","didaktikon.speedValue":"{speed}×","didaktikon.stepNote":"Erklärung zum aktuellen Schritt","didaktikon.trainerNoteClose":"Schließen","didaktikon.trainerNoteOpen":"Hinweis für Trainer:innen anzeigen","didaktikon.trainerNoteTitle":"Hinweis für Trainer:innen","didaktikon.trainingCatalogEmpty":"Hier gibt es noch keine Schulung.","didaktikon.trainingCatalogTrainings":"Schulungen","didaktikon.trainingDays":"{days} Tage","didaktikon.trainingDaysOne":"{days} Tag","didaktikon.trainingHomeInfo":"Kursbeschreibung","didaktikon.trainingHomeManifest":"Didaktisches Manifest","didaktikon.trainingHomeSales":"Sales-Asset","didaktikon.trainingInfoAudience":"Zielgruppe","didaktikon.trainingInfoObjectives":"Lernziele","didaktikon.trainingInfoObjectivesLead":"Die Lernenden …","didaktikon.trainingInfoOverview":"Überblick","didaktikon.trainingInfoPrerequisites":"Voraussetzungen","didaktikon.trainingMaterials":"Kursmaterial","didaktikon.trainingMaterialsExercises":"Übungen","didaktikon.trainingMaterialsLead":"Links stehen die **Übungen**, an denen Du selbst arbeitest, rechts das **Material zum Nachschlagen**.","didaktikon.trainingMaterialsMore":"Weitere Themen","didaktikon.trainingMaterialsOther":"Sonstige Unterlagen","didaktikon.trainingMaterialsReference":"Zum Nachschlagen","didaktikon.trainingModules":"Module","didaktikon.trainingModulesBlock":"Grobthema","didaktikon.trainingModulesDuration":"Dauer","didaktikon.trainingModulesMaterial":"Material","didaktikon.trainingModulesModule":"Modul","didaktikon.trainingModulesOver":"länger als das Modul","didaktikon.trainingSalesBuyers":"Käufer","didaktikon.trainingSalesPitch":"Pitch","didaktikon.trainingSalesPricing":"Preisrahmen","didaktikon.trainingSalesUsp":"Unterscheidungsmerkmale","didaktikon.trainingSalesValueProposition":"Nutzenversprechen"}</script>
+<link rel="stylesheet" href="../../skriptorium/guide.css?v=b1acb596">
+<link rel="stylesheet" media="print" href="../../skriptorium/print.css?v=f344e618">
 
-<script src="../../skriptorium/client.js?v=756a5d69" defer></script>
-<script src="../../skriptorium/site.js?v=6472c794" defer></script>
-<script src="../../skriptorium/search-trail.js?v=31279378" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=672b8605" defer></script>
-<link rel="stylesheet" href="../../skriptorium/highlight.css?v=f8a3fc05">
-<script type="module" src="../../skriptorium/highlight.js?v=0b2d40aa" data-skr-highlight="[&#34;java&#34;,&#34;xml&#34;,&#34;bash&#34;,&#34;json&#34;,&#34;yaml&#34;]"></script>
+<meta name="generator" content="Skriptorium 2.0.0-rc.32">
+<script type="application/json" id="skr-build-info">{"audience":"learner","extensions":[{"name":"didaktikon","version":"2.0.0-rc.15"},{"name":"fill-table-share","version":null},{"name":"fill-table-choices","version":null}],"internal":false,"languages":["de"],"skriptorium":"2.0.0-rc.32","theme":"didaktikon","themeOptions":["didaktikon"],"themes":[{"name":"didaktikon","version":"2.0.0-rc.15"},{"name":"atvantage","version":"2.2.0"},{"name":"default","version":"2.0.0-rc.32"}]}</script>
+<script type="application/json" id="skr-page-info">{"clientApi":"full","defaultLanguage":"de","description":"Binde H2 als Datei an Open Liberty an, mach das Ticket zur Entity und stelle den TicketService auf den EntityManager um – damit die Tickets einen Neustart überleben.","duration":55,"fields":null,"language":"de","languages":["de"],"layout":"didaktikon.exercise","pageId":"jakarta-ee-jpa-uebung","runtimeFragments":null,"siteIndex":"/skriptorium/site.json","title":"Tickets mit Jakarta Persistence in H2 speichern","topics":["Jakarta Persistence","JPA","Jakarta Transactions","H2","Open Liberty","Ticket-App"],"untranslated":null,"url":"/jakarta-ee/jpa/issue.html"}</script>
+<script type="application/json" id="skr-texts">{"didaktikon.capture":"Capture-Modus","didaktikon.captureExit":"beenden","didaktikon.captureText":"Text einblenden","didaktikon.crosswordAcross":"Waagerecht","didaktikon.crosswordCellAcross":"{number} waagerecht, Buchstabe {position}","didaktikon.crosswordCellDown":"{number} senkrecht, Buchstabe {position}","didaktikon.crosswordDown":"Senkrecht","didaktikon.crosswordHintLetter":"Tipp: Buchstabe","didaktikon.crosswordHintWord":"Tipp: Wort","didaktikon.crosswordRestart":"Neu beginnen","didaktikon.crosswordRestartText":"Deine Eingaben in diesem Rätsel werden gelöscht.","didaktikon.crosswordRestartTitle":"Kreuzworträtsel neu beginnen?","didaktikon.crosswordReveal":"Auflösen","didaktikon.crosswordRevealText":"Alle Felder werden ausgefüllt.","didaktikon.crosswordRevealTitle":"Kreuzworträtsel auflösen?","didaktikon.crosswordSolution":"Lösungswort","didaktikon.crosswordSolutionCell":"Lösungswort, Buchstabe {position}","didaktikon.crosswordSolved":"Gelöst – alle Begriffe stimmen.","didaktikon.doclinkCrossword":"Kreuzworträtsel","didaktikon.doclinkExercise":"Übung","didaktikon.doclinkQuiz":"Wissens-Check","didaktikon.doclinkSimulation":"Simulation","didaktikon.doclinkVisualization":"Visualisierung","didaktikon.exerciseObjectives":"Lernziele","didaktikon.exerciseQuestionsDone":"Du hast die Kontrollfragen beantwortet","didaktikon.exerciseReflectiveQuestions":"Reflexionsfragen","didaktikon.exerciseUserStory":"User Story","didaktikon.fillTableCell":"{row}, {column}","didaktikon.fillTableClear":"Eingaben löschen","didaktikon.fillTableNoStorage":"Dein Browser speichert hier nichts – die Eingaben bleiben nur, solange die Seite offen ist.","didaktikon.moduleBlock":"Grobthema: {block}","didaktikon.moduleDuration":"{minutes} Minuten","didaktikon.moduleMaterial":"Material","didaktikon.moduleMaterialOver":"Das Material dauert zusammen {material}′ – länger als das Modul mit {module}′.","didaktikon.puzzleCancel":"Abbrechen","didaktikon.puzzleClear":"Alle Begriffe löschen","didaktikon.puzzleClearText":"Begriffe, Hinweise und Dein Stand im Rätsel werden gelöscht.","didaktikon.puzzleClearTitle":"Alle Begriffe löschen?","didaktikon.puzzleClue":"Hinweis","didaktikon.puzzleClueAria":"Hinweis zu Begriff {number}","didaktikon.puzzleCopied":"Kopiert!","didaktikon.puzzleDiscard":"Änderungen verwerfen","didaktikon.puzzleDiscardConfirm":"Verwerfen","didaktikon.puzzleDiscardText":"Was Du seit dem Öffnen des Editors an Begriffen und Hinweisen geändert hast, geht verloren.","didaktikon.puzzleDiscardTitle":"Änderungen verwerfen?","didaktikon.puzzleDuplicate":"„{term}“ steht doppelt.","didaktikon.puzzleExport":"Exportieren","didaktikon.puzzleExportLabel":"Code des Rätsels","didaktikon.puzzleExportManual":"Die Zwischenablage ist gesperrt – kopier den Code von Hand.","didaktikon.puzzleHelp":"Hilfe","didaktikon.puzzleImport":"Code importieren","didaktikon.puzzleImportContinue":"Weiter","didaktikon.puzzleImportLabel":"Code einfügen","didaktikon.puzzleImportLoad":"Laden","didaktikon.puzzleImportText":"Die aktuellen Fragen verfallen – das Rätsel aus dem Code ersetzt sie.","didaktikon.puzzleImportTitle":"Rätsel ersetzen?","didaktikon.puzzleImported":"Importiert: {count} Begriffe.","didaktikon.puzzleInvalid":"Dieser Code enthält kein Kreuzworträtsel mit mindestens zwei Begriffen.","didaktikon.puzzleModeEdit":"Bearbeiten","didaktikon.puzzleNoClue":"„{term}“ hat noch keinen Hinweis.","didaktikon.puzzleNoScript":"Das Kreuzworträtsel zum Selbstbauen braucht JavaScript.","didaktikon.puzzleNoSolution":"Das Lösungswort lässt sich nicht im Gitter legen – ein Buchstabe fehlt oder ist zu selten.","didaktikon.puzzlePanel":"Hinweise und Werkzeuge","didaktikon.puzzleRemoveAria":"Begriff {number} entfernen","didaktikon.puzzleSave":"Speichern","didaktikon.puzzleShort":"„{term}“ hat weniger als zwei Buchstaben.","didaktikon.puzzleSolution":"Lösungswort (optional)","didaktikon.puzzleSplitter":"Breite der Spalte","didaktikon.puzzleStartEdit":"Begriffe eingeben","didaktikon.puzzleStartText":"Denk Dir selbst Begriffe und Hinweise aus – oder lade das Rätsel von jemand anderem über einen Code.","didaktikon.puzzleStartTitle":"Noch kein Rätsel","didaktikon.puzzleTerm":"Begriff","didaktikon.puzzleTermAria":"Begriff {number}","didaktikon.puzzleTerms":"Begriffe und Hinweise","didaktikon.puzzleZoom":"Zoom","didaktikon.puzzleZoomFit":"Einpassen","didaktikon.puzzleZoomIn":"Vergrößern","didaktikon.puzzleZoomOut":"Verkleinern","didaktikon.quizAgain":"Noch einmal","didaktikon.quizCorrect":"Richtig.","didaktikon.quizCorrectCount":"{count} richtig","didaktikon.quizCorrectWouldBe":"Richtig wäre gewesen:","didaktikon.quizDone":"Fertig","didaktikon.quizEvaluate":"Auswertung","didaktikon.quizJump":"Zu Frage springen","didaktikon.quizNext":"Weiter","didaktikon.quizOverview":"Alle Fragen","didaktikon.quizOverviewClose":"Zurück zum Check","didaktikon.quizOverviewCorrect":"(richtig)","didaktikon.quizOverviewGoTo":"Zu dieser Frage","didaktikon.quizProgress":"Fortschritt","didaktikon.quizQuestionOf":"Frage {current} von {total}","didaktikon.quizRestart":"Neu beginnen","didaktikon.quizRestartText":"Deine Antworten in diesem Wissens-Check werden gelöscht.","didaktikon.quizRestartTitle":"Wissens-Check neu beginnen?","didaktikon.quizResult":"{correct} von {total} richtig","didaktikon.quizResultLong":"{correct} von {total} Fragen richtig","didaktikon.quizTrainerOnly":"Nur für Trainer:innen","didaktikon.quizWrong":"Nicht ganz.","didaktikon.scenarios":"Szenarien","didaktikon.simAllScenarios":"Alle Szenarien (Taste 0)","didaktikon.simNext":"Schritt vor (→)","didaktikon.simNextAria":"Schritt vor","didaktikon.simOverview":"Übersicht","didaktikon.simPause":"Pause (Leertaste)","didaktikon.simPauseAria":"Pause","didaktikon.simPlay":"Abspielen (Leertaste)","didaktikon.simPlayAria":"Abspielen","didaktikon.simPrev":"Schritt zurück (←)","didaktikon.simPrevAria":"Schritt zurück","didaktikon.simPrintHint":"Diese Simulation lebt von der Bewegung. Auf Papier steht nur der gerade sichtbare Schritt – der QR-Code oben führt zurück zur laufenden Fassung.","didaktikon.simReset":"Zurück auf Anfang (Taste R)","didaktikon.simResetAria":"Zurück auf Anfang","didaktikon.simResize":"Breite der Erklärspalte (Pfeiltasten)","didaktikon.simScenarioCount":"{count} Szenarien","didaktikon.simScenarioKey":"{title} (Taste {number})","didaktikon.simScenarioTitle":"Szenario {number}","didaktikon.simSpeed":"Tempo wählen (Taste T)","didaktikon.simSpeedAria":"Tempo wählen","didaktikon.simSpeedMenu":"Tempo","didaktikon.simStepCount":"{count} Schritte","didaktikon.simStepCountOne":"{count} Schritt","didaktikon.simStepCounter":"Schritt {current} / {total}","didaktikon.speedFast":"zügig","didaktikon.speedNormal":"normal","didaktikon.speedSlow":"langsam","didaktikon.speedTurbo":"im Zeitraffer","didaktikon.speedValue":"{speed}×","didaktikon.stepNote":"Erklärung zum aktuellen Schritt","didaktikon.trainerNoteClose":"Schließen","didaktikon.trainerNoteOpen":"Hinweis für Trainer:innen anzeigen","didaktikon.trainerNoteTitle":"Hinweis für Trainer:innen","didaktikon.trainingCatalogEmpty":"Hier gibt es noch keine Schulung.","didaktikon.trainingCatalogTrainings":"Schulungen","didaktikon.trainingDays":"{days} Tage","didaktikon.trainingDaysOne":"{days} Tag","didaktikon.trainingHomeInfo":"Kursbeschreibung","didaktikon.trainingHomeManifest":"Didaktisches Manifest","didaktikon.trainingHomeSales":"Sales-Asset","didaktikon.trainingInfoAudience":"Zielgruppe","didaktikon.trainingInfoContents":"Inhalte","didaktikon.trainingInfoObjectives":"Lernziele","didaktikon.trainingInfoObjectivesLead":"Die Lernenden …","didaktikon.trainingInfoOverview":"Überblick","didaktikon.trainingInfoPrerequisites":"Voraussetzungen","didaktikon.trainingMaterials":"Kursmaterial","didaktikon.trainingMaterialsExercises":"Übungen","didaktikon.trainingMaterialsLead":"Links stehen die **Übungen**, an denen Du selbst arbeitest, rechts das **Material zum Nachschlagen**.","didaktikon.trainingMaterialsMore":"Weitere Themen","didaktikon.trainingMaterialsOther":"Sonstige Unterlagen","didaktikon.trainingMaterialsReference":"Zum Nachschlagen","didaktikon.trainingModules":"Module","didaktikon.trainingModulesBlock":"Grobthema","didaktikon.trainingModulesDuration":"Dauer","didaktikon.trainingModulesMaterial":"Material","didaktikon.trainingModulesModule":"Modul","didaktikon.trainingModulesOver":"länger als das Modul","didaktikon.trainingSalesBuyers":"Käufer","didaktikon.trainingSalesPitch":"Pitch","didaktikon.trainingSalesPricing":"Preisrahmen","didaktikon.trainingSalesUsp":"Unterscheidungsmerkmale","didaktikon.trainingSalesValueProposition":"Nutzenversprechen","didaktikon.wheel":"Glücksrad","didaktikon.wheelAllDrawn":"Alle gezogen","didaktikon.wheelClear":"Leeren","didaktikon.wheelClearText":"Die Liste wird geleert, auch die Markierungen der Gezogenen.","didaktikon.wheelClearTitle":"Alle Einträge löschen?","didaktikon.wheelDecide":"Aus dem Rad nehmen?","didaktikon.wheelDrawnMark":"gezogen","didaktikon.wheelEmpty":"Noch keine Einträge","didaktikon.wheelEntries":"Einträge","didaktikon.wheelEntriesHint":"Ein Eintrag je Zeile – Namen, Themen, Gruppen.","didaktikon.wheelKeep":"Behalten","didaktikon.wheelKept":"{entry} bleibt im Rad.","didaktikon.wheelLabel":"Glücksrad mit {count} Einträgen","didaktikon.wheelPanel":"Einträge und Werkzeuge","didaktikon.wheelRemove":"Entfernen","didaktikon.wheelRemoved":"{entry} ist aus dem Rad.","didaktikon.wheelRestart":"Neu beginnen","didaktikon.wheelResult":"Gezogen: {entry}","didaktikon.wheelShuffle":"Mischen","didaktikon.wheelSound":"Ton","didaktikon.wheelSoundOff":"Ton aus","didaktikon.wheelSoundOn":"Ton an","didaktikon.wheelSpin":"Drehen","didaktikon.wheelSpinHint":"Drehen (Leertaste)","didaktikon.wheelVolume":"Lautstärke","fill-table-choices.armed":"„{term}“ gewählt – klicke ein Feld der Spalte „{column}“ an oder drücke darin Enter. Escape bricht ab.","fill-table-choices.cancelled":"Auswahl aufgehoben.","fill-table-choices.placed":"„{term}“ steht in der Zeile „{row}“.","fill-table-choices.removed":"Begriff in der Zeile „{row}“ entfernt.","fill-table-choices.solve":"Auflösen","fill-table-choices.solveTitle":"Trägt die Lösung in die Tabelle ein (nur für Trainer:innen).","fill-table-choices.solved":"Lösung eingetragen.","fill-table-choices.targetHint":"Nimmt nur Begriffe von oben an. Entf entfernt den Begriff.","fill-table-choices.terms":"Begriffe zum Zuordnen","fill-table-choices.termsHint":"Ziehe einen Begriff in ein Feld der Spalte „{column}“ – oder klicke ihn an und dann das Feld. Entf entfernt ihn wieder.","fill-table-choices.used":"{term} (vergeben)","fill-table-share.clear":"Eingaben löschen","fill-table-share.copied":"Als Markdown kopiert.","fill-table-share.copy":"Als Markdown kopieren","fill-table-share.copyManual":"Die Zwischenablage ist hier nicht erreichbar – kopiere den markierten Text von Hand.","fill-table-share.export":"Die Tabelle als Markdown","fill-table-share.pasted":"Übernommen: {count} Zeilen."}</script>
+
+<script src="../../skriptorium/client.js?v=0722cc91" defer></script>
+<script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
+
+<script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=585e3d6a" defer></script>
+<link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
+<script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
 <link rel="icon" sizes="32x32" href="../../themes/atvantage/assets/icon-32.png">
 <link rel="icon" sizes="16x16" href="../../themes/atvantage/assets/icon-16.png">
 
   <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
   <link rel="stylesheet" href="../../skriptorium/page-transitions.css?v=716872f0">
-<link rel="stylesheet" href="../../skriptorium/guide-layout.css?v=cc0ce1dd">
+<link rel="stylesheet" href="../../skriptorium/guide-layout.css?v=ca7e6344">
 <link rel="stylesheet" href="../../extensions/didaktikon/exercise.css?v=485b7c1d">
 <script src="../../skriptorium/guide-layout.js?v=00fd0360" defer></script>
 
@@ -78,11 +81,19 @@
           <a role="menuitem" href="../../intellij-umsteiger/">IntelliJ IDEA Ultimate für Umsteiger</a>
         </div>
       </div>
+      <div class="skr-header__group" data-skr-menu>
+        <button type="button" class="skr-header__grouptoggle"
+                aria-expanded="false" aria-haspopup="true">Allgemeines<span class="skr-header__caret" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M5 8h14l-7 9z"/></svg></span></button>
+        <div class="skr-header__submenu" role="menu">
+          <a role="menuitem" href="../../allgemeines/wheel.html">Glücksrad</a>
+          <a role="menuitem" href="../../allgemeines/crossword.html">Kreuzworträtsel</a>
+        </div>
+      </div>
   </nav>
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=672b8605"
+     data-index="../../skriptorium/search/de.json?v=585e3d6a"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -96,6 +107,20 @@
           <option value="">Alle</option>
         </select>
       </label>
+      <div class="skr-search__field skr-search__field--kind" hidden>
+        <span class="skr-search__label" id="skr-search-kind-label">Art</span>
+        <button type="button" class="skr-search__kind" aria-expanded="false" aria-controls="skr-search-kinds"
+                aria-labelledby="skr-search-kind-label skr-search-kind-value"
+                data-all="Alle Arten" data-count="{n} Arten"
+                data-none="Keine Art"><span
+                class="skr-search__kind-value" id="skr-search-kind-value">Alle Arten</span></button>
+      </div>
+      <fieldset class="skr-search__kinds" id="skr-search-kinds" hidden
+                data-label-only="nur" data-none-selected="Keine Art gewählt.">
+        <legend class="skr-visually-hidden">Art</legend>
+        <ul class="skr-search__kind-list"></ul>
+        <button type="button" class="skr-search__kind-all">Alle auswählen</button>
+      </fieldset>
       <label class="skr-search__field skr-search__field--query">
         <span class="skr-search__label">Suchbegriff</span>
         <input type="search" class="skr-search__input"
@@ -109,7 +134,7 @@
     <ul class="skr-search__results" data-skr-search-results aria-label="Suchergebnisse"></ul>
   </dialog>
 </div>
-<script src="../../skriptorium/search.js?v=2be133a6" defer></script>
+<script src="../../skriptorium/search.js?v=679c2a13" defer></script>
 <button type="button" class="skr-qr" data-skr-qr hidden
         title="Diese Seite auf Deinem Smartphone öffnen"
         aria-label="Diese Seite auf Deinem Smartphone öffnen"></button>
@@ -126,9 +151,6 @@
     <div class="skr-guide-hero__tags"><span class="skr-tag skr-tag--time">ca. 55 Minuten</span><span class="skr-tag">Jakarta Persistence</span><span class="skr-tag">JPA</span><span class="skr-tag">Jakarta Transactions</span><span class="skr-tag">H2</span><span class="skr-tag">Open Liberty</span><span class="skr-tag">Ticket-App</span>
     </div>
     <div class="skr-guide-hero__actions">
-      <button type="button" class="skr-btn skr-btn--ghost skr-copy-md"
-              data-skr-copy-md="#skr-md-source"
-              title="Markdown kopieren" aria-label="Markdown kopieren"></button>
     </div>
   </div><h1 id="skr-page-title">Tickets mit Jakarta Persistence in H2 speichern</h1>
 </section>
@@ -136,17 +158,17 @@
   <div class="skr-guide-layout">
     <main class="skr-guide-main" id="skr-content">
 <div class="skr-guide-panels" data-skr-arrangement="fold">
-<details class="skr-fold skr-didaktikon-guide-about" data-skr-slot="guide.about">
+<details id="user-story" class="skr-fold skr-didaktikon-guide-about" data-skr-slot="guide.about">
 <summary>User Story</summary>
 <div class="skr-didaktikon-user-story" data-skr-field="didaktikon.user_story">
 <p>Als Mitglied des Teams möchte ich, dass meine Tickets nach einem Neustart des Servers noch da sind, damit ich am nächsten Tag damit weiterarbeiten kann.</p>
 </div>
 </details>
-<details class="skr-fold skr-didaktikon-guide-about" data-skr-slot="guide.about">
+<details id="lernziele" class="skr-fold skr-didaktikon-guide-about" data-skr-slot="guide.about">
 <summary>Lernziele</summary>
 <div class="skr-didaktikon-objectives" data-skr-field="didaktikon.objectives">
 <ul>
-<li>Du bringst einen JDBC-Treiber über das <code>liberty-maven-plugin</code> in den Server und konfigurierst eine Datenquelle in der <code>server.xml</code>.</li>
+<li>Du bringst einen JDBC-Treiber in den Server und konfigurierst eine Datenquelle – bei Open Liberty in der <code>server.xml</code>, bei WildFly in einer Datei <code>tickets-ds.xml</code>.</li>
 <li>Du legst eine Persistence Unit an, die die Datenquelle über ihren JNDI-Namen nutzt.</li>
 <li>Du machst eine Klasse zur Entity und speicherst Enums als Text.</li>
 <li>Du liest mit <code>find</code> und JPQL und schreibst mit <code>persist</code> in einer Transaktion.</li>
@@ -154,14 +176,14 @@
 </ul>
 </div>
 </details>
-<details class="skr-fold">
+<details id="definition-of-done" class="skr-fold">
 <summary>Definition of Done</summary>
 <div class="skr-guide-done">
 <h3 id="datenbank-anbinden">Datenbank anbinden</h3>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Die POM trägt H2 mit scope provided und kopiert den Treiber per copyDependencies in den Server." disabled="disabled"> Die POM trägt H2 mit <code>scope provided</code> und kopiert den Treiber per <code>copyDependencies</code> in den Server.</li>
-<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Die server.xml aktiviert persistence-3.2 und definiert die Datenquelle jdbc/tickets." disabled="disabled"> Die <code>server.xml</code> aktiviert <code>persistence-3.2</code> und definiert die Datenquelle <code>jdbc/tickets</code>.</li>
-<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Unter src/main/resources/META-INF/ liegt die persistence.xml mit der Unit tickets." disabled="disabled"> Unter <code>src/main/resources/META-INF/</code> liegt die <code>persistence.xml</code> mit der Unit <code>tickets</code>.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Die POM trägt H2 mit scope provided und bringt den Treiber in den Server (Open Liberty: copyDependencies, WildFly: Layer h2-driver)." disabled="disabled"> Die POM trägt H2 mit <code>scope provided</code> und bringt den Treiber in den Server (Open Liberty: <code>copyDependencies</code>, WildFly: Layer <code>h2-driver</code>).</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Die Datenquelle jdbc/tickets ist definiert und Jakarta Persistence eingeschaltet (Open Liberty: persistence-3.2 und dataSource in der server.xml, WildFly: Layer jpa und tickets-ds.xml)." disabled="disabled"> Die Datenquelle <code>jdbc/tickets</code> ist definiert und Jakarta Persistence eingeschaltet (Open Liberty: <code>persistence-3.2</code> und <code>dataSource</code> in der <code>server.xml</code>, WildFly: Layer <code>jpa</code> und <code>tickets-ds.xml</code>).</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Unter src/main/resources/META-INF/ liegt die persistence.xml mit der Unit ticketsUnit." disabled="disabled"> Unter <code>src/main/resources/META-INF/</code> liegt die <code>persistence.xml</code> mit der Unit <code>ticketsUnit</code>.</li>
 </ul>
 <h3 id="entity-und-service">Entity und Service</h3>
 <ul class="task-list">
@@ -182,7 +204,7 @@
 </details>
 </div>
 <p>Bisher hält der <code>TicketService</code> die Tickets in einer Liste im Speicher – nach jedem Neustart
-sind sie weg. Du bindest eine Datenbank an: H2 als Datei, die Liberty als Datenquelle
+sind sie weg. Du bindest eine Datenbank an: H2 als Datei, die der Server als Datenquelle
 verwaltet. Das <code>Ticket</code> wird zur Entity, der <code>TicketService</code> liest und schreibt über den
 <code>EntityManager</code>. Die Servlets merken davon nichts.</p>
 <p>Du arbeitest in Deinem Projekt <code>ticket-app</code> weiter, mit dem Stand nach <em>Bean Validation
@@ -203,17 +225,18 @@ nicht ins WAR:</p>
   &lt;scope&gt;provided&lt;/scope&gt;
 &lt;/dependency&gt;
 </code></pre>
-<p>Ergänze unter <code>plugins</code> am <code>liberty-maven-plugin</code> diese Konfiguration. Sie kopiert den Treiber
-beim Start in das Verzeichnis <code>jdbc</code> des Servers:</p>
-<pre><code class="language-xml">&lt;configuration&gt;
-  &lt;copyDependencies&gt;
-    &lt;location&gt;jdbc&lt;/location&gt;
-    &lt;dependency&gt;
-      &lt;groupId&gt;com.h2database&lt;/groupId&gt;
-      &lt;artifactId&gt;h2&lt;/artifactId&gt;
-    &lt;/dependency&gt;
-  &lt;/copyDependencies&gt;
-&lt;/configuration&gt;
+<div class="skr-tabs" data-skr-tabs-group="server">
+<details class="skr-tabs__panel" name="treiber" open>
+<summary>Open Liberty</summary>
+<p>Ergänze im Profil <code>liberty</code> am <code>liberty-maven-plugin</code> in der <code>configuration</code> diesen Block. Er
+kopiert den Treiber beim Start in das Verzeichnis <code>jdbc</code> des Servers:</p>
+<pre><code class="language-xml">&lt;copyDependencies&gt;
+  &lt;location&gt;jdbc&lt;/location&gt;
+  &lt;dependency&gt;
+    &lt;groupId&gt;com.h2database&lt;/groupId&gt;
+    &lt;artifactId&gt;h2&lt;/artifactId&gt;
+  &lt;/dependency&gt;
+&lt;/copyDependencies&gt;
 </code></pre>
 <p>Beende den Dev-Modus mit <kbd>q</kbd> und <kbd>Enter</kbd> und starte ihn neu – die Kopie
 passiert beim Start:</p>
@@ -224,9 +247,26 @@ passiert beim Start:</p>
 <code>target/liberty/wlp/usr/servers/defaultServer/jdbc/</code>. Fehlt sie dort, stimmt die
 Konfiguration nicht.</p>
 </blockquote>
-<h3 id="die-datenquelle-in-der-serverxml-anlegen">Die Datenquelle in der server.xml anlegen</h3>
-<p>Ergänze im <code>featureManager</code> das Feature für Jakarta Persistence. Es bringt JDBC und
-Transaktionen mit:</p>
+</details>
+<details class="skr-tabs__panel" name="treiber">
+<summary>WildFly</summary>
+<p>Den Treiber bringt bei WildFly ein Layer mit. Ergänze im Profil <code>wildfly</code> unter <code>layers</code>
+die Layer für Jakarta Persistence und den H2-Treiber:</p>
+<pre><code class="language-xml">&lt;layer&gt;jpa&lt;/layer&gt;
+&lt;layer&gt;h2-driver&lt;/layer&gt;
+</code></pre>
+<p>Die Datenbank-Datei legst Du unter <code>target/</code> ab. Ergänze dazu unter <code>java-opts</code>:</p>
+<pre><code class="language-xml">&lt;!-- The database file (tickets-ds.xml) --&gt;
+&lt;java-opt&gt;-Ddb.path=${project.build.directory}/ticketdb&lt;/java-opt&gt;
+</code></pre>
+</details>
+</div>
+<h3 id="die-datenquelle-anlegen">Die Datenquelle anlegen</h3>
+<div class="skr-tabs" data-skr-tabs-group="server">
+<details class="skr-tabs__panel" name="datenquelle" open>
+<summary>Open Liberty</summary>
+<p>Ergänze in der <code>server.xml</code> im <code>featureManager</code> das Feature für Jakarta Persistence. Es
+bringt JDBC und Transaktionen mit:</p>
 <pre><code class="language-xml">&lt;feature&gt;persistence-3.2&lt;/feature&gt;
 </code></pre>
 <p>Füge unter dem <code>httpEndpoint</code> die Datenquelle ein:</p>
@@ -240,6 +280,49 @@ Transaktionen mit:</p>
   &lt;properties URL=&quot;jdbc:h2:file:${db.path}&quot; user=&quot;sa&quot; password=&quot;&quot;/&gt;
 &lt;/dataSource&gt;
 </code></pre>
+</details>
+<details class="skr-tabs__panel" name="datenquelle">
+<summary>WildFly</summary>
+<p>Lege die Datei <code>src/main/config/wildfly/tickets-ds.xml</code> an – das Gegenstück zum Element
+<code>dataSource</code> der <code>server.xml</code>:</p>
+<pre><code class="language-xml">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;!-- The database under WildFly: the counterpart of the dataSource element in Liberty's
+     server.xml. The wildfly profile puts the file into WEB-INF/, WildFly sets up the data
+     source on deployment. The h2-driver layer brings the driver, the pom.xml sets the path
+     (-Ddb.path). AUTO_SERVER=TRUE lets a second JVM open the same file - the one of the tests. --&gt;
+&lt;datasources xmlns=&quot;urn:jboss:domain:datasources:7.0&quot;&gt;
+  &lt;datasource jndi-name=&quot;java:/jdbc/tickets&quot; pool-name=&quot;tickets&quot;&gt;
+    &lt;connection-url&gt;jdbc:h2:file:${db.path};AUTO_SERVER=TRUE&lt;/connection-url&gt;
+    &lt;driver&gt;h2&lt;/driver&gt;
+    &lt;security&gt;
+      &lt;user-name&gt;sa&lt;/user-name&gt;
+      &lt;password&gt;&lt;/password&gt;
+    &lt;/security&gt;
+  &lt;/datasource&gt;
+&lt;/datasources&gt;
+</code></pre>
+<p>Damit die Datei ins WAR kommt, ergänze im Profil <code>wildfly</code> unter <code>plugins</code> das
+<code>maven-war-plugin</code>:</p>
+<pre><code class="language-xml">&lt;!-- Everything under src/main/config/wildfly goes to WEB-INF/ --&gt;
+&lt;plugin&gt;
+  &lt;groupId&gt;org.apache.maven.plugins&lt;/groupId&gt;
+  &lt;artifactId&gt;maven-war-plugin&lt;/artifactId&gt;
+  &lt;configuration&gt;
+    &lt;webResources&gt;
+      &lt;resource&gt;
+        &lt;directory&gt;src/main/config/wildfly&lt;/directory&gt;
+        &lt;targetPath&gt;WEB-INF&lt;/targetPath&gt;
+      &lt;/resource&gt;
+    &lt;/webResources&gt;
+  &lt;/configuration&gt;
+&lt;/plugin&gt;
+</code></pre>
+<p>Beende den Dev-Modus mit <strong>Strg+C</strong> und starte ihn neu – neue Layer brauchen einen neuen
+Server:</p>
+<pre><code class="language-bash">mvn -Pwildfly wildfly:dev
+</code></pre>
+</details>
+</div>
 <h3 id="die-persistence-unit-anlegen">Die Persistence Unit anlegen</h3>
 <p>Lege die Datei <code>src/main/resources/META-INF/persistence.xml</code> an:</p>
 <pre><code class="language-xml">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
@@ -248,8 +331,8 @@ Transaktionen mit:</p>
              xsi:schemaLocation=&quot;https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_2.xsd&quot;
              version=&quot;3.2&quot;&gt;
 
-  &lt;persistence-unit name=&quot;tickets&quot;&gt;
-    &lt;!-- the data source defined in server.xml --&gt;
+  &lt;persistence-unit name=&quot;ticketsUnit&quot;&gt;
+    &lt;!-- the data source defined in the server configuration --&gt;
     &lt;jta-data-source&gt;jdbc/tickets&lt;/jta-data-source&gt;
     &lt;!-- validated in the TicketService when creating; JPA does not validate again on save --&gt;
     &lt;validation-mode&gt;NONE&lt;/validation-mode&gt;
@@ -260,6 +343,11 @@ Transaktionen mit:</p>
   &lt;/persistence-unit&gt;
 &lt;/persistence&gt;
 </code></pre>
+<blockquote>
+<p><strong>Hinweis:</strong> Die Unit heißt <code>ticketsUnit</code>, nicht <code>tickets</code>. WildFly meldet eine
+Persistence Unit als CDI-Bean ihres Namens an – <code>tickets</code> würde in der JSP das
+gleichnamige Attribut <code>${tickets}</code> verdecken. Die Datenquelle heißt weiter <code>jdbc/tickets</code>.</p>
+</blockquote>
 <blockquote>
 <p><strong>Hinweis:</strong> <code>validation-mode NONE</code> schaltet die Prüfung durch JPA beim Speichern ab. Sonst
 ließe sich ein Ticket, dessen Fälligkeit inzwischen in der Vergangenheit liegt, nie mehr
@@ -275,11 +363,12 @@ Service.</p>
 <blockquote>
 <p><strong>Hinweis:</strong> Die Annotationen stehen in <code>jakarta.persistence</code>. Gib <code>@GeneratedValue</code>
 <strong>keine</strong> Strategie mit. Mit <code>GenerationType.IDENTITY</code> erzeugt EclipseLink, die
-JPA-Implementierung von Liberty, eine Syntax, die H2 ab Version 2 nicht mehr annimmt.</p>
+JPA-Implementierung von Liberty, eine Syntax, die H2 ab Version 2 nicht mehr annimmt.
+Hibernate, die Implementierung von WildFly, kommt mit beidem zurecht.</p>
 </blockquote>
 <h3 id="den-ticketservice-auf-den-entitymanager-umstellen">Den TicketService auf den EntityManager umstellen</h3>
-<p>Lass Dir im <code>TicketService</code> einen <code>EntityManager</code> der Unit <code>tickets</code> geben, mit
-<code>@PersistenceContext(unitName = &quot;tickets&quot;)</code>. Ersetze dann Liste und Zähler:</p>
+<p>Lass Dir im <code>TicketService</code> einen <code>EntityManager</code> der Unit <code>ticketsUnit</code> geben, mit
+<code>@PersistenceContext(unitName = &quot;ticketsUnit&quot;)</code>. Ersetze dann Liste und Zähler:</p>
 <ul>
 <li><code>findAll()</code> liest alle Tickets mit einer JPQL-Abfrage, nach ID sortiert.</li>
 <li><code>findByStatus(TicketStatus)</code> liest mit einer JPQL-Abfrage und einem benannten Parameter
@@ -315,15 +404,38 @@ dem zweiten den Status <code>IN_PROGRESS</code>, damit jeder Status einmal vorko
 </blockquote>
 <h3 id="den-neustart-überstehen">Den Neustart überstehen</h3>
 <p>Öffne <code>http://localhost:9080/tickets</code>: Die drei Beispieltickets stehen in der Liste. Leg ein
-eigenes Ticket an. Beende dann den Dev-Modus mit <kbd>q</kbd> und <kbd>Enter</kbd> und starte
-ihn neu:</p>
+eigenes Ticket an und starte den Dev-Modus neu.</p>
+<div class="skr-tabs" data-skr-tabs-group="server">
+<details class="skr-tabs__panel" name="neustart" open>
+<summary>Open Liberty</summary>
+<p>Beende den Dev-Modus mit <kbd>q</kbd> und <kbd>Enter</kbd> und starte ihn neu:</p>
 <pre><code class="language-bash">mvn liberty:dev
 </code></pre>
+</details>
+<details class="skr-tabs__panel" name="neustart">
+<summary>WildFly</summary>
+<p>Beende den Dev-Modus mit <strong>Strg+C</strong> und starte ihn neu:</p>
+<pre><code class="language-bash">mvn -Pwildfly wildfly:dev
+</code></pre>
+</details>
+</div>
 <p>Dein Ticket muss noch da sein, und die Beispieltickets dürfen nicht doppelt erscheinen.
 Prüfe auch die Filter nach Status und ein ungültiges Formular.</p>
-<p>Sieh Dir an, wo die Datenbank liegt:</p>
+<p>Sieh Dir an, wo die Datenbank liegt.</p>
+<div class="skr-tabs" data-skr-tabs-group="server">
+<details class="skr-tabs__panel" name="datenbank-ort" open>
+<summary>Open Liberty</summary>
+<p>Liste das Verzeichnis des Servers auf:</p>
 <pre><code class="language-bash">ls target/liberty/wlp/usr/servers/defaultServer
 </code></pre>
+</details>
+<details class="skr-tabs__panel" name="datenbank-ort">
+<summary>WildFly</summary>
+<p>Liste das Verzeichnis <code>target</code> auf:</p>
+<pre><code class="language-bash">ls target
+</code></pre>
+</details>
+</div>
 <div class="skr-didaktikon-guide-review" data-skr-slot="guide.review">
 <h2 id="reflexionsfragen">Reflexionsfragen</h2>
 <div class="skr-didaktikon-reflective-questions" data-skr-field="didaktikon.reflective_questions">
@@ -336,277 +448,12 @@ Prüfe auch die Filter nach Status und ein ungültiges Formular.</p>
 </ul>
 </div>
 </div>
-<textarea id="skr-md-source" hidden aria-hidden="true"># Tickets mit Jakarta Persistence in H2 speichern
 
-&lt;div class=&#34;skr-guide-panels&#34; data-skr-arrangement=&#34;fold&#34; markdown=&#34;1&#34;&gt;
-
-&lt;details class=&#34;skr-fold skr-didaktikon-guide-about&#34; data-skr-slot=&#34;guide.about&#34; markdown=&#34;1&#34;&gt;
-&lt;summary markdown=&#34;span&#34;&gt;User Story&lt;/summary&gt;
-
-&lt;div class=&#34;skr-didaktikon-user-story&#34; data-skr-field=&#34;didaktikon.user_story&#34; markdown=&#34;1&#34;&gt;
-
-Als Mitglied des Teams möchte ich, dass meine Tickets nach einem Neustart des Servers noch da sind, damit ich am nächsten Tag damit weiterarbeiten kann.
-
-&lt;/div&gt;
-
-&lt;/details&gt;
-
-&lt;details class=&#34;skr-fold skr-didaktikon-guide-about&#34; data-skr-slot=&#34;guide.about&#34; markdown=&#34;1&#34;&gt;
-&lt;summary markdown=&#34;span&#34;&gt;Lernziele&lt;/summary&gt;
-
-&lt;div class=&#34;skr-didaktikon-objectives&#34; data-skr-field=&#34;didaktikon.objectives&#34; markdown=&#34;1&#34;&gt;
-
-- Du bringst einen JDBC-Treiber über das `liberty-maven-plugin` in den Server und konfigurierst eine Datenquelle in der `server.xml`.
-- Du legst eine Persistence Unit an, die die Datenquelle über ihren JNDI-Namen nutzt.
-- Du machst eine Klasse zur Entity und speicherst Enums als Text.
-- Du liest mit `find` und JPQL und schreibst mit `persist` in einer Transaktion.
-- Du führst Code beim Start der Anwendung aus und legst Beispieldaten nur in eine leere Datenbank.
-
-&lt;/div&gt;
-
-&lt;/details&gt;
-
-&lt;details class=&#34;skr-fold&#34; markdown=&#34;1&#34;&gt;
-&lt;summary markdown=&#34;span&#34;&gt;Definition of Done&lt;/summary&gt;
-
-&lt;div class=&#34;skr-guide-done&#34; markdown=&#34;1&#34;&gt;
-
-### Datenbank anbinden
-
-- [ ] Die POM trägt H2 mit `scope provided` und kopiert den Treiber per `copyDependencies` in den Server.
-- [ ] Die `server.xml` aktiviert `persistence-3.2` und definiert die Datenquelle `jdbc/tickets`.
-- [ ] Unter `src/main/resources/META-INF/` liegt die `persistence.xml` mit der Unit `tickets`.
-
-### Entity und Service
-
-- [ ] `Ticket` ist eine Entity mit der Tabelle `TICKET`; Status und Priorität stehen als Text in der Tabelle.
-- [ ] `TicketService` liest und schreibt über den `EntityManager`; `create` läuft in einer Transaktion.
-- [ ] Der `SampleDataInitializer` legt beim Start drei Beispieltickets an, wenn die Datenbank leer ist.
-
-### Ergebnis
-
-- [ ] Ein angelegtes Ticket steht nach einem Neustart des Dev-Modus noch in der Liste, und die Beispieltickets stehen nur einmal darin.
-- [ ] Die Filter nach Status und die Validierung aus dem letzten Modul funktionieren weiter.
-
-### Für die ganze Seite
-
-- [ ] Du hast die Kontrollfragen beantwortet
-
-&lt;/div&gt;
-
-&lt;/details&gt;
-
-&lt;/div&gt;
-
-
-Bisher hält der `TicketService` die Tickets in einer Liste im Speicher – nach jedem Neustart
-sind sie weg. Du bindest eine Datenbank an: H2 als Datei, die Liberty als Datenquelle
-verwaltet. Das `Ticket` wird zur Entity, der `TicketService` liest und schreibt über den
-`EntityManager`. Die Servlets merken davon nichts.
-
-Du arbeitest in Deinem Projekt `ticket-app` weiter, mit dem Stand nach *Bean Validation
-nutzen*.
-
-## Arbeitsschritte
-
-### Den H2-Treiber in den Server bringen
-
-Ergänze in der `pom.xml` die Version von H2 als Property – erprobt ist die angegebene; neuere
-findest Du auf Maven Central unter
-[`com.h2database:h2`](https://central.sonatype.com/artifact/com.h2database/h2):
-
-```xml
-&lt;h2.version&gt;2.5.252&lt;/h2.version&gt;
-```
-
-Ergänze in den `dependencies` den Treiber – mit `provided`, denn er gehört in den Server,
-nicht ins WAR:
-
-```xml
-&lt;dependency&gt;
-  &lt;groupId&gt;com.h2database&lt;/groupId&gt;
-  &lt;artifactId&gt;h2&lt;/artifactId&gt;
-  &lt;version&gt;${h2.version}&lt;/version&gt;
-  &lt;scope&gt;provided&lt;/scope&gt;
-&lt;/dependency&gt;
-```
-
-Ergänze unter `plugins` am `liberty-maven-plugin` diese Konfiguration. Sie kopiert den Treiber
-beim Start in das Verzeichnis `jdbc` des Servers:
-
-```xml
-&lt;configuration&gt;
-  &lt;copyDependencies&gt;
-    &lt;location&gt;jdbc&lt;/location&gt;
-    &lt;dependency&gt;
-      &lt;groupId&gt;com.h2database&lt;/groupId&gt;
-      &lt;artifactId&gt;h2&lt;/artifactId&gt;
-    &lt;/dependency&gt;
-  &lt;/copyDependencies&gt;
-&lt;/configuration&gt;
-```
-
-Beende den Dev-Modus mit &lt;kbd&gt;q&lt;/kbd&gt; und &lt;kbd&gt;Enter&lt;/kbd&gt; und starte ihn neu – die Kopie
-passiert beim Start:
-
-```bash
-mvn liberty:dev
-```
-
-&gt; **Hinweis:** Danach liegt die JAR unter
-&gt; `target/liberty/wlp/usr/servers/defaultServer/jdbc/`. Fehlt sie dort, stimmt die
-&gt; Konfiguration nicht.
-
-### Die Datenquelle in der server.xml anlegen
-
-Ergänze im `featureManager` das Feature für Jakarta Persistence. Es bringt JDBC und
-Transaktionen mit:
-
-```xml
-&lt;feature&gt;persistence-3.2&lt;/feature&gt;
-```
-
-Füge unter dem `httpEndpoint` die Datenquelle ein:
-
-```xml
-&lt;!-- H2 as a file. The liberty-maven-plugin copies the driver to jdbc/ (copyDependencies). --&gt;
-&lt;variable name=&#34;db.path&#34; defaultValue=&#34;${server.output.dir}/ticketdb&#34;/&gt;
-&lt;library id=&#34;h2Library&#34;&gt;
-  &lt;fileset dir=&#34;${server.config.dir}/jdbc&#34; includes=&#34;h2-*.jar&#34;/&gt;
-&lt;/library&gt;
-&lt;dataSource id=&#34;ticketsDataSource&#34; jndiName=&#34;jdbc/tickets&#34;&gt;
-  &lt;jdbcDriver libraryRef=&#34;h2Library&#34;/&gt;
-  &lt;properties URL=&#34;jdbc:h2:file:${db.path}&#34; user=&#34;sa&#34; password=&#34;&#34;/&gt;
-&lt;/dataSource&gt;
-```
-
-### Die Persistence Unit anlegen
-
-Lege die Datei `src/main/resources/META-INF/persistence.xml` an:
-
-```xml
-&lt;?xml version=&#34;1.0&#34; encoding=&#34;UTF-8&#34;?&gt;
-&lt;persistence xmlns=&#34;https://jakarta.ee/xml/ns/persistence&#34;
-             xmlns:xsi=&#34;http://www.w3.org/2001/XMLSchema-instance&#34;
-             xsi:schemaLocation=&#34;https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_2.xsd&#34;
-             version=&#34;3.2&#34;&gt;
-
-  &lt;persistence-unit name=&#34;tickets&#34;&gt;
-    &lt;!-- the data source defined in server.xml --&gt;
-    &lt;jta-data-source&gt;jdbc/tickets&lt;/jta-data-source&gt;
-    &lt;!-- validated in the TicketService when creating; JPA does not validate again on save --&gt;
-    &lt;validation-mode&gt;NONE&lt;/validation-mode&gt;
-    &lt;properties&gt;
-      &lt;!-- create missing tables at startup, keep existing data --&gt;
-      &lt;property name=&#34;jakarta.persistence.schema-generation.database.action&#34; value=&#34;create&#34;/&gt;
-    &lt;/properties&gt;
-  &lt;/persistence-unit&gt;
-&lt;/persistence&gt;
-```
-
-&gt; **Hinweis:** `validation-mode NONE` schaltet die Prüfung durch JPA beim Speichern ab. Sonst
-&gt; ließe sich ein Ticket, dessen Fälligkeit inzwischen in der Vergangenheit liegt, nie mehr
-&gt; ändern – `@FutureOrPresent` schlüge bei jedem Speichern zu. Geprüft wird beim Anlegen, im
-&gt; Service.
-
-### Das Ticket zur Entity machen
-
-Mach die Klasse `Ticket` zu einer Entity, die in der Tabelle `TICKET` gespeichert wird:
-
-- Die `id` ist der Primärschlüssel; die Datenbank vergibt sie.
-- `status` und `priority` stehen als Text in der Tabelle (`OPEN`, `HIGH`), nicht als Zahl.
-
-&gt; **Hinweis:** Die Annotationen stehen in `jakarta.persistence`. Gib `@GeneratedValue`
-&gt; **keine** Strategie mit. Mit `GenerationType.IDENTITY` erzeugt EclipseLink, die
-&gt; JPA-Implementierung von Liberty, eine Syntax, die H2 ab Version 2 nicht mehr annimmt.
-
-### Den TicketService auf den EntityManager umstellen
-
-Lass Dir im `TicketService` einen `EntityManager` der Unit `tickets` geben, mit
-`@PersistenceContext(unitName = &#34;tickets&#34;)`. Ersetze dann Liste und Zähler:
-
-- `findAll()` liest alle Tickets mit einer JPQL-Abfrage, nach ID sortiert.
-- `findByStatus(TicketStatus)` liest mit einer JPQL-Abfrage und einem benannten Parameter
-  `:status`.
-- `findById(long)` nutzt `find` und gibt ein `Optional` zurück.
-- `count()` ist neu: die Zahl aller Tickets, mit `SELECT COUNT(t) FROM Ticket t`.
-- `create(Ticket)` setzt `createdAt` und speichert mit `persist`. Die ID setzt die
-  Datenbank. Die Annotationen der Validierung am Parameter bleiben.
-
-Entferne die `@PostConstruct`-Methode mit den Beispieldaten – sie zieht im nächsten Schritt
-um.
-
-&gt; **Hinweis:** JPQL fragt Entities und ihre Felder ab, nicht Tabellen und Spalten:
-&gt; `SELECT t FROM Ticket t WHERE t.status = :status ORDER BY t.id`. Übergib
-&gt; `Ticket.class` an `createQuery`, dann bekommst Du eine typisierte Liste.
-
-&gt; **Hinweis:** `persist` braucht eine laufende Transaktion. Markiere `create` mit
-&gt; `@Transactional` aus `jakarta.transaction` – nicht aus einem anderen Paket.
-
-### Die Beispieldaten beim Start anlegen
-
-Lege die Klasse `SampleDataInitializer` an, eine Bean mit `@ApplicationScoped`, die sich den
-`TicketService` injizieren lässt. Gib ihr eine Methode, die der Container beim Start der
-Anwendung aufruft:
-
-```java
-void createSampleData(@Observes Startup event) {
-  // TODO: only into an empty database: create the three sample tickets via the TicketService
-}
-```
-
-Übernimm die drei Beispieltickets aus der bisherigen `@PostConstruct`-Methode. Gib dabei
-dem zweiten den Status `IN_PROGRESS`, damit jeder Status einmal vorkommt.
-
-&gt; **Hinweis:** `Observes` steht in `jakarta.enterprise.event`, ebenso `Startup`.
-
-### Den Neustart überstehen
-
-Öffne `http://localhost:9080/tickets`: Die drei Beispieltickets stehen in der Liste. Leg ein
-eigenes Ticket an. Beende dann den Dev-Modus mit &lt;kbd&gt;q&lt;/kbd&gt; und &lt;kbd&gt;Enter&lt;/kbd&gt; und starte
-ihn neu:
-
-```bash
-mvn liberty:dev
-```
-
-Dein Ticket muss noch da sein, und die Beispieltickets dürfen nicht doppelt erscheinen.
-Prüfe auch die Filter nach Status und ein ungültiges Formular.
-
-Sieh Dir an, wo die Datenbank liegt:
-
-```bash
-ls target/liberty/wlp/usr/servers/defaultServer
-```
-
-
-&lt;div class=&#34;skr-didaktikon-guide-review&#34; data-skr-slot=&#34;guide.review&#34; markdown=&#34;1&#34;&gt;
-
-## Reflexionsfragen
-
-&lt;div class=&#34;skr-didaktikon-reflective-questions&#34; data-skr-field=&#34;didaktikon.reflective_questions&#34; markdown=&#34;1&#34;&gt;
-
-- Warum steht H2 in der POM mit `scope provided` – und wie kommt der Treiber trotzdem zur Datenbank?
-- Warum braucht `create` ein `@Transactional`, `findAll` aber nicht?
-- Wozu `@Enumerated(EnumType.STRING)`? Was stünde sonst in der Tabelle, und warum wäre das gefährlich?
-- Warum legt ein eigener `SampleDataInitializer` die Beispieldaten an und nicht mehr das `@PostConstruct` des Service?
-- Was passiert mit Deinen Tickets bei `mvn clean` – und warum?
-
-&lt;/div&gt;
-
-&lt;/div&gt;
-## Weiterführende Informationen
-- [Open Liberty Guide: Accessing and persisting data in microservices using Jakarta Persistence](https://openliberty.io/guides/jpa-intro.html)
-- [Open Liberty: Relational database connections with JDBC](https://openliberty.io/docs/latest/relational-database-connections-JDBC.html)
-- [Jakarta Persistence 3.2 (Spezifikation)](https://jakarta.ee/specifications/persistence/3.2/)
-- [Jakarta Transactions 2.0 (Spezifikation)](https://jakarta.ee/specifications/transactions/2.0/)
-- [liberty-maven-plugin: copyDependencies](https://github.com/OpenLiberty/ci.maven/blob/main/docs/common-server-parameters.md)
-</textarea>
     </main><aside class="skr-guide-sidebar">
   <details class="skr-guide-side skr-guide-side--toc skr-fold" data-skr-toc-box
            data-skr-toc-limit="12" open>
     <summary class="skr-guide-side__label">Auf dieser Seite</summary>
-    <nav class="skr-toc skr-fold__body" data-skr-toc aria-label="Inhaltsverzeichnis"><a href="#arbeitsschritte">Arbeitsschritte</a><a href="#den-h2-treiber-in-den-server-bringen" class="skr-toc--h3">Den H2-Treiber in den Server bringen</a><a href="#die-datenquelle-in-der-serverxml-anlegen" class="skr-toc--h3">Die Datenquelle in der server.xml anlegen</a><a href="#die-persistence-unit-anlegen" class="skr-toc--h3">Die Persistence Unit anlegen</a><a href="#das-ticket-zur-entity-machen" class="skr-toc--h3">Das Ticket zur Entity machen</a><a href="#den-ticketservice-auf-den-entitymanager-umstellen" class="skr-toc--h3">Den TicketService auf den EntityManager umstellen</a><a href="#die-beispieldaten-beim-start-anlegen" class="skr-toc--h3">Die Beispieldaten beim Start anlegen</a><a href="#den-neustart-überstehen" class="skr-toc--h3">Den Neustart überstehen</a><a href="#reflexionsfragen">Reflexionsfragen</a></nav>
+    <nav class="skr-toc skr-fold__body" data-skr-toc aria-label="Inhaltsverzeichnis"><a href="#user-story">User Story</a><a href="#lernziele">Lernziele</a><a href="#definition-of-done">Definition of Done</a><a href="#arbeitsschritte">Arbeitsschritte</a><a href="#den-h2-treiber-in-den-server-bringen" class="skr-toc--h3">Den H2-Treiber in den Server bringen</a><a href="#die-datenquelle-anlegen" class="skr-toc--h3">Die Datenquelle anlegen</a><a href="#die-persistence-unit-anlegen" class="skr-toc--h3">Die Persistence Unit anlegen</a><a href="#das-ticket-zur-entity-machen" class="skr-toc--h3">Das Ticket zur Entity machen</a><a href="#den-ticketservice-auf-den-entitymanager-umstellen" class="skr-toc--h3">Den TicketService auf den EntityManager umstellen</a><a href="#die-beispieldaten-beim-start-anlegen" class="skr-toc--h3">Die Beispieldaten beim Start anlegen</a><a href="#den-neustart-überstehen" class="skr-toc--h3">Den Neustart überstehen</a><a href="#reflexionsfragen">Reflexionsfragen</a></nav>
   </details>
   <section class="skr-guide-side skr-guide-side--bordered skr-guide-progress" data-skr-card="skriptorium.progress"
            aria-labelledby="skr-card-skriptorium-progress" data-skr-progress-text="{done} / {total} erledigt">
