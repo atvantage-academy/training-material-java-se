@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="skr-root" content="../../">
+<script src="../../skriptorium/skr.js?v=c06299bd"></script>
+<title>Von EJB zu CDI · ATVANTAGE Academy</title>
+<meta name="description" content="Was in den EJB-Versionen seit 3.0 hinzukam, welche Funktionen seitdem in CDI, Interceptors, JTA, JPA und Concurrency gewandert sind, was heute nur EJB kann – und wo EJB Lite das volle EJB abgrenzt.">
+
+<meta property="og:site_name" content="ATVANTAGE Academy">
+<meta property="og:title" content="Von EJB zu CDI">
+<meta property="og:description" content="Was in den EJB-Versionen seit 3.0 hinzukam, welche Funktionen seitdem in CDI, Interceptors, JTA, JPA und Concurrency gewandert sind, was heute nur EJB kann – und wo EJB Lite das volle EJB abgrenzt.">
+<meta property="og:type" content="website">
+<link rel="preload" href="../../themes/atvantage/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../themes/default/theme.css?v=b795c99c" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/fonts.css?v=0f189d71" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/tokens/colors.css?v=8ed47a94" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/tokens/typography.css?v=6445d4d3" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/tokens/spacing.css?v=58e35278" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/tokens/components.css?v=3fcd65a3" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/tokens/base.css?v=b47b1e2d" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/theme.css?v=e7026433" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/didaktikon/theme.css?v=4a593b58" data-skr-source="theme">
+<link rel="stylesheet" href="../../skriptorium/tokens.css?v=28abf864">
+<link rel="stylesheet" href="../../extensions/didaktikon/tokens.css?v=5966d76a">
+<link rel="stylesheet" href="../../skriptorium/base.css?v=86e37c43">
+<link rel="stylesheet" href="../../skriptorium/components.css?v=3a968127">
+<link rel="stylesheet" href="../../skriptorium/doclinks.css?v=2ef23515">
+<link rel="stylesheet" href="../../skriptorium/linkmarks.css?v=a6e38666">
+<link rel="stylesheet" href="../../skriptorium/site.css?v=2a7f5baf">
+<link rel="stylesheet" href="../../skriptorium/logo.css?v=43a7fbaf">
+<link rel="stylesheet" media="print" href="../../skriptorium/print.css?v=6c7ec44c">
+<meta name="generator" content="Skriptorium 2.0.0-rc.15">
+<script type="application/json" id="skr-build-info">{"audience":"learner","extensions":[{"name":"didaktikon","version":"2.0.0-rc.11"}],"internal":false,"languages":["de"],"skriptorium":"2.0.0-rc.15","theme":"didaktikon","themeOptions":["didaktikon"],"themes":[{"name":"didaktikon","version":"2.0.0-rc.11"},{"name":"atvantage","version":"2.2.0"},{"name":"default","version":"2.0.0-rc.15"}]}</script>
+<script type="application/json" id="skr-page-info">{"clientApi":"full","defaultLanguage":"de","description":"Was in den EJB-Versionen seit 3.0 hinzukam, welche Funktionen seitdem in CDI, Interceptors, JTA, JPA und Concurrency gewandert sind, was heute nur EJB kann – und wo EJB Lite das volle EJB abgrenzt.","duration":null,"fields":null,"language":"de","languages":["de"],"layout":"didaktikon.visualization","pageAssets":[{"path":"shared/ejb-zu-cdi/ejb-zu-cdi.css","src":"ejb-zu-cdi.css","type":"style"},{"path":"shared/ejb-zu-cdi/ejb-zu-cdi.js","src":"ejb-zu-cdi.js","type":"script"}],"pageId":"shared-ejb-zu-cdi","runtimeFragments":null,"siteIndex":"/skriptorium/site.json","title":"Von EJB zu CDI","topics":null,"untranslated":null,"url":"/shared/ejb-zu-cdi/ejb-zu-cdi.html"}</script>
+<script type="application/json" id="skr-texts">{"didaktikon.capture":"Capture-Modus","didaktikon.captureExit":"beenden","didaktikon.captureText":"Text einblenden","didaktikon.crosswordAcross":"Waagerecht","didaktikon.crosswordCellAcross":"{number} waagerecht, Buchstabe {position}","didaktikon.crosswordCellDown":"{number} senkrecht, Buchstabe {position}","didaktikon.crosswordDown":"Senkrecht","didaktikon.crosswordHintLetter":"Tipp: Buchstabe","didaktikon.crosswordHintWord":"Tipp: Wort","didaktikon.crosswordRestart":"Neu beginnen","didaktikon.crosswordRestartText":"Deine Eingaben in diesem Rätsel werden gelöscht.","didaktikon.crosswordRestartTitle":"Kreuzworträtsel neu beginnen?","didaktikon.crosswordReveal":"Auflösen","didaktikon.crosswordRevealText":"Alle Felder werden ausgefüllt.","didaktikon.crosswordRevealTitle":"Kreuzworträtsel auflösen?","didaktikon.crosswordSolution":"Lösungswort","didaktikon.crosswordSolutionCell":"Lösungswort, Buchstabe {position}","didaktikon.crosswordSolved":"Gelöst – alle Begriffe stimmen.","didaktikon.doclinkCrossword":"Kreuzworträtsel","didaktikon.doclinkExercise":"Übung","didaktikon.doclinkQuiz":"Wissens-Check","didaktikon.doclinkSimulation":"Simulation","didaktikon.doclinkVisualization":"Visualisierung","didaktikon.exerciseObjectives":"Lernziele","didaktikon.exerciseQuestionsDone":"Du hast die Kontrollfragen beantwortet","didaktikon.exerciseReflectiveQuestions":"Reflexionsfragen","didaktikon.exerciseUserStory":"User Story","didaktikon.moduleBlock":"Grobthema: {block}","didaktikon.moduleDuration":"{minutes} Minuten","didaktikon.moduleMaterial":"Material","didaktikon.moduleMaterialOver":"Das Material dauert zusammen {material}′ – länger als das Modul mit {module}′.","didaktikon.quizAgain":"Noch einmal","didaktikon.quizCorrect":"Richtig.","didaktikon.quizCorrectCount":"{count} richtig","didaktikon.quizCorrectWouldBe":"Richtig wäre gewesen:","didaktikon.quizDone":"Fertig","didaktikon.quizEvaluate":"Auswertung","didaktikon.quizJump":"Zu Frage springen","didaktikon.quizNext":"Weiter","didaktikon.quizOverview":"Alle Fragen","didaktikon.quizOverviewClose":"Zurück zum Check","didaktikon.quizOverviewCorrect":"(richtig)","didaktikon.quizOverviewGoTo":"Zu dieser Frage","didaktikon.quizProgress":"Fortschritt","didaktikon.quizQuestionOf":"Frage {current} von {total}","didaktikon.quizRestart":"Neu beginnen","didaktikon.quizRestartText":"Deine Antworten in diesem Wissens-Check werden gelöscht.","didaktikon.quizRestartTitle":"Wissens-Check neu beginnen?","didaktikon.quizResult":"{correct} von {total} richtig","didaktikon.quizResultLong":"{correct} von {total} Fragen richtig","didaktikon.quizTrainerOnly":"Nur für Trainer:innen","didaktikon.quizWrong":"Nicht ganz.","didaktikon.scenarios":"Szenarien","didaktikon.simAllScenarios":"Alle Szenarien (Taste 0)","didaktikon.simControls":"Simulation steuern","didaktikon.simNext":"Schritt vor (→)","didaktikon.simNextAria":"Schritt vor","didaktikon.simOverview":"Übersicht","didaktikon.simPause":"Pause (Leertaste)","didaktikon.simPauseAria":"Pause","didaktikon.simPlay":"Abspielen (Leertaste)","didaktikon.simPlayAria":"Abspielen","didaktikon.simPrev":"Schritt zurück (←)","didaktikon.simPrevAria":"Schritt zurück","didaktikon.simPrintHint":"Diese Simulation lebt von der Bewegung. Auf Papier steht nur der gerade sichtbare Schritt – der QR-Code oben führt zurück zur laufenden Fassung.","didaktikon.simReset":"Zurück auf Anfang (Taste R)","didaktikon.simResetAria":"Zurück auf Anfang","didaktikon.simResize":"Breite der Erklärspalte (Pfeiltasten)","didaktikon.simScenarioCount":"{count} Szenarien","didaktikon.simScenarioKey":"{title} (Taste {number})","didaktikon.simScenarioTitle":"Szenario {number}","didaktikon.simSpeed":"Tempo wählen (Taste T)","didaktikon.simSpeedAria":"Tempo wählen","didaktikon.simSpeedMenu":"Tempo","didaktikon.simStepCount":"{count} Schritte","didaktikon.simStepCountOne":"{count} Schritt","didaktikon.simStepCounter":"Schritt {current} / {total}","didaktikon.speedFast":"zügig","didaktikon.speedNormal":"normal","didaktikon.speedSlow":"langsam","didaktikon.speedTurbo":"im Zeitraffer","didaktikon.speedValue":"{speed}×","didaktikon.stepNote":"Erklärung zum aktuellen Schritt","didaktikon.trainerNoteClose":"Schließen","didaktikon.trainerNoteOpen":"Hinweis für Trainer:innen anzeigen","didaktikon.trainerNoteTitle":"Hinweis für Trainer:innen","didaktikon.trainingCatalogEmpty":"Hier gibt es noch keine Schulung.","didaktikon.trainingCatalogTrainings":"Schulungen","didaktikon.trainingDays":"{days} Tage","didaktikon.trainingDaysOne":"{days} Tag","didaktikon.trainingHomeInfo":"Kursbeschreibung","didaktikon.trainingHomeManifest":"Didaktisches Manifest","didaktikon.trainingHomeSales":"Sales-Asset","didaktikon.trainingInfoAudience":"Zielgruppe","didaktikon.trainingInfoObjectives":"Lernziele","didaktikon.trainingInfoObjectivesLead":"Die Lernenden …","didaktikon.trainingInfoOverview":"Überblick","didaktikon.trainingInfoPrerequisites":"Voraussetzungen","didaktikon.trainingMaterials":"Kursmaterial","didaktikon.trainingMaterialsExercises":"Übungen","didaktikon.trainingMaterialsLead":"Links stehen die **Übungen**, an denen Du selbst arbeitest, rechts das **Material zum Nachschlagen**.","didaktikon.trainingMaterialsMore":"Weitere Themen","didaktikon.trainingMaterialsOther":"Sonstige Unterlagen","didaktikon.trainingMaterialsReference":"Zum Nachschlagen","didaktikon.trainingModules":"Module","didaktikon.trainingModulesBlock":"Grobthema","didaktikon.trainingModulesDuration":"Dauer","didaktikon.trainingModulesMaterial":"Material","didaktikon.trainingModulesModule":"Modul","didaktikon.trainingModulesOver":"länger als das Modul","didaktikon.trainingSalesBuyers":"Käufer","didaktikon.trainingSalesPitch":"Pitch","didaktikon.trainingSalesPricing":"Preisrahmen","didaktikon.trainingSalesUsp":"Unterscheidungsmerkmale","didaktikon.trainingSalesValueProposition":"Nutzenversprechen"}</script>
+
+<script src="../../skriptorium/client.js?v=756a5d69" defer></script>
+<script src="../../skriptorium/site.js?v=6472c794" defer></script>
+<script src="../../skriptorium/search-trail.js?v=31279378" data-skr-search-trail
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=672b8605" defer></script>
+<link rel="stylesheet" href="../../skriptorium/highlight.css?v=f8a3fc05">
+<script type="module" src="../../skriptorium/highlight.js?v=0b2d40aa" data-skr-highlight="[&#34;java&#34;,&#34;xml&#34;,&#34;bash&#34;,&#34;json&#34;,&#34;yaml&#34;]"></script>
+<link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
+<link rel="icon" sizes="32x32" href="../../themes/atvantage/assets/icon-32.png">
+<link rel="icon" sizes="16x16" href="../../themes/atvantage/assets/icon-16.png">
+
+<link rel="stylesheet" href="../../skriptorium/stage.css?v=c76b28bc">
+<script src="../../skriptorium/stage.js?v=a8ce5bf6" defer></script>
+
+<link rel="stylesheet" href="../../shared/ejb-zu-cdi/ejb-zu-cdi.css?v=704a2ab9">
+<script src="../../shared/ejb-zu-cdi/ejb-zu-cdi.js?v=481e8867" defer></script>
+
+</head>
+<body class="skr-stage" data-skr-layout="didaktikon.visualization" data-skr-layouts="didaktikon.visualization skriptorium.stage" data-skr-lang="de" data-skr-stage-home="../../" data-skr-audience="learner">
+  <a class="skr-skip-link" href="#skr-stage-main">Zum Inhalt springen</a>
+  
+<header class="skr-stage__bar">
+  <img class="skr-stage__logo" src="../../themes/didaktikon/assets/logo-schulung.svg" alt="ATVANTAGE Academy"><span class="skr-stage__logo-mask" role="img" aria-label="ATVANTAGE Academy" data-skr-logo-mask></span><span class="skr-stage__title">Von EJB zu CDI</span>
+  <div class="skr-stage__tools">
+<div class="skr-search" data-skr-search hidden
+     data-mode="expand" data-shortcut="double_shift"
+     data-index="../../skriptorium/search/de.json?v=672b8605"
+     data-base="../../">
+  <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
+          aria-expanded="false" aria-controls="skr-search-dialog"
+          title="Suchen (zweimal Umschalt)" aria-label="Suchen"><svg viewBox="0 0 24 24" width="1em" height="1em"
+          fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"
+          ><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+  <dialog class="skr-search__dialog" id="skr-search-dialog" aria-label="Suchen">
+    <div class="skr-search__bar" role="search"><label class="skr-search__field skr-search__field--scope" hidden>
+        <span class="skr-search__label">Bereich</span>
+        <select class="skr-search__scope">
+          <option value="">Alle</option>
+        </select>
+      </label>
+      <label class="skr-search__field skr-search__field--query">
+        <span class="skr-search__label">Suchbegriff</span>
+        <input type="search" class="skr-search__input"
+               placeholder="Diese Site durchsuchen" autocomplete="off" spellcheck="false"
+               aria-describedby="skr-search-status">
+      </label>
+      <button type="button" class="skr-tool skr-search__close" data-skr-search-close
+              title="Suche schließen" aria-label="Suche schließen"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <p class="skr-search__status" id="skr-search-status" data-skr-search-status role="status"></p>
+    <ul class="skr-search__results" data-skr-search-results aria-label="Suchergebnisse"></ul>
+  </dialog>
+</div>
+<script src="../../skriptorium/search.js?v=2be133a6" defer></script>
+<button type="button" class="skr-qr" data-skr-qr hidden
+        title="Diese Seite auf Deinem Smartphone öffnen"
+        aria-label="Diese Seite auf Deinem Smartphone öffnen"></button>
+<button type="button" class="skr-tool skr-tool--scheme" data-skr-scheme-toggle
+        title="Farbschema umschalten (hell/dunkel)"
+        aria-label="Dunkles Farbschema"><svg viewBox="0 0 24 24" width="1em" height="1em"
+        fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"
+        ><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+<button type="button" class="skr-tool skr-tool--print"
+        data-skr-print=""
+        title="Diese Seite drucken" aria-label="Diese Seite drucken"></button>
+<button type="button" class="skr-tool skr-tool--full"
+        data-skr-stage-full=""
+        title="Vollbild (Taste F)" aria-label="Vollbild"><svg viewBox="0 0 24 24" width="1em" height="1em"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"
+        ><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+</div>
+  <button type="button" class="skr-stage__nav skr-stage__close" data-skr-stage-close hidden
+        title="Schließen" aria-label="Schließen"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+
+</header>
+  
+  <main class="skr-stage__main" id="skr-stage-main">
+    <p class="ez-lead">EJB war lange der Ort, an dem Java EE seine Dienste anbot: Transaktionen, Sicherheit, Nebenläufigkeit, Zeitsteuerung. Seit Java EE 6 wandern diese Dienste Stück für Stück in eigene Standards, die <strong>jede CDI-Bean</strong> nutzen kann. EJB gibt es weiterhin – aber was nur EJB kann, wird kleiner.</p>
+<p class="ez-marken"><span class="skr-badge">Enterprise Beans 3.0–4.1</span> <span class="skr-badge">CDI · Interceptors · JTA · Concurrency</span> <span class="skr-badge">recherchiert am 04.12.2026</span></p> 
+<div class="skr-callout skr-callout--info">
+<p><strong>Endet EJB mit Jakarta EE 12?</strong> Dafür gibt es keinen Beleg. Der Release-Plan von EE 12 (in
+Arbeit) enthält <strong>Enterprise Beans 4.1</strong> in der Platform und <strong>Enterprise Beans Lite 4.1</strong> im
+Web Profile – ohne neue Funktionen, aber auch ohne Entfernung. Was die Seite zu EE 12 sagt,
+ist mit <em>geplant</em>, <em>Entwurf</em> oder <em>diskutiert</em> markiert.</p>
+</div>
+<h2 id="zeitstrahl">Zeitstrahl: Was kam wann dazu?</h2>
+<p>Wähle eine Version, um ihre Neuerungen zu sehen. Die Liste folgt den Abschnitten „What was
+New …“ der Spezifikation Enterprise Beans 4.0.</p>
+<div class="ez-wahl" data-ez-key="version">
+<div class="ez-knoepfe ez-zeitstrahl" role="group" aria-label="EJB-Version wählen">
+<button type="button" class="ez-knopf" data-ez-wert="3-0"><strong>EJB 3.0</strong><span>Java EE 5 · 2006</span></button>
+<button type="button" class="ez-knopf" data-ez-wert="3-1"><strong>EJB 3.1</strong><span>Java EE 6 · 2009</span></button>
+<button type="button" class="ez-knopf" data-ez-wert="3-2"><strong>EJB 3.2</strong><span>Java EE 7 · 2013</span></button>
+<button type="button" class="ez-knopf" data-ez-wert="jakarta-3-2"><strong>Jakarta EB 3.2</strong><span>Jakarta EE 8 · 2019</span></button>
+<button type="button" class="ez-knopf" data-ez-wert="4-0"><strong>Jakarta EB 4.0</strong><span>Jakarta EE 9 · 2020</span></button>
+<button type="button" class="ez-knopf ez-knopf--plan" data-ez-wert="4-1"><strong>Jakarta EB 4.1</strong><span>Jakarta EE 12 · geplant</span></button>
+</div>
+<div class="ez-panel" data-ez-id="3-0">
+<p class="ez-schritt">EJB 3.0 – JSR 220, Java EE 5 (Mai 2006)</p> 
+<p>Der große Umbau: Aus schwergewichtigen Komponenten werden <strong>einfache Java-Klassen mit
+Annotationen</strong>.</p>
+<ul>
+<li><strong>Annotationen</strong> statt Pflicht-Deskriptor (<code>ejb-jar.xml</code>), <strong>Konfiguration per Ausnahme</strong>
+mit sinnvollen Vorgaben (etwa Transaktion <code>REQUIRED</code>).</li>
+<li><code>@Stateless</code>, <code>@Stateful</code>, <code>@MessageDriven</code>; das Business-Interface ist ein <strong>einfaches
+Java-Interface</strong>, <strong>Home-Interfaces entfallen</strong>, Callback-Interfaces ebenso
+(<code>@PostConstruct</code>, <code>@PreDestroy</code>, <code>@PrePassivate</code>, <code>@PostActivate</code>).</li>
+<li><strong>Dependency Injection</strong> und einfacher Lookup: <code>@EJB</code>, <code>@Resource</code>, <code>@PersistenceContext</code>.</li>
+<li><strong>Interceptors</strong> für Session Beans und Message-Driven Beans (<code>@Interceptors</code>,
+<code>@AroundInvoke</code>).</li>
+<li><strong>Persistenz über die Java Persistence API (JPA 1.0)</strong> – ein eigenes Dokument im selben
+JSR 220, mit eigener Abfragesprache. Sie löst die Entity Beans ab.</li>
+<li>Weniger geprüfte Ausnahmen; Transaktionen deklarativ mit <code>@TransactionAttribute</code>.</li>
+</ul>
+</div>
+<div class="ez-panel" data-ez-id="3-1">
+<p class="ez-schritt">EJB 3.1 – JSR 318, Java EE 6 (Dezember 2009)</p> 
+<p>Weniger Zeremonie, neue Bean-Art, erste Teilmenge:</p>
+<ul>
+<li><strong>No-Interface View:</strong> Eine Session Bean braucht kein eigenes lokales Interface mehr.</li>
+<li><strong>EJBs direkt im WAR</strong>, ohne eigenes <code>ejb-jar</code>.</li>
+<li><strong><code>@Singleton</code></strong> mit <code>@Startup</code> (Start- und Stopp-Callbacks), <code>@DependsOn</code> und
+<strong>container-gesteuerter Nebenläufigkeit</strong> (<code>@Lock</code>, <code>@AccessTimeout</code>).</li>
+<li><strong><code>@Asynchronous</code></strong>: asynchrone Aufrufe mit <code>Future</code> als Ergebnis.</li>
+<li><strong>Automatische Timer</strong> (<code>@Schedule</code>) und <strong>Kalender-Ausdrücke</strong> für den Timer Service.</li>
+<li><strong>EJB Lite</strong> – eine Teilmenge für das neue <strong>Web Profile</strong>.</li>
+<li><strong>Portable globale JNDI-Namen</strong> (<code>java:global/…</code>).</li>
+<li><strong>Embeddable API</strong> (<code>EJBContainer</code>), um EJBs in Java SE zu starten, etwa im Test.</li>
+<li>Die Interceptors stehen ab jetzt als <strong>eigenes Dokument „Interceptors 1.1“</strong> im JSR 318 –
+der erste Schritt aus EJB heraus.</li>
+</ul>
+</div>
+<div class="ez-panel" data-ez-id="3-2">
+<p class="ez-schritt">EJB 3.2 – JSR 345, Java EE 7 (Mai 2013); Java EE 8 unverändert</p> 
+<p>Bewusst klein gehalten; der Scope des JSR nennt als Ziel, Container-Dienste wie
+<strong>container-managed transactions auch anderen Komponenten</strong> zu öffnen – daraus wurde
+<code>@Transactional</code> in JTA 1.2.</p>
+<ul>
+<li><strong>Optional</strong> und in ein eigenes Dokument „Optional Features“ verschoben: Entity Beans
+mit CMP und BMP (EJB 2.1 und früher), deren Client-Sicht, <strong>EJB QL</strong> und Web-Service-Endpunkte
+über <strong>JAX-RPC</strong>.</li>
+<li><strong>EJB Lite erweitert</strong> um <strong>lokale asynchrone Aufrufe</strong> und den <strong>nicht persistenten</strong>
+Timer Service.</li>
+<li>Lifecycle-Callbacks von <strong>Stateful Session Beans</strong> dürfen in einer Transaktion laufen.</li>
+<li><strong>Passivierung abschaltbar</strong> (<code>@Stateful(passivationCapable = false)</code>).</li>
+<li><code>TimerService.getAllTimers()</code> für alle aktiven Timer des Moduls.</li>
+<li>Message-Driven Beans mit Listener-Interface <strong>ohne Methoden</strong> – dann sind alle öffentlichen
+Methoden Listener-Methoden.</li>
+<li><strong>API-Gruppen</strong> mit klaren Regeln, was ein Lite-Container zusätzlich anbieten darf.</li>
+<li>Die Rolle <code>&quot;**&quot;</code> für „jeder angemeldete Aufrufer“; <code>EJBContainer</code> ist <code>AutoCloseable</code>;
+Standard-Aktivierungseigenschaften für Messaging-MDBs.</li>
+</ul>
+</div>
+<div class="ez-panel" data-ez-id="jakarta-3-2">
+<p class="ez-schritt">Jakarta Enterprise Beans 3.2 – Jakarta EE 8 (September 2019)</p> 
+<p>Die erste Fassung bei der Eclipse Foundation, nach der Übergabe durch Oracle. Laut
+Spezifikation <strong>identisch mit EJB 3.2</strong> – neu sind nur der Name „Jakarta Enterprise Beans“ und
+die Lizenz. Die Pakete heißen weiterhin <code>javax.ejb</code>.</p>
+</div>
+<div class="ez-panel" data-ez-id="4-0">
+<p class="ez-schritt">Jakarta Enterprise Beans 4.0 – Jakarta EE 9 (2020); unverändert in 9.1, 10 und 11</p>
+<p>Ein <strong>Bruch ohne neue Funktionen</strong>: Namensraum und Aufräumen.</p>
+<ul>
+<li><strong><code>javax.ejb</code> → <code>jakarta.ejb</code></strong> in der ganzen API.</li>
+<li><strong>Entfernt:</strong> Methoden mit <code>java.security.Identity</code>, Methoden mit JAX-RPC,
+<code>EJBContext.getEnvironment()</code> und die <strong>„Support for Distributed Interoperability“</strong>
+(Interoperabilität über CORBA/RMI-IIOP – CORBA fehlt seit Java 11).</li>
+<li>Die <strong>API-Gruppe EJB 2.x</strong> (Home- und Component-Interfaces) ist jetzt <strong>optional</strong>.</li>
+<li><code>@Schedule</code> ist <strong>wiederholbar</strong> (mehrere Zeitpläne an einer Methode).</li>
+</ul>
+</div>
+<div class="ez-panel" data-ez-id="4-1">
+<p class="ez-schritt">Jakarta Enterprise Beans 4.1 – Jakarta EE 12 <span class="skr-badge ez-badge--plan">geplant</span></p>
+<p>In Arbeit (Plan Review am 07.05.2025). Laut Plan <strong>keine neuen Funktionen</strong> und <strong>keine
+inkompatiblen Änderungen</strong>; entfernt wird nur das Vokabular des Java SecurityManager.
+Mindestens Java SE 17. <strong>Enterprise Beans Lite 4.1</strong> bleibt Teil des Web Profile.</p>
+</div>
+</div>
+<h2 id="gewandert">Wohin gewandert?</h2>
+<p>Die meisten Dienste, für die man früher eine EJB brauchte, stehen heute <strong>jeder CDI-Bean</strong>
+zur Verfügung. Wähle eine Zeile, um den Weg zu sehen.</p>
+<div class="ez-wahl" data-ez-key="funktion">
+<table class="ez-tabelle">
+<caption class="skr-visually-hidden">Funktionen von EJB und der Standard, der sie heute anbietet</caption>
+<thead><tr><th scope="col">Funktion</th><th scope="col">in EJB seit</th><th scope="col">heute</th><th scope="col">übernommen</th></tr></thead>
+<tbody>
+<tr><td><span data-ez-wert="injektion">Dependency Injection</span></td><td>3.0</td><td>CDI (<code>@Inject</code>)</td><td>CDI 1.0, Java EE 6</td></tr>
+<tr><td><span data-ez-wert="interceptors">Interceptors</span></td><td>3.0</td><td>Jakarta Interceptors</td><td>Interceptors 1.1, Java EE 6</td></tr>
+<tr><td><span data-ez-wert="persistenz">Persistenz</span></td><td>Entity Beans</td><td>Jakarta Persistence</td><td>JPA 1.0, Java EE 5</td></tr>
+<tr><td><span data-ez-wert="transaktionen">Deklarative Transaktionen</span></td><td>3.0</td><td>JTA <code>@Transactional</code></td><td>JTA 1.2, Java EE 7</td></tr>
+<tr><td><span data-ez-wert="start">Singleton und Start</span></td><td>3.1</td><td>CDI <code>@ApplicationScoped</code> + <code>Startup</code></td><td>CDI 1.1, Java EE 7; CDI 4.0, EE 10</td></tr>
+<tr><td><span data-ez-wert="asynchron">Asynchrone Methoden</span></td><td>3.1</td><td>Concurrency <code>@Asynchronous</code></td><td>Concurrency 3.0, EE 10</td></tr>
+<tr><td><span data-ez-wert="zeitsteuerung">Zeitsteuerung</span></td><td>3.1 (<code>@Schedule</code>)</td><td>Concurrency <code>@Schedule</code></td><td>Concurrency 3.1, EE 11 <span class="skr-badge ez-badge--teil">nicht persistent</span></td></tr>
+<tr><td><span data-ez-wert="rest">REST-Ressourcen</span></td><td>3.1 (mit JAX-RS 1.1)</td><td>CDI-Bean als Ressource</td><td>JAX-RS 1.1 + CDI 1.0, Java EE 6</td></tr>
+<tr><td><span data-ez-wert="nebenlaeufigkeit">Nebenläufigkeit (<code>@Lock</code>)</span></td><td>3.1</td><td>Concurrency <code>@Lock</code></td><td><span class="skr-badge ez-badge--plan">geplant</span> Concurrency 3.2, EE 12</td></tr>
+<tr><td><span data-ez-wert="pooling">Instanzen begrenzen</span></td><td>Container</td><td>Concurrency <code>@MaxConcurrency</code></td><td><span class="skr-badge ez-badge--plan">geplant</span> Concurrency 3.2, EE 12</td></tr>
+<tr><td><span data-ez-wert="sicherheit">Rollenprüfung (<code>@RolesAllowed</code>)</span></td><td>3.0</td><td>noch offen</td><td><span class="skr-badge ez-badge--plan">geplant</span> Security 5.0, EE 12</td></tr>
+</tbody>
+</table>
+<div class="ez-panel" data-ez-id="injektion">
+<p class="ez-schritt">Dependency Injection</p>
+<ol class="ez-weg">
+<li class="ez-station ez-station--ejb"><span class="ez-station__wo">EJB 3.0 · Java EE 5</span><code>@EJB</code>, <code>@Resource</code> – Injektion nur in Komponenten des Containers</li>
+<li class="ez-station ez-station--neu"><span class="ez-station__wo">CDI 1.0 + JSR 330 · Java EE 6</span><code>@Inject</code> in jede Bean, mit Scopes, Qualifiern und Producern</li>
+<li class="ez-station ez-station--neu"><span class="ez-station__wo">CDI 4.0 · EE 10</span>CDI Lite für eingeschränkte Umgebungen (Core Profile)</li>
+</ol>
+<p><code>@EJB</code> gibt es weiterhin – nötig nur noch, um eine EJB über ihren Namen zu holen, etwa eine
+entfernte. Auch EJBs lassen sich seit Java EE 6 mit <code>@Inject</code> einsetzen.</p>
+</div>
+<div class="ez-panel" data-ez-id="interceptors">
+<p class="ez-schritt">Interceptors</p>
+<ol class="ez-weg">
+<li class="ez-station ez-station--ejb"><span class="ez-station__wo">EJB 3.0 · Java EE 5</span><code>@Interceptors</code>, <code>@AroundInvoke</code> – nur für Session Beans und MDBs</li>
+<li class="ez-station ez-station--neu"><span class="ez-station__wo">Interceptors 1.1 · Java EE 6</span>eigenes Dokument im JSR 318; CDI 1.0 bringt Interceptor-Bindings</li>
+<li class="ez-station ez-station--neu"><span class="ez-station__wo">Interceptors 1.2 · Java EE 7</span>Bindings und <code>@Priority</code> in der Interceptors-Spezifikation</li>
+</ol>
+<p>Heute stehen alle Container-Dienste auf diesem Fundament: <code>@Transactional</code>, <code>@Asynchronous</code>
+aus Concurrency – sie alle sind Interceptor-Bindings an CDI-Beans.</p>
+</div>
+<div class="ez-panel" data-ez-id="persistenz">
+<p class="ez-schritt">Persistenz</p>
+<ol class="ez-weg">
+<li class="ez-station ez-station--ejb"><span class="ez-station__wo">EJB 2.x</span>Entity Beans mit CMP/BMP und EJB QL</li>
+<li class="ez-station ez-station--neu"><span class="ez-station__wo">JPA 1.0 · Java EE 5</span>eigenes Dokument im JSR 220 (EJB 3.0): Entitäten als einfache Klassen</li>
+<li class="ez-station ez-station--neu"><span class="ez-station__wo">JPA 2.0 · Java EE 6</span>eigener JSR 317 – ganz aus EJB gelöst</li>
+<li class="ez-station ez-station--ejb"><span class="ez-station__wo">EJB 3.2 · Java EE 7</span>Entity Beans nur noch optional</li>
+</ol>
+<p>Die älteste Auswanderung: Schon EJB 3.0 hat die Persistenz nicht mehr selbst geregelt.</p>
+</div>
+<div class="ez-panel" data-ez-id="transaktionen">
+<p class="ez-schritt">Deklarative Transaktionen</p>
+<ol class="ez-weg">
+<li class="ez-station ez-station--ejb"><span class="ez-station__wo">EJB 3.0 · Java EE 5</span><code>@TransactionAttribute</code>; Standard <code>REQUIRED</code></li>
+<li class="ez-station ez-station--neu"><span class="ez-station__wo">JTA 1.2 · Java EE 7</span><code>@Transactional</code> für jede CDI-Bean, mit <code>TxType</code></li>
+</ol>
+<p>Die Typen entsprechen sich (<code>REQUIRED</code>, <code>REQUIRES_NEW</code>, <code>MANDATORY</code> …). Die Regeln für den
+Rollback sitzen anders: In EJB markiert <code>@ApplicationException(rollback = true)</code> die
+<strong>Ausnahme</strong>, bei <code>@Transactional</code> nennt die <strong>Methode</strong> sie mit <code>rollbackOn</code> bzw.
+<code>dontRollbackOn</code>. Beide rollen standardmäßig nur bei ungeprüften Ausnahmen zurück.</p>
+</div>
+<div class="ez-panel" data-ez-id="start">
+<p class="ez-schritt">Singleton und Start</p>
+<ol class="ez-weg">
+<li class="ez-station ez-station--ejb"><span class="ez-station__wo">EJB 3.1 · Java EE 6</span><code>@Singleton</code> + <code>@Startup</code>, Reihenfolge mit <code>@DependsOn</code></li>
+<li class="ez-station ez-station--neu"><span class="ez-station__wo">CDI 1.1 · Java EE 7</span><code>@Observes @Initialized(ApplicationScoped.class)</code></li>
+<li class="ez-station ez-station--neu"><span class="ez-station__wo">CDI 4.0 · EE 10</span>Ereignis <code>jakarta.enterprise.event.Startup</code> (und <code>Shutdown</code>)</li>
+</ol>
+<p>Eine Instanz je Anwendung liefert <code>@ApplicationScoped</code>. Was fehlt, ist die <strong>eingebaute
+Absicherung</strong> gegen gleichzeitige Aufrufe – siehe „Nebenläufigkeit“. Eine
+<code>@ApplicationScoped</code>-Bean ist nicht von selbst threadsicher.</p>
+</div>
+<div class="ez-panel" data-ez-id="asynchron">
+<p class="ez-schritt">Asynchrone Methoden</p>
+<ol class="ez-weg">
+<li class="ez-station ez-station--ejb"><span class="ez-station__wo">EJB 3.1 · Java EE 6</span><code>jakarta.ejb.Asynchronous</code>, Ergebnis als <code>Future</code></li>
+<li class="ez-station ez-station--neu"><span class="ez-station__wo">Concurrency Utilities 1.0 · Java EE 7</span><code>ManagedExecutorService</code> – Aufgaben selbst einreichen</li>
+<li class="ez-station ez-station--neu"><span class="ez-station__wo">CDI 2.0 · Java EE 8</span>asynchrone Ereignisse mit <code>fireAsync</code></li>
+<li class="ez-station ez-station--neu"><span class="ez-station__wo">Concurrency 3.0 · EE 10</span><code>jakarta.enterprise.concurrent.Asynchronous</code> an CDI-Beans, Ergebnis als <code>CompletableFuture</code></li>
+</ol>
+<p>Die neue Annotation gilt laut Spezifikation <strong>nur für CDI-Beans, die keine EJBs sind</strong>. Mit
+<code>@Transactional</code> kombiniert sind nur <code>REQUIRES_NEW</code> und <code>NOT_SUPPORTED</code> erlaubt.</p>
+</div>
+<div class="ez-panel" data-ez-id="zeitsteuerung">
+<p class="ez-schritt">Zeitsteuerung</p>
+<ol class="ez-weg">
+<li class="ez-station ez-station--ejb"><span class="ez-station__wo">EJB 3.1 · Java EE 6</span><code>@Schedule</code> mit Kalender-Ausdruck, <strong>persistent</strong> per Vorgabe</li>
+<li class="ez-station ez-station--neu"><span class="ez-station__wo">Concurrency Utilities 1.0 · Java EE 7</span><code>ManagedScheduledExecutorService</code> mit <code>Trigger</code></li>
+<li class="ez-station ez-station--neu"><span class="ez-station__wo">Concurrency 3.1 · EE 11</span><code>@Asynchronous(runAt = @Schedule(…))</code> – läuft ab dem ersten Aufruf</li>
+<li class="ez-station ez-station--plan"><span class="ez-station__wo">Concurrency 3.2 · EE 12 · Entwurf</span><code>@Schedule</code> direkt an der Methode, startet mit der Anwendung</li>
+</ol>
+<p>Was nicht mitwandert: <strong>persistente Timer</strong>, die einen Neustart überstehen. Die Zeitpläne
+von Concurrency halten nur, solange die Anwendung läuft.</p>
+</div>
+<div class="ez-panel" data-ez-id="rest">
+<p class="ez-schritt">REST-Ressourcen</p>
+<ol class="ez-weg">
+<li class="ez-station ez-station--ejb"><span class="ez-station__wo">JAX-RS 1.1 · Java EE 6</span>Ressource als <code>@Stateless</code>-Bean – für Transaktion und Pool</li>
+<li class="ez-station ez-station--neu"><span class="ez-station__wo">JAX-RS 1.1 + CDI 1.0 · Java EE 6</span>Ressource als CDI-Bean möglich</li>
+<li class="ez-station ez-station--neu"><span class="ez-station__wo">JTA 1.2 · Java EE 7</span>Transaktion per <code>@Transactional</code> – der Grund für <code>@Stateless</code> entfällt</li>
+</ol>
+<p>Heute ist eine Ressource eine CDI-Bean (etwa <code>@RequestScoped</code> oder <code>@ApplicationScoped</code>); die
+EJB-Ressource ist ein Muster aus der Zeit vor JTA 1.2.</p>
+</div>
+<div class="ez-panel" data-ez-id="nebenlaeufigkeit">
+<p class="ez-schritt">Container-gesteuerte Nebenläufigkeit <span class="skr-badge ez-badge--plan">geplant</span></p>
+<ol class="ez-weg">
+<li class="ez-station ez-station--ejb"><span class="ez-station__wo">EJB 3.1 · Java EE 6</span><code>@Lock(READ)</code> / <code>@Lock(WRITE)</code>, <code>@AccessTimeout</code> an <code>@Singleton</code></li>
+<li class="ez-station ez-station--plan"><span class="ez-station__wo">Concurrency 3.2 · EE 12 · geplant</span><code>@Lock</code> für CDI-Beans (Plan, Issue #135)</li>
+</ol>
+<p>Schon im Plan für Concurrency 3.1 vorgesehen, dort nicht gekommen. Der Entwurf von 3.2 vom
+07.10.2026 enthält <code>@Lock</code> <strong>noch nicht</strong>. Bis dahin: Sperren aus <code>java.util.concurrent</code>
+selbst setzen.</p>
+</div>
+<div class="ez-panel" data-ez-id="pooling">
+<p class="ez-schritt">Instanzen begrenzen <span class="skr-badge ez-badge--plan">geplant</span></p>
+<ol class="ez-weg">
+<li class="ez-station ez-station--ejb"><span class="ez-station__wo">EJB, Container</span>Pool von <code>@Stateless</code>-Instanzen; Größe in der Konfiguration des Servers</li>
+<li class="ez-station ez-station--plan"><span class="ez-station__wo">Concurrency 3.2 · EE 12 · geplant</span><code>@MaxConcurrency</code> begrenzt gleichzeitige Aufrufe (Plan, Issue #136)</li>
+</ol>
+<p>Den Pool selbst braucht eine CDI-Bean nicht: Sie ist zustandslos oder ausdrücklich
+geteilt. Interessant ist nur die <strong>Drosselung</strong> – etwa zum Schutz einer knappen Ressource.
+Auch <code>@MaxConcurrency</code> fehlt im Entwurf vom 07.10.2026 noch.</p>
+</div>
+<div class="ez-panel" data-ez-id="sicherheit">
+<p class="ez-schritt">Rollenprüfung <span class="skr-badge ez-badge--plan">geplant</span></p>
+<ol class="ez-weg">
+<li class="ez-station ez-station--ejb"><span class="ez-station__wo">EJB 3.0 · Java EE 5</span><code>@RolesAllowed</code>, <code>@PermitAll</code>, <code>@DenyAll</code> (Common Annotations) – der EJB-Container prüft</li>
+<li class="ez-station ez-station--plan"><span class="ez-station__wo">Security 5.0 · EE 12 · geplant</span>„@RolesAllowed alternative“ (Plan, Issue #295)</li>
+</ol>
+<p>An einer gewöhnlichen CDI-Bean prüft der Standard <code>@RolesAllowed</code> bis Jakarta EE 11 <strong>nicht</strong>.
+Üblich ist ein eigener Interceptor mit <code>SecurityContext</code> oder die Prüfung an der
+REST-Ressource, die MicroProfile JWT und Laufzeiten wie Open Liberty dort anbieten.</p>
+</div>
+</div>
+<h2 id="nur-ejb">Was nur EJB kann</h2>
+<p>Stand Jakarta EE 11, mit Blick auf die Pläne für EE 12:</p>
+<div class="ez-karten">
+<div class="ez-karte">
+<p><strong>Entfernte Aufrufe</strong> <span class="skr-badge">nur EJB</span>
+<code>@Remote</code>-Sicht und entfernte asynchrone Aufrufe, nur im vollen EJB. Die
+Interoperabilität über RMI-IIOP ist seit 4.0 gestrichen; das Protokoll ist Sache des
+Servers. Heute meist ersetzt durch REST oder Messaging – aber nicht durch einen Standard
+mit gleicher Semantik.</p>
+</div>
+<div class="ez-karte">
+<p><strong>Message-Driven Beans</strong> <span class="skr-badge">nur EJB</span>
+Nachrichten von Jakarta Messaging (oder über einen Connector) empfangen, mit Transaktion
+und parallelen Instanzen. Eine CDI-basierte Alternative ist nur
+<span class="skr-badge ez-badge--diskutiert">diskutiert</span> (Mailingliste, Mai 2025),
+nicht geplant.</p>
+</div>
+<div class="ez-karte">
+<p><strong>Persistente Timer</strong> <span class="skr-badge">nur EJB</span>
+Timer, die einen Neustart überstehen; je nach Server auch im Cluster nur einmal laufend.
+<code>@Schedule</code> von Concurrency kennt das nicht.</p>
+</div>
+<div class="ez-karte">
+<p><strong>Stateful Session Beans</strong> <span class="skr-badge">nur EJB</span>
+Zustand je Client mit <code>@Remove</code>, Passivierung und <code>SessionSynchronization</code>. CDI hat
+passivierbare Scopes (<code>@SessionScoped</code>, <code>@ConversationScoped</code>), aber keinen Lebenszyklus,
+den der Client selbst beendet.</p>
+</div>
+<div class="ez-karte">
+<p><strong><code>@Lock</code> an Singletons</strong> <span class="skr-badge ez-badge--plan">geplant</span>
+Container-gesteuerte Lese-/Schreibsperren mit Zeitlimit. Für CDI-Beans in Concurrency 3.2
+geplant, im Entwurf vom 07.10.2026 noch nicht enthalten.</p>
+</div>
+<div class="ez-karte">
+<p><strong>Pool und Drosselung</strong> <span class="skr-badge ez-badge--plan">geplant</span>
+Gleichzeitige Aufrufe über die Poolgröße begrenzen. <code>@MaxConcurrency</code> in Concurrency 3.2
+geplant.</p>
+</div>
+<div class="ez-karte">
+<p><strong><code>@RolesAllowed</code> an Geschäftslogik</strong> <span class="skr-badge ez-badge--plan">geplant</span>
+Der EJB-Container prüft die Rollen an jeder Methode. Für CDI-Beans plant Security 5.0 eine
+Alternative.</p>
+</div>
+</div>
+<h2 id="lite">EJB Lite gegen volles EJB</h2>
+<p><strong>EJB Lite</strong> ist keine eigene API, sondern eine <strong>Teilmenge</strong>: Eine Lite-Anwendung läuft auf
+jedem EJB-Container. Eingeführt mit <strong>EJB 3.1</strong> (Java EE 6) für das <strong>Web Profile</strong>,
+erweitert mit <strong>EJB 3.2</strong> (Java EE 7). Das <strong>Core Profile</strong> (ab EE 10) enthält gar kein EJB.</p>
+<table>
+	<thead>
+			<tr>
+					<th>API-Gruppe (Spezifikation 4.0, Tabelle 18)</th>
+					<th>EJB Lite · Web Profile</th>
+					<th>volles EJB · Platform</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Session Beans (stateless, stateful, singleton), lokale und No-Interface-Sicht</td>
+					<td>✓ seit 3.1</td>
+					<td>✓</td>
+			</tr>
+			<tr>
+					<td>Container- und Bean-managed Transactions, deklarative und programmatische Sicherheit, Interceptors</td>
+					<td>✓ seit 3.1</td>
+					<td>✓</td>
+			</tr>
+			<tr>
+					<td>Session Beans im <code>.war</code>, Deskriptor <code>ejb-jar.xml</code></td>
+					<td>✓ seit 3.1</td>
+					<td>✓</td>
+			</tr>
+			<tr>
+					<td>Lokale asynchrone Aufrufe (<code>@Asynchronous</code>)</td>
+					<td>✓ seit 3.2</td>
+					<td>✓</td>
+			</tr>
+			<tr>
+					<td>Nicht persistenter Timer Service (<code>@Schedule(persistent = false)</code>)</td>
+					<td>✓ seit 3.2</td>
+					<td>✓</td>
+			</tr>
+			<tr>
+					<td>Message-Driven Beans</td>
+					<td>–</td>
+					<td>✓</td>
+			</tr>
+			<tr>
+					<td>Remote-Sicht (<code>@Remote</code>) und entfernte asynchrone Aufrufe</td>
+					<td>–</td>
+					<td>✓</td>
+			</tr>
+			<tr>
+					<td>Persistenter Timer Service</td>
+					<td>–</td>
+					<td>✓</td>
+			</tr>
+			<tr>
+					<td>Endpunkte für Jakarta XML Web Services</td>
+					<td>–</td>
+					<td>✓</td>
+			</tr>
+			<tr>
+					<td>Embeddable Container</td>
+					<td>–</td>
+					<td>optional</td>
+			</tr>
+			<tr>
+					<td>EJB 2.x (Home-/Component-Interfaces), Entity Beans mit CMP/BMP und EJB QL</td>
+					<td>–</td>
+					<td>optional</td>
+			</tr>
+	</tbody>
+</table>
+<p>In EJB 3.1 Lite fehlten also noch Asynchronität und Timer – wer heute vom Web Profile
+spricht, meint die erweiterte Fassung seit 3.2.</p>
+<h2 id="code">Vorher und nachher im Code</h2>
+<p>Ein Dienst der Ticket-App: Er legt Tickets an, exportiert alle im Hintergrund und schließt
+nachts veraltete Tickets. Einmal als EJB, einmal als CDI-Bean mit Jakarta EE 11 – und als
+Ausblick auf den Entwurf von Concurrency 3.2.</p>
+<div class="ez-wahl" data-ez-key="code">
+<div class="ez-knoepfe" role="group" aria-label="Fassung des Codes">
+<button type="button" class="ez-knopf" data-ez-wert="ejb">Vorher: EJB</button>
+<button type="button" class="ez-knopf" data-ez-wert="cdi">Nachher: CDI (EE 11)</button>
+<button type="button" class="ez-knopf ez-knopf--plan" data-ez-wert="ee12">Ausblick: EE 12 (Entwurf)</button>
+</div>
+<div class="ez-panel" data-ez-id="ejb">
+<p class="ez-schritt">Vorher: <code>@Stateless</code>-Bean</p>
+<pre><code class="language-java">import jakarta.ejb.AsyncResult;
+import jakarta.ejb.Asynchronous;
+import jakarta.ejb.Schedule;
+import jakarta.ejb.Stateless;
+import jakarta.ejb.TransactionAttribute;
+import jakarta.ejb.TransactionAttributeType;
+import jakarta.inject.Inject;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
+import java.time.Instant;
+import java.time.temporal.ChronoUnit;
+import java.util.List;
+import java.util.concurrent.Future;
+
+@Stateless
+public class TicketService {
+
+  @PersistenceContext
+  EntityManager em;
+
+  @Inject
+  TicketExporter exporter;
+
+  @TransactionAttribute(TransactionAttributeType.REQUIRED) // the default anyway
+  public Ticket open(String title) {
+    Ticket ticket = new Ticket(title);
+    em.persist(ticket);
+    return ticket;
+  }
+
+  @Asynchronous
+  public Future&lt;Integer&gt; exportAll() {
+    List&lt;Ticket&gt; tickets = em.createQuery(&quot;SELECT t FROM Ticket t&quot;, Ticket.class)
+        .getResultList();
+    exporter.write(tickets);
+    return new AsyncResult&lt;&gt;(tickets.size());
+  }
+
+  @Schedule(hour = &quot;2&quot;, minute = &quot;0&quot;, persistent = false) // every night at 2:00
+  public void closeStaleTickets() {
+    em.createQuery(&quot;UPDATE Ticket t SET t.status = :closed &quot;
+            + &quot;WHERE t.status = :open AND t.updatedAt &lt; :limit&quot;)
+        .setParameter(&quot;closed&quot;, TicketStatus.CLOSED)
+        .setParameter(&quot;open&quot;, TicketStatus.OPEN)
+        .setParameter(&quot;limit&quot;, Instant.now().minus(30, ChronoUnit.DAYS))
+        .executeUpdate();
+  }
+}
+</code></pre>
+<p>Alles kommt vom EJB-Container: Transaktion (auch um den Timer, per Vorgabe <code>REQUIRED</code>), der
+eigene Thread für <code>exportAll()</code> und der Timer, der mit der Anwendung startet. Ohne
+<code>persistent = false</code> wäre der Timer persistent – das gibt es nur im vollen EJB.</p>
+</div>
+<div class="ez-panel" data-ez-id="cdi">
+<p class="ez-schritt">Nachher: CDI-Bean mit JTA und Concurrency 3.1</p>
+<pre><code class="language-java">import jakarta.enterprise.concurrent.Asynchronous;
+import jakarta.enterprise.concurrent.Schedule;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
+import jakarta.transaction.Transactional;
+import jakarta.transaction.Transactional.TxType;
+import java.time.Instant;
+import java.time.temporal.ChronoUnit;
+import java.util.List;
+import java.util.concurrent.CompletableFuture;
+
+@ApplicationScoped
+public class TicketService {
+
+  @PersistenceContext
+  EntityManager em;
+
+  @Inject
+  TicketExporter exporter;
+
+  @Transactional // TxType.REQUIRED
+  public Ticket open(String title) {
+    Ticket ticket = new Ticket(title);
+    em.persist(ticket);
+    return ticket;
+  }
+
+  @Asynchronous
+  public CompletableFuture&lt;Integer&gt; exportAll() {
+    List&lt;Ticket&gt; tickets = em.createQuery(&quot;SELECT t FROM Ticket t&quot;, Ticket.class)
+        .getResultList();
+    exporter.write(tickets);
+    return Asynchronous.Result.complete(tickets.size());
+  }
+
+  @Asynchronous(executor = &quot;java:comp/DefaultManagedScheduledExecutorService&quot;,
+                runAt = @Schedule(hours = 2)) // every night at 2:00
+  @Transactional(TxType.REQUIRES_NEW) // only REQUIRES_NEW or NOT_SUPPORTED allowed here
+  public void closeStaleTickets() {
+    em.createQuery(&quot;UPDATE Ticket t SET t.status = :closed &quot;
+            + &quot;WHERE t.status = :open AND t.updatedAt &lt; :limit&quot;)
+        .setParameter(&quot;closed&quot;, TicketStatus.CLOSED)
+        .setParameter(&quot;open&quot;, TicketStatus.OPEN)
+        .setParameter(&quot;limit&quot;, Instant.now().minus(30, ChronoUnit.DAYS))
+        .executeUpdate();
+  }
+}
+</code></pre>
+<p>Ein Zeitplan über <code>runAt</code> läuft erst, <strong>nachdem die Methode einmal aufgerufen wurde</strong>. Das
+übernimmt eine zweite Bean beim Start der Anwendung (CDI 4.0):</p>
+<pre><code class="language-java">import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.enterprise.event.Observes;
+import jakarta.enterprise.event.Startup;
+import jakarta.inject.Inject;
+
+@ApplicationScoped
+public class TicketSchedules {
+
+  @Inject
+  TicketService tickets;
+
+  void start(@Observes Startup event) {
+    tickets.closeStaleTickets(); // returns at once; the schedule keeps it running
+  }
+}
+</code></pre>
+<p>Die Dienste kommen jetzt aus drei Standards: <strong>JTA</strong> (<code>@Transactional</code>), <strong>Concurrency</strong>
+(<code>@Asynchronous</code>, <code>@Schedule</code>) und <strong>CDI</strong> (<code>@ApplicationScoped</code>, <code>Startup</code>). Ein Unterschied
+bleibt: Eine <code>@ApplicationScoped</code>-Bean wird <strong>von mehreren Threads gleichzeitig</strong> genutzt.
+Dieser Dienst hält keinen Zustand außer injizierten Proxys – sonst müsste er selbst sperren.</p>
+</div>
+<div class="ez-panel" data-ez-id="ee12">
+<p class="ez-schritt">Ausblick: <code>@Schedule</code> an der Methode <span class="skr-badge ez-badge--plan">Entwurf</span></p>
+<p>Der Entwurf von Concurrency 3.2 (07.10.2026) erlaubt <code>@Schedule</code> <strong>direkt an einer Methode</strong>
+ohne Parameter mit Rückgabe <code>void</code>. Sie startet mit der Anwendung; die Bean
+<code>TicketSchedules</code> entfällt.</p>
+<pre><code class="language-java">@Schedule(hours = 2) // jakarta.enterprise.concurrent.Schedule, every night at 2:00
+@Transactional(TxType.REQUIRES_NEW)
+public void closeStaleTickets() {
+  // unchanged
+}
+</code></pre>
+<p>Die Anwendung darf eine solche Methode laut Entwurf <strong>nicht selbst aufrufen</strong>. Bis EE 12
+final ist, kann sich das noch ändern.</p>
+</div>
+</div>
+<blockquote>
+<p><strong>Merksatz:</strong> EJB hat die Container-Dienste erfunden – Transaktionen, Interceptors,
+Asynchronität, Zeitsteuerung. Seit Java EE 6 wandern sie in eigene Standards, die jede
+CDI-Bean nutzen kann. EJB bleibt Teil von Jakarta EE, auch in EE 12 – nötig ist es heute nur
+noch für das, was nicht gewandert ist: entfernte Aufrufe, Message-Driven Beans, persistente
+Timer und Stateful Session Beans.</p>
+</blockquote>
+
+  </main>
+  <div class="skr-print-contact" aria-hidden="true">
+  <span>Kontakt: https://atvantage-academy.github.io/academy-online/</span>
+  <span>academy@atvantage.com</span>
+</div>
+
+</body>
+</html>

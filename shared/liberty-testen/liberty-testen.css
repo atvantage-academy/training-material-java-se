@@ -1,0 +1,57 @@
+.lt-lead{color:var(--skr-color-ink-muted);margin:0 0 .75rem;}
+.lt-lead strong{color:var(--skr-color-ink);}
+.lt-marken{display:flex;flex-wrap:wrap;gap:.35rem;margin:0 0 1.5rem;}
+
+/* Skizze: Test, Anwendung, Datenbank als Zonen nebeneinander, dazwischen beschriftete
+   Pfeile; schmal untereinander. Der Text steht in echten Elementen, nicht in einem Bild. */
+.lt-skizze{display:flex;flex-wrap:wrap;align-items:stretch;margin:1rem 0 1.25rem;}
+.lt-skizze figcaption{flex:1 0 100%;margin-top:.5rem;font-size:.85rem;color:var(--skr-color-ink-muted);}
+.lt-zone{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:.4rem;padding:.6rem .7rem;border:1px solid var(--skr-color-border);border-radius:var(--skr-radius,8px);background:var(--skr-color-bg-subtle);}
+.lt-zone__titel{font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;font-weight:700;color:var(--skr-color-ink-muted);}
+.lt-zone--test{border-left:4px solid var(--skr-color-accent);}
+.lt-zone--app{border-left:4px solid var(--skr-color-info);}
+.lt-zone--db{border-left:4px solid var(--skr-color-success);}
+.lt-zone--aus{opacity:.7;border-style:dotted;}
+.lt-zone--container{border-style:dashed;border-width:2px;border-color:var(--skr-color-danger);}
+.lt-kasten{padding:.4rem .55rem;border:1px solid var(--skr-color-border);border-radius:var(--skr-radius,6px);background:var(--skr-color-bg);color:var(--skr-color-ink);font-size:.85rem;overflow-wrap:anywhere;}
+.lt-kasten code{font-size:.8rem;}
+.lt-kasten--klein{font-size:.78rem;color:var(--skr-color-ink-muted);}
+.lt-kasten--mock{border-style:dashed;border-width:2px;border-color:var(--skr-color-warning);}
+.lt-pfeil{flex:0 0 auto;width:5.5rem;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 .3rem;font-size:.75rem;line-height:1.25;text-align:center;color:var(--skr-color-ink-muted);}
+.lt-pfeil::after{content:"↔";font-size:1.35rem;font-weight:700;line-height:1;}
+.lt-pfeil--leer::after{content:"✕";}
+
+@media (max-width:48rem){
+  .lt-skizze{flex-direction:column;flex-wrap:nowrap;}
+  .lt-pfeil{width:auto;flex-direction:row;gap:.4rem;padding:.35rem 0;}
+  .lt-pfeil::after{content:"↕";}
+  .lt-pfeil--leer::after{content:"✕";}
+}
+
+/* Bewertung: Symbol und Text, die Farbe nur zusätzlich. */
+.lt-legende{display:flex;flex-wrap:wrap;gap:.5rem 1rem;margin:0 0 .75rem;font-size:.9rem;}
+.lt-wert{font-weight:700;white-space:normal;}
+.lt-wert > span[aria-hidden]{display:inline-block;width:1.1em;text-align:center;}
+.lt-wert--gut{color:var(--skr-color-success-ink);}
+.lt-wert--mittel{color:var(--skr-color-warning-ink);}
+.lt-wert--schlecht{color:var(--skr-color-danger-ink);}
+.lt-wert--aus{color:var(--skr-color-danger-ink);text-decoration:underline;text-decoration-thickness:2px;}
+
+.lt-vergleich{font-size:.88rem;}
+.lt-vergleich th,.lt-vergleich td{vertical-align:top;}
+.lt-vergleich tbody th{text-align:left;white-space:nowrap;}
+.lt-vergleich caption{text-align:left;font-weight:700;margin-bottom:.4rem;}
+
+.lt-weg{padding-left:1.4rem;}
+.lt-weg li{margin:0 0 .5rem;}
+
+@media print{
+  .lt-skizze{break-inside:avoid;}
+}
+
+/* Abstand über den Markdown-Überschriften: Das Theme setzt jede Überschrift auf margin-top 0,
+   und das Layout visualization ergänzt keinen Rhythmus. Nur direkte Kinder von main.
+   Workaround, siehe ABWEICHUNGEN.md, Eintrag A-035. */
+body .skr-stage__main > h2{margin-top:var(--skr-rhythm-section,3.75rem);margin-bottom:var(--skr-rhythm-heading,1.5rem);}
+body .skr-stage__main > .skr-callout + h2{margin-top:var(--skr-rhythm-subsection,2.5rem);}
+.skr-tabs__panel > h3{margin-top:1rem;}

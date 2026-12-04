@@ -40,9 +40,9 @@
 <script src="../skriptorium/client.js?v=756a5d69" defer></script>
 <script src="../skriptorium/site.js?v=6472c794" defer></script>
 <script src="../skriptorium/search-trail.js?v=31279378" data-skr-search-trail
-        data-base="../" data-index="../skriptorium/search/de.json?v=3ea10724" defer></script>
+        data-base="../" data-index="../skriptorium/search/de.json?v=672b8605" defer></script>
 <link rel="stylesheet" href="../skriptorium/highlight.css?v=f8a3fc05">
-<script type="module" src="../skriptorium/highlight.js?v=0b2d40aa" data-skr-highlight="[&#34;java&#34;,&#34;xml&#34;,&#34;bash&#34;]"></script>
+<script type="module" src="../skriptorium/highlight.js?v=0b2d40aa" data-skr-highlight="[&#34;java&#34;,&#34;xml&#34;,&#34;bash&#34;,&#34;json&#34;,&#34;yaml&#34;]"></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../themes/atvantage/assets/icon-180.png">
 <link rel="icon" sizes="32x32" href="../themes/atvantage/assets/icon-32.png">
 <link rel="icon" sizes="16x16" href="../themes/atvantage/assets/icon-16.png">
@@ -71,6 +71,7 @@
           <a role="menuitem" href="../java-basics/oo-umsteiger/">Java für OO-Umsteiger</a>
           <a role="menuitem" href="../java-basics/java-aufbau/">Java-Aufbau</a>
           <a role="menuitem" href="../java-update/">Java-Update</a>
+          <a role="menuitem" href="../jakarta-ee/">Jakarta EE und MicroProfile</a>
           <a role="menuitem" href="../intellij-umsteiger/">IntelliJ IDEA Ultimate für Umsteiger</a>
         </div>
       </div>
@@ -78,7 +79,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../skriptorium/search/de.json?v=3ea10724"
+     data-index="../skriptorium/search/de.json?v=672b8605"
      data-base="../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -217,6 +218,22 @@ Bildschirm erkunden und über „Als PDF drucken“ als Handout ausgeben.</p>
 <h3 id="projekte-in-intellij"><a class="skr-doclink skr-doclink--visualization" href="../shared/intellij-projekte/intellij-projekte.html">Projekte in IntelliJ</a></h3>
 <p>Projekte in IntelliJ IDEA anlegen, klonen, öffnen, einrichten, starten und debuggen – für Jakarta EE auf Open Liberty mit Maven und Angular mit npm. Neben jedem Schritt steht, wie Du es aus Eclipse oder VS Code kennst, und die Begriffe, die beim Umstieg anders heißen.</p>
 </div>
+</div>
+<div class="skr-card">
+<h3 id="testen-mit-open-liberty"><a class="skr-doclink skr-doclink--visualization" href="../shared/liberty-testen/liberty-testen.html">Testen mit Open Liberty</a></h3>
+<p>Vier Wege, eine Jakarta-EE-Anwendung auf Open Liberty zu testen: von außen gegen den laufenden Server mit REST Assured und AssertJ-DB, ohne Server mit Mockito und weld-junit5, mit Arquillian im Server und mit Containern. Jeder Weg in einem Reiter mit Skizze und Code, dazu ein Vergleich nach Aufwand, Chancen und technischen Voraussetzungen – und der Hinweis, dass lokale Container bei unseren Kunden nicht möglich sind.</p>
+</div>
+<div class="skr-card">
+<h3 id="von-ejb-zu-cdi"><a class="skr-doclink skr-doclink--visualization" href="../shared/ejb-zu-cdi/ejb-zu-cdi.html">Von EJB zu CDI</a></h3>
+<p>Was in den EJB-Versionen seit 3.0 hinzukam (mit Version von EJB und Java EE bzw. Jakarta EE), welche Funktionen seitdem in CDI, Interceptors, JTA, JPA und Concurrency gewandert sind und was heute nur EJB kann. Dazu die Abgrenzung von EJB Lite zum vollen EJB, ein Codevergleich vorher/nachher und der Stand zu Jakarta EE 12.</p>
+</div>
+<div class="skr-card">
+<h3 id="jakarta-ee-landkarte"><a class="skr-doclink skr-doclink--visualization" href="../shared/jakarta-ee-landkarte/jakarta-ee-landkarte.html">Jakarta-EE-Landkarte</a></h3>
+<p>Die Spezifikationen von Java EE 8 bis zum geplanten Jakarta EE 12 als Tabelle: je Ausgabe die Version, ob sie neu, geändert, optional oder entfernt ist, und zu welchem Profil sie gehört – Core, Web oder Platform. Ein Klick erklärt, was die Spezifikation tut und was sich geändert hat; dazu der Weg von <code>javax</code> zu <code>jakarta</code> und welches MicroProfile zu welcher Ausgabe passt.</p>
+</div>
+<div class="skr-card">
+<h3 id="die-zwlf-faktoren"><a class="skr-doclink skr-doclink--visualization" href="../shared/zwoelf-faktoren/zwoelf-faktoren.html">Die zwölf Faktoren</a></h3>
+<p>Die 12-Factor-App als Kreis zum Anklicken: jeder Faktor mit Kerngedanke, Positiv- und Negativbeispiel und den Fachbegriffen dazu – und welche Faktoren für Anwendungen im Container zählen. Hintergrund für Konfiguration von außen, etwa mit MicroProfile Config.</p>
 </div>
 </div>
 

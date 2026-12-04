@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="skr-root" content="../../">
+<script src="../../skriptorium/skr.js?v=c06299bd"></script>
+<title>Jakarta-EE-Landkarte · ATVANTAGE Academy</title>
+<meta name="description" content="Die Spezifikationen von Java EE 8 bis Jakarta EE 12 mit Version, Zustand und Profil je Ausgabe, dazu die passenden MicroProfile-Versionen.">
+
+<meta property="og:site_name" content="ATVANTAGE Academy">
+<meta property="og:title" content="Jakarta-EE-Landkarte">
+<meta property="og:description" content="Die Spezifikationen von Java EE 8 bis Jakarta EE 12 mit Version, Zustand und Profil je Ausgabe, dazu die passenden MicroProfile-Versionen.">
+<meta property="og:type" content="website">
+<link rel="preload" href="../../themes/atvantage/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../themes/default/theme.css?v=b795c99c" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/fonts.css?v=0f189d71" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/tokens/colors.css?v=8ed47a94" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/tokens/typography.css?v=6445d4d3" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/tokens/spacing.css?v=58e35278" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/tokens/components.css?v=3fcd65a3" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/tokens/base.css?v=b47b1e2d" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/theme.css?v=e7026433" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/didaktikon/theme.css?v=4a593b58" data-skr-source="theme">
+<link rel="stylesheet" href="../../skriptorium/tokens.css?v=28abf864">
+<link rel="stylesheet" href="../../extensions/didaktikon/tokens.css?v=5966d76a">
+<link rel="stylesheet" href="../../skriptorium/base.css?v=86e37c43">
+<link rel="stylesheet" href="../../skriptorium/components.css?v=3a968127">
+<link rel="stylesheet" href="../../skriptorium/doclinks.css?v=2ef23515">
+<link rel="stylesheet" href="../../skriptorium/linkmarks.css?v=a6e38666">
+<link rel="stylesheet" href="../../skriptorium/site.css?v=2a7f5baf">
+<link rel="stylesheet" href="../../skriptorium/logo.css?v=43a7fbaf">
+<link rel="stylesheet" media="print" href="../../skriptorium/print.css?v=6c7ec44c">
+<meta name="generator" content="Skriptorium 2.0.0-rc.15">
+<script type="application/json" id="skr-build-info">{"audience":"learner","extensions":[{"name":"didaktikon","version":"2.0.0-rc.11"}],"internal":false,"languages":["de"],"skriptorium":"2.0.0-rc.15","theme":"didaktikon","themeOptions":["didaktikon"],"themes":[{"name":"didaktikon","version":"2.0.0-rc.11"},{"name":"atvantage","version":"2.2.0"},{"name":"default","version":"2.0.0-rc.15"}]}</script>
+<script type="application/json" id="skr-page-info">{"clientApi":"full","defaultLanguage":"de","description":"Die Spezifikationen von Java EE 8 bis Jakarta EE 12 mit Version, Zustand und Profil je Ausgabe, dazu die passenden MicroProfile-Versionen.","duration":null,"fields":null,"language":"de","languages":["de"],"layout":"didaktikon.visualization","pageAssets":[{"path":"shared/jakarta-ee-landkarte/jakarta-ee-landkarte.css","src":"jakarta-ee-landkarte.css","type":"style"},{"path":"shared/jakarta-ee-landkarte/jakarta-ee-landkarte.js","src":"jakarta-ee-landkarte.js","type":"script"}],"pageId":"shared-jakarta-ee-landkarte","runtimeFragments":null,"siteIndex":"/skriptorium/site.json","title":"Jakarta-EE-Landkarte","topics":null,"untranslated":null,"url":"/shared/jakarta-ee-landkarte/jakarta-ee-landkarte.html"}</script>
+<script type="application/json" id="skr-texts">{"didaktikon.capture":"Capture-Modus","didaktikon.captureExit":"beenden","didaktikon.captureText":"Text einblenden","didaktikon.crosswordAcross":"Waagerecht","didaktikon.crosswordCellAcross":"{number} waagerecht, Buchstabe {position}","didaktikon.crosswordCellDown":"{number} senkrecht, Buchstabe {position}","didaktikon.crosswordDown":"Senkrecht","didaktikon.crosswordHintLetter":"Tipp: Buchstabe","didaktikon.crosswordHintWord":"Tipp: Wort","didaktikon.crosswordRestart":"Neu beginnen","didaktikon.crosswordRestartText":"Deine Eingaben in diesem Rätsel werden gelöscht.","didaktikon.crosswordRestartTitle":"Kreuzworträtsel neu beginnen?","didaktikon.crosswordReveal":"Auflösen","didaktikon.crosswordRevealText":"Alle Felder werden ausgefüllt.","didaktikon.crosswordRevealTitle":"Kreuzworträtsel auflösen?","didaktikon.crosswordSolution":"Lösungswort","didaktikon.crosswordSolutionCell":"Lösungswort, Buchstabe {position}","didaktikon.crosswordSolved":"Gelöst – alle Begriffe stimmen.","didaktikon.doclinkCrossword":"Kreuzworträtsel","didaktikon.doclinkExercise":"Übung","didaktikon.doclinkQuiz":"Wissens-Check","didaktikon.doclinkSimulation":"Simulation","didaktikon.doclinkVisualization":"Visualisierung","didaktikon.exerciseObjectives":"Lernziele","didaktikon.exerciseQuestionsDone":"Du hast die Kontrollfragen beantwortet","didaktikon.exerciseReflectiveQuestions":"Reflexionsfragen","didaktikon.exerciseUserStory":"User Story","didaktikon.moduleBlock":"Grobthema: {block}","didaktikon.moduleDuration":"{minutes} Minuten","didaktikon.moduleMaterial":"Material","didaktikon.moduleMaterialOver":"Das Material dauert zusammen {material}′ – länger als das Modul mit {module}′.","didaktikon.quizAgain":"Noch einmal","didaktikon.quizCorrect":"Richtig.","didaktikon.quizCorrectCount":"{count} richtig","didaktikon.quizCorrectWouldBe":"Richtig wäre gewesen:","didaktikon.quizDone":"Fertig","didaktikon.quizEvaluate":"Auswertung","didaktikon.quizJump":"Zu Frage springen","didaktikon.quizNext":"Weiter","didaktikon.quizOverview":"Alle Fragen","didaktikon.quizOverviewClose":"Zurück zum Check","didaktikon.quizOverviewCorrect":"(richtig)","didaktikon.quizOverviewGoTo":"Zu dieser Frage","didaktikon.quizProgress":"Fortschritt","didaktikon.quizQuestionOf":"Frage {current} von {total}","didaktikon.quizRestart":"Neu beginnen","didaktikon.quizRestartText":"Deine Antworten in diesem Wissens-Check werden gelöscht.","didaktikon.quizRestartTitle":"Wissens-Check neu beginnen?","didaktikon.quizResult":"{correct} von {total} richtig","didaktikon.quizResultLong":"{correct} von {total} Fragen richtig","didaktikon.quizTrainerOnly":"Nur für Trainer:innen","didaktikon.quizWrong":"Nicht ganz.","didaktikon.scenarios":"Szenarien","didaktikon.simAllScenarios":"Alle Szenarien (Taste 0)","didaktikon.simControls":"Simulation steuern","didaktikon.simNext":"Schritt vor (→)","didaktikon.simNextAria":"Schritt vor","didaktikon.simOverview":"Übersicht","didaktikon.simPause":"Pause (Leertaste)","didaktikon.simPauseAria":"Pause","didaktikon.simPlay":"Abspielen (Leertaste)","didaktikon.simPlayAria":"Abspielen","didaktikon.simPrev":"Schritt zurück (←)","didaktikon.simPrevAria":"Schritt zurück","didaktikon.simPrintHint":"Diese Simulation lebt von der Bewegung. Auf Papier steht nur der gerade sichtbare Schritt – der QR-Code oben führt zurück zur laufenden Fassung.","didaktikon.simReset":"Zurück auf Anfang (Taste R)","didaktikon.simResetAria":"Zurück auf Anfang","didaktikon.simResize":"Breite der Erklärspalte (Pfeiltasten)","didaktikon.simScenarioCount":"{count} Szenarien","didaktikon.simScenarioKey":"{title} (Taste {number})","didaktikon.simScenarioTitle":"Szenario {number}","didaktikon.simSpeed":"Tempo wählen (Taste T)","didaktikon.simSpeedAria":"Tempo wählen","didaktikon.simSpeedMenu":"Tempo","didaktikon.simStepCount":"{count} Schritte","didaktikon.simStepCountOne":"{count} Schritt","didaktikon.simStepCounter":"Schritt {current} / {total}","didaktikon.speedFast":"zügig","didaktikon.speedNormal":"normal","didaktikon.speedSlow":"langsam","didaktikon.speedTurbo":"im Zeitraffer","didaktikon.speedValue":"{speed}×","didaktikon.stepNote":"Erklärung zum aktuellen Schritt","didaktikon.trainerNoteClose":"Schließen","didaktikon.trainerNoteOpen":"Hinweis für Trainer:innen anzeigen","didaktikon.trainerNoteTitle":"Hinweis für Trainer:innen","didaktikon.trainingCatalogEmpty":"Hier gibt es noch keine Schulung.","didaktikon.trainingCatalogTrainings":"Schulungen","didaktikon.trainingDays":"{days} Tage","didaktikon.trainingDaysOne":"{days} Tag","didaktikon.trainingHomeInfo":"Kursbeschreibung","didaktikon.trainingHomeManifest":"Didaktisches Manifest","didaktikon.trainingHomeSales":"Sales-Asset","didaktikon.trainingInfoAudience":"Zielgruppe","didaktikon.trainingInfoObjectives":"Lernziele","didaktikon.trainingInfoObjectivesLead":"Die Lernenden …","didaktikon.trainingInfoOverview":"Überblick","didaktikon.trainingInfoPrerequisites":"Voraussetzungen","didaktikon.trainingMaterials":"Kursmaterial","didaktikon.trainingMaterialsExercises":"Übungen","didaktikon.trainingMaterialsLead":"Links stehen die **Übungen**, an denen Du selbst arbeitest, rechts das **Material zum Nachschlagen**.","didaktikon.trainingMaterialsMore":"Weitere Themen","didaktikon.trainingMaterialsOther":"Sonstige Unterlagen","didaktikon.trainingMaterialsReference":"Zum Nachschlagen","didaktikon.trainingModules":"Module","didaktikon.trainingModulesBlock":"Grobthema","didaktikon.trainingModulesDuration":"Dauer","didaktikon.trainingModulesMaterial":"Material","didaktikon.trainingModulesModule":"Modul","didaktikon.trainingModulesOver":"länger als das Modul","didaktikon.trainingSalesBuyers":"Käufer","didaktikon.trainingSalesPitch":"Pitch","didaktikon.trainingSalesPricing":"Preisrahmen","didaktikon.trainingSalesUsp":"Unterscheidungsmerkmale","didaktikon.trainingSalesValueProposition":"Nutzenversprechen"}</script>
+
+<script src="../../skriptorium/client.js?v=756a5d69" defer></script>
+<script src="../../skriptorium/site.js?v=6472c794" defer></script>
+<script src="../../skriptorium/search-trail.js?v=31279378" data-skr-search-trail
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=672b8605" defer></script>
+<link rel="stylesheet" href="../../skriptorium/highlight.css?v=f8a3fc05">
+<script type="module" src="../../skriptorium/highlight.js?v=0b2d40aa" data-skr-highlight="[&#34;java&#34;,&#34;xml&#34;,&#34;bash&#34;,&#34;json&#34;,&#34;yaml&#34;]"></script>
+<link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
+<link rel="icon" sizes="32x32" href="../../themes/atvantage/assets/icon-32.png">
+<link rel="icon" sizes="16x16" href="../../themes/atvantage/assets/icon-16.png">
+
+<link rel="stylesheet" href="../../skriptorium/stage.css?v=c76b28bc">
+<script src="../../skriptorium/stage.js?v=a8ce5bf6" defer></script>
+
+<link rel="stylesheet" href="../../shared/jakarta-ee-landkarte/jakarta-ee-landkarte.css?v=03b9fd55">
+<script src="../../shared/jakarta-ee-landkarte/jakarta-ee-landkarte.js?v=de1df85c" defer></script>
+
+</head>
+<body class="skr-stage" data-skr-layout="didaktikon.visualization" data-skr-layouts="didaktikon.visualization skriptorium.stage" data-skr-lang="de" data-skr-stage-home="../../" data-skr-audience="learner">
+  <a class="skr-skip-link" href="#skr-stage-main">Zum Inhalt springen</a>
+  
+<header class="skr-stage__bar">
+  <img class="skr-stage__logo" src="../../themes/didaktikon/assets/logo-schulung.svg" alt="ATVANTAGE Academy"><span class="skr-stage__logo-mask" role="img" aria-label="ATVANTAGE Academy" data-skr-logo-mask></span><span class="skr-stage__title">Jakarta-EE-Landkarte</span>
+  <div class="skr-stage__tools">
+<div class="skr-search" data-skr-search hidden
+     data-mode="expand" data-shortcut="double_shift"
+     data-index="../../skriptorium/search/de.json?v=672b8605"
+     data-base="../../">
+  <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
+          aria-expanded="false" aria-controls="skr-search-dialog"
+          title="Suchen (zweimal Umschalt)" aria-label="Suchen"><svg viewBox="0 0 24 24" width="1em" height="1em"
+          fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"
+          ><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+  <dialog class="skr-search__dialog" id="skr-search-dialog" aria-label="Suchen">
+    <div class="skr-search__bar" role="search"><label class="skr-search__field skr-search__field--scope" hidden>
+        <span class="skr-search__label">Bereich</span>
+        <select class="skr-search__scope">
+          <option value="">Alle</option>
+        </select>
+      </label>
+      <label class="skr-search__field skr-search__field--query">
+        <span class="skr-search__label">Suchbegriff</span>
+        <input type="search" class="skr-search__input"
+               placeholder="Diese Site durchsuchen" autocomplete="off" spellcheck="false"
+               aria-describedby="skr-search-status">
+      </label>
+      <button type="button" class="skr-tool skr-search__close" data-skr-search-close
+              title="Suche schließen" aria-label="Suche schließen"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <p class="skr-search__status" id="skr-search-status" data-skr-search-status role="status"></p>
+    <ul class="skr-search__results" data-skr-search-results aria-label="Suchergebnisse"></ul>
+  </dialog>
+</div>
+<script src="../../skriptorium/search.js?v=2be133a6" defer></script>
+<button type="button" class="skr-qr" data-skr-qr hidden
+        title="Diese Seite auf Deinem Smartphone öffnen"
+        aria-label="Diese Seite auf Deinem Smartphone öffnen"></button>
+<button type="button" class="skr-tool skr-tool--scheme" data-skr-scheme-toggle
+        title="Farbschema umschalten (hell/dunkel)"
+        aria-label="Dunkles Farbschema"><svg viewBox="0 0 24 24" width="1em" height="1em"
+        fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"
+        ><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+<button type="button" class="skr-tool skr-tool--print"
+        data-skr-print=""
+        title="Diese Seite drucken" aria-label="Diese Seite drucken"></button>
+<button type="button" class="skr-tool skr-tool--full"
+        data-skr-stage-full=""
+        title="Vollbild (Taste F)" aria-label="Vollbild"><svg viewBox="0 0 24 24" width="1em" height="1em"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"
+        ><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+</div>
+  <button type="button" class="skr-stage__nav skr-stage__close" data-skr-stage-close hidden
+        title="Schließen" aria-label="Schließen"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+
+</header>
+  
+  <main class="skr-stage__main" id="skr-stage-main">
+    <p class="jel-lead">Welche Spezifikation gehört in welcher Version zu welcher Ausgabe von Jakarta EE – und zu welchem Profil? Die Landkarte zeigt es von Java EE 8 bis zum geplanten Jakarta EE 12. Jede Zelle nennt die Version und ob sie neu, geändert oder unverändert ist; ein Klick erklärt, was die Spezifikation tut und was sich in dieser Version geändert hat. Darunter steht, welches MicroProfile zu welcher Ausgabe passt.</p>
+<h2 id="spezifikation-und-implementierung">Spezifikation und Implementierung</h2>
+<p>Jakarta EE ist kein Produkt, sondern ein Bündel von <strong>Spezifikationen</strong>. Jede beschreibt eine API und das Verhalten dahinter und bringt eine Testsuite mit, das TCK. Eine <strong>Implementierung</strong> ist ein Server oder eine Bibliothek, die eine Spezifikation umsetzt und deren TCK besteht – etwa Open Liberty, WildFly, Payara oder GlassFish.</p>
+<p>Du programmierst gegen die API, der Server liefert die Implementierung. Deshalb steht die API im Maven-Projekt mit <code>&lt;scope&gt;provided&lt;/scope&gt;</code>, und dieselbe Anwendung läuft auf jedem kompatiblen Server. Welche Server welche Ausgabe bestehen, führt die Eclipse Foundation unter <a href="https://jakarta.ee/compatibility/">jakarta.ee/compatibility</a>.</p>
+<h2 id="drei-profile">Drei Profile</h2>
+<p>Nicht jeder Server muss alles können. Eine Ausgabe legt deshalb Profile fest, und jedes größere enthält das kleinere:</p>
+<ul>
+<li><strong>Core Profile</strong> (seit Jakarta EE 10): der kleinste Kern für Microservices – REST, JSON, CDI Lite, Interceptors, Dependency Injection und Annotations. CDI Lite lässt sich schon beim Übersetzen auswerten, ohne Reflection zur Laufzeit.</li>
+<li><strong>Web Profile</strong>: dazu alles für Webanwendungen – Servlet, Pages, Faces, Persistence, Transactions, Validation, Security, das volle CDI, Enterprise Beans Lite, seit EE 10 Concurrency und seit EE 11 Data.</li>
+<li><strong>Platform</strong>: dazu Messaging, Batch, Mail, Connectors, Authorization, die vollen Enterprise Beans und den Application Client.</li>
+</ul>
+<h2 id="von-javax-zu-jakarta">Von <code>javax</code> zu <code>jakarta</code></h2>
+<p>2017 gab Oracle Java EE an die Eclipse Foundation ab, behielt aber den Namen „Java“ und den Namensraum <code>javax</code>. <strong>Jakarta EE 8</strong> (2019) ist deshalb inhaltsgleich mit Java EE 8 und nutzt weiter <code>javax.*</code>. <strong>Jakarta EE 9</strong> (2020) hat alle Pakete von <code>javax.*</code> in <code>jakarta.*</code> umbenannt und sonst kaum etwas geändert – die Ausgabe ist die Brücke. Seit EE 9 braucht jede Anwendung die neuen Importe, und jede Bibliothek, die Jakarta-APIs verwendet, eine Fassung für <code>jakarta.*</code>. Pakete aus Java SE wie <code>javax.sql</code> oder <code>javax.naming</code> bleiben, wie sie sind. Beim Umstellen helfen Werkzeuge wie der Eclipse Transformer oder Rezepte von OpenRewrite.</p>
+<h2 id="die-landkarte">Die Landkarte</h2>
+<p class="jel-ohne-skript" id="jel-ohne-skript">Die Landkarte entsteht im Browser und braucht JavaScript. Die Erklärungen oben und den MicroProfile-Strang unten kannst Du auch so lesen.</p>
+<div class="jel-filter" role="group" aria-labelledby="jel-f-profil"><span class="jel-filter__label" id="jel-f-profil">Profil</span><span class="jel-filter__knoepfe" id="jel-knoepfe-profil"></span></div>
+<div class="jel-filter" role="group" aria-labelledby="jel-f-version"><span class="jel-filter__label" id="jel-f-version">Ausgabe</span><span class="jel-filter__knoepfe" id="jel-knoepfe-version"></span></div>
+<p class="jel-legende">
+<span class="jel-legende__eintrag"><span class="jel-marke jel-marke--neu" aria-hidden="true">N</span> neu</span>
+<span class="jel-legende__eintrag"><span class="jel-marke jel-marke--geaendert" aria-hidden="true">▲</span> geändert (Version gestiegen)</span>
+<span class="jel-legende__eintrag"><span class="jel-marke jel-marke--gleich" aria-hidden="true">=</span> unverändert</span>
+<span class="jel-legende__eintrag"><span class="jel-marke jel-marke--gleich jel-marke--optional" aria-hidden="true">O</span> optional</span>
+<span class="jel-legende__eintrag"><span class="jel-marke jel-marke--gleich jel-marke--abgekuendigt" aria-hidden="true">A</span> abgekündigt</span>
+<span class="jel-legende__eintrag"><span class="jel-marke jel-marke--entfernt" aria-hidden="true">X</span> entfernt</span>
+<span class="jel-legende__eintrag"><span class="jel-marke jel-marke--kandidat" aria-hidden="true">K</span> Kandidat</span>
+<span class="jel-legende__eintrag"><b>?</b> ungesichert</span>
+<span class="jel-legende__eintrag"><b>C·W·P</b> Core, Web Profile, Platform · <b>W·P</b> Web Profile, Platform · <b>P</b> nur Platform</span>
+<span class="jel-legende__eintrag"><b>Gestrichelt:</b> Jakarta EE 12, geplant und in Arbeit</span>
+</p>
+<p class="jel-hinweis" id="jel-leer" role="status" hidden></p>
+<div class="jel-karte" id="jel-karte"></div>
+<p class="jel-hinweis">Zu Enterprise Beans: Wohin ihre Funktionen gewandert sind und was nur EJB kann, zeigt <a class="skr-doclink skr-doclink--visualization" id="jel-ejb" href="../../shared/ejb-zu-cdi/ejb-zu-cdi.html">Von EJB zu CDI</a>.</p>
+<h2 id="microprofile">MicroProfile</h2>
+<p>MicroProfile ergänzt Jakarta EE um das, was Microservices im Betrieb brauchen: Konfiguration, Fehlertoleranz, Health Checks, Tokens, API-Beschreibung und Telemetrie. Es baut auf einer kleinen Teilmenge von Jakarta EE auf – seit MicroProfile 6.0 auf dem Core Profile von Jakarta EE 10. Die Spalte zur gewählten Ausgabe ist hervorgehoben.</p>
+<table class="jel-mp">
+<caption class="skr-visually-hidden">MicroProfile-Ausgaben mit ihrer Jakarta-EE-Basis und den Versionen ihrer Spezifikationen</caption>
+<thead>
+<tr><th scope="col">MicroProfile</th><th scope="col" data-ee="javaee8">3.3</th><th scope="col" data-ee="8">4.0</th><th scope="col" data-ee="8">4.1</th><th scope="col" data-ee="9.1">5.0</th><th scope="col" data-ee="10">6.0</th><th scope="col" data-ee="10">6.1</th><th scope="col" data-ee="10 11">7.0</th><th scope="col" data-ee="10 11">7.1</th><th scope="col" data-ee="10 11">7.2</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Erschienen</th><td data-ee="javaee8">02/2020</td><td data-ee="8">12/2020</td><td data-ee="8">2021</td><td data-ee="9.1">12/2021</td><td data-ee="10">12/2022</td><td data-ee="10">10/2023</td><td data-ee="10 11">08/2024</td><td data-ee="10 11">06/2025</td><td data-ee="10 11">2026</td></tr>
+<tr><th scope="row">Basis</th><td data-ee="javaee8">Java EE 8 (<code>javax</code>)</td><td data-ee="8">Jakarta EE 8 (<code>javax</code>)</td><td data-ee="8">Jakarta EE 8 (<code>javax</code>)</td><td data-ee="9.1">Jakarta EE 9.1 (<code>jakarta</code>) ?</td><td data-ee="10">EE 10 Core</td><td data-ee="10">EE 10 Core</td><td data-ee="10 11">EE 10 Core</td><td data-ee="10 11">EE 10 Core</td><td data-ee="10 11">EE 10 Core, EE 11 Core erlaubt ?</td></tr>
+<tr><th scope="row">Config</th><td data-ee="javaee8">1.4</td><td data-ee="8">2.0</td><td data-ee="8">2.0</td><td data-ee="9.1">3.0</td><td data-ee="10">3.0</td><td data-ee="10">3.1</td><td data-ee="10 11">3.1</td><td data-ee="10 11">3.1</td><td data-ee="10 11">3.1</td></tr>
+<tr><th scope="row">Fault Tolerance</th><td data-ee="javaee8">2.1</td><td data-ee="8">3.0</td><td data-ee="8">3.0</td><td data-ee="9.1">4.0</td><td data-ee="10">4.0</td><td data-ee="10">4.0</td><td data-ee="10 11">4.1</td><td data-ee="10 11">4.1</td><td data-ee="10 11">4.1</td></tr>
+<tr><th scope="row">Health</th><td data-ee="javaee8">2.2</td><td data-ee="8">3.0</td><td data-ee="8">3.1</td><td data-ee="9.1">4.0</td><td data-ee="10">4.0</td><td data-ee="10">4.0</td><td data-ee="10 11">4.0</td><td data-ee="10 11">4.0</td><td data-ee="10 11">4.0</td></tr>
+<tr><th scope="row">JWT Authentication</th><td data-ee="javaee8">1.1</td><td data-ee="8">1.2</td><td data-ee="8">1.2</td><td data-ee="9.1">2.0</td><td data-ee="10">2.1</td><td data-ee="10">2.1</td><td data-ee="10 11">2.1</td><td data-ee="10 11">2.1</td><td data-ee="10 11">2.2</td></tr>
+<tr><th scope="row">Metrics</th><td data-ee="javaee8">2.3</td><td data-ee="8">3.0</td><td data-ee="8">3.0</td><td data-ee="9.1">4.0</td><td data-ee="10">5.0</td><td data-ee="10">5.1</td><td data-ee="10 11">eigenständig</td><td data-ee="10 11">eigenständig</td><td data-ee="10 11">eigenständig</td></tr>
+<tr><th scope="row">OpenAPI</th><td data-ee="javaee8">1.1</td><td data-ee="8">2.0</td><td data-ee="8">2.0</td><td data-ee="9.1">3.0</td><td data-ee="10">3.1</td><td data-ee="10">3.1</td><td data-ee="10 11">4.0</td><td data-ee="10 11">4.1</td><td data-ee="10 11">4.2</td></tr>
+<tr><th scope="row">OpenTracing</th><td data-ee="javaee8">1.3</td><td data-ee="8">2.0</td><td data-ee="8">2.0</td><td data-ee="9.1">3.0</td><td data-ee="10">eigenständig</td><td data-ee="10">eigenständig</td><td data-ee="10 11">eigenständig</td><td data-ee="10 11">eigenständig</td><td data-ee="10 11">eigenständig</td></tr>
+<tr><th scope="row">REST Client</th><td data-ee="javaee8">1.4</td><td data-ee="8">2.0</td><td data-ee="8">2.0</td><td data-ee="9.1">3.0</td><td data-ee="10">3.0</td><td data-ee="10">3.0</td><td data-ee="10 11">4.0</td><td data-ee="10 11">4.0</td><td data-ee="10 11">4.0</td></tr>
+<tr><th scope="row">Telemetry</th><td data-ee="javaee8">–</td><td data-ee="8">–</td><td data-ee="8">–</td><td data-ee="9.1">–</td><td data-ee="10">1.0</td><td data-ee="10">1.1</td><td data-ee="10 11">2.0</td><td data-ee="10 11">2.1</td><td data-ee="10 11">2.2</td></tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Telemetry ersetzt OpenTracing</strong> seit MicroProfile 6.0; OpenTracing gibt es nur noch als eigenständige Spezifikation außerhalb des Umbrella.</li>
+<li><strong>Metrics</strong> gehört seit MicroProfile 7.0 nicht mehr zum Umbrella; Kennzahlen liefert seither Telemetry 2.x über OpenTelemetry. Metrics bleibt eigenständig erhältlich (5.1).</li>
+<li><strong>MicroProfile 7.1</strong> läuft in Open Liberty zusammen mit Jakarta EE 11. <strong>7.2</strong> ist die neueste Ausgabe – ein Open-Liberty-Feature <code>microProfile-7.2</code> war bei der Recherche nicht dokumentiert.</li>
+<li><strong>?</strong> heißt ungesichert: Die Ankündigung von 5.0 spricht von „javax to jakarta“, nennt EE 9.1 aber nicht wörtlich; dass 7.2 auch das Core Profile von EE 11 erlaubt, ist nicht abschließend belegt.</li>
+</ul>
+<div class="jel-druck" id="jel-druck"></div>
+<div class="jel-merksatz">
+<blockquote>
+<p><strong>Merksatz:</strong> Jakarta EE ist ein Bündel von Spezifikationen, kein Server. Du
+programmierst gegen die API einer Ausgabe und eines Profils – welcher Server sie
+umsetzt, ist austauschbar. Seit Jakarta EE 9 beginnt jeder Import mit <code>jakarta.</code>.</p>
+</blockquote>
+</div>
+<dialog class="jel-dialog" id="jel-dialog" aria-labelledby="jel-d-titel">
+  <div class="jel-dialog__kopf">
+    <div><h2 id="jel-d-titel">Spezifikation</h2><p class="jel-dialog__unter" id="jel-d-unter"></p></div>
+    <button type="button" class="jel-schliessen" id="jel-d-zu" aria-label="Schließen">&times;</button>
+  </div>
+  <div class="jel-dialog__inhalt" id="jel-d-inhalt" tabindex="0"></div>
+</dialog>
+
+  </main>
+  <div class="skr-print-contact" aria-hidden="true">
+  <span>Kontakt: https://atvantage-academy.github.io/academy-online/</span>
+  <span>academy@atvantage.com</span>
+</div>
+
+</body>
+</html>

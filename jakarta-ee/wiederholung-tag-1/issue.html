@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="de" data-skr-effects="page-transitions translucent-header reading-progress">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="skr-root" content="../../">
+<script src="../../skriptorium/skr.js?v=c06299bd"></script>
+<title>Wiederholung Tag 1: Fragen zu Servlets und JSP und eine Detailseite je Ticket · ATVANTAGE Academy</title>
+<meta name="description" content="Hol den ersten Tag zurück: mit sechs Fragen zu Jakarta EE, Open Liberty, Servlets und JSP – oder mit einer Detailseite je Ticket, die alles von gestern einmal anwendet.">
+
+<meta property="og:site_name" content="ATVANTAGE Academy">
+<meta property="og:title" content="Wiederholung Tag 1: Fragen zu Servlets und JSP und eine Detailseite je Ticket">
+<meta property="og:description" content="Hol den ersten Tag zurück: mit sechs Fragen zu Jakarta EE, Open Liberty, Servlets und JSP – oder mit einer Detailseite je Ticket, die alles von gestern einmal anwendet.">
+<meta property="og:type" content="article">
+<link rel="preload" href="../../themes/atvantage/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../themes/default/theme.css?v=b795c99c" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/fonts.css?v=0f189d71" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/tokens/colors.css?v=8ed47a94" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/tokens/typography.css?v=6445d4d3" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/tokens/spacing.css?v=58e35278" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/tokens/components.css?v=3fcd65a3" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/tokens/base.css?v=b47b1e2d" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/theme.css?v=e7026433" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/didaktikon/theme.css?v=4a593b58" data-skr-source="theme">
+<link rel="stylesheet" href="../../skriptorium/tokens.css?v=28abf864">
+<link rel="stylesheet" href="../../extensions/didaktikon/tokens.css?v=5966d76a">
+<link rel="stylesheet" href="../../skriptorium/base.css?v=86e37c43">
+<link rel="stylesheet" href="../../skriptorium/components.css?v=3a968127">
+<link rel="stylesheet" href="../../skriptorium/doclinks.css?v=2ef23515">
+<link rel="stylesheet" href="../../skriptorium/linkmarks.css?v=a6e38666">
+<link rel="stylesheet" href="../../skriptorium/site.css?v=2a7f5baf">
+<link rel="stylesheet" href="../../skriptorium/logo.css?v=43a7fbaf">
+<link rel="stylesheet" href="../../skriptorium/guide.css?v=1237e482">
+<link rel="stylesheet" media="print" href="../../skriptorium/print.css?v=6c7ec44c">
+<meta name="generator" content="Skriptorium 2.0.0-rc.15">
+<script type="application/json" id="skr-build-info">{"audience":"learner","extensions":[{"name":"didaktikon","version":"2.0.0-rc.11"}],"internal":false,"languages":["de"],"skriptorium":"2.0.0-rc.15","theme":"didaktikon","themeOptions":["didaktikon"],"themes":[{"name":"didaktikon","version":"2.0.0-rc.11"},{"name":"atvantage","version":"2.2.0"},{"name":"default","version":"2.0.0-rc.15"}]}</script>
+<script type="application/json" id="skr-page-info">{"clientApi":"full","defaultLanguage":"de","description":"Hol den ersten Tag zurück: mit sechs Fragen zu Jakarta EE, Open Liberty, Servlets und JSP – oder mit einer Detailseite je Ticket, die alles von gestern einmal anwendet.","duration":20,"fields":null,"language":"de","languages":["de"],"layout":"didaktikon.exercise","pageId":"jakarta-ee-wiederholung-tag-1-uebung","runtimeFragments":null,"siteIndex":"/skriptorium/site.json","title":"Wiederholung Tag 1: Fragen zu Servlets und JSP und eine Detailseite je Ticket","topics":["Wiederholung","Jakarta Servlet","Jakarta Pages","Ticket-App"],"untranslated":null,"url":"/jakarta-ee/wiederholung-tag-1/issue.html"}</script>
+<script type="application/json" id="skr-texts">{"didaktikon.capture":"Capture-Modus","didaktikon.captureExit":"beenden","didaktikon.captureText":"Text einblenden","didaktikon.crosswordAcross":"Waagerecht","didaktikon.crosswordCellAcross":"{number} waagerecht, Buchstabe {position}","didaktikon.crosswordCellDown":"{number} senkrecht, Buchstabe {position}","didaktikon.crosswordDown":"Senkrecht","didaktikon.crosswordHintLetter":"Tipp: Buchstabe","didaktikon.crosswordHintWord":"Tipp: Wort","didaktikon.crosswordRestart":"Neu beginnen","didaktikon.crosswordRestartText":"Deine Eingaben in diesem Rätsel werden gelöscht.","didaktikon.crosswordRestartTitle":"Kreuzworträtsel neu beginnen?","didaktikon.crosswordReveal":"Auflösen","didaktikon.crosswordRevealText":"Alle Felder werden ausgefüllt.","didaktikon.crosswordRevealTitle":"Kreuzworträtsel auflösen?","didaktikon.crosswordSolution":"Lösungswort","didaktikon.crosswordSolutionCell":"Lösungswort, Buchstabe {position}","didaktikon.crosswordSolved":"Gelöst – alle Begriffe stimmen.","didaktikon.doclinkCrossword":"Kreuzworträtsel","didaktikon.doclinkExercise":"Übung","didaktikon.doclinkQuiz":"Wissens-Check","didaktikon.doclinkSimulation":"Simulation","didaktikon.doclinkVisualization":"Visualisierung","didaktikon.exerciseObjectives":"Lernziele","didaktikon.exerciseQuestionsDone":"Du hast die Kontrollfragen beantwortet","didaktikon.exerciseReflectiveQuestions":"Reflexionsfragen","didaktikon.exerciseUserStory":"User Story","didaktikon.moduleBlock":"Grobthema: {block}","didaktikon.moduleDuration":"{minutes} Minuten","didaktikon.moduleMaterial":"Material","didaktikon.moduleMaterialOver":"Das Material dauert zusammen {material}′ – länger als das Modul mit {module}′.","didaktikon.quizAgain":"Noch einmal","didaktikon.quizCorrect":"Richtig.","didaktikon.quizCorrectCount":"{count} richtig","didaktikon.quizCorrectWouldBe":"Richtig wäre gewesen:","didaktikon.quizDone":"Fertig","didaktikon.quizEvaluate":"Auswertung","didaktikon.quizJump":"Zu Frage springen","didaktikon.quizNext":"Weiter","didaktikon.quizOverview":"Alle Fragen","didaktikon.quizOverviewClose":"Zurück zum Check","didaktikon.quizOverviewCorrect":"(richtig)","didaktikon.quizOverviewGoTo":"Zu dieser Frage","didaktikon.quizProgress":"Fortschritt","didaktikon.quizQuestionOf":"Frage {current} von {total}","didaktikon.quizRestart":"Neu beginnen","didaktikon.quizRestartText":"Deine Antworten in diesem Wissens-Check werden gelöscht.","didaktikon.quizRestartTitle":"Wissens-Check neu beginnen?","didaktikon.quizResult":"{correct} von {total} richtig","didaktikon.quizResultLong":"{correct} von {total} Fragen richtig","didaktikon.quizTrainerOnly":"Nur für Trainer:innen","didaktikon.quizWrong":"Nicht ganz.","didaktikon.scenarios":"Szenarien","didaktikon.simAllScenarios":"Alle Szenarien (Taste 0)","didaktikon.simControls":"Simulation steuern","didaktikon.simNext":"Schritt vor (→)","didaktikon.simNextAria":"Schritt vor","didaktikon.simOverview":"Übersicht","didaktikon.simPause":"Pause (Leertaste)","didaktikon.simPauseAria":"Pause","didaktikon.simPlay":"Abspielen (Leertaste)","didaktikon.simPlayAria":"Abspielen","didaktikon.simPrev":"Schritt zurück (←)","didaktikon.simPrevAria":"Schritt zurück","didaktikon.simPrintHint":"Diese Simulation lebt von der Bewegung. Auf Papier steht nur der gerade sichtbare Schritt – der QR-Code oben führt zurück zur laufenden Fassung.","didaktikon.simReset":"Zurück auf Anfang (Taste R)","didaktikon.simResetAria":"Zurück auf Anfang","didaktikon.simResize":"Breite der Erklärspalte (Pfeiltasten)","didaktikon.simScenarioCount":"{count} Szenarien","didaktikon.simScenarioKey":"{title} (Taste {number})","didaktikon.simScenarioTitle":"Szenario {number}","didaktikon.simSpeed":"Tempo wählen (Taste T)","didaktikon.simSpeedAria":"Tempo wählen","didaktikon.simSpeedMenu":"Tempo","didaktikon.simStepCount":"{count} Schritte","didaktikon.simStepCountOne":"{count} Schritt","didaktikon.simStepCounter":"Schritt {current} / {total}","didaktikon.speedFast":"zügig","didaktikon.speedNormal":"normal","didaktikon.speedSlow":"langsam","didaktikon.speedTurbo":"im Zeitraffer","didaktikon.speedValue":"{speed}×","didaktikon.stepNote":"Erklärung zum aktuellen Schritt","didaktikon.trainerNoteClose":"Schließen","didaktikon.trainerNoteOpen":"Hinweis für Trainer:innen anzeigen","didaktikon.trainerNoteTitle":"Hinweis für Trainer:innen","didaktikon.trainingCatalogEmpty":"Hier gibt es noch keine Schulung.","didaktikon.trainingCatalogTrainings":"Schulungen","didaktikon.trainingDays":"{days} Tage","didaktikon.trainingDaysOne":"{days} Tag","didaktikon.trainingHomeInfo":"Kursbeschreibung","didaktikon.trainingHomeManifest":"Didaktisches Manifest","didaktikon.trainingHomeSales":"Sales-Asset","didaktikon.trainingInfoAudience":"Zielgruppe","didaktikon.trainingInfoObjectives":"Lernziele","didaktikon.trainingInfoObjectivesLead":"Die Lernenden …","didaktikon.trainingInfoOverview":"Überblick","didaktikon.trainingInfoPrerequisites":"Voraussetzungen","didaktikon.trainingMaterials":"Kursmaterial","didaktikon.trainingMaterialsExercises":"Übungen","didaktikon.trainingMaterialsLead":"Links stehen die **Übungen**, an denen Du selbst arbeitest, rechts das **Material zum Nachschlagen**.","didaktikon.trainingMaterialsMore":"Weitere Themen","didaktikon.trainingMaterialsOther":"Sonstige Unterlagen","didaktikon.trainingMaterialsReference":"Zum Nachschlagen","didaktikon.trainingModules":"Module","didaktikon.trainingModulesBlock":"Grobthema","didaktikon.trainingModulesDuration":"Dauer","didaktikon.trainingModulesMaterial":"Material","didaktikon.trainingModulesModule":"Modul","didaktikon.trainingModulesOver":"länger als das Modul","didaktikon.trainingSalesBuyers":"Käufer","didaktikon.trainingSalesPitch":"Pitch","didaktikon.trainingSalesPricing":"Preisrahmen","didaktikon.trainingSalesUsp":"Unterscheidungsmerkmale","didaktikon.trainingSalesValueProposition":"Nutzenversprechen"}</script>
+
+<script src="../../skriptorium/client.js?v=756a5d69" defer></script>
+<script src="../../skriptorium/site.js?v=6472c794" defer></script>
+<script src="../../skriptorium/search-trail.js?v=31279378" data-skr-search-trail
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=672b8605" defer></script>
+<link rel="stylesheet" href="../../skriptorium/highlight.css?v=f8a3fc05">
+<script type="module" src="../../skriptorium/highlight.js?v=0b2d40aa" data-skr-highlight="[&#34;java&#34;,&#34;xml&#34;,&#34;bash&#34;,&#34;json&#34;,&#34;yaml&#34;]"></script>
+<link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
+<link rel="icon" sizes="32x32" href="../../themes/atvantage/assets/icon-32.png">
+<link rel="icon" sizes="16x16" href="../../themes/atvantage/assets/icon-16.png">
+
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+  <link rel="stylesheet" href="../../skriptorium/page-transitions.css?v=716872f0">
+<link rel="stylesheet" href="../../skriptorium/guide-layout.css?v=cc0ce1dd">
+<link rel="stylesheet" href="../../extensions/didaktikon/exercise.css?v=485b7c1d">
+<script src="../../skriptorium/guide-layout.js?v=00fd0360" defer></script>
+
+<link rel="stylesheet" href="../../extensions/didaktikon/quiz.css?v=ec838202">
+<link rel="stylesheet" href="../../extensions/didaktikon/trainer-note.css?v=3f4a7588">
+<script src="../../extensions/didaktikon/payload.js?v=6869c6fd" defer></script>
+<script src="../../extensions/didaktikon/quiz.js?v=eaf86e18" defer></script>
+
+
+</head><body class="skr-guide" data-skr-layout="didaktikon.exercise" data-skr-layouts="didaktikon.exercise skriptorium.guide skriptorium.page" data-skr-lang="de" data-skr-audience="learner">
+<div class="skr-reading-progress" aria-hidden="true"></div>
+  <a class="skr-skip-link" href="#skr-content">Zum Inhalt springen</a>
+  <div class="skr-metanav"><span>ATVANTAGE Academy</span></div>
+  <header class="skr-header" data-skr-header>
+  <a class="skr-header__brand" href="../../" aria-label="Startseite"><img class="skr-header__logo" src="../../themes/didaktikon/assets/logo-schulung.svg" alt="ATVANTAGE Academy"><span class="skr-header__logo-mask" role="img" aria-label="ATVANTAGE Academy" data-skr-logo-mask></span>
+    <img class="skr-header__mark" src="../../themes/atvantage/assets/icon-180.png" alt="">
+  </a>
+  <button class="skr-tool skr-header__burger" data-skr-nav-toggle="#skr-main-nav"
+          aria-label="Navigation umschalten" aria-expanded="false"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <nav class="skr-header__nav" id="skr-main-nav">
+      <a href="../../">Start</a>
+      <div class="skr-header__group" data-skr-menu>
+        <button type="button" class="skr-header__grouptoggle"
+                aria-expanded="false" aria-haspopup="true">Schulungsprogramm<span class="skr-header__caret" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M5 8h14l-7 9z"/></svg></span></button>
+        <div class="skr-header__submenu" role="menu">
+          <a role="menuitem" href="../../java-basics/oop-mit-java/">Objektorientierte Programmierung mit Java</a>
+          <a role="menuitem" href="../../java-basics/oo-umsteiger/">Java für OO-Umsteiger</a>
+          <a role="menuitem" href="../../java-basics/java-aufbau/">Java-Aufbau</a>
+          <a role="menuitem" href="../../java-update/">Java-Update</a>
+          <a role="menuitem" href="../../jakarta-ee/">Jakarta EE und MicroProfile</a>
+          <a role="menuitem" href="../../intellij-umsteiger/">IntelliJ IDEA Ultimate für Umsteiger</a>
+        </div>
+      </div>
+  </nav>
+  <div class="skr-header__tools">
+<div class="skr-search" data-skr-search hidden
+     data-mode="expand" data-shortcut="double_shift"
+     data-index="../../skriptorium/search/de.json?v=672b8605"
+     data-base="../../">
+  <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
+          aria-expanded="false" aria-controls="skr-search-dialog"
+          title="Suchen (zweimal Umschalt)" aria-label="Suchen"><svg viewBox="0 0 24 24" width="1em" height="1em"
+          fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"
+          ><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+  <dialog class="skr-search__dialog" id="skr-search-dialog" aria-label="Suchen">
+    <div class="skr-search__bar" role="search"><label class="skr-search__field skr-search__field--scope" hidden>
+        <span class="skr-search__label">Bereich</span>
+        <select class="skr-search__scope">
+          <option value="">Alle</option>
+        </select>
+      </label>
+      <label class="skr-search__field skr-search__field--query">
+        <span class="skr-search__label">Suchbegriff</span>
+        <input type="search" class="skr-search__input"
+               placeholder="Diese Site durchsuchen" autocomplete="off" spellcheck="false"
+               aria-describedby="skr-search-status">
+      </label>
+      <button type="button" class="skr-tool skr-search__close" data-skr-search-close
+              title="Suche schließen" aria-label="Suche schließen"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <p class="skr-search__status" id="skr-search-status" data-skr-search-status role="status"></p>
+    <ul class="skr-search__results" data-skr-search-results aria-label="Suchergebnisse"></ul>
+  </dialog>
+</div>
+<script src="../../skriptorium/search.js?v=2be133a6" defer></script>
+<button type="button" class="skr-qr" data-skr-qr hidden
+        title="Diese Seite auf Deinem Smartphone öffnen"
+        aria-label="Diese Seite auf Deinem Smartphone öffnen"></button>
+<button type="button" class="skr-tool skr-tool--scheme" data-skr-scheme-toggle
+        title="Farbschema umschalten (hell/dunkel)"
+        aria-label="Dunkles Farbschema"><svg viewBox="0 0 24 24" width="1em" height="1em"
+        fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"
+        ><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+</div>
+</header>
+<section class="skr-guide-hero"
+         aria-labelledby="skr-page-title"><nav class="skr-guide-hero__crumbs" aria-label="Brotkrumen"><a href="../../jakarta-ee/">Jakarta EE und MicroProfile</a><span>/</span><span aria-current="page">Wiederholung Tag 1: Fragen zu Servlets und JSP und eine Detailseite je Ticket</span></nav>
+  <div class="skr-guide-hero__meta">
+    <div class="skr-guide-hero__tags"><span class="skr-tag skr-tag--time">ca. 20 Minuten</span><span class="skr-tag">Wiederholung</span><span class="skr-tag">Jakarta Servlet</span><span class="skr-tag">Jakarta Pages</span><span class="skr-tag">Ticket-App</span>
+    </div>
+    <div class="skr-guide-hero__actions">
+      
+    </div>
+  </div><h1 id="skr-page-title">Wiederholung Tag 1: Fragen zu Servlets und JSP und eine Detailseite je Ticket</h1>
+</section>
+
+  <div class="skr-guide-layout">
+    <main class="skr-guide-main" id="skr-content">
+<div class="skr-guide-panels" data-skr-arrangement="fold">
+<details class="skr-fold skr-didaktikon-guide-about" data-skr-slot="guide.about">
+<summary>User Story</summary>
+<div class="skr-didaktikon-user-story" data-skr-field="didaktikon.user_story">
+<p>Als Mitglied des Teams möchte ich ein Ticket auf einer eigenen Seite mit allen Angaben samt Beschreibung sehen, damit ich verstehe, worum es geht, ohne die Liste zu durchsuchen.</p>
+</div>
+</details>
+<details class="skr-fold skr-didaktikon-guide-about" data-skr-slot="guide.about">
+<summary>Lernziele</summary>
+<div class="skr-didaktikon-objectives" data-skr-field="didaktikon.objectives">
+<ul>
+<li>Du rufst Dir die Begriffe und Zusammenhänge des ersten Tages ins Gedächtnis und erkennst, wo Du nachlegen willst.</li>
+<li>Du lässt ein Servlet je nach Anfrage an eine von zwei JSPs weiterleiten.</li>
+<li>Du gibst alle Angaben eines Tickets auf einer eigenen Seite aus und maskierst dabei, was aus Eingaben stammt.</li>
+</ul>
+</div>
+</details>
+<details class="skr-fold">
+<summary>Definition of Done</summary>
+<div class="skr-guide-done">
+<h3 id="aufgabe-a-fragen">Aufgabe A: Fragen</h3>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Du hast alle sechs Fragen des Wissens-Checks beantwortet und bei jeder falschen Antwort die Begründung gelesen." disabled="disabled"> Du hast alle sechs Fragen des Wissens-Checks beantwortet und bei jeder falschen Antwort die Begründung gelesen.</li>
+</ul>
+<h3 id="aufgabe-b-code">Aufgabe B: Code</h3>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="/tickets?id=1 zeigt eine eigene Detailseite mit Titel, Status, Priorität, Fälligkeitsdatum, Anlagedatum und Beschreibung." disabled="disabled"> <code>/tickets?id=1</code> zeigt eine eigene Detailseite mit Titel, Status, Priorität, Fälligkeitsdatum, Anlagedatum und Beschreibung.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Die Detailseite verlinkt zurück auf die Liste; in der Liste verlinkt jeder Titel auf seine Detailseite." disabled="disabled"> Die Detailseite verlinkt zurück auf die Liste; in der Liste verlinkt jeder Titel auf seine Detailseite.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Ein Ticket, das es nicht gibt, ergibt weiter 404." disabled="disabled"> Ein Ticket, das es nicht gibt, ergibt weiter 404.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Ein Ticket mit &lt;b&gt;fett&lt;/b&gt; in Titel und Beschreibung zeigt beides auf der Detailseite als Text." disabled="disabled"> Ein Ticket mit <code>&lt;b&gt;fett&lt;/b&gt;</code> in Titel und Beschreibung zeigt beides auf der Detailseite als Text.</li>
+</ul>
+</div>
+</details>
+</div>
+<p>Gestern ist die Ticket-App entstanden: ein Projekt mit Maven und Open Liberty, zwei
+Servlets und eine JSP. Bevor es weitergeht, holst Du den Tag zurück. Dafür gibt es zwei
+Aufgaben:</p>
+<ul>
+<li><strong>Aufgabe A „Fragen“:</strong> sechs Fragen zum ersten Tag, zum Anklicken, mit einer Begründung
+zu jeder Antwort.</li>
+<li><strong>Aufgabe B „Code“:</strong> eine Detailseite je Ticket – eine kleine Erweiterung, die alles von
+gestern einmal anwendet.</li>
+</ul>
+<p>Welche Aufgabe Du bearbeitest – oder ob beide –, wird zu Beginn festgelegt. Auf Aufgabe B
+baut keine spätere Übung auf: Wirst Du nicht fertig, lässt Du sie liegen.</p>
+<h2 id="aufgabe-a-fragen-1">Aufgabe A: Fragen</h2>
+<h3 id="die-fragen-zu-tag-1-beantworten">Die Fragen zu Tag 1 beantworten</h3>
+<p>Beantworte die Fragen. Lies bei jeder Antwort, die nicht stimmt, die Begründung – sie sagt,
+warum.</p>
+<div class="skr-didaktikon-quiz" id="wissens-check">
+<script type="text/plain" data-skr-didaktikon-payload>eyJxdWVzdGlvbnMiOlt7InF1ZXN0aW9uIjoiPHA+RGllIEFQSSB2b24gSmFrYXJ0YSBFRSBzdGVodCBpbiBkZXIgUE9NIGRlciBUaWNrZXQtQXBwIG1pdCA8Y29kZT4mbHQ7c2NvcGUmZ3Q7cHJvdmlkZWQmbHQ7L3Njb3BlJmd0OzwvY29kZT4uIFdhcyBiZXdpcmt0IGRhcz88L3A+IiwiYW5zd2VycyI6W3sidGV4dCI6IjxwPk1hdmVuIMO8YmVyc2V0enQgZ2VnZW4gZGllIEFQSSwgcGFja3Qgc2llIGFiZXIgbmljaHQgaW5zIFdBUi48L3A+IiwiY29ycmVjdCI6dHJ1ZSwicmVhc29uIjoiPHA+R2VuYXUuIFp1bSDDnGJlcnNldHplbiBpc3Qgc2llIGRhLCB6dXIgTGF1ZnplaXQgbGllZmVydCBPcGVuIExpYmVydHkgQVBJIHVuZCBJbXBsZW1lbnRpZXJ1bmcg4oCTIMO8YmVyIGRpZSBGZWF0dXJlcyBkZXIgPGNvZGU+c2VydmVyLnhtbDwvY29kZT4uPC9wPiJ9LHsidGV4dCI6IjxwPk1hdmVuIGzDpGR0IGRpZSBBUEkgZXJzdCB6dXIgTGF1ZnplaXQgYXVzIGRlbSBNYXZlbi1TcGllZ2VsIG5hY2guPC9wPiIsInJlYXNvbiI6IjxwPk1hdmVuIGlzdCB6dXIgTGF1ZnplaXQgZ2FyIG5pY2h0IGJldGVpbGlndC4gV2FzIGRpZSBBbndlbmR1bmcgenVyIExhdWZ6ZWl0IGJyYXVjaHQsIG11c3MgaW0gV0FSIHN0ZWNrZW4gb2RlciB2b20gU2VydmVyIGtvbW1lbiDigJMgaGllciBrb21tdCBlcyB2b20gU2VydmVyLjwvcD4iLCJjb3JyZWN0IjpmYWxzZX0seyJ0ZXh0IjoiPHA+RGllIEFQSSBsYW5kZXQgaW0gV0FSIHVudGVyIFdFQi1JTkYvbGliIHVuZCBlcnNldHp0IGRpZSBkZXMgU2VydmVycy48L3A+IiwicmVhc29uIjoiPHA+RGFzIHfDpHJlIGRlciBTY29wZSA8Y29kZT5jb21waWxlPC9jb2RlPi4gTWl0IDxjb2RlPnByb3ZpZGVkPC9jb2RlPiBmZWhsdCBzaWUgaW0gV0FSIOKAkyB1bmQgZGFzIGlzdCBnZXdvbGx0LCBzb25zdCBzdMO8bmRlIHNpZSBkb3BwZWx0IGRhLCB3b23DtmdsaWNoIGluIGFuZGVyZXIgVmVyc2lvbi48L3A+IiwiY29ycmVjdCI6ZmFsc2V9LHsidGV4dCI6IjxwPkRpZSBBUEkgc3RlaHQgbnVyIGRlbiBUZXN0cyB6dXIgVmVyZsO8Z3VuZywgbmljaHQgZGVtIEhhdXB0Y29kZS48L3A+IiwicmVhc29uIjoiPHA+RGFzIGJlc2NocmVpYnQgZGVuIFNjb3BlIDxjb2RlPnRlc3Q8L2NvZGU+LiBNaXQgPGNvZGU+cHJvdmlkZWQ8L2NvZGU+IMO8YmVyc2V0enQgYXVjaCBkZXIgSGF1cHRjb2RlIGdlZ2VuIGRpZSBBUEkg4oCTIHNvbnN0IGxpZcOfZSBzaWNoIGtlaW4gU2VydmxldCBzY2hyZWliZW4uPC9wPiIsImNvcnJlY3QiOmZhbHNlfV19LHsicXVlc3Rpb24iOiI8cD5FaW4gQmVpc3BpZWwgYXVzIGRlbSBOZXR6IGJlZ2lubnQgbWl0IDxjb2RlPmltcG9ydCBqYXZheC5zZXJ2bGV0Lmh0dHAuSHR0cFNlcnZsZXQ7PC9jb2RlPi4gV2FzIGZvbGd0IGRhcmF1cyBmw7xyIGRpZSBUaWNrZXQtQXBwIGF1ZiBKYWthcnRhIEVFIDExPzwvcD4iLCJhbnN3ZXJzIjpbeyJ0ZXh0IjoiPHA+RXMgaXN0IMOkbHRlciBhbHMgSmFrYXJ0YSBFRSA5OyBkaWUgSW1wb3J0ZSBicmF1Y2hlbiA8Y29kZT5qYWthcnRhPC9jb2RlPiBzdGF0dCA8Y29kZT5qYXZheDwvY29kZT4uPC9wPiIsImNvcnJlY3QiOnRydWUsInJlYXNvbiI6IjxwPlJpY2h0aWcuIEpha2FydGEgRUUgOSBoYXQgYWxsZSBQYWtldGUgdm9uIDxjb2RlPmphdmF4Lio8L2NvZGU+IGluIDxjb2RlPmpha2FydGEuKjwvY29kZT4gdW1iZW5hbm50LiBEZXIgUmVzdCBkZXMgQmVpc3BpZWxzIHN0aW1tdCBvZnQgbm9jaCDigJMgZGllIEltcG9ydGUgbmljaHQuPC9wPiJ9LHsidGV4dCI6IjxwPkVzIGzDpHVmdCB1bnZlcsOkbmRlcnQsIE9wZW4gTGliZXJ0eSDDvGJlcnNldHp0IDxjb2RlPmphdmF4PC9jb2RlPiBiZWltIFN0YXJ0IGluIDxjb2RlPmpha2FydGE8L2NvZGU+LjwvcD4iLCJyZWFzb24iOiI8cD5FaW5lIHNvbGNoZSDDnGJlcnNldHp1bmcgbWFjaHQgZGVyIFNlcnZlciBuaWNodC4gV2Vya3pldWdlIHdpZSBkZXIgRWNsaXBzZSBUcmFuc2Zvcm1lciBrw7ZubmVuIEJ5dGVjb2RlIHVtc2NocmVpYmVuIOKAkyBhYmVyIGRhcyBpc3QgZWluIGVpZ2VuZXIgU2Nocml0dCwga2VpbiBBdXRvbWF0aXNtdXMuPC9wPiIsImNvcnJlY3QiOmZhbHNlfSx7InRleHQiOiI8cD5FcyBsw6R1ZnQgbnVyLCB3ZW5uIGRhcyBGZWF0dXJlIDxjb2RlPnNlcnZsZXQtNi4xPC9jb2RlPiBkdXJjaCA8Y29kZT53ZWJQcm9maWxlLTExLjA8L2NvZGU+IGVyc2V0enQgd2lyZC48L3A+IiwicmVhc29uIjoiPHA+QXVjaCBkYXMgV2ViIFByb2ZpbGUgMTEga2VubnQgbnVyIDxjb2RlPmpha2FydGEuKjwvY29kZT4uIERpZSBXYWhsIGRlciBGZWF0dXJlcyDDpG5kZXJ0IGRlbiBOYW1lbnNyYXVtIG5pY2h0LjwvcD4iLCJjb3JyZWN0IjpmYWxzZX0seyJ0ZXh0IjoiPHA+RXMgYnJhdWNodCB6dXPDpHR6bGljaCBkaWUgQVBJIHZvbiBKYXZhIEVFIDggbWl0IGRlbSBTY29wZSA8Y29kZT5jb21waWxlPC9jb2RlPiBpbSBQT00uPC9wPiIsInJlYXNvbiI6IjxwPkRhbm4gbGllw59lIGVzIHNpY2ggw7xiZXJzZXR6ZW4sIGFiZXIgZGVyIFNlcnZlciBrZW5udCBkaWUgS2xhc3NlbiBhdXMgPGNvZGU+amF2YXguc2VydmxldDwvY29kZT4gbmljaHQgdW5kIHfDvHJkZSBkYXMgU2VydmxldCBuaWUgYXVmcnVmZW4uPC9wPiIsImNvcnJlY3QiOmZhbHNlfV19LHsicXVlc3Rpb24iOiI8cD5JbSBsYXVmZW5kZW4gPGNvZGU+bXZuIGxpYmVydHk6ZGV2PC9jb2RlPiBlcmfDpG56dCBEdSBpbiBkZXIgPGNvZGU+c2VydmVyLnhtbDwvY29kZT4gZGFzIEZlYXR1cmUgPGNvZGU+cGFnZXMtNC4wPC9jb2RlPi4gV2FzIHBhc3NpZXJ0PzwvcD4iLCJhbnN3ZXJzIjpbeyJ0ZXh0IjoiPHA+RGVyIERldi1Nb2R1cyBpbnN0YWxsaWVydCBkYXMgRmVhdHVyZSB1bmQgbMOkZHQgZGllIEtvbmZpZ3VyYXRpb24gb2huZSBOZXVzdGFydCBuZXUuPC9wPiIsImNvcnJlY3QiOnRydWUsInJlYXNvbiI6IjxwPkdlbmF1IHNvIGxpZWYgZXMgZ2VzdGVybiBpbiBkZXIgw5xidW5nIHp1IEpha2FydGEgUGFnZXMuIERlciBEZXYtTW9kdXMgYmVvYmFjaHRldCBhdWNoIGRpZSA8Y29kZT5zZXJ2ZXIueG1sPC9jb2RlPi48L3A+In0seyJ0ZXh0IjoiPHA+TmljaHRzIOKAkyDDhG5kZXJ1bmdlbiBhbiBkZXIgPGNvZGU+c2VydmVyLnhtbDwvY29kZT4gd2lya2VuIGVyc3QgbmFjaCBlaW5lbSBOZXVzdGFydCBkZXMgRGV2LU1vZHVzLjwvcD4iLCJyZWFzb24iOiI8cD5EZXIgRGV2LU1vZHVzIGJlb2JhY2h0ZXQgbmljaHQgbnVyIEphdmEtUXVlbGxlbiB1bmQgV2ViaW5oYWx0ZSwgc29uZGVybiBhdWNoIGRpZSBLb25maWd1cmF0aW9uIGRlcyBTZXJ2ZXJzLjwvcD4iLCJjb3JyZWN0IjpmYWxzZX0seyJ0ZXh0IjoiPHA+RGVyIERldi1Nb2R1cyBicmljaHQgYWIsIHdlaWwgc2ljaCBkaWUgRmVhdHVyZXMgaW0gbGF1ZmVuZGVuIFNlcnZlciBuaWNodCDDpG5kZXJuIGxhc3Nlbi48L3A+IiwicmVhc29uIjoiPHA+T3BlbiBMaWJlcnR5IGthbm4gRmVhdHVyZXMgenVyIExhdWZ6ZWl0IGhpbnp1ZsO8Z2VuIHVuZCBlbnRmZXJuZW47IGRhcyBpc3QgZWluZSBzZWluZXIgU3TDpHJrZW4uPC9wPiIsImNvcnJlY3QiOmZhbHNlfSx7InRleHQiOiI8cD5EYXMgRmVhdHVyZSB3aXJrdCBzb2ZvcnQsIHdlaWwgT3BlbiBMaWJlcnR5IGltbWVyIGFsbGUgRmVhdHVyZXMgZGVzIFdlYiBQcm9maWxlIGzDpGR0LjwvcD4iLCJyZWFzb24iOiI8cD5VbWdla2VocnQ6IExpYmVydHkgbMOkZHQgbnVyLCB3YXMgaW4gZGVyIDxjb2RlPnNlcnZlci54bWw8L2NvZGU+IHN0ZWh0LiBEZXNoYWxiIHN0YW5kIGRvcnQgenVlcnN0IG51ciA8Y29kZT5zZXJ2bGV0LTYuMTwvY29kZT4uPC9wPiIsImNvcnJlY3QiOmZhbHNlfV19LHsicXVlc3Rpb24iOiI8cD48Y29kZT5HRVQgL3RpY2tldHM/aWQ9OTk8L2NvZGU+IOKAkyBlaW4gVGlja2V0IDk5IGdpYnQgZXMgbmljaHQuIFdlbGNoZXIgU3RhdHVzY29kZSBwYXNzdD88L3A+IiwiYW5zd2VycyI6W3sidGV4dCI6IjxwPjQwNCBOb3QgRm91bmQ6IERpZSBBbmZyYWdlIGlzdCBnw7xsdGlnLCBudXIgZGFzIFRpY2tldCBmZWhsdC48L3A+IiwiY29ycmVjdCI6dHJ1ZSwicmVhc29uIjoiPHA+UmljaHRpZy4gRGllIEFuZnJhZ2UgaXN0IGluIE9yZG51bmcsIGRpZSBSZXNzb3VyY2UgZ2lidCBlcyBuaWNodC4gNDAwIHfDpHJlIGRpZSBBbnR3b3J0IGF1ZiA8Y29kZT4/aWQ9YWJjPC9jb2RlPi48L3A+In0seyJ0ZXh0IjoiPHA+NDAwIEJhZCBSZXF1ZXN0OiBEZXIgQXVmcnVmZXIgaGF0IGVpbmUgZmFsc2NoZSBOdW1tZXIgZ2VzY2hpY2t0LjwvcD4iLCJyZWFzb24iOiI8cD5EaWUgTnVtbWVyIGlzdCBmb3JtYWwgZ8O8bHRpZy4gNDAwIHNhZ3Qg4oCeRGVpbmUgQW5mcmFnZSBpc3Qga2FwdXR04oCcIOKAkyBkYXMgcGFzc3QgenUgPGNvZGU+P2lkPWFiYzwvY29kZT4sIG5pY2h0IHp1IGVpbmVtIGZlaGxlbmRlbiBUaWNrZXQuPC9wPiIsImNvcnJlY3QiOmZhbHNlfSx7InRleHQiOiI8cD4yMDAgT0sgbWl0IGVpbmVyIGxlZXJlbiBMaXN0ZTogRGllIFN1Y2hlIHNlbGJzdCBoYXQgamEgZ2VrbGFwcHQuPC9wPiIsInJlYXNvbiI6IjxwPkRhcyBwYXNzdCB6dW0gRmlsdGVyIDxjb2RlPj9zdGF0dXM94oCmPC9jb2RlPiBvaG5lIFRyZWZmZXIuIFdlciBuYWNoIGdlbmF1IGVpbmVtIFRpY2tldCBmcmFndCwgc29sbCBlcmZhaHJlbiwgZGFzcyBlcyBmZWhsdC48L3A+IiwiY29ycmVjdCI6ZmFsc2V9LHsidGV4dCI6IjxwPjUwMCBJbnRlcm5hbCBTZXJ2ZXIgRXJyb3I6IERlciBTZXJ2ZXIgZmluZGV0IGRpZSBEYXRlbiBuaWNodC48L3A+IiwicmVhc29uIjoiPHA+NTAwIGhlacOfdCwgZGVyIFNlcnZlciBoYXQgZWluZW4gRmVobGVyLiBFaW4gZmVobGVuZGVzIFRpY2tldCBpc3Qga2VpbiBGZWhsZXIgZGVzIFNlcnZlcnMsIHNvbmRlcm4gZWluZSBnw7xsdGlnZSBBdXNrdW5mdC48L3A+IiwiY29ycmVjdCI6ZmFsc2V9XX0seyJxdWVzdGlvbiI6IjxwPldhcnVtIGxlaXRldCBkYXMgPGNvZGU+Q3JlYXRlVGlja2V0U2VydmxldDwvY29kZT4gbmFjaCBkZW0gQW5sZWdlbiBtaXQgPGNvZGU+c2VuZFJlZGlyZWN0PC9jb2RlPiBhdWYgZGllIExpc3RlIHdlaXRlciwgc3RhdHQgc2llIGRpcmVrdCBhdXN6dWdlYmVuPzwvcD4iLCJhbnN3ZXJzIjpbeyJ0ZXh0IjoiPHA+RGFtaXQgZWluIE5ldWxhZGVuIGRlciBMaXN0ZSBkZW4gUE9TVCBuaWNodCB3aWVkZXJob2x0IHVuZCBrZWluIFRpY2tldCBkb3BwZWx0IGVudHN0ZWh0LjwvcD4iLCJjb3JyZWN0Ijp0cnVlLCJyZWFzb24iOiI8cD5HZW5hdTogUG9zdC9SZWRpcmVjdC9HZXQuIE5hY2ggZGVtIFJlZGlyZWN0IGlzdCBkaWUgbGV0enRlIEFuZnJhZ2UgZWluIEdFVCDigJMgTmV1bGFkZW4gaXN0IGhhcm1sb3MuPC9wPiJ9LHsidGV4dCI6IjxwPldlaWwgZWluIFNlcnZsZXQgaW4gPGNvZGU+ZG9Qb3N0PC9jb2RlPiBsYXV0IFNwZXppZmlrYXRpb24gc2VsYnN0IGtlaW4gSFRNTCBhdXNnZWJlbiBkYXJmLjwvcD4iLCJyZWFzb24iOiI8cD5EYXMgZGFyZiBlcy4gRXMgaXN0IG51ciBrZWluZSBndXRlIElkZWUsIHdlaWwgZGFubiBkZXIgUE9TVCBkaWUgbGV0enRlIEFuZnJhZ2UgaW0gQnJvd3NlciBibGVpYnQuPC9wPiIsImNvcnJlY3QiOmZhbHNlfSx7InRleHQiOiI8cD5EYW1pdCBkZXIgQnJvd3NlciBkaWUgRm9ybXVsYXJkYXRlbiBlaW4gendlaXRlcyBNYWwgc2NoaWNrdCB1bmQgZGVyIFNlcnZlciBzaWUgcHLDvGZ0LjwvcD4iLCJyZWFzb24iOiI8cD5JbSBHZWdlbnRlaWw6IE5hY2ggZGVtIFJlZGlyZWN0IHNjaGlja3QgZGVyIEJyb3dzZXIgZWluIEdFVCBvaG5lIEZvcm11bGFyZGF0ZW4uIEdlbmF1IGRhcyB2ZXJoaW5kZXJ0IGRvcHBlbHRlIFRpY2tldHMuPC9wPiIsImNvcnJlY3QiOmZhbHNlfSx7InRleHQiOiI8cD5XZWlsIG51ciBlaW4gUmVkaXJlY3QgZGllIEF0dHJpYnV0ZSBkZXIgQW5mcmFnZSBhbiBkaWUgTGlzdGUgw7xiZXJnaWJ0LCBlaW4gRm9yd2FyZCBuaWNodC48L3A+IiwicmVhc29uIjoiPHA+VW1nZWtlaHJ0OiBFaW4gRm9yd2FyZCBibGVpYnQgaW4gZGVyc2VsYmVuIEFuZnJhZ2UgdW5kIGJlaMOkbHQgaWhyZSBBdHRyaWJ1dGUuIEVpbiBSZWRpcmVjdCBiZWdpbm50IGVpbmUgbmV1ZSBBbmZyYWdlIOKAkyBvaG5lIGRpZSBBdHRyaWJ1dGUgZGVyIGFsdGVuLjwvcD4iLCJjb3JyZWN0IjpmYWxzZX1dfSx7InF1ZXN0aW9uIjoiPHA+RWluIFRpY2tldCBoZWnDn3QgPGNvZGU+Jmx0O2ImZ3Q7ZmV0dCZsdDsvYiZndDs8L2NvZGU+LiBJbiBkZXIgSlNQIHN0ZWh0IGbDvHIgZGVuIFRpdGVsIDxjb2RlPiR7dGlja2V0LnRpdGxlfTwvY29kZT4gc3RhdHQgPGNvZGU+Jmx0O2M6b3V0IHZhbHVlPSZxdW90OyR7dGlja2V0LnRpdGxlfSZxdW90Oy8mZ3Q7PC9jb2RlPi4gV2FzIHplaWd0IGRpZSBUYWJlbGxlPzwvcD4iLCJhbnN3ZXJzIjpbeyJ0ZXh0IjoiPHA+RGVuIFRpdGVsIGZldHQgZ2VkcnVja3Qg4oCTIGRlciBCcm93c2VyIGxpZXN0IGRpZSBUYWdzIGFscyBIVE1MLjwvcD4iLCJjb3JyZWN0Ijp0cnVlLCJyZWFzb24iOiI8cD5SaWNodGlnLiA8Y29kZT4ke+KApn08L2NvZGU+IGdpYnQgZGVuIFdlcnQgdW52ZXLDpG5kZXJ0IGF1cy4gTWl0IDxjb2RlPiZsdDtzY3JpcHQmZ3Q7PC9jb2RlPiBzdGF0dCA8Y29kZT4mbHQ7YiZndDs8L2NvZGU+IGxpZWZlIENvZGUgaW0gQnJvd3NlciDigJMgQ3Jvc3MtU2l0ZSBTY3JpcHRpbmcuIDxjb2RlPmM6b3V0PC9jb2RlPiBtYXNraWVydCA8Y29kZT4mbHQ7PC9jb2RlPiwgPGNvZGU+Jmd0OzwvY29kZT4gdW5kIDxjb2RlPiZhbXA7PC9jb2RlPi48L3A+In0seyJ0ZXh0IjoiPHA+RGVuIFRleHQgPGNvZGU+Jmx0O2ImZ3Q7ZmV0dCZsdDsvYiZndDs8L2NvZGU+IOKAkyBhdWNoIEVMIG1hc2tpZXJ0IFdlcnRlLCBnZW5hdSB3aWUgPGNvZGU+YzpvdXQ8L2NvZGU+LjwvcD4iLCJyZWFzb24iOiI8cD5FTCBtYXNraWVydCBpbiBlaW5lciBKU1AgbmljaHQuIEdlbmF1IGRlc2hhbGIgZ2lidCBlcyA8Y29kZT5jOm91dDwvY29kZT4g4oCTIGbDvHIgYWxsZXMsIHdhcyBhdXMgZWluZXIgRWluZ2FiZSBzdGFtbWVuIGthbm4uPC9wPiIsImNvcnJlY3QiOmZhbHNlfSx7InRleHQiOiI8cD5FaW5lIGxlZXJlIFplbGxlIOKAkyBFTCBnaWJ0IFdlcnRlIG1pdCBzcGl0emVuIEtsYW1tZXJuIG5pY2h0IGF1cy48L3A+IiwicmVhc29uIjoiPHA+RUwgZmlsdGVydCBuaWNodHMgaGVyYXVzLiBMZWVyIGJsZWlidCBlaW4gQXVzZHJ1Y2sgbnVyLCB3ZW5uIGVzIGRhcyBBdHRyaWJ1dCBvZGVyIGRpZSBFaWdlbnNjaGFmdCBuaWNodCBnaWJ0LjwvcD4iLCJjb3JyZWN0IjpmYWxzZX0seyJ0ZXh0IjoiPHA+RWluZSBGZWhsZXJzZWl0ZSDigJMgZGllIEpTUCB2ZXJ0csOkZ3Qga2VpbiBIVE1MIGltIFRpdGVsLjwvcD4iLCJyZWFzb24iOiI8cD7DnGJlcnNldHp0IHdpcmQgZGllIEpTUCwgbmljaHQgZGVyIFdlcnQuIFdhcyBpbSBUaXRlbCBzdGVodCwga29tbXQgZXJzdCB6dXIgTGF1ZnplaXQgaGluenUuPC9wPiIsImNvcnJlY3QiOmZhbHNlfV19XX0=</script>
+<ol>
+<li>
+<p>Die API von Jakarta EE steht in der POM der Ticket-App mit <code>&lt;scope&gt;provided&lt;/scope&gt;</code>. Was bewirkt das?</p>
+<ul>
+<li><p>Maven übersetzt gegen die API, packt sie aber nicht ins WAR.</p></li>
+<li><p>Maven lädt die API erst zur Laufzeit aus dem Maven-Spiegel nach.</p></li>
+<li><p>Die API landet im WAR unter WEB-INF/lib und ersetzt die des Servers.</p></li>
+<li><p>Die API steht nur den Tests zur Verfügung, nicht dem Hauptcode.</p></li>
+</ul>
+</li>
+<li>
+<p>Ein Beispiel aus dem Netz beginnt mit <code>import javax.servlet.http.HttpServlet;</code>. Was folgt daraus für die Ticket-App auf Jakarta EE 11?</p>
+<ul>
+<li><p>Es ist älter als Jakarta EE 9; die Importe brauchen <code>jakarta</code> statt <code>javax</code>.</p></li>
+<li><p>Es läuft unverändert, Open Liberty übersetzt <code>javax</code> beim Start in <code>jakarta</code>.</p></li>
+<li><p>Es läuft nur, wenn das Feature <code>servlet-6.1</code> durch <code>webProfile-11.0</code> ersetzt wird.</p></li>
+<li><p>Es braucht zusätzlich die API von Java EE 8 mit dem Scope <code>compile</code> im POM.</p></li>
+</ul>
+</li>
+<li>
+<p>Im laufenden <code>mvn liberty:dev</code> ergänzt Du in der <code>server.xml</code> das Feature <code>pages-4.0</code>. Was passiert?</p>
+<ul>
+<li><p>Der Dev-Modus installiert das Feature und lädt die Konfiguration ohne Neustart neu.</p></li>
+<li><p>Nichts – Änderungen an der <code>server.xml</code> wirken erst nach einem Neustart des Dev-Modus.</p></li>
+<li><p>Der Dev-Modus bricht ab, weil sich die Features im laufenden Server nicht ändern lassen.</p></li>
+<li><p>Das Feature wirkt sofort, weil Open Liberty immer alle Features des Web Profile lädt.</p></li>
+</ul>
+</li>
+<li>
+<p><code>GET /tickets?id=99</code> – ein Ticket 99 gibt es nicht. Welcher Statuscode passt?</p>
+<ul>
+<li><p>404 Not Found: Die Anfrage ist gültig, nur das Ticket fehlt.</p></li>
+<li><p>400 Bad Request: Der Aufrufer hat eine falsche Nummer geschickt.</p></li>
+<li><p>200 OK mit einer leeren Liste: Die Suche selbst hat ja geklappt.</p></li>
+<li><p>500 Internal Server Error: Der Server findet die Daten nicht.</p></li>
+</ul>
+</li>
+<li>
+<p>Warum leitet das <code>CreateTicketServlet</code> nach dem Anlegen mit <code>sendRedirect</code> auf die Liste weiter, statt sie direkt auszugeben?</p>
+<ul>
+<li><p>Damit ein Neuladen der Liste den POST nicht wiederholt und kein Ticket doppelt entsteht.</p></li>
+<li><p>Weil ein Servlet in <code>doPost</code> laut Spezifikation selbst kein HTML ausgeben darf.</p></li>
+<li><p>Damit der Browser die Formulardaten ein zweites Mal schickt und der Server sie prüft.</p></li>
+<li><p>Weil nur ein Redirect die Attribute der Anfrage an die Liste übergibt, ein Forward nicht.</p></li>
+</ul>
+</li>
+<li>
+<p>Ein Ticket heißt <code>&lt;b&gt;fett&lt;/b&gt;</code>. In der JSP steht für den Titel <code>${ticket.title}</code> statt <code>&lt;c:out value=&quot;${ticket.title}&quot;/&gt;</code>. Was zeigt die Tabelle?</p>
+<ul>
+<li><p>Den Titel fett gedruckt – der Browser liest die Tags als HTML.</p></li>
+<li><p>Den Text <code>&lt;b&gt;fett&lt;/b&gt;</code> – auch EL maskiert Werte, genau wie <code>c:out</code>.</p></li>
+<li><p>Eine leere Zelle – EL gibt Werte mit spitzen Klammern nicht aus.</p></li>
+<li><p>Eine Fehlerseite – die JSP verträgt kein HTML im Titel.</p></li>
+</ul>
+</li>
+</ol>
+</div>
+<p>Hakt es bei einer Frage? Sieh in der Übung des passenden Moduls von gestern nach – zu
+<code>provided</code> in <em>Projekt mit Maven und Open Liberty</em>, zu Statuscodes und Redirect in den
+beiden Übungen zu Servlets, zu <code>c:out</code> in <em>Jakarta Pages</em>.</p>
+<h2 id="aufgabe-b-code-1">Aufgabe B: Code</h2>
+<p>Bisher zeigt <code>/tickets?id=1</code> die Tabelle mit nur einem Ticket. Die Beschreibung eines
+Tickets erscheint nirgends. Du baust eine eigene Detailseite. Lass den Dev-Modus dafür
+laufen.</p>
+<h3 id="die-detailseite-schreiben">Die Detailseite schreiben</h3>
+<p>Lege unter <code>src/main/webapp/WEB-INF/views/</code> die Datei <code>ticket.jsp</code> an. Sie zeigt ein
+einzelnes Ticket, das als Attribut <code>ticket</code> ankommt:</p>
+<ul>
+<li>einen Link zurück auf die Liste,</li>
+<li>Nummer und Titel als Überschrift,</li>
+<li>Status, Priorität, Fälligkeitsdatum und Anlagedatum,</li>
+<li>die Beschreibung – oder „Keine Beschreibung.“, wenn es keine gibt.</li>
+</ul>
+<blockquote>
+<p><strong>Hinweis:</strong> Für Paare aus Bezeichnung und Wert eignet sich eine Definitionsliste
+(<code>&lt;dl&gt;</code>, <code>&lt;dt&gt;</code>, <code>&lt;dd&gt;</code>). Einen Ersatzwert liefert EL mit dem Bedingungsoperator:
+<code>${empty ticket.dueDate ? '–' : ticket.dueDate}</code>. Denk daran, welche Angaben aus einer
+Eingabe stammen.</p>
+</blockquote>
+<h3 id="das-servlet-zur-detailseite-weiterleiten-lassen">Das Servlet zur Detailseite weiterleiten lassen</h3>
+<p>Ändere das <code>ReadTicketsServlet</code>: Mit dem Parameter <code>id</code> legt es das gefundene Ticket als
+Attribut <code>ticket</code> ab und leitet an <code>/WEB-INF/views/ticket.jsp</code> weiter. Ein unbekanntes
+Ticket bleibt 404, eine ungültige Nummer 400. Ohne <code>id</code> bleibt alles, wie es war.</p>
+<blockquote>
+<p><strong>Hinweis:</strong> Nach dem <code>forward</code> muss die Methode enden – sonst läuft sie weiter bis zur
+zweiten Weiterleitung an die Liste.</p>
+</blockquote>
+<h3 id="die-liste-verlinken">Die Liste verlinken</h3>
+<p>Ändere in der <code>tickets.jsp</code> die Zelle mit dem Titel so, dass der Titel auf seine
+Detailseite verlinkt (<code>tickets?id=…</code>).</p>
+<h3 id="die-detailseite-prüfen">Die Detailseite prüfen</h3>
+<p>Klicke in der Liste auf einen Titel und prüfe die Detailseite samt Link zurück. Lege ein
+Ticket an, das <code>&lt;b&gt;fett&lt;/b&gt;</code> im Titel und in der Beschreibung trägt, und prüfe, dass beides
+als Text erscheint.</p>
+<p>Rufe ein Ticket ab, das es nicht gibt:</p>
+<pre><code class="language-bash">curl -i &quot;http://localhost:9080/tickets?id=99&quot;
+</code></pre>
+<h2 id="reflexionsfragen">Reflexionsfragen</h2>
+<p>Diese Übung ist eine Wiederholung: Aufgabe A stellt ihre Fragen schon als Wissens-Check, und
+Aufgabe B wendet nur Bekanntes an. Sie stellt deshalb bewusst keine schriftlichen
+Reflexionsfragen; besprochen wird sie im Plenum.</p>
+
+    </main><aside class="skr-guide-sidebar">
+  <details class="skr-guide-side skr-guide-side--toc skr-fold" data-skr-toc-box
+           data-skr-toc-limit="12" open>
+    <summary class="skr-guide-side__label">Auf dieser Seite</summary>
+    <nav class="skr-toc skr-fold__body" data-skr-toc aria-label="Inhaltsverzeichnis"><a href="#aufgabe-a-fragen-1">Aufgabe A: Fragen</a><a href="#die-fragen-zu-tag-1-beantworten" class="skr-toc--h3">Die Fragen zu Tag 1 beantworten</a><a href="#aufgabe-b-code-1">Aufgabe B: Code</a><a href="#die-detailseite-schreiben" class="skr-toc--h3">Die Detailseite schreiben</a><a href="#das-servlet-zur-detailseite-weiterleiten-lassen" class="skr-toc--h3">Das Servlet zur Detailseite weiterleiten lassen</a><a href="#die-liste-verlinken" class="skr-toc--h3">Die Liste verlinken</a><a href="#die-detailseite-prüfen" class="skr-toc--h3">Die Detailseite prüfen</a><a href="#reflexionsfragen">Reflexionsfragen</a></nav>
+  </details>
+  <section class="skr-guide-side skr-guide-side--bordered skr-guide-progress" data-skr-card="skriptorium.progress"
+           aria-labelledby="skr-card-skriptorium-progress" data-skr-progress-text="{done} / {total} erledigt">
+    <div class="skr-guide-side__label" id="skr-card-skriptorium-progress">Fortschritt</div>
+    <div class="skr-guide-side__body">
+      <div class="skr-guide-progress__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="skr-card-skriptorium-progress"><div class="skr-guide-progress__fill"></div></div>
+      <div class="skr-guide-progress__text" aria-live="polite">0 / 5 erledigt</div>
+    </div>
+  </section>
+  <template data-skr-sidebar-cards></template>
+  <div class="skr-guide-side skr-guide-side--bordered">
+    <div class="skr-guide-side__label">Weiterführende Informationen</div>
+    <div class="skr-guide-side__links">
+      <a href="https://jakarta.ee/specifications/servlet/6.1/apidocs/" target="_blank" rel="noopener"><span>Jakarta Servlet 6.1: API-Dokumentation (RequestDispatcher)</span></a>
+      <a href="https://jakarta.ee/specifications/pages/4.0/" target="_blank" rel="noopener"><span>Jakarta Pages 4.0: Spezifikation</span></a>
+      <a href="https://jakarta.ee/specifications/tags/3.0/" target="_blank" rel="noopener"><span>Jakarta Standard Tag Library 3.0: Spezifikation</span></a>
+    </div>
+  </div>
+</aside>
+
+  </div>
+  <div class="skr-print-contact" aria-hidden="true">
+  <span>Kontakt: https://atvantage-academy.github.io/academy-online/</span>
+  <span>academy@atvantage.com</span>
+</div>
+
+<footer class="skr-footer">
+  <div class="skr-footer__grid">
+    <div><strong>ATVANTAGE Academy</strong>
+      <p>Schulungen im Bereich „Java SE“</p>
+    </div><div>
+      <strong>Kontakt</strong>
+      <p><a href="https://atvantage-academy.github.io/academy-online/" target="_blank" rel="noopener">Website</a><br><a href="mailto:academy@atvantage.com">academy@atvantage.com</a><br>
+      </p>
+    </div>
+  </div>
+  <div class="skr-footer__legal">
+    © <span data-skr-year>2026</span> ATVANTAGE
+  </div>
+</footer>
+
+</body>
+</html>

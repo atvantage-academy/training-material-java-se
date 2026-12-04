@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="de" data-skr-effects="page-transitions translucent-header reading-progress">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="skr-root" content="../../">
+<script src="../../skriptorium/skr.js?v=c06299bd"></script>
+<title>In Integrationstests mit AssertJ-DB prüfen, was in der Datenbank landet · ATVANTAGE Academy</title>
+<meta name="description" content="Öffne in den Tests dieselbe H2-Datei wie Liberty und prüfe mit AssertJ-DB, welche Zeilen das Anlegen eines Tickets in der Tabelle TICKET ändert.">
+
+<meta property="og:site_name" content="ATVANTAGE Academy">
+<meta property="og:title" content="In Integrationstests mit AssertJ-DB prüfen, was in der Datenbank landet">
+<meta property="og:description" content="Öffne in den Tests dieselbe H2-Datei wie Liberty und prüfe mit AssertJ-DB, welche Zeilen das Anlegen eines Tickets in der Tabelle TICKET ändert.">
+<meta property="og:type" content="article">
+<link rel="preload" href="../../themes/atvantage/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../themes/default/theme.css?v=b795c99c" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/fonts.css?v=0f189d71" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/tokens/colors.css?v=8ed47a94" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/tokens/typography.css?v=6445d4d3" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/tokens/spacing.css?v=58e35278" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/tokens/components.css?v=3fcd65a3" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/tokens/base.css?v=b47b1e2d" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/theme.css?v=e7026433" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/didaktikon/theme.css?v=4a593b58" data-skr-source="theme">
+<link rel="stylesheet" href="../../skriptorium/tokens.css?v=28abf864">
+<link rel="stylesheet" href="../../extensions/didaktikon/tokens.css?v=5966d76a">
+<link rel="stylesheet" href="../../skriptorium/base.css?v=86e37c43">
+<link rel="stylesheet" href="../../skriptorium/components.css?v=3a968127">
+<link rel="stylesheet" href="../../skriptorium/doclinks.css?v=2ef23515">
+<link rel="stylesheet" href="../../skriptorium/linkmarks.css?v=a6e38666">
+<link rel="stylesheet" href="../../skriptorium/site.css?v=2a7f5baf">
+<link rel="stylesheet" href="../../skriptorium/logo.css?v=43a7fbaf">
+<link rel="stylesheet" href="../../skriptorium/guide.css?v=1237e482">
+<link rel="stylesheet" media="print" href="../../skriptorium/print.css?v=6c7ec44c">
+<meta name="generator" content="Skriptorium 2.0.0-rc.15">
+<script type="application/json" id="skr-build-info">{"audience":"learner","extensions":[{"name":"didaktikon","version":"2.0.0-rc.11"}],"internal":false,"languages":["de"],"skriptorium":"2.0.0-rc.15","theme":"didaktikon","themeOptions":["didaktikon"],"themes":[{"name":"didaktikon","version":"2.0.0-rc.11"},{"name":"atvantage","version":"2.2.0"},{"name":"default","version":"2.0.0-rc.15"}]}</script>
+<script type="application/json" id="skr-page-info">{"clientApi":"full","defaultLanguage":"de","description":"Öffne in den Tests dieselbe H2-Datei wie Liberty und prüfe mit AssertJ-DB, welche Zeilen das Anlegen eines Tickets in der Tabelle TICKET ändert.","duration":25,"fields":null,"language":"de","languages":["de"],"layout":"didaktikon.exercise","pageId":"jakarta-ee-tests-mit-datenbank-uebung","runtimeFragments":null,"siteIndex":"/skriptorium/site.json","title":"In Integrationstests mit AssertJ-DB prüfen, was in der Datenbank landet","topics":["Integrationstests","AssertJ-DB","H2","Open Liberty","Ticket-App"],"untranslated":null,"url":"/jakarta-ee/tests-mit-datenbank/issue.html"}</script>
+<script type="application/json" id="skr-texts">{"didaktikon.capture":"Capture-Modus","didaktikon.captureExit":"beenden","didaktikon.captureText":"Text einblenden","didaktikon.crosswordAcross":"Waagerecht","didaktikon.crosswordCellAcross":"{number} waagerecht, Buchstabe {position}","didaktikon.crosswordCellDown":"{number} senkrecht, Buchstabe {position}","didaktikon.crosswordDown":"Senkrecht","didaktikon.crosswordHintLetter":"Tipp: Buchstabe","didaktikon.crosswordHintWord":"Tipp: Wort","didaktikon.crosswordRestart":"Neu beginnen","didaktikon.crosswordRestartText":"Deine Eingaben in diesem Rätsel werden gelöscht.","didaktikon.crosswordRestartTitle":"Kreuzworträtsel neu beginnen?","didaktikon.crosswordReveal":"Auflösen","didaktikon.crosswordRevealText":"Alle Felder werden ausgefüllt.","didaktikon.crosswordRevealTitle":"Kreuzworträtsel auflösen?","didaktikon.crosswordSolution":"Lösungswort","didaktikon.crosswordSolutionCell":"Lösungswort, Buchstabe {position}","didaktikon.crosswordSolved":"Gelöst – alle Begriffe stimmen.","didaktikon.doclinkCrossword":"Kreuzworträtsel","didaktikon.doclinkExercise":"Übung","didaktikon.doclinkQuiz":"Wissens-Check","didaktikon.doclinkSimulation":"Simulation","didaktikon.doclinkVisualization":"Visualisierung","didaktikon.exerciseObjectives":"Lernziele","didaktikon.exerciseQuestionsDone":"Du hast die Kontrollfragen beantwortet","didaktikon.exerciseReflectiveQuestions":"Reflexionsfragen","didaktikon.exerciseUserStory":"User Story","didaktikon.moduleBlock":"Grobthema: {block}","didaktikon.moduleDuration":"{minutes} Minuten","didaktikon.moduleMaterial":"Material","didaktikon.moduleMaterialOver":"Das Material dauert zusammen {material}′ – länger als das Modul mit {module}′.","didaktikon.quizAgain":"Noch einmal","didaktikon.quizCorrect":"Richtig.","didaktikon.quizCorrectCount":"{count} richtig","didaktikon.quizCorrectWouldBe":"Richtig wäre gewesen:","didaktikon.quizDone":"Fertig","didaktikon.quizEvaluate":"Auswertung","didaktikon.quizJump":"Zu Frage springen","didaktikon.quizNext":"Weiter","didaktikon.quizOverview":"Alle Fragen","didaktikon.quizOverviewClose":"Zurück zum Check","didaktikon.quizOverviewCorrect":"(richtig)","didaktikon.quizOverviewGoTo":"Zu dieser Frage","didaktikon.quizProgress":"Fortschritt","didaktikon.quizQuestionOf":"Frage {current} von {total}","didaktikon.quizRestart":"Neu beginnen","didaktikon.quizRestartText":"Deine Antworten in diesem Wissens-Check werden gelöscht.","didaktikon.quizRestartTitle":"Wissens-Check neu beginnen?","didaktikon.quizResult":"{correct} von {total} richtig","didaktikon.quizResultLong":"{correct} von {total} Fragen richtig","didaktikon.quizTrainerOnly":"Nur für Trainer:innen","didaktikon.quizWrong":"Nicht ganz.","didaktikon.scenarios":"Szenarien","didaktikon.simAllScenarios":"Alle Szenarien (Taste 0)","didaktikon.simControls":"Simulation steuern","didaktikon.simNext":"Schritt vor (→)","didaktikon.simNextAria":"Schritt vor","didaktikon.simOverview":"Übersicht","didaktikon.simPause":"Pause (Leertaste)","didaktikon.simPauseAria":"Pause","didaktikon.simPlay":"Abspielen (Leertaste)","didaktikon.simPlayAria":"Abspielen","didaktikon.simPrev":"Schritt zurück (←)","didaktikon.simPrevAria":"Schritt zurück","didaktikon.simPrintHint":"Diese Simulation lebt von der Bewegung. Auf Papier steht nur der gerade sichtbare Schritt – der QR-Code oben führt zurück zur laufenden Fassung.","didaktikon.simReset":"Zurück auf Anfang (Taste R)","didaktikon.simResetAria":"Zurück auf Anfang","didaktikon.simResize":"Breite der Erklärspalte (Pfeiltasten)","didaktikon.simScenarioCount":"{count} Szenarien","didaktikon.simScenarioKey":"{title} (Taste {number})","didaktikon.simScenarioTitle":"Szenario {number}","didaktikon.simSpeed":"Tempo wählen (Taste T)","didaktikon.simSpeedAria":"Tempo wählen","didaktikon.simSpeedMenu":"Tempo","didaktikon.simStepCount":"{count} Schritte","didaktikon.simStepCountOne":"{count} Schritt","didaktikon.simStepCounter":"Schritt {current} / {total}","didaktikon.speedFast":"zügig","didaktikon.speedNormal":"normal","didaktikon.speedSlow":"langsam","didaktikon.speedTurbo":"im Zeitraffer","didaktikon.speedValue":"{speed}×","didaktikon.stepNote":"Erklärung zum aktuellen Schritt","didaktikon.trainerNoteClose":"Schließen","didaktikon.trainerNoteOpen":"Hinweis für Trainer:innen anzeigen","didaktikon.trainerNoteTitle":"Hinweis für Trainer:innen","didaktikon.trainingCatalogEmpty":"Hier gibt es noch keine Schulung.","didaktikon.trainingCatalogTrainings":"Schulungen","didaktikon.trainingDays":"{days} Tage","didaktikon.trainingDaysOne":"{days} Tag","didaktikon.trainingHomeInfo":"Kursbeschreibung","didaktikon.trainingHomeManifest":"Didaktisches Manifest","didaktikon.trainingHomeSales":"Sales-Asset","didaktikon.trainingInfoAudience":"Zielgruppe","didaktikon.trainingInfoObjectives":"Lernziele","didaktikon.trainingInfoObjectivesLead":"Die Lernenden …","didaktikon.trainingInfoOverview":"Überblick","didaktikon.trainingInfoPrerequisites":"Voraussetzungen","didaktikon.trainingMaterials":"Kursmaterial","didaktikon.trainingMaterialsExercises":"Übungen","didaktikon.trainingMaterialsLead":"Links stehen die **Übungen**, an denen Du selbst arbeitest, rechts das **Material zum Nachschlagen**.","didaktikon.trainingMaterialsMore":"Weitere Themen","didaktikon.trainingMaterialsOther":"Sonstige Unterlagen","didaktikon.trainingMaterialsReference":"Zum Nachschlagen","didaktikon.trainingModules":"Module","didaktikon.trainingModulesBlock":"Grobthema","didaktikon.trainingModulesDuration":"Dauer","didaktikon.trainingModulesMaterial":"Material","didaktikon.trainingModulesModule":"Modul","didaktikon.trainingModulesOver":"länger als das Modul","didaktikon.trainingSalesBuyers":"Käufer","didaktikon.trainingSalesPitch":"Pitch","didaktikon.trainingSalesPricing":"Preisrahmen","didaktikon.trainingSalesUsp":"Unterscheidungsmerkmale","didaktikon.trainingSalesValueProposition":"Nutzenversprechen"}</script>
+
+<script src="../../skriptorium/client.js?v=756a5d69" defer></script>
+<script src="../../skriptorium/site.js?v=6472c794" defer></script>
+<script src="../../skriptorium/search-trail.js?v=31279378" data-skr-search-trail
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=672b8605" defer></script>
+<link rel="stylesheet" href="../../skriptorium/highlight.css?v=f8a3fc05">
+<script type="module" src="../../skriptorium/highlight.js?v=0b2d40aa" data-skr-highlight="[&#34;java&#34;,&#34;xml&#34;,&#34;bash&#34;,&#34;json&#34;,&#34;yaml&#34;]"></script>
+<link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
+<link rel="icon" sizes="32x32" href="../../themes/atvantage/assets/icon-32.png">
+<link rel="icon" sizes="16x16" href="../../themes/atvantage/assets/icon-16.png">
+
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+  <link rel="stylesheet" href="../../skriptorium/page-transitions.css?v=716872f0">
+<link rel="stylesheet" href="../../skriptorium/guide-layout.css?v=cc0ce1dd">
+<link rel="stylesheet" href="../../extensions/didaktikon/exercise.css?v=485b7c1d">
+<script src="../../skriptorium/guide-layout.js?v=00fd0360" defer></script>
+
+
+</head><body class="skr-guide" data-skr-layout="didaktikon.exercise" data-skr-layouts="didaktikon.exercise skriptorium.guide skriptorium.page" data-skr-lang="de" data-skr-audience="learner">
+<div class="skr-reading-progress" aria-hidden="true"></div>
+  <a class="skr-skip-link" href="#skr-content">Zum Inhalt springen</a>
+  <div class="skr-metanav"><span>ATVANTAGE Academy</span></div>
+  <header class="skr-header" data-skr-header>
+  <a class="skr-header__brand" href="../../" aria-label="Startseite"><img class="skr-header__logo" src="../../themes/didaktikon/assets/logo-schulung.svg" alt="ATVANTAGE Academy"><span class="skr-header__logo-mask" role="img" aria-label="ATVANTAGE Academy" data-skr-logo-mask></span>
+    <img class="skr-header__mark" src="../../themes/atvantage/assets/icon-180.png" alt="">
+  </a>
+  <button class="skr-tool skr-header__burger" data-skr-nav-toggle="#skr-main-nav"
+          aria-label="Navigation umschalten" aria-expanded="false"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <nav class="skr-header__nav" id="skr-main-nav">
+      <a href="../../">Start</a>
+      <div class="skr-header__group" data-skr-menu>
+        <button type="button" class="skr-header__grouptoggle"
+                aria-expanded="false" aria-haspopup="true">Schulungsprogramm<span class="skr-header__caret" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M5 8h14l-7 9z"/></svg></span></button>
+        <div class="skr-header__submenu" role="menu">
+          <a role="menuitem" href="../../java-basics/oop-mit-java/">Objektorientierte Programmierung mit Java</a>
+          <a role="menuitem" href="../../java-basics/oo-umsteiger/">Java für OO-Umsteiger</a>
+          <a role="menuitem" href="../../java-basics/java-aufbau/">Java-Aufbau</a>
+          <a role="menuitem" href="../../java-update/">Java-Update</a>
+          <a role="menuitem" href="../../jakarta-ee/">Jakarta EE und MicroProfile</a>
+          <a role="menuitem" href="../../intellij-umsteiger/">IntelliJ IDEA Ultimate für Umsteiger</a>
+        </div>
+      </div>
+  </nav>
+  <div class="skr-header__tools">
+<div class="skr-search" data-skr-search hidden
+     data-mode="expand" data-shortcut="double_shift"
+     data-index="../../skriptorium/search/de.json?v=672b8605"
+     data-base="../../">
+  <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
+          aria-expanded="false" aria-controls="skr-search-dialog"
+          title="Suchen (zweimal Umschalt)" aria-label="Suchen"><svg viewBox="0 0 24 24" width="1em" height="1em"
+          fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"
+          ><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+  <dialog class="skr-search__dialog" id="skr-search-dialog" aria-label="Suchen">
+    <div class="skr-search__bar" role="search"><label class="skr-search__field skr-search__field--scope" hidden>
+        <span class="skr-search__label">Bereich</span>
+        <select class="skr-search__scope">
+          <option value="">Alle</option>
+        </select>
+      </label>
+      <label class="skr-search__field skr-search__field--query">
+        <span class="skr-search__label">Suchbegriff</span>
+        <input type="search" class="skr-search__input"
+               placeholder="Diese Site durchsuchen" autocomplete="off" spellcheck="false"
+               aria-describedby="skr-search-status">
+      </label>
+      <button type="button" class="skr-tool skr-search__close" data-skr-search-close
+              title="Suche schließen" aria-label="Suche schließen"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <p class="skr-search__status" id="skr-search-status" data-skr-search-status role="status"></p>
+    <ul class="skr-search__results" data-skr-search-results aria-label="Suchergebnisse"></ul>
+  </dialog>
+</div>
+<script src="../../skriptorium/search.js?v=2be133a6" defer></script>
+<button type="button" class="skr-qr" data-skr-qr hidden
+        title="Diese Seite auf Deinem Smartphone öffnen"
+        aria-label="Diese Seite auf Deinem Smartphone öffnen"></button>
+<button type="button" class="skr-tool skr-tool--scheme" data-skr-scheme-toggle
+        title="Farbschema umschalten (hell/dunkel)"
+        aria-label="Dunkles Farbschema"><svg viewBox="0 0 24 24" width="1em" height="1em"
+        fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"
+        ><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+</div>
+</header>
+<section class="skr-guide-hero"
+         aria-labelledby="skr-page-title"><nav class="skr-guide-hero__crumbs" aria-label="Brotkrumen"><a href="../../jakarta-ee/">Jakarta EE und MicroProfile</a><span>/</span><span aria-current="page">In Integrationstests mit AssertJ-DB prüfen, was in der Datenbank landet</span></nav>
+  <div class="skr-guide-hero__meta">
+    <div class="skr-guide-hero__tags"><span class="skr-tag skr-tag--time">ca. 25 Minuten</span><span class="skr-tag">Integrationstests</span><span class="skr-tag">AssertJ-DB</span><span class="skr-tag">H2</span><span class="skr-tag">Open Liberty</span><span class="skr-tag">Ticket-App</span>
+    </div>
+    <div class="skr-guide-hero__actions">
+      <button type="button" class="skr-btn skr-btn--ghost skr-copy-md"
+              data-skr-copy-md="#skr-md-source"
+              title="Markdown kopieren" aria-label="Markdown kopieren"></button>
+    </div>
+  </div><h1 id="skr-page-title">In Integrationstests mit AssertJ-DB prüfen, was in der Datenbank landet</h1>
+</section>
+
+  <div class="skr-guide-layout">
+    <main class="skr-guide-main" id="skr-content">
+<div class="skr-guide-panels" data-skr-arrangement="fold">
+<details class="skr-fold skr-didaktikon-guide-about" data-skr-slot="guide.about">
+<summary>User Story</summary>
+<div class="skr-didaktikon-user-story" data-skr-field="didaktikon.user_story">
+<p>Als Entwickler:in der Ticket-App möchte ich in meinen Tests sehen, was beim Anlegen eines Tickets wirklich in der Datenbank landet, damit mir beim anstehenden Umbau kein Feld unbemerkt verloren geht.</p>
+</div>
+</details>
+<details class="skr-fold skr-didaktikon-guide-about" data-skr-slot="guide.about">
+<summary>Lernziele</summary>
+<div class="skr-didaktikon-objectives" data-skr-field="didaktikon.objectives">
+<ul>
+<li>Du legst den Pfad der Datenbank einmal in der POM fest und gibst ihn an Liberty und an die Tests weiter.</li>
+<li>Du öffnest mit <code>AUTO_SERVER=TRUE</code> dieselbe H2-Datei aus zwei Prozessen.</li>
+<li>Du zeichnest mit AssertJ-DB die Änderungen an einer Tabelle zwischen Start- und Endpunkt auf und prüfst Anzahl, Art und Werte.</li>
+<li>Du schreibst Tests der Datenbank, die unabhängig von vorhandenen Daten grün sind.</li>
+</ul>
+</div>
+</details>
+<details class="skr-fold">
+<summary>Definition of Done</summary>
+<div class="skr-guide-done">
+<h3 id="konfiguration">Konfiguration</h3>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Die POM legt db.path unter ${project.build.directory} fest und gibt den Pfad als liberty.var.db.path an Liberty und als db.url an Failsafe." disabled="disabled"> Die POM legt <code>db.path</code> unter <code>${project.build.directory}</code> fest und gibt den Pfad als <code>liberty.var.db.path</code> an Liberty und als <code>db.url</code> an Failsafe.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Die URL der Datenquelle in der server.xml und db.url tragen beide AUTO_SERVER=TRUE." disabled="disabled"> Die URL der Datenquelle in der <code>server.xml</code> und <code>db.url</code> tragen beide <code>AUTO_SERVER=TRUE</code>.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Nach mvn verify liegt die Datenbank unter target/ticketdb.mv.db." disabled="disabled"> Nach <code>mvn verify</code> liegt die Datenbank unter <code>target/ticketdb.mv.db</code>.</li>
+</ul>
+<h3 id="tests">Tests</h3>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="TicketDatabaseIT prüft: Anlegen über das Formular schreibt genau eine neue Zeile in TICKET mit Titel, Status OPEN und Priorität HIGH." disabled="disabled"> <code>TicketDatabaseIT</code> prüft: Anlegen über das Formular schreibt genau eine neue Zeile in <code>TICKET</code> mit Titel, Status <code>OPEN</code> und Priorität <code>HIGH</code>.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="TicketDatabaseIT prüft: Ein Formular ohne Titel ändert die Tabelle nicht." disabled="disabled"> <code>TicketDatabaseIT</code> prüft: Ein Formular ohne Titel ändert die Tabelle nicht.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="mvn verify ist grün, auch zweimal hintereinander, und die Tests laufen auch im Dev-Modus mit der Eingabetaste grün." disabled="disabled"> <code>mvn verify</code> ist grün, auch zweimal hintereinander, und die Tests laufen auch im Dev-Modus mit der Eingabetaste grün.</li>
+</ul>
+<h3 id="fr-die-ganze-seite">Für die ganze Seite</h3>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Du hast die Kontrollfragen beantwortet" disabled="disabled"> Du hast die Kontrollfragen beantwortet</li>
+</ul>
+</div>
+</details>
+</div>
+<p>Deine Integrationstests prüfen, was die HTML-Seite zeigt. Was in der Datenbank steht – die
+Beschreibung, die genaue Priorität, ob ein abgelehntes Formular nichts geschrieben hat –,
+sehen sie nicht. Du erweiterst das Sicherheitsnetz: Ein Test öffnet dieselbe H2-Datei wie
+Liberty und prüft mit AssertJ-DB, was sich in der Tabelle <code>TICKET</code> ändert. Wie die zweite
+Verbindung zur Datei in das Bild von Variante A passt, zeigt die Visualisierung
+<a class="skr-doclink skr-doclink--visualization" href="../../shared/liberty-testen/liberty-testen.html#/?open=variante-a">Testen mit Open Liberty</a> unter
+„Technische Voraussetzungen“.</p>
+<p>Du arbeitest in Deinem Projekt <code>ticket-app</code> weiter, mit dem Stand nach <em>Integrationstests</em>.</p>
+<h2 id="arbeitsschritte">Arbeitsschritte</h2>
+<h3 id="den-pfad-der-datenbank-in-der-pom-festlegen">Den Pfad der Datenbank in der POM festlegen</h3>
+<p>Bisher legt die <code>server.xml</code> die Datei mit dem <code>defaultValue</code> der Variable <code>db.path</code> unter
+dem Serververzeichnis ab. Die Tests sollen dieselbe Datei öffnen; den Pfad legt deshalb die
+POM fest. Ergänze in den <code>properties</code>:</p>
+<pre><code class="language-xml">&lt;!-- The H2 database lives under target/ - Liberty (variable db.path in server.xml) and the
+     tests (db.url) open the same file. Absolute, because server and tests run in different
+     working directories. --&gt;
+&lt;db.path&gt;${project.build.directory}/ticketdb&lt;/db.path&gt;
+&lt;liberty.var.db.path&gt;${db.path}&lt;/liberty.var.db.path&gt;
+</code></pre>
+<blockquote>
+<p><strong>Hinweis:</strong> Das <code>liberty-maven-plugin</code> macht aus jeder Maven-Property <code>liberty.var.«name»</code>
+eine Server-Variable <code>«name»</code>. Sie überschreibt das <code>defaultValue</code> in der <code>server.xml</code>.</p>
+</blockquote>
+<h3 id="die-datei-für-eine-zweite-verbindung-öffnen">Die Datei für eine zweite Verbindung öffnen</h3>
+<p>Ergänze in der <code>server.xml</code> die URL der Datenquelle um <code>;AUTO_SERVER=TRUE</code>:</p>
+<pre><code class="language-xml">&lt;properties URL=&quot;jdbc:h2:file:${db.path};AUTO_SERVER=TRUE&quot; user=&quot;sa&quot; password=&quot;&quot;/&gt;
+</code></pre>
+<h3 id="assertj-db-einbinden-und-die-url-an-die-tests-geben">AssertJ-DB einbinden und die URL an die Tests geben</h3>
+<p>Ergänze die Version von
+<a href="https://central.sonatype.com/artifact/org.assertj/assertj-db"><code>org.assertj:assertj-db</code></a> als
+Property – erprobt ist die angegebene:</p>
+<pre><code class="language-xml">&lt;assertj-db.version&gt;3.0.2&lt;/assertj-db.version&gt;
+</code></pre>
+<p>Ergänze die Testabhängigkeit:</p>
+<pre><code class="language-xml">&lt;dependency&gt;
+  &lt;groupId&gt;org.assertj&lt;/groupId&gt;
+  &lt;artifactId&gt;assertj-db&lt;/artifactId&gt;
+  &lt;version&gt;${assertj-db.version}&lt;/version&gt;
+  &lt;scope&gt;test&lt;/scope&gt;
+&lt;/dependency&gt;
+</code></pre>
+<p>Ergänze in der Konfiguration von Failsafe unter <code>systemPropertyVariables</code>, neben <code>app.url</code>,
+die URL der Datenbank – ebenfalls mit <code>AUTO_SERVER=TRUE</code>:</p>
+<pre><code class="language-xml">&lt;db.url&gt;jdbc:h2:file:${db.path};AUTO_SERVER=TRUE&lt;/db.url&gt;
+</code></pre>
+<blockquote>
+<p><strong>Hinweis:</strong> H2 steht schon mit <code>scope provided</code> in der POM. Das reicht für die Tests: Was
+<code>provided</code> ist, liegt auch im Klassenpfad der Tests.</p>
+</blockquote>
+<h3 id="den-test-für-das-anlegen-schreiben">Den Test für das Anlegen schreiben</h3>
+<p>Lege unter <code>src/test/java</code> im Paket <code>de.schulung.tickets</code> die Klasse <code>TicketDatabaseIT</code> an.
+Das Gerüst öffnet die Verbindung einmal und bereitet vor jedem Test die Aufzeichnung der
+Tabelle <code>TICKET</code> vor:</p>
+<pre><code class="language-java">package de.schulung.tickets;
+
+import io.restassured.RestAssured;
+import org.assertj.db.type.AssertDbConnection;
+import org.assertj.db.type.AssertDbConnectionFactory;
+import org.assertj.db.type.Changes;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import java.time.LocalDate;
+import java.util.UUID;
+
+import static io.restassured.RestAssured.given;
+import static org.assertj.db.api.Assertions.assertThat;
+
+/**
+ * Checks what the HTTP interface really writes into the database. The test opens the same
+ * H2 file as the server (AUTO_SERVER=TRUE) and records the changes to the table TICKET
+ * between a start point and an end point.
+ */
+class TicketDatabaseIT {
+
+  private static AssertDbConnection connection;
+  private Changes changes;
+
+  @BeforeAll
+  static void setUp() {
+    RestAssured.baseURI = System.getProperty(&quot;app.url&quot;, &quot;http://localhost:9080&quot;);
+    connection = AssertDbConnectionFactory
+        .of(System.getProperty(&quot;db.url&quot;), &quot;sa&quot;, &quot;&quot;)
+        .create();
+  }
+
+  @BeforeEach
+  void recordChanges() {
+    changes = connection.changes().table(&quot;TICKET&quot;).build();
+  }
+
+  @Test
+  void createInsertsExactlyOneRow() {
+    String title = &quot;Test &quot; + UUID.randomUUID();
+
+    changes.setStartPointNow();
+    // TODO: post the form with this title, priority HIGH and a due date in a week
+    changes.setEndPointNow();
+
+    // TODO: exactly one change, a creation, with TITLE, STATUS and PRIORITY as expected
+  }
+}
+</code></pre>
+<p>Ersetze die beiden <code>TODO</code>s: Schick das Formular wie in <code>TicketServletsIT</code> an
+<code>/create-ticket</code> und prüfe danach die aufgezeichneten Änderungen.</p>
+<blockquote>
+<p><strong>Hinweis:</strong> Die Prüfung beginnt mit <code>assertThat(changes)</code> und hangelt sich weiter:
+<code>hasNumberOfChanges(…)</code>, dann <code>change()</code> für die erste Änderung, <code>isCreation()</code>,
+<code>rowAtEndPoint()</code> für die Zeile danach und <code>value(&quot;SPALTE&quot;).isEqualTo(…)</code> je Spalte.
+Die Spalten heißen wie in der Tabelle, in Großbuchstaben; Status und Priorität stehen als
+Text darin.</p>
+</blockquote>
+<blockquote>
+<p><strong>Hinweis:</strong> Das Fälligkeitsdatum schickst Du als Text im Format <code>2026-12-24</code>:
+<code>LocalDate.now().plusDays(7).toString()</code>. Ein Datum in der Vergangenheit lehnt die
+Validierung ab – dann gäbe es keine Änderung.</p>
+</blockquote>
+<h3 id="den-test-für-ein-ungültiges-ticket-schreiben">Den Test für ein ungültiges Ticket schreiben</h3>
+<p>Schreib einen zweiten Test <code>invalidTicketChangesNothing</code>: Zwischen Start- und Endpunkt
+schickt er ein Formular mit leerem Titel; danach darf es keine Änderung an der Tabelle geben.</p>
+<h3 id="die-tests-ausführen">Die Tests ausführen</h3>
+<p>Beende den Dev-Modus, falls er läuft, und führe den Build mit allen Integrationstests aus:</p>
+<pre><code class="language-bash">mvn verify
+</code></pre>
+<p>Sieh nach, wo die Datenbank jetzt liegt – die Datei <code>ticketdb.mv.db</code> steht direkt unter
+<code>target</code>:</p>
+<pre><code class="language-bash">ls target
+</code></pre>
+<blockquote>
+<p><strong>Hinweis:</strong> Die Tickets der alten Datei unter <code>target/liberty/…</code> siehst Du nicht mehr. Die
+Beispieldaten legt der <code>SampleDataInitializer</code> in der neuen Datei wieder an.</p>
+</blockquote>
+<p>Starte danach den Dev-Modus und lass die Tests dort mit der Eingabetaste laufen. Server und
+Tests teilen sich dieselbe Datei:</p>
+<pre><code class="language-bash">mvn liberty:dev
+</code></pre>
+<h3 id="die-beschreibung-mitprüfen-erweiterung">Die Beschreibung mitprüfen (Erweiterung)</h3>
+<p>Schick im ersten Test zusätzlich eine Beschreibung mit und prüfe die Spalte <code>DESCRIPTION</code>.
+Setze dann zur Probe im <code>TicketService</code> vor dem <code>persist</code> die Beschreibung auf <code>null</code> und
+lass beide Testklassen laufen. Welche schlägt an? Nimm die Änderung zurück.</p>
+<div class="skr-didaktikon-guide-review" data-skr-slot="guide.review">
+<h2 id="reflexionsfragen">Reflexionsfragen</h2>
+<div class="skr-didaktikon-reflective-questions" data-skr-field="didaktikon.reflective_questions">
+<ul>
+<li>Was kann <code>TicketDatabaseIT</code> finden, was <code>TicketServletsIT</code> übersieht?</li>
+<li>Warum prüfst Du die Änderung zwischen zwei Zeitpunkten und nicht, wie viele Zeilen die Tabelle hat?</li>
+<li>Wozu <code>AUTO_SERVER=TRUE</code> – und warum muss es in beiden URLs stehen?</li>
+<li>Warum steht der Pfad als absoluter Pfad in der POM und nicht relativ, etwa <code>./ticketdb</code>?</li>
+</ul>
+</div>
+</div>
+<textarea id="skr-md-source" hidden aria-hidden="true"># In Integrationstests mit AssertJ-DB prüfen, was in der Datenbank landet
+
+&lt;div class=&#34;skr-guide-panels&#34; data-skr-arrangement=&#34;fold&#34; markdown=&#34;1&#34;&gt;
+
+&lt;details class=&#34;skr-fold skr-didaktikon-guide-about&#34; data-skr-slot=&#34;guide.about&#34; markdown=&#34;1&#34;&gt;
+&lt;summary markdown=&#34;span&#34;&gt;User Story&lt;/summary&gt;
+
+&lt;div class=&#34;skr-didaktikon-user-story&#34; data-skr-field=&#34;didaktikon.user_story&#34; markdown=&#34;1&#34;&gt;
+
+Als Entwickler:in der Ticket-App möchte ich in meinen Tests sehen, was beim Anlegen eines Tickets wirklich in der Datenbank landet, damit mir beim anstehenden Umbau kein Feld unbemerkt verloren geht.
+
+&lt;/div&gt;
+
+&lt;/details&gt;
+
+&lt;details class=&#34;skr-fold skr-didaktikon-guide-about&#34; data-skr-slot=&#34;guide.about&#34; markdown=&#34;1&#34;&gt;
+&lt;summary markdown=&#34;span&#34;&gt;Lernziele&lt;/summary&gt;
+
+&lt;div class=&#34;skr-didaktikon-objectives&#34; data-skr-field=&#34;didaktikon.objectives&#34; markdown=&#34;1&#34;&gt;
+
+- Du legst den Pfad der Datenbank einmal in der POM fest und gibst ihn an Liberty und an die Tests weiter.
+- Du öffnest mit `AUTO_SERVER=TRUE` dieselbe H2-Datei aus zwei Prozessen.
+- Du zeichnest mit AssertJ-DB die Änderungen an einer Tabelle zwischen Start- und Endpunkt auf und prüfst Anzahl, Art und Werte.
+- Du schreibst Tests der Datenbank, die unabhängig von vorhandenen Daten grün sind.
+
+&lt;/div&gt;
+
+&lt;/details&gt;
+
+&lt;details class=&#34;skr-fold&#34; markdown=&#34;1&#34;&gt;
+&lt;summary markdown=&#34;span&#34;&gt;Definition of Done&lt;/summary&gt;
+
+&lt;div class=&#34;skr-guide-done&#34; markdown=&#34;1&#34;&gt;
+
+### Konfiguration
+
+- [ ] Die POM legt `db.path` unter `${project.build.directory}` fest und gibt den Pfad als `liberty.var.db.path` an Liberty und als `db.url` an Failsafe.
+- [ ] Die URL der Datenquelle in der `server.xml` und `db.url` tragen beide `AUTO_SERVER=TRUE`.
+- [ ] Nach `mvn verify` liegt die Datenbank unter `target/ticketdb.mv.db`.
+
+### Tests
+
+- [ ] `TicketDatabaseIT` prüft: Anlegen über das Formular schreibt genau eine neue Zeile in `TICKET` mit Titel, Status `OPEN` und Priorität `HIGH`.
+- [ ] `TicketDatabaseIT` prüft: Ein Formular ohne Titel ändert die Tabelle nicht.
+- [ ] `mvn verify` ist grün, auch zweimal hintereinander, und die Tests laufen auch im Dev-Modus mit der Eingabetaste grün.
+
+### Für die ganze Seite
+
+- [ ] Du hast die Kontrollfragen beantwortet
+
+&lt;/div&gt;
+
+&lt;/details&gt;
+
+&lt;/div&gt;
+
+
+Deine Integrationstests prüfen, was die HTML-Seite zeigt. Was in der Datenbank steht – die
+Beschreibung, die genaue Priorität, ob ein abgelehntes Formular nichts geschrieben hat –,
+sehen sie nicht. Du erweiterst das Sicherheitsnetz: Ein Test öffnet dieselbe H2-Datei wie
+Liberty und prüft mit AssertJ-DB, was sich in der Tabelle `TICKET` ändert. Wie die zweite
+Verbindung zur Datei in das Bild von Variante A passt, zeigt die Visualisierung
+[Testen mit Open Liberty](../../shared/liberty-testen/liberty-testen.md#/?open=variante-a) unter
+„Technische Voraussetzungen“.
+
+Du arbeitest in Deinem Projekt `ticket-app` weiter, mit dem Stand nach *Integrationstests*.
+
+## Arbeitsschritte
+
+### Den Pfad der Datenbank in der POM festlegen
+
+Bisher legt die `server.xml` die Datei mit dem `defaultValue` der Variable `db.path` unter
+dem Serververzeichnis ab. Die Tests sollen dieselbe Datei öffnen; den Pfad legt deshalb die
+POM fest. Ergänze in den `properties`:
+
+```xml
+&lt;!-- The H2 database lives under target/ - Liberty (variable db.path in server.xml) and the
+     tests (db.url) open the same file. Absolute, because server and tests run in different
+     working directories. --&gt;
+&lt;db.path&gt;${project.build.directory}/ticketdb&lt;/db.path&gt;
+&lt;liberty.var.db.path&gt;${db.path}&lt;/liberty.var.db.path&gt;
+```
+
+&gt; **Hinweis:** Das `liberty-maven-plugin` macht aus jeder Maven-Property `liberty.var.«name»`
+&gt; eine Server-Variable `«name»`. Sie überschreibt das `defaultValue` in der `server.xml`.
+
+### Die Datei für eine zweite Verbindung öffnen
+
+Ergänze in der `server.xml` die URL der Datenquelle um `;AUTO_SERVER=TRUE`:
+
+```xml
+&lt;properties URL=&#34;jdbc:h2:file:${db.path};AUTO_SERVER=TRUE&#34; user=&#34;sa&#34; password=&#34;&#34;/&gt;
+```
+
+### AssertJ-DB einbinden und die URL an die Tests geben
+
+Ergänze die Version von
+[`org.assertj:assertj-db`](https://central.sonatype.com/artifact/org.assertj/assertj-db) als
+Property – erprobt ist die angegebene:
+
+```xml
+&lt;assertj-db.version&gt;3.0.2&lt;/assertj-db.version&gt;
+```
+
+Ergänze die Testabhängigkeit:
+
+```xml
+&lt;dependency&gt;
+  &lt;groupId&gt;org.assertj&lt;/groupId&gt;
+  &lt;artifactId&gt;assertj-db&lt;/artifactId&gt;
+  &lt;version&gt;${assertj-db.version}&lt;/version&gt;
+  &lt;scope&gt;test&lt;/scope&gt;
+&lt;/dependency&gt;
+```
+
+Ergänze in der Konfiguration von Failsafe unter `systemPropertyVariables`, neben `app.url`,
+die URL der Datenbank – ebenfalls mit `AUTO_SERVER=TRUE`:
+
+```xml
+&lt;db.url&gt;jdbc:h2:file:${db.path};AUTO_SERVER=TRUE&lt;/db.url&gt;
+```
+
+&gt; **Hinweis:** H2 steht schon mit `scope provided` in der POM. Das reicht für die Tests: Was
+&gt; `provided` ist, liegt auch im Klassenpfad der Tests.
+
+### Den Test für das Anlegen schreiben
+
+Lege unter `src/test/java` im Paket `de.schulung.tickets` die Klasse `TicketDatabaseIT` an.
+Das Gerüst öffnet die Verbindung einmal und bereitet vor jedem Test die Aufzeichnung der
+Tabelle `TICKET` vor:
+
+```java
+package de.schulung.tickets;
+
+import io.restassured.RestAssured;
+import org.assertj.db.type.AssertDbConnection;
+import org.assertj.db.type.AssertDbConnectionFactory;
+import org.assertj.db.type.Changes;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import java.time.LocalDate;
+import java.util.UUID;
+
+import static io.restassured.RestAssured.given;
+import static org.assertj.db.api.Assertions.assertThat;
+
+/**
+ * Checks what the HTTP interface really writes into the database. The test opens the same
+ * H2 file as the server (AUTO_SERVER=TRUE) and records the changes to the table TICKET
+ * between a start point and an end point.
+ */
+class TicketDatabaseIT {
+
+  private static AssertDbConnection connection;
+  private Changes changes;
+
+  @BeforeAll
+  static void setUp() {
+    RestAssured.baseURI = System.getProperty(&#34;app.url&#34;, &#34;http://localhost:9080&#34;);
+    connection = AssertDbConnectionFactory
+        .of(System.getProperty(&#34;db.url&#34;), &#34;sa&#34;, &#34;&#34;)
+        .create();
+  }
+
+  @BeforeEach
+  void recordChanges() {
+    changes = connection.changes().table(&#34;TICKET&#34;).build();
+  }
+
+  @Test
+  void createInsertsExactlyOneRow() {
+    String title = &#34;Test &#34; &#43; UUID.randomUUID();
+
+    changes.setStartPointNow();
+    // TODO: post the form with this title, priority HIGH and a due date in a week
+    changes.setEndPointNow();
+
+    // TODO: exactly one change, a creation, with TITLE, STATUS and PRIORITY as expected
+  }
+}
+```
+
+Ersetze die beiden `TODO`s: Schick das Formular wie in `TicketServletsIT` an
+`/create-ticket` und prüfe danach die aufgezeichneten Änderungen.
+
+&gt; **Hinweis:** Die Prüfung beginnt mit `assertThat(changes)` und hangelt sich weiter:
+&gt; `hasNumberOfChanges(…)`, dann `change()` für die erste Änderung, `isCreation()`,
+&gt; `rowAtEndPoint()` für die Zeile danach und `value(&#34;SPALTE&#34;).isEqualTo(…)` je Spalte.
+&gt; Die Spalten heißen wie in der Tabelle, in Großbuchstaben; Status und Priorität stehen als
+&gt; Text darin.
+
+&gt; **Hinweis:** Das Fälligkeitsdatum schickst Du als Text im Format `2026-12-24`:
+&gt; `LocalDate.now().plusDays(7).toString()`. Ein Datum in der Vergangenheit lehnt die
+&gt; Validierung ab – dann gäbe es keine Änderung.
+
+### Den Test für ein ungültiges Ticket schreiben
+
+Schreib einen zweiten Test `invalidTicketChangesNothing`: Zwischen Start- und Endpunkt
+schickt er ein Formular mit leerem Titel; danach darf es keine Änderung an der Tabelle geben.
+
+### Die Tests ausführen
+
+Beende den Dev-Modus, falls er läuft, und führe den Build mit allen Integrationstests aus:
+
+```bash
+mvn verify
+```
+
+Sieh nach, wo die Datenbank jetzt liegt – die Datei `ticketdb.mv.db` steht direkt unter
+`target`:
+
+```bash
+ls target
+```
+
+&gt; **Hinweis:** Die Tickets der alten Datei unter `target/liberty/…` siehst Du nicht mehr. Die
+&gt; Beispieldaten legt der `SampleDataInitializer` in der neuen Datei wieder an.
+
+Starte danach den Dev-Modus und lass die Tests dort mit der Eingabetaste laufen. Server und
+Tests teilen sich dieselbe Datei:
+
+```bash
+mvn liberty:dev
+```
+
+### Die Beschreibung mitprüfen (Erweiterung)
+
+Schick im ersten Test zusätzlich eine Beschreibung mit und prüfe die Spalte `DESCRIPTION`.
+Setze dann zur Probe im `TicketService` vor dem `persist` die Beschreibung auf `null` und
+lass beide Testklassen laufen. Welche schlägt an? Nimm die Änderung zurück.
+
+
+&lt;div class=&#34;skr-didaktikon-guide-review&#34; data-skr-slot=&#34;guide.review&#34; markdown=&#34;1&#34;&gt;
+
+## Reflexionsfragen
+
+&lt;div class=&#34;skr-didaktikon-reflective-questions&#34; data-skr-field=&#34;didaktikon.reflective_questions&#34; markdown=&#34;1&#34;&gt;
+
+- Was kann `TicketDatabaseIT` finden, was `TicketServletsIT` übersieht?
+- Warum prüfst Du die Änderung zwischen zwei Zeitpunkten und nicht, wie viele Zeilen die Tabelle hat?
+- Wozu `AUTO_SERVER=TRUE` – und warum muss es in beiden URLs stehen?
+- Warum steht der Pfad als absoluter Pfad in der POM und nicht relativ, etwa `./ticketdb`?
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+## Weiterführende Informationen
+- [AssertJ-DB: Dokumentation](https://assertj.github.io/doc/#assertj-db)
+- [H2: Automatic Mixed Mode (AUTO_SERVER)](https://www.h2database.com/html/features.html#auto_mixed_mode)
+- [liberty-maven-plugin: Server-Variablen aus Maven-Properties (liberty.var.*)](https://github.com/OpenLiberty/ci.maven/blob/main/docs/common-server-parameters.md)
+- [Open Liberty: Konfigurationsvariablen in der server.xml](https://openliberty.io/docs/latest/reference/config/server-configuration-overview.html)
+</textarea>
+    </main><aside class="skr-guide-sidebar">
+  <details class="skr-guide-side skr-guide-side--toc skr-fold" data-skr-toc-box
+           data-skr-toc-limit="12" open>
+    <summary class="skr-guide-side__label">Auf dieser Seite</summary>
+    <nav class="skr-toc skr-fold__body" data-skr-toc aria-label="Inhaltsverzeichnis"><a href="#arbeitsschritte">Arbeitsschritte</a><a href="#den-pfad-der-datenbank-in-der-pom-festlegen" class="skr-toc--h3">Den Pfad der Datenbank in der POM festlegen</a><a href="#die-datei-für-eine-zweite-verbindung-öffnen" class="skr-toc--h3">Die Datei für eine zweite Verbindung öffnen</a><a href="#assertj-db-einbinden-und-die-url-an-die-tests-geben" class="skr-toc--h3">AssertJ-DB einbinden und die URL an die Tests geben</a><a href="#den-test-für-das-anlegen-schreiben" class="skr-toc--h3">Den Test für das Anlegen schreiben</a><a href="#den-test-für-ein-ungültiges-ticket-schreiben" class="skr-toc--h3">Den Test für ein ungültiges Ticket schreiben</a><a href="#die-tests-ausführen" class="skr-toc--h3">Die Tests ausführen</a><a href="#die-beschreibung-mitprüfen-erweiterung" class="skr-toc--h3">Die Beschreibung mitprüfen (Erweiterung)</a><a href="#reflexionsfragen">Reflexionsfragen</a></nav>
+  </details>
+  <section class="skr-guide-side skr-guide-side--bordered skr-guide-progress" data-skr-card="skriptorium.progress"
+           aria-labelledby="skr-card-skriptorium-progress" data-skr-progress-text="{done} / {total} erledigt">
+    <div class="skr-guide-side__label" id="skr-card-skriptorium-progress">Fortschritt</div>
+    <div class="skr-guide-side__body">
+      <div class="skr-guide-progress__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="skr-card-skriptorium-progress"><div class="skr-guide-progress__fill"></div></div>
+      <div class="skr-guide-progress__text" aria-live="polite">0 / 7 erledigt</div>
+    </div>
+  </section>
+  <template data-skr-sidebar-cards></template>
+  <div class="skr-guide-side skr-guide-side--bordered">
+    <div class="skr-guide-side__label">Weiterführende Informationen</div>
+    <div class="skr-guide-side__links">
+      <a href="https://assertj.github.io/doc/#assertj-db" target="_blank" rel="noopener"><span>AssertJ-DB: Dokumentation</span></a>
+      <a href="https://www.h2database.com/html/features.html#auto_mixed_mode" target="_blank" rel="noopener"><span>H2: Automatic Mixed Mode (AUTO_SERVER)</span></a>
+      <a href="https://github.com/OpenLiberty/ci.maven/blob/main/docs/common-server-parameters.md" target="_blank" rel="noopener"><span>liberty-maven-plugin: Server-Variablen aus Maven-Properties (liberty.var.*)</span></a>
+      <a href="https://openliberty.io/docs/latest/reference/config/server-configuration-overview.html" target="_blank" rel="noopener"><span>Open Liberty: Konfigurationsvariablen in der server.xml</span></a>
+    </div>
+  </div>
+</aside>
+
+  </div>
+  <div class="skr-print-contact" aria-hidden="true">
+  <span>Kontakt: https://atvantage-academy.github.io/academy-online/</span>
+  <span>academy@atvantage.com</span>
+</div>
+
+<footer class="skr-footer">
+  <div class="skr-footer__grid">
+    <div><strong>ATVANTAGE Academy</strong>
+      <p>Schulungen im Bereich „Java SE“</p>
+    </div><div>
+      <strong>Kontakt</strong>
+      <p><a href="https://atvantage-academy.github.io/academy-online/" target="_blank" rel="noopener">Website</a><br><a href="mailto:academy@atvantage.com">academy@atvantage.com</a><br>
+      </p>
+    </div>
+  </div>
+  <div class="skr-footer__legal">
+    © <span data-skr-year>2026</span> ATVANTAGE
+  </div>
+</footer>
+
+</body>
+</html>

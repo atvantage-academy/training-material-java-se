@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="skr-root" content="../../">
+<script src="../../skriptorium/skr.js?v=c06299bd"></script>
+<title>Testen mit Open Liberty · ATVANTAGE Academy</title>
+<meta name="description" content="Vier Wege, eine Jakarta-EE-Anwendung auf Open Liberty zu testen – von außen gegen den laufenden Server, ohne Server mit Mockito und Weld, mit Arquillian im Server und mit Containern –, in Reitern erklärt und nach Aufwand, Chancen und technischen Voraussetzungen verglichen. Lokale Container sind bei unseren Kunden nicht möglich.">
+
+<meta property="og:site_name" content="ATVANTAGE Academy">
+<meta property="og:title" content="Testen mit Open Liberty">
+<meta property="og:description" content="Vier Wege, eine Jakarta-EE-Anwendung auf Open Liberty zu testen – von außen gegen den laufenden Server, ohne Server mit Mockito und Weld, mit Arquillian im Server und mit Containern –, in Reitern erklärt und nach Aufwand, Chancen und technischen Voraussetzungen verglichen. Lokale Container sind bei unseren Kunden nicht möglich.">
+<meta property="og:type" content="website">
+<link rel="preload" href="../../themes/atvantage/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../themes/default/theme.css?v=b795c99c" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/fonts.css?v=0f189d71" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/tokens/colors.css?v=8ed47a94" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/tokens/typography.css?v=6445d4d3" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/tokens/spacing.css?v=58e35278" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/tokens/components.css?v=3fcd65a3" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/tokens/base.css?v=b47b1e2d" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/theme.css?v=e7026433" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/didaktikon/theme.css?v=4a593b58" data-skr-source="theme">
+<link rel="stylesheet" href="../../skriptorium/tokens.css?v=28abf864">
+<link rel="stylesheet" href="../../extensions/didaktikon/tokens.css?v=5966d76a">
+<link rel="stylesheet" href="../../skriptorium/base.css?v=86e37c43">
+<link rel="stylesheet" href="../../skriptorium/components.css?v=3a968127">
+<link rel="stylesheet" href="../../skriptorium/doclinks.css?v=2ef23515">
+<link rel="stylesheet" href="../../skriptorium/linkmarks.css?v=a6e38666">
+<link rel="stylesheet" href="../../skriptorium/site.css?v=2a7f5baf">
+<link rel="stylesheet" href="../../skriptorium/logo.css?v=43a7fbaf">
+<link rel="stylesheet" media="print" href="../../skriptorium/print.css?v=6c7ec44c">
+<meta name="generator" content="Skriptorium 2.0.0-rc.15">
+<script type="application/json" id="skr-build-info">{"audience":"learner","extensions":[{"name":"didaktikon","version":"2.0.0-rc.11"}],"internal":false,"languages":["de"],"skriptorium":"2.0.0-rc.15","theme":"didaktikon","themeOptions":["didaktikon"],"themes":[{"name":"didaktikon","version":"2.0.0-rc.11"},{"name":"atvantage","version":"2.2.0"},{"name":"default","version":"2.0.0-rc.15"}]}</script>
+<script type="application/json" id="skr-page-info">{"clientApi":"full","defaultLanguage":"de","description":"Vier Wege, eine Jakarta-EE-Anwendung auf Open Liberty zu testen – von außen gegen den laufenden Server, ohne Server mit Mockito und Weld, mit Arquillian im Server und mit Containern –, in Reitern erklärt und nach Aufwand, Chancen und technischen Voraussetzungen verglichen. Lokale Container sind bei unseren Kunden nicht möglich.","duration":null,"fields":null,"language":"de","languages":["de"],"layout":"didaktikon.visualization","pageAssets":[{"path":"shared/liberty-testen/liberty-testen.css","src":"liberty-testen.css","type":"style"}],"pageId":"shared-liberty-testen","runtimeFragments":null,"siteIndex":"/skriptorium/site.json","title":"Testen mit Open Liberty","topics":null,"untranslated":null,"url":"/shared/liberty-testen/liberty-testen.html"}</script>
+<script type="application/json" id="skr-texts">{"didaktikon.capture":"Capture-Modus","didaktikon.captureExit":"beenden","didaktikon.captureText":"Text einblenden","didaktikon.crosswordAcross":"Waagerecht","didaktikon.crosswordCellAcross":"{number} waagerecht, Buchstabe {position}","didaktikon.crosswordCellDown":"{number} senkrecht, Buchstabe {position}","didaktikon.crosswordDown":"Senkrecht","didaktikon.crosswordHintLetter":"Tipp: Buchstabe","didaktikon.crosswordHintWord":"Tipp: Wort","didaktikon.crosswordRestart":"Neu beginnen","didaktikon.crosswordRestartText":"Deine Eingaben in diesem Rätsel werden gelöscht.","didaktikon.crosswordRestartTitle":"Kreuzworträtsel neu beginnen?","didaktikon.crosswordReveal":"Auflösen","didaktikon.crosswordRevealText":"Alle Felder werden ausgefüllt.","didaktikon.crosswordRevealTitle":"Kreuzworträtsel auflösen?","didaktikon.crosswordSolution":"Lösungswort","didaktikon.crosswordSolutionCell":"Lösungswort, Buchstabe {position}","didaktikon.crosswordSolved":"Gelöst – alle Begriffe stimmen.","didaktikon.doclinkCrossword":"Kreuzworträtsel","didaktikon.doclinkExercise":"Übung","didaktikon.doclinkQuiz":"Wissens-Check","didaktikon.doclinkSimulation":"Simulation","didaktikon.doclinkVisualization":"Visualisierung","didaktikon.exerciseObjectives":"Lernziele","didaktikon.exerciseQuestionsDone":"Du hast die Kontrollfragen beantwortet","didaktikon.exerciseReflectiveQuestions":"Reflexionsfragen","didaktikon.exerciseUserStory":"User Story","didaktikon.moduleBlock":"Grobthema: {block}","didaktikon.moduleDuration":"{minutes} Minuten","didaktikon.moduleMaterial":"Material","didaktikon.moduleMaterialOver":"Das Material dauert zusammen {material}′ – länger als das Modul mit {module}′.","didaktikon.quizAgain":"Noch einmal","didaktikon.quizCorrect":"Richtig.","didaktikon.quizCorrectCount":"{count} richtig","didaktikon.quizCorrectWouldBe":"Richtig wäre gewesen:","didaktikon.quizDone":"Fertig","didaktikon.quizEvaluate":"Auswertung","didaktikon.quizJump":"Zu Frage springen","didaktikon.quizNext":"Weiter","didaktikon.quizOverview":"Alle Fragen","didaktikon.quizOverviewClose":"Zurück zum Check","didaktikon.quizOverviewCorrect":"(richtig)","didaktikon.quizOverviewGoTo":"Zu dieser Frage","didaktikon.quizProgress":"Fortschritt","didaktikon.quizQuestionOf":"Frage {current} von {total}","didaktikon.quizRestart":"Neu beginnen","didaktikon.quizRestartText":"Deine Antworten in diesem Wissens-Check werden gelöscht.","didaktikon.quizRestartTitle":"Wissens-Check neu beginnen?","didaktikon.quizResult":"{correct} von {total} richtig","didaktikon.quizResultLong":"{correct} von {total} Fragen richtig","didaktikon.quizTrainerOnly":"Nur für Trainer:innen","didaktikon.quizWrong":"Nicht ganz.","didaktikon.scenarios":"Szenarien","didaktikon.simAllScenarios":"Alle Szenarien (Taste 0)","didaktikon.simControls":"Simulation steuern","didaktikon.simNext":"Schritt vor (→)","didaktikon.simNextAria":"Schritt vor","didaktikon.simOverview":"Übersicht","didaktikon.simPause":"Pause (Leertaste)","didaktikon.simPauseAria":"Pause","didaktikon.simPlay":"Abspielen (Leertaste)","didaktikon.simPlayAria":"Abspielen","didaktikon.simPrev":"Schritt zurück (←)","didaktikon.simPrevAria":"Schritt zurück","didaktikon.simPrintHint":"Diese Simulation lebt von der Bewegung. Auf Papier steht nur der gerade sichtbare Schritt – der QR-Code oben führt zurück zur laufenden Fassung.","didaktikon.simReset":"Zurück auf Anfang (Taste R)","didaktikon.simResetAria":"Zurück auf Anfang","didaktikon.simResize":"Breite der Erklärspalte (Pfeiltasten)","didaktikon.simScenarioCount":"{count} Szenarien","didaktikon.simScenarioKey":"{title} (Taste {number})","didaktikon.simScenarioTitle":"Szenario {number}","didaktikon.simSpeed":"Tempo wählen (Taste T)","didaktikon.simSpeedAria":"Tempo wählen","didaktikon.simSpeedMenu":"Tempo","didaktikon.simStepCount":"{count} Schritte","didaktikon.simStepCountOne":"{count} Schritt","didaktikon.simStepCounter":"Schritt {current} / {total}","didaktikon.speedFast":"zügig","didaktikon.speedNormal":"normal","didaktikon.speedSlow":"langsam","didaktikon.speedTurbo":"im Zeitraffer","didaktikon.speedValue":"{speed}×","didaktikon.stepNote":"Erklärung zum aktuellen Schritt","didaktikon.trainerNoteClose":"Schließen","didaktikon.trainerNoteOpen":"Hinweis für Trainer:innen anzeigen","didaktikon.trainerNoteTitle":"Hinweis für Trainer:innen","didaktikon.trainingCatalogEmpty":"Hier gibt es noch keine Schulung.","didaktikon.trainingCatalogTrainings":"Schulungen","didaktikon.trainingDays":"{days} Tage","didaktikon.trainingDaysOne":"{days} Tag","didaktikon.trainingHomeInfo":"Kursbeschreibung","didaktikon.trainingHomeManifest":"Didaktisches Manifest","didaktikon.trainingHomeSales":"Sales-Asset","didaktikon.trainingInfoAudience":"Zielgruppe","didaktikon.trainingInfoObjectives":"Lernziele","didaktikon.trainingInfoObjectivesLead":"Die Lernenden …","didaktikon.trainingInfoOverview":"Überblick","didaktikon.trainingInfoPrerequisites":"Voraussetzungen","didaktikon.trainingMaterials":"Kursmaterial","didaktikon.trainingMaterialsExercises":"Übungen","didaktikon.trainingMaterialsLead":"Links stehen die **Übungen**, an denen Du selbst arbeitest, rechts das **Material zum Nachschlagen**.","didaktikon.trainingMaterialsMore":"Weitere Themen","didaktikon.trainingMaterialsOther":"Sonstige Unterlagen","didaktikon.trainingMaterialsReference":"Zum Nachschlagen","didaktikon.trainingModules":"Module","didaktikon.trainingModulesBlock":"Grobthema","didaktikon.trainingModulesDuration":"Dauer","didaktikon.trainingModulesMaterial":"Material","didaktikon.trainingModulesModule":"Modul","didaktikon.trainingModulesOver":"länger als das Modul","didaktikon.trainingSalesBuyers":"Käufer","didaktikon.trainingSalesPitch":"Pitch","didaktikon.trainingSalesPricing":"Preisrahmen","didaktikon.trainingSalesUsp":"Unterscheidungsmerkmale","didaktikon.trainingSalesValueProposition":"Nutzenversprechen"}</script>
+
+<script src="../../skriptorium/client.js?v=756a5d69" defer></script>
+<script src="../../skriptorium/site.js?v=6472c794" defer></script>
+<script src="../../skriptorium/search-trail.js?v=31279378" data-skr-search-trail
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=672b8605" defer></script>
+<link rel="stylesheet" href="../../skriptorium/highlight.css?v=f8a3fc05">
+<script type="module" src="../../skriptorium/highlight.js?v=0b2d40aa" data-skr-highlight="[&#34;java&#34;,&#34;xml&#34;,&#34;bash&#34;,&#34;json&#34;,&#34;yaml&#34;]"></script>
+<link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
+<link rel="icon" sizes="32x32" href="../../themes/atvantage/assets/icon-32.png">
+<link rel="icon" sizes="16x16" href="../../themes/atvantage/assets/icon-16.png">
+
+<link rel="stylesheet" href="../../skriptorium/stage.css?v=c76b28bc">
+<script src="../../skriptorium/stage.js?v=a8ce5bf6" defer></script>
+
+<link rel="stylesheet" href="../../shared/liberty-testen/liberty-testen.css?v=d5e0a007">
+
+</head>
+<body class="skr-stage" data-skr-layout="didaktikon.visualization" data-skr-layouts="didaktikon.visualization skriptorium.stage" data-skr-lang="de" data-skr-stage-home="../../" data-skr-audience="learner">
+  <a class="skr-skip-link" href="#skr-stage-main">Zum Inhalt springen</a>
+  
+<header class="skr-stage__bar">
+  <img class="skr-stage__logo" src="../../themes/didaktikon/assets/logo-schulung.svg" alt="ATVANTAGE Academy"><span class="skr-stage__logo-mask" role="img" aria-label="ATVANTAGE Academy" data-skr-logo-mask></span><span class="skr-stage__title">Testen mit Open Liberty</span>
+  <div class="skr-stage__tools">
+<div class="skr-search" data-skr-search hidden
+     data-mode="expand" data-shortcut="double_shift"
+     data-index="../../skriptorium/search/de.json?v=672b8605"
+     data-base="../../">
+  <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
+          aria-expanded="false" aria-controls="skr-search-dialog"
+          title="Suchen (zweimal Umschalt)" aria-label="Suchen"><svg viewBox="0 0 24 24" width="1em" height="1em"
+          fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"
+          ><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+  <dialog class="skr-search__dialog" id="skr-search-dialog" aria-label="Suchen">
+    <div class="skr-search__bar" role="search"><label class="skr-search__field skr-search__field--scope" hidden>
+        <span class="skr-search__label">Bereich</span>
+        <select class="skr-search__scope">
+          <option value="">Alle</option>
+        </select>
+      </label>
+      <label class="skr-search__field skr-search__field--query">
+        <span class="skr-search__label">Suchbegriff</span>
+        <input type="search" class="skr-search__input"
+               placeholder="Diese Site durchsuchen" autocomplete="off" spellcheck="false"
+               aria-describedby="skr-search-status">
+      </label>
+      <button type="button" class="skr-tool skr-search__close" data-skr-search-close
+              title="Suche schließen" aria-label="Suche schließen"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <p class="skr-search__status" id="skr-search-status" data-skr-search-status role="status"></p>
+    <ul class="skr-search__results" data-skr-search-results aria-label="Suchergebnisse"></ul>
+  </dialog>
+</div>
+<script src="../../skriptorium/search.js?v=2be133a6" defer></script>
+<button type="button" class="skr-qr" data-skr-qr hidden
+        title="Diese Seite auf Deinem Smartphone öffnen"
+        aria-label="Diese Seite auf Deinem Smartphone öffnen"></button>
+<button type="button" class="skr-tool skr-tool--scheme" data-skr-scheme-toggle
+        title="Farbschema umschalten (hell/dunkel)"
+        aria-label="Dunkles Farbschema"><svg viewBox="0 0 24 24" width="1em" height="1em"
+        fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"
+        ><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+<button type="button" class="skr-tool skr-tool--print"
+        data-skr-print=""
+        title="Diese Seite drucken" aria-label="Diese Seite drucken"></button>
+<button type="button" class="skr-tool skr-tool--full"
+        data-skr-stage-full=""
+        title="Vollbild (Taste F)" aria-label="Vollbild"><svg viewBox="0 0 24 24" width="1em" height="1em"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"
+        ><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+</div>
+  <button type="button" class="skr-stage__nav skr-stage__close" data-skr-stage-close hidden
+        title="Schließen" aria-label="Schließen"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+
+</header>
+  
+  <main class="skr-stage__main" id="skr-stage-main">
+    <p class="lt-lead"><strong>Wie testest Du eine Jakarta-EE-Anwendung auf Open Liberty – und was kannst Du dabei ersetzen?</strong> Es gibt vier Wege. Sie unterscheiden sich darin, <strong>wo der Test läuft</strong>, <strong>wo die Anwendung läuft</strong> und <strong>wo ein Stellvertreter (Mock) eingreifen kann</strong>.</p>
+<p class="lt-marken"><span class="skr-badge">Jakarta EE 11</span> <span class="skr-badge">Open Liberty · Maven · Java 21</span> <span class="skr-badge">Stand 04.12.2026</span></p> 
+<div class="skr-callout skr-callout--warning">
+<p><strong>Keine Container auf dem eigenen Rechner.</strong> Bei den Kunden dieses Kurses lässt sich lokal
+weder Docker noch Podman betreiben. Alles, was einen Container startet – Testcontainers,
+MicroShed Testing, eine Datenbank im Container –, <strong>scheidet deshalb aus</strong>. Variante D steht
+hier nur zur Einordnung. Die Varianten A, B und C kommen ohne Container aus.</p>
+</div>
+<h2 id="varianten">Die vier Varianten</h2>
+<p>Jeder Reiter zeigt eine Skizze: links der Test, rechts die Anwendung und die Datenbank. Ein
+gestrichelter Kasten ist ein Stellvertreter.</p>
+<div class="skr-tabs">
+<details class="skr-tabs__panel" name="variante" id="variante-a" open>
+<summary>A · Blackbox gegen Liberty</summary>
+<h3 id="a">A: Von außen gegen den laufenden Liberty</h3>
+<p><strong>Die Idee:</strong> Der Test ist ein HTTP-Client. Er schickt Anfragen an den laufenden Server und
+prüft die Antworten – und, über eine zweite Verbindung, was in der Datenbank angekommen ist.
+Was im Server passiert, sieht er nicht: eine <strong>Blackbox</strong>.</p>
+<figure class="lt-skizze">
+<div class="lt-zone lt-zone--test"><span class="lt-zone__titel">Test-JVM (Failsafe)</span><div class="lt-kasten">REST Assured</div><div class="lt-kasten">AssertJ-DB</div><div class="lt-kasten lt-kasten--mock">WireMock</div></div>
+<div class="lt-pfeil">HTTP</div>
+<div class="lt-zone lt-zone--app"><span class="lt-zone__titel">Liberty-JVM</span><div class="lt-kasten">Ticket-App, unverändert</div><div class="lt-kasten lt-kasten--klein">Konfiguration: DB-URL, URL externer Dienste</div></div>
+<div class="lt-pfeil">JDBC</div>
+<div class="lt-zone lt-zone--db"><span class="lt-zone__titel">Datenbank</span><div class="lt-kasten">H2-Datei unter <code>target/</code>, <code>AUTO_SERVER=TRUE</code></div></div>
+<figcaption>Zwei Prozesse auf demselben Rechner. AssertJ-DB verbindet sich zusätzlich direkt mit der H2-Datei; WireMock antwortet an Stelle eines externen Dienstes.</figcaption>
+</figure>
+<p>Das <code>liberty-maven-plugin</code> startet den Server vor den Integrationstests und stoppt ihn
+danach; Failsafe führt die Tests (<code>*IT.java</code>) dazwischen aus. Der Pfad der Datenbankdatei
+steht einmal als Property und geht an beide – an Liberty als Server-Variable <code>db.path</code>, an
+die Tests als fertige JDBC-URL <code>db.url</code>:</p>
+<pre><code class="language-xml">&lt;properties&gt;
+  &lt;liberty-maven-plugin.version&gt;3.12.5&lt;/liberty-maven-plugin.version&gt;
+  &lt;maven-failsafe-plugin.version&gt;3.6.1&lt;/maven-failsafe-plugin.version&gt;
+  &lt;!-- absolute path: Liberty and the tests run in different working directories --&gt;
+  &lt;db.path&gt;${project.build.directory}/ticketdb&lt;/db.path&gt;
+  &lt;liberty.var.db.path&gt;${db.path}&lt;/liberty.var.db.path&gt;
+&lt;/properties&gt;
+
+&lt;build&gt;
+  &lt;pluginManagement&gt;
+    &lt;plugins&gt;
+      &lt;plugin&gt;
+        &lt;groupId&gt;io.openliberty.tools&lt;/groupId&gt;
+        &lt;artifactId&gt;liberty-maven-plugin&lt;/artifactId&gt;
+        &lt;version&gt;${liberty-maven-plugin.version}&lt;/version&gt;
+      &lt;/plugin&gt;
+      &lt;plugin&gt;
+        &lt;groupId&gt;org.apache.maven.plugins&lt;/groupId&gt;
+        &lt;artifactId&gt;maven-failsafe-plugin&lt;/artifactId&gt;
+        &lt;version&gt;${maven-failsafe-plugin.version}&lt;/version&gt;
+      &lt;/plugin&gt;
+    &lt;/plugins&gt;
+  &lt;/pluginManagement&gt;
+  &lt;plugins&gt;
+    &lt;plugin&gt;
+      &lt;groupId&gt;io.openliberty.tools&lt;/groupId&gt;
+      &lt;artifactId&gt;liberty-maven-plugin&lt;/artifactId&gt;
+      &lt;executions&gt;
+        &lt;execution&gt;
+          &lt;id&gt;start-server&lt;/id&gt;
+          &lt;phase&gt;pre-integration-test&lt;/phase&gt;
+          &lt;goals&gt;
+            &lt;goal&gt;create&lt;/goal&gt;
+            &lt;goal&gt;install-feature&lt;/goal&gt;
+            &lt;goal&gt;deploy&lt;/goal&gt;
+            &lt;goal&gt;start&lt;/goal&gt;
+          &lt;/goals&gt;
+        &lt;/execution&gt;
+        &lt;execution&gt;
+          &lt;id&gt;stop-server&lt;/id&gt;
+          &lt;phase&gt;post-integration-test&lt;/phase&gt;
+          &lt;goals&gt;
+            &lt;goal&gt;stop&lt;/goal&gt;
+          &lt;/goals&gt;
+        &lt;/execution&gt;
+      &lt;/executions&gt;
+    &lt;/plugin&gt;
+    &lt;plugin&gt;
+      &lt;groupId&gt;org.apache.maven.plugins&lt;/groupId&gt;
+      &lt;artifactId&gt;maven-failsafe-plugin&lt;/artifactId&gt;
+      &lt;configuration&gt;
+        &lt;systemPropertyVariables&gt;
+          &lt;app.url&gt;http://localhost:9080&lt;/app.url&gt;
+          &lt;db.url&gt;jdbc:h2:file:${db.path};AUTO_SERVER=TRUE&lt;/db.url&gt;
+        &lt;/systemPropertyVariables&gt;
+      &lt;/configuration&gt;
+      &lt;executions&gt;
+        &lt;execution&gt;
+          &lt;goals&gt;
+            &lt;goal&gt;integration-test&lt;/goal&gt;
+            &lt;goal&gt;verify&lt;/goal&gt;
+          &lt;/goals&gt;
+        &lt;/execution&gt;
+      &lt;/executions&gt;
+    &lt;/plugin&gt;
+  &lt;/plugins&gt;
+&lt;/build&gt;
+</code></pre>
+<p>Aus <code>liberty.var.db.path</code> macht das Plugin die Server-Variable <code>db.path</code>; die <code>server.xml</code>
+setzt sie in die Datenquelle ein: <code>URL=&quot;jdbc:h2:file:${db.path};AUTO_SERVER=TRUE&quot;</code>. Die
+Anwendung läuft unter dem Context-Root <code>/</code>. Der erste Test kennt nur HTTP:</p>
+<pre><code class="language-java">class TicketServletsIT {
+
+  @BeforeAll
+  static void setUp() {
+    RestAssured.baseURI = System.getProperty(&quot;app.url&quot;, &quot;http://localhost:9080&quot;);
+  }
+
+  @Test
+  void listShowsTickets() {
+    when()
+        .get(&quot;/tickets&quot;)
+        .then()
+        .statusCode(200)
+        .body(containsString(&quot;&lt;table&gt;&quot;));
+  }
+}
+</code></pre>
+<p>Der Test mit Datenbank legt ein Ticket mit <strong>eindeutigem Titel</strong> an und prüft mit AssertJ-DB
+die <strong>Änderung</strong> in der Tabelle, nicht die Gesamtzahl – so stören ihn Tickets, die schon in
+der Datei liegen, nicht:</p>
+<pre><code class="language-java">class TicketDatabaseIT {
+
+  private static AssertDbConnection connection;
+  private Changes changes;
+
+  @BeforeAll
+  static void setUp() {
+    RestAssured.baseURI = System.getProperty(&quot;app.url&quot;, &quot;http://localhost:9080&quot;);
+    connection = AssertDbConnectionFactory
+        .of(System.getProperty(&quot;db.url&quot;), &quot;sa&quot;, &quot;&quot;)
+        .create();
+  }
+
+  @BeforeEach
+  void recordChanges() {
+    changes = connection.changes().table(&quot;TICKET&quot;).build();
+  }
+
+  @Test
+  void createInsertsExactlyOneRow() {
+    String title = &quot;Test &quot; + UUID.randomUUID();
+
+    changes.setStartPointNow();
+    given()
+        .formParam(&quot;title&quot;, title)
+        .formParam(&quot;priority&quot;, &quot;HIGH&quot;)
+        .when()
+        .post(&quot;/create-ticket&quot;);
+    changes.setEndPointNow();
+
+    assertThat(changes)
+        .hasNumberOfChanges(1)
+        .change().isCreation()
+        .rowAtEndPoint()
+        .value(&quot;TITLE&quot;).isEqualTo(title)
+        .value(&quot;STATUS&quot;).isEqualTo(&quot;OPEN&quot;);
+  }
+}
+</code></pre>
+<p><code>assertThat</code> kommt hier aus <code>org.assertj.db.api.Assertions</code>.</p>
+<p>Führe alle Tests einmal aus, mit Start und Stopp des Servers:</p>
+<pre><code class="language-bash">mvn verify
+</code></pre>
+<p>Starte für die tägliche Arbeit den Dev-Modus; dort startest Du die Tests mit
+<kbd>Enter</kbd>:</p>
+<pre><code class="language-bash">mvn liberty:dev
+</code></pre>
+<p>Lass die Tests nach jeder Änderung automatisch laufen:</p>
+<pre><code class="language-bash">mvn liberty:dev -DhotTests=true
+</code></pre>
+<p>Damit geht <strong>testgetriebene Entwicklung auf HTTP-Ebene:</strong> Test schreiben, rot, umsetzen,
+der Dev-Modus lädt die Klasse nach, grün – ohne Neustart.</p>
+<p><strong>Was sich ersetzen lässt – nur über Konfiguration:</strong></p>
+<ul>
+<li><strong>Die Datenbank:</strong> ein anderer Pfad, über die Server-Variable <code>db.path</code> oder eine Datei in
+<code>configDropins</code>.</li>
+<li><strong>Externe Dienste:</strong> Ihre URL kommt aus MicroProfile Config. Der Test startet
+<strong>WireMock als Bibliothek</strong> in seiner eigenen JVM und antwortet an Stelle des Dienstes –
+kein Container.</li>
+<li><strong>Nichts im Inneren.</strong> Eine Bean im laufenden Liberty lässt sich von außen nicht gegen
+einen Mock tauschen. Ein Gegenstück zu <code>@InjectMock</code> aus Quarkus gibt es nicht.</li>
+</ul>
+<p>Die Ticket-App fragt den users-service unter
+<code>users-api/mp-rest/url=http://localhost:9081/api</code>. Der Test startet WireMock auf genau
+diesem Port – eine zweite Konfiguration braucht es dann nicht:</p>
+<pre><code class="language-java">class AssigneeIT {
+
+  private static final int USERS_PORT = 9081;
+  private static WireMockServer usersService;
+
+  @BeforeAll
+  static void setUp() {
+    RestAssured.baseURI = System.getProperty(&quot;app.url&quot;, &quot;http://localhost:9080&quot;);
+    usersService = new WireMockServer(options().port(USERS_PORT));
+    usersService.start();
+    usersService.stubFor(get(urlEqualTo(&quot;/api/users/alice&quot;))
+        .willReturn(okJson(&quot;&quot;&quot;
+            { &quot;login&quot;: &quot;alice&quot;, &quot;name&quot;: &quot;Alice Adams&quot; }
+            &quot;&quot;&quot;)));
+  }
+
+  @AfterAll
+  static void tearDown() {
+    usersService.stop();
+  }
+
+  @Test
+  void ticketForKnownAssigneeIsCreated() {
+    given()
+        .contentType(ContentType.JSON)
+        .body(&quot;&quot;&quot;
+            { &quot;title&quot;: &quot;Test %s&quot;, &quot;assignee&quot;: &quot;alice&quot; }
+            &quot;&quot;&quot;.formatted(UUID.randomUUID()))
+        .when()
+        .post(&quot;/api/tickets&quot;)
+        .then()
+        .statusCode(201);
+  }
+}
+</code></pre>
+<p>Die Musterlösung startet WireMock nur, wenn der Port frei ist – läuft der echte
+users-service schon daneben, nimmt der Test ihn.</p>
+<p><strong>Technische Voraussetzungen:</strong></p>
+<ul>
+<li><code>io.openliberty.tools:liberty-maven-plugin</code> und
+<code>org.apache.maven.plugins:maven-failsafe-plugin</code>; der Maven-Spiegel muss die
+Open-Liberty-Laufzeit liefern.</li>
+<li>Testabhängigkeiten: <code>org.junit.jupiter:junit-jupiter</code>, <code>io.rest-assured:rest-assured</code>
+(für JSON-Antworten seit REST Assured 6 zusätzlich <code>io.rest-assured:json-path</code>),
+<code>org.assertj:assertj-db</code> (3.0.x), bei Bedarf <code>org.wiremock:wiremock-standalone</code> (3.13.x).</li>
+<li>Der H2-Treiber <code>com.h2database:h2</code> im Scope <code>provided</code>: Das Plugin kopiert ihn in den
+Server (<code>copyDependencies</code>), und die Tests haben ihn für die zweite Verbindung.</li>
+<li>H2 als <strong>Datei</strong> mit <code>AUTO_SERVER=TRUE</code> und <strong>absolutem Pfad</strong>: Der erste Prozess öffnet
+die Datei und einen kleinen Server dazu, der zweite verbindet sich darüber.</li>
+<li>Freie Ports: 9080 für Liberty, 9081 für WireMock.</li>
+</ul>
+<p><strong>Chancen:</strong> Der echte Server mit echter <code>server.xml</code>, echten Features, echtem JPA und echten
+Transaktionen. Die Tests überleben jeden Umbau im Inneren – genau das, was ein
+Sicherheitsnetz für die Schichtenarchitektur braucht.</p>
+<p><strong>Grenzen:</strong> Fehler zeigen sich nur an der Oberfläche; der Test sagt, <strong>dass</strong> etwas
+falsch ist, selten <strong>wo</strong>. Sonderfälle im Inneren (ein Dienst wirft eine Ausnahme) lassen
+sich nur herstellen, wenn sie über Konfiguration erreichbar sind.</p>
+<p><strong>Im Kurs:</strong> ab dem Modul <em>Integrationstests</em>, vor der Schichtenarchitektur.</p>
+</details>
+<details class="skr-tabs__panel" name="variante" id="variante-b">
+<summary>B · Ohne Liberty</summary>
+<h3 id="b">B: Ohne Liberty – Mockito und Weld</h3>
+<p><strong>Die Idee:</strong> Die Fachlogik braucht keinen Server. Ein Unit-Test erzeugt den <code>TicketService</code>
+selbst und gibt ihm einen Mock für <code>TicketSink</code>. Wo CDI selbst getestet werden soll – ein
+Interceptor, ein Producer, die Methodenvalidierung –, startet <strong>weld-junit5</strong> einen kleinen
+CDI-Container im Test, ohne Liberty.</p>
+<figure class="lt-skizze">
+<div class="lt-zone lt-zone--test"><span class="lt-zone__titel">Test-JVM (Surefire)</span><div class="lt-kasten">JUnit 5 + Mockito</div><div class="lt-kasten"><code>TicketService</code> (echt)</div><div class="lt-kasten lt-kasten--mock"><code>TicketSink</code> (Mock)</div><div class="lt-kasten lt-kasten--klein">bei Bedarf: Weld SE als CDI-Container</div></div>
+<div class="lt-pfeil lt-pfeil--leer">kein Server</div>
+<div class="lt-zone lt-zone--aus"><span class="lt-zone__titel">Liberty, Datenbank</span><div class="lt-kasten lt-kasten--klein">nicht beteiligt</div></div>
+<figcaption>Alles läuft in einem Prozess. Die Datenbank ersetzt der Mock hinter dem Interface <code>TicketSink</code>.</figcaption>
+</figure>
+<p>Das geht erst <strong>nach der Dependency Inversion:</strong> Solange der <code>TicketService</code> den
+<code>EntityManager</code> selbst benutzt, gibt es nichts, was ein Mock ersetzen könnte. Bekommt er
+<code>TicketSink</code> über den Konstruktor, reicht der Test einen Stellvertreter hinein:</p>
+<pre><code class="language-java">@ExtendWith(MockitoExtension.class)
+class TicketServiceTest {
+
+  @Mock
+  TicketSink sink;
+
+  TicketService service;
+
+  @BeforeEach
+  void setUp() {
+    service = new TicketService(sink);
+  }
+
+  @Test
+  void createSetsCreationTimeAndSaves() {
+    Ticket ticket = new Ticket();
+    when(sink.save(any())).thenAnswer(invocation -&gt; invocation.getArgument(0));
+
+    Ticket created = service.create(ticket);
+
+    assertNotNull(created.getCreatedAt());
+    verify(sink).save(ticket);
+  }
+}
+</code></pre>
+<p>Mockito kommt als <strong>Java-Agent</strong> in die JVM der Unit-Tests, statt sich zur Laufzeit selbst
+anzuhängen (sonst warnt die JVM). Das <code>maven-dependency-plugin</code> stellt dafür den Pfad der
+JAR als Property bereit, Surefire übergibt ihn:</p>
+<pre><code class="language-xml">&lt;plugin&gt;
+  &lt;groupId&gt;org.apache.maven.plugins&lt;/groupId&gt;
+  &lt;artifactId&gt;maven-dependency-plugin&lt;/artifactId&gt;
+  &lt;executions&gt;
+    &lt;execution&gt;
+      &lt;goals&gt;
+        &lt;goal&gt;properties&lt;/goal&gt;
+      &lt;/goals&gt;
+    &lt;/execution&gt;
+  &lt;/executions&gt;
+&lt;/plugin&gt;
+&lt;plugin&gt;
+  &lt;groupId&gt;org.apache.maven.plugins&lt;/groupId&gt;
+  &lt;artifactId&gt;maven-surefire-plugin&lt;/artifactId&gt;
+  &lt;configuration&gt;
+    &lt;argLine&gt;-javaagent:${org.mockito:mockito-core:jar}&lt;/argLine&gt;
+  &lt;/configuration&gt;
+&lt;/plugin&gt;
+</code></pre>
+<p>Für CDI-Features startet weld-junit5 nur die Klassen, die der Test nennt. Der Test für den
+Interceptor <code>@LogPerformance</code> bringt seine eigene kleine Bean mit, damit er nicht von der App
+abhängt:</p>
+<pre><code class="language-java">@EnableAutoWeld
+@AddBeanClasses(LogPerformanceInterceptorTest.SampleBean.class)
+@AddEnabledInterceptors(LogPerformanceInterceptor.class)
+class LogPerformanceInterceptorTest {
+
+  @ApplicationScoped
+  @LogPerformance
+  static class SampleBean {
+    String work() {
+      return &quot;done&quot;;
+    }
+  }
+
+  @Inject
+  SampleBean bean;
+
+  // a java.util.logging handler collects the log records in &quot;records&quot;
+
+  @Test
+  void callIsLoggedWithMethodName() {
+    String result = bean.work();
+
+    assertEquals(&quot;done&quot;, result); // the interceptor passes the result through
+    assertEquals(1, records.size());
+  }
+}
+</code></pre>
+<p><strong>Was sich ersetzen lässt:</strong> alles hinter einem Interface – im Unit-Test mit Mockito, im
+CDI-Test über ein Feld mit <code>@Produces</code> und <code>@ExcludeBean</code> oder über <code>MockBean.builder()</code>.</p>
+<p><strong>Technische Voraussetzungen:</strong></p>
+<ul>
+<li><code>org.junit.jupiter:junit-jupiter</code> und <code>org.mockito:mockito-junit-jupiter</code> (über die
+<code>mockito-bom</code>), beide im Scope <code>test</code>; Surefire führt sie aus, Mockito als Java-Agent über
+<code>maven-dependency-plugin</code> (Ziel <code>properties</code>) und die <code>argLine</code>.</li>
+<li>Für CDI-Tests <code>org.jboss.weld:weld-junit5</code> in <strong>5.0.x</strong> (Weld 6, passt zu EE 11). Ab 6.0
+heißt das Artefakt <code>weld-junit-jupiter</code> und zielt auf CDI 5 (EE 12).</li>
+<li>Für Bean Validation im Unit-Test <code>org.hibernate.validator:hibernate-validator</code> und
+<code>org.glassfish.expressly:expressly</code> auf dem Testpfad – im Server liefert Liberty das, im
+Test niemand. Für Methodenvalidierung über CDI käme <code>hibernate-validator-cdi</code> dazu.</li>
+<li>Eine Architektur mit Interfaces und Konstruktorinjektion.</li>
+</ul>
+<p><strong>Chancen:</strong> Die schnellste Schleife – Millisekunden, kein Server, kein Port. Jeder Sonderfall
+lässt sich herstellen, weil der Mock alles liefern kann. Fehler zeigen genau auf die Klasse.</p>
+<p><strong>Grenzen:</strong> Das Zusammenspiel mit Liberty prüft niemand: Features, <code>server.xml</code>, JPA-Mapping,
+Transaktionen. Ein grüner Unit-Test heißt nicht, dass die App startet.</p>
+<p><strong>Im Kurs:</strong> direkt nach der Dependency Inversion. <strong>Dass es erst jetzt geht, ist die
+Motivation für die Schichtenarchitektur.</strong></p>
+</details>
+<details class="skr-tabs__panel" name="variante" id="variante-c">
+<summary>C · Arquillian im Server</summary>
+<h3 id="c">C: Arquillian – der Test läuft im Liberty</h3>
+<p><strong>Die Idee:</strong> Arquillian packt die Testklasse mit einer Auswahl von Klassen in ein kleines
+Archiv (<strong>Micro-Deployment</strong>), spielt es in einen Liberty ein und führt den Test <strong>dort</strong> aus.
+Im Test funktionieren <code>@Inject</code>, echtes JPA und echte Transaktionen. Im Modus <em>managed</em>
+startet Arquillian einen lokal installierten Liberty – zum Beispiel den, den das
+<code>liberty-maven-plugin</code> unter <code>target/liberty/wlp</code> anlegt.</p>
+<figure class="lt-skizze">
+<div class="lt-zone lt-zone--test"><span class="lt-zone__titel">Maven-JVM</span><div class="lt-kasten">Arquillian startet Liberty und spielt das Archiv ein</div></div>
+<div class="lt-pfeil">Deployment</div>
+<div class="lt-zone lt-zone--app"><span class="lt-zone__titel">Liberty-JVM</span><div class="lt-kasten">Micro-Deployment: Test + ausgewählte Klassen</div><div class="lt-kasten lt-kasten--mock">Stub als <code>@Alternative</code></div></div>
+<div class="lt-pfeil">JDBC</div>
+<div class="lt-zone lt-zone--db"><span class="lt-zone__titel">Datenbank</span><div class="lt-kasten">H2-Datei</div></div>
+<figcaption>Der Test wandert in den Server. Was im Archiv fehlt, gibt es für ihn nicht; ein Stub im Archiv ersetzt eine Bean.</figcaption>
+</figure>
+<pre><code class="language-java">@ExtendWith(ArquillianExtension.class)
+class TicketServiceArquillianIT {
+
+  @Deployment
+  static WebArchive deployment() {
+    return ShrinkWrap.create(WebArchive.class, &quot;ticket-test.war&quot;)
+        .addClasses(Ticket.class, TicketStatus.class, TicketPriority.class,
+            TicketService.class, TicketSink.class, StubTicketSink.class)
+        .addAsWebInfResource(EmptyAsset.INSTANCE, &quot;beans.xml&quot;);
+  }
+
+  @Inject
+  TicketService service;
+
+  @Test
+  void createSetsCreationTime() {
+    Ticket created = service.create(new Ticket());
+
+    assertNotNull(created.getCreatedAt());
+  }
+}
+</code></pre>
+<p><code>StubTicketSink</code> ist eine Klasse im Testcode: Sie trägt <code>@Alternative</code> und <code>@Priority(1)</code>
+und ersetzt damit im Archiv die echte Persistenz (<code>JpaTicketSink</code> ist gar nicht erst darin). Die Verbindung zum Server beschreibt eine <code>arquillian.xml</code> unter
+<code>src/test/resources</code>:</p>
+<pre><code class="language-xml">&lt;arquillian xmlns=&quot;http://jboss.org/schema/arquillian&quot;&gt;
+  &lt;container qualifier=&quot;liberty-managed&quot; default=&quot;true&quot;&gt;
+    &lt;configuration&gt;
+      &lt;property name=&quot;wlpHome&quot;&gt;target/liberty/wlp&lt;/property&gt;
+      &lt;property name=&quot;serverName&quot;&gt;defaultServer&lt;/property&gt;
+      &lt;property name=&quot;httpPort&quot;&gt;9080&lt;/property&gt;
+    &lt;/configuration&gt;
+  &lt;/container&gt;
+&lt;/arquillian&gt;
+</code></pre>
+<p><strong>Was sich ersetzen lässt:</strong> jede Bean – über eine <code>@Alternative</code> im Micro-Deployment.
+Mockito-Mocks gehen über einen Producer im Archiv; dann muss Mockito mit ins Archiv.</p>
+<p><strong>Technische Voraussetzungen:</strong></p>
+<ul>
+<li><code>io.openliberty.arquillian:arquillian-liberty-managed-jakarta-junit5</code> (3.0.0, Mai 2026,
+für Jakarta EE 9–11), dazu die BOM <code>org.jboss.arquillian:arquillian-bom</code>.</li>
+<li>Ein installierter Liberty; <code>wlpHome</code> ist Pflicht in der <code>arquillian.xml</code>.</li>
+<li>In der <code>server.xml</code> laut README das Feature <code>localConnector-1.0</code>, dazu <code>pages-3.0</code> oder
+<code>restfulWS-3.0</code> und <code>&lt;applicationMonitor updateTrigger=&quot;mbean&quot;/&gt;</code>. Ob die
+EE-11-Fassungen der Features genauso funktionieren, ist <strong>nicht geprüft</strong>.</li>
+<li><strong>Bekanntes Problem:</strong> Der Adapter 3.0.0 bringt die APIs von CDI 3.0 und Servlet 5.0 als
+compile-Abhängigkeiten mit, die die EE-11-APIs überschatten (Issue #165). Ausweg:
+<code>exclusions</code> an der Abhängigkeit.</li>
+</ul>
+<p><strong>Chancen:</strong> Tests mit echtem CDI, JPA und Transaktionen – und trotzdem gezielt ersetzbare
+Beans. Das, was Variante A fehlt, ohne auf den Server zu verzichten.</p>
+<p><strong>Grenzen:</strong> Hoher Einrichtungsaufwand, ein Deployment je Testklasse (langsam), wenig
+verbreitet und entsprechend wenig Hilfe im Netz. Das Micro-Deployment ist nicht die ganze
+App: Was fehlt, fällt erst in Produktion auf.</p>
+<p><strong>Im Kurs:</strong> nur als Ausblick, <strong>nicht im Kurs erprobt</strong>. Braucht keinen Container.</p>
+</details>
+<details class="skr-tabs__panel" name="variante" id="variante-d">
+<summary>D · Container ✘</summary>
+<h3 id="d">D: MicroShed Testing und Testcontainers</h3>
+<div class="skr-callout skr-callout--warning">
+<p><strong>Scheidet für diesen Kurs aus.</strong> Variante D braucht Docker oder Podman auf dem Rechner, auf
+dem die Tests laufen. Bei unseren Kunden ist das <strong>lokal nicht möglich</strong>. Wir zeigen sie nur,
+damit Du sie einordnen kannst, wenn sie Dir in Anleitungen begegnet.</p>
+</div>
+<p><strong>Die Idee:</strong> Die Anwendung läuft als <strong>Liberty-Image in einem Container</strong>, die Datenbank in
+einem zweiten. Der Test steuert beide von außen – eine Blackbox wie A, nur dass die Umgebung
+der Produktion fast gleicht.</p>
+<figure class="lt-skizze">
+<div class="lt-zone lt-zone--test"><span class="lt-zone__titel">Test-JVM</span><div class="lt-kasten">Testcontainers startet die Container</div></div>
+<div class="lt-pfeil">HTTP</div>
+<div class="lt-zone lt-zone--app lt-zone--container"><span class="lt-zone__titel">Container: Liberty-Image</span><div class="lt-kasten">Ticket-App</div></div>
+<div class="lt-pfeil">JDBC</div>
+<div class="lt-zone lt-zone--db lt-zone--container"><span class="lt-zone__titel">Container: Datenbank</span><div class="lt-kasten">z. B. PostgreSQL</div></div>
+<figcaption>Gestrichelter Rahmen: ein Container. Ohne Docker oder Podman startet keiner davon.</figcaption>
+</figure>
+<pre><code class="language-java">@MicroShedTest
+class TicketResourceIT {
+
+  @Container
+  static ApplicationContainer app = new ApplicationContainer()
+      .withAppContextRoot(&quot;/&quot;)
+      .withReadinessPath(&quot;/health/ready&quot;);
+
+  // tests send HTTP requests to the container
+}
+</code></pre>
+<p><strong>Was sich ersetzen lässt:</strong> wie bei A nur über Konfiguration – dafür lassen sich Nachbarn
+(Datenbank, Message Broker) als echte Container dazustellen.</p>
+<p><strong>Technische Voraussetzungen:</strong></p>
+<ul>
+<li><strong>Docker oder Podman lokal</strong> – bei unseren Kunden <strong>nicht vorhanden</strong>.</li>
+<li><code>org.testcontainers:junit-jupiter</code> bzw. <code>org.microshed:microshed-testing-liberty</code>, ein
+<code>Dockerfile</code> für das Liberty-Image, Zugriff auf eine Image-Registry.</li>
+</ul>
+<p><strong>Chancen:</strong> Am nächsten an der Produktion; die Datenbank ist dieselbe wie dort, nicht H2.</p>
+<p><strong>Grenzen:</strong> Ohne Container geht nichts. Dazu langsam (Image bauen, Container starten).
+MicroShed Testing hat seit dem Release 0.9.2 (Dezember 2023, noch <code>javax</code>) keine neue
+Version veröffentlicht; Jakarta unterstützt laut README erst 0.9.3, die auf Maven Central
+nicht erschienen ist. Open Liberty führt heute einen Guide zu <strong>Testcontainers direkt</strong>.</p>
+<p><strong>Im Kurs:</strong> <strong>entfällt</strong> – kein lokaler Container möglich.</p>
+</details>
+</div>
+<h2 id="vergleich">Die Varianten im Vergleich</h2>
+<p class="lt-legende"><span class="lt-wert lt-wert--gut"><span aria-hidden="true">●</span> günstig</span> <span class="lt-wert lt-wert--mittel"><span aria-hidden="true">◐</span> mittel</span> <span class="lt-wert lt-wert--schlecht"><span aria-hidden="true">○</span> ungünstig</span> <span class="lt-wert lt-wert--aus"><span aria-hidden="true">✘</span> scheidet aus</span></p>
+<table class="lt-vergleich">
+<caption>Die vier Testvarianten nach Aufwand, Chancen und Voraussetzungen</caption>
+<thead>
+<tr><th scope="col">Kriterium</th><th scope="col">A · Blackbox gegen Liberty</th><th scope="col">B · Ohne Liberty</th><th scope="col">C · Arquillian</th><th scope="col">D · Container</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Einrichtungsaufwand</th><td><span class="lt-wert lt-wert--mittel"><span aria-hidden="true">◐</span> mittel</span> – zwei Plugins, DB-URL an Server und Test reichen</td><td><span class="lt-wert lt-wert--gut"><span aria-hidden="true">●</span> gering</span> – zwei bis drei Testabhängigkeiten</td><td><span class="lt-wert lt-wert--schlecht"><span aria-hidden="true">○</span> hoch</span> – Adapter, <code>arquillian.xml</code>, <code>server.xml</code>, Exclusions, Micro-Deployments</td><td><span class="lt-wert lt-wert--mittel"><span aria-hidden="true">◐</span> mittel</span> – Dockerfile, Image, Testcontainers</td></tr>
+<tr><th scope="row">Ausführungszeit, TDD-Schleife</th><td><span class="lt-wert lt-wert--mittel"><span aria-hidden="true">◐</span> Sekunden</span> im Dev-Modus (Server läuft schon); <code>mvn verify</code> startet ihn eigens</td><td><span class="lt-wert lt-wert--gut"><span aria-hidden="true">●</span> Millisekunden</span></td><td><span class="lt-wert lt-wert--schlecht"><span aria-hidden="true">○</span> langsam</span> – ein Deployment je Testklasse</td><td><span class="lt-wert lt-wert--schlecht"><span aria-hidden="true">○</span> langsam</span> – Image bauen, Container starten</td></tr>
+<tr><th scope="row">Mocken</th><td><span class="lt-wert lt-wert--schlecht"><span aria-hidden="true">○</span> nur Konfiguration</span> – DB-URL, externe Dienste auf WireMock</td><td><span class="lt-wert lt-wert--gut"><span aria-hidden="true">●</span> alles</span> – Mockito, <code>@Produces</code>, <code>MockBean</code></td><td><span class="lt-wert lt-wert--gut"><span aria-hidden="true">●</span> jede Bean</span> – <code>@Alternative</code> im Archiv, Mockito über Producer</td><td><span class="lt-wert lt-wert--schlecht"><span aria-hidden="true">○</span> nur Konfiguration</span></td></tr>
+<tr><th scope="row">Datenbank prüfen</th><td><span class="lt-wert lt-wert--gut"><span aria-hidden="true">●</span> ja</span> – AssertJ-DB über H2 mit <code>AUTO_SERVER</code></td><td><span class="lt-wert lt-wert--aus"><span aria-hidden="true">✘</span> keine Datenbank</span> – <code>TicketSink</code> ist ein Mock</td><td><span class="lt-wert lt-wert--gut"><span aria-hidden="true">●</span> ja</span> – echtes JPA im Test</td><td><span class="lt-wert lt-wert--gut"><span aria-hidden="true">●</span> ja</span> – per JDBC in den Container</td></tr>
+<tr><th scope="row">Nähe zur Produktion</th><td><span class="lt-wert lt-wert--gut"><span aria-hidden="true">●</span> hoch</span> – ganze App, echte Konfiguration</td><td><span class="lt-wert lt-wert--schlecht"><span aria-hidden="true">○</span> gering</span> – kein Server</td><td><span class="lt-wert lt-wert--mittel"><span aria-hidden="true">◐</span> mittel</span> – echter Server, aber nur ein Ausschnitt der App</td><td><span class="lt-wert lt-wert--gut"><span aria-hidden="true">●</span> sehr hoch</span> – Image und Datenbank wie in Produktion</td></tr>
+<tr><th scope="row">Technische Voraussetzungen</th><td><code>liberty-maven-plugin</code>, Failsafe, REST Assured, AssertJ-DB, H2 als Datei, freier Port</td><td>JUnit 5, Mockito, weld-junit5 5.0.x; für Validierung Hibernate Validator + CDI-Modul + Expressly</td><td>Liberty-Arquillian-Adapter 3.0.0, Arquillian-BOM, installierter Liberty, <code>localConnector-1.0</code></td><td>Docker oder Podman, Testcontainers bzw. MicroShed, Dockerfile, Registry</td></tr>
+<tr><th scope="row">Container nötig?</th><td><span class="lt-wert lt-wert--gut"><span aria-hidden="true">●</span> nein</span></td><td><span class="lt-wert lt-wert--gut"><span aria-hidden="true">●</span> nein</span></td><td><span class="lt-wert lt-wert--gut"><span aria-hidden="true">●</span> nein</span></td><td><span class="lt-wert lt-wert--aus"><span aria-hidden="true">✘</span> ja – lokal bei unseren Kunden nicht möglich</span></td></tr>
+<tr><th scope="row">Reife, Pflege</th><td><span class="lt-wert lt-wert--gut"><span aria-hidden="true">●</span> Standardweg</span> der Open-Liberty-Guides, Plugin aktiv gepflegt</td><td><span class="lt-wert lt-wert--gut"><span aria-hidden="true">●</span> sehr verbreitet</span>, aktiv gepflegt</td><td><span class="lt-wert lt-wert--schlecht"><span aria-hidden="true">○</span> wenig verbreitet</span> – Adapter 3.0.0 (Mai 2026), Issue #165 offen</td><td><span class="lt-wert lt-wert--mittel"><span aria-hidden="true">◐</span> geteilt</span> – MicroShed ohne Release seit 2023, Testcontainers aktiv</td></tr> 
+<tr><th scope="row">Einsatz im Kurs</th><td><span class="lt-wert lt-wert--gut"><span aria-hidden="true">●</span> ab <em>Integrationstests</em></span>, vor der Schichtenarchitektur</td><td><span class="lt-wert lt-wert--gut"><span aria-hidden="true">●</span> ab der Dependency Inversion</span></td><td><span class="lt-wert lt-wert--mittel"><span aria-hidden="true">◐</span> Ausblick</span>, nicht erprobt</td><td><span class="lt-wert lt-wert--aus"><span aria-hidden="true">✘</span> entfällt</span> – keine Container</td></tr>
+</tbody>
+</table>
+<h2 id="im-kurs">So machen wir es im Kurs</h2>
+<ol class="lt-weg">
+<li><strong>Manuell.</strong> Bis zum Modul <em>Integrationstests</em> prüfst Du die App im Browser und mit <code>curl</code>. Der Aufwand dafür ist der Grund für alles Weitere.</li>
+<li><strong>Variante A vor der Schichtenarchitektur.</strong> Blackbox-Tests gegen den laufenden Liberty, die Datenbank mit AssertJ-DB geprüft – das Sicherheitsnetz für den Umbau, weil sie vom Inneren nichts wissen.</li>
+<li><strong>A und B nach der Dependency Inversion.</strong> Sobald der <code>TicketService</code> nur noch <code>TicketSink</code> kennt, kommen Unit-Tests mit Mockito und CDI-Tests mit weld-junit5 dazu. A bleibt für das Zusammenspiel.</li>
+<li><strong>C als Ausblick.</strong> Wer Beans im echten Server ersetzen will, findet hier den Weg – mit Aufwand.</li>
+<li><strong>D entfällt.</strong> Ohne lokale Container gibt es weder Testcontainers noch MicroShed.</li>
+</ol>
+<div class="skr-callout skr-callout--info">
+<p><strong>Merksatz:</strong> Von außen prüfst Du, <strong>dass</strong> die App als Ganzes funktioniert; von innen,
+<strong>warum</strong>. Ersetzen kannst Du nur dort, wo Du die Verdrahtung in der Hand hast – im
+laufenden Liberty ist das die Konfiguration, im eigenen Test jede Bean hinter einem
+Interface.</p>
+</div>
+
+  </main>
+  <div class="skr-print-contact" aria-hidden="true">
+  <span>Kontakt: https://atvantage-academy.github.io/academy-online/</span>
+  <span>academy@atvantage.com</span>
+</div>
+
+</body>
+</html>

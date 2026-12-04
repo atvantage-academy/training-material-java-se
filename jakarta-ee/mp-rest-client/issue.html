@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="de" data-skr-effects="page-transitions translucent-header reading-progress">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="skr-root" content="../../">
+<script src="../../skriptorium/skr.js?v=c06299bd"></script>
+<title>Zuständige beim users-service prüfen mit MicroProfile REST Client · ATVANTAGE Academy</title>
+<meta name="description" content="Gib Tickets eine zuständige Person und lass die Ticket-App beim users-service nachfragen, ob es sie gibt – mit einem typsicheren REST Client hinter einem Interface der Domäne, getestet mit WireMock.">
+
+<meta property="og:site_name" content="ATVANTAGE Academy">
+<meta property="og:title" content="Zuständige beim users-service prüfen mit MicroProfile REST Client">
+<meta property="og:description" content="Gib Tickets eine zuständige Person und lass die Ticket-App beim users-service nachfragen, ob es sie gibt – mit einem typsicheren REST Client hinter einem Interface der Domäne, getestet mit WireMock.">
+<meta property="og:type" content="article">
+<link rel="preload" href="../../themes/atvantage/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../themes/default/theme.css?v=b795c99c" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/fonts.css?v=0f189d71" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/tokens/colors.css?v=8ed47a94" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/tokens/typography.css?v=6445d4d3" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/tokens/spacing.css?v=58e35278" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/tokens/components.css?v=3fcd65a3" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/tokens/base.css?v=b47b1e2d" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/theme.css?v=e7026433" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/didaktikon/theme.css?v=4a593b58" data-skr-source="theme">
+<link rel="stylesheet" href="../../skriptorium/tokens.css?v=28abf864">
+<link rel="stylesheet" href="../../extensions/didaktikon/tokens.css?v=5966d76a">
+<link rel="stylesheet" href="../../skriptorium/base.css?v=86e37c43">
+<link rel="stylesheet" href="../../skriptorium/components.css?v=3a968127">
+<link rel="stylesheet" href="../../skriptorium/doclinks.css?v=2ef23515">
+<link rel="stylesheet" href="../../skriptorium/linkmarks.css?v=a6e38666">
+<link rel="stylesheet" href="../../skriptorium/site.css?v=2a7f5baf">
+<link rel="stylesheet" href="../../skriptorium/logo.css?v=43a7fbaf">
+<link rel="stylesheet" href="../../skriptorium/guide.css?v=1237e482">
+<link rel="stylesheet" media="print" href="../../skriptorium/print.css?v=6c7ec44c">
+<meta name="generator" content="Skriptorium 2.0.0-rc.15">
+<script type="application/json" id="skr-build-info">{"audience":"learner","extensions":[{"name":"didaktikon","version":"2.0.0-rc.11"}],"internal":false,"languages":["de"],"skriptorium":"2.0.0-rc.15","theme":"didaktikon","themeOptions":["didaktikon"],"themes":[{"name":"didaktikon","version":"2.0.0-rc.11"},{"name":"atvantage","version":"2.2.0"},{"name":"default","version":"2.0.0-rc.15"}]}</script>
+<script type="application/json" id="skr-page-info">{"clientApi":"full","defaultLanguage":"de","description":"Gib Tickets eine zuständige Person und lass die Ticket-App beim users-service nachfragen, ob es sie gibt – mit einem typsicheren REST Client hinter einem Interface der Domäne, getestet mit WireMock.","duration":40,"fields":null,"language":"de","languages":["de"],"layout":"didaktikon.exercise","pageId":"jakarta-ee-mp-rest-client-uebung","runtimeFragments":null,"siteIndex":"/skriptorium/site.json","title":"Zuständige beim users-service prüfen mit MicroProfile REST Client","topics":["MicroProfile","MicroProfile REST Client","Onion Architecture","Dependency Inversion","WireMock","Ticket-App"],"untranslated":null,"url":"/jakarta-ee/mp-rest-client/issue.html"}</script>
+<script type="application/json" id="skr-texts">{"didaktikon.capture":"Capture-Modus","didaktikon.captureExit":"beenden","didaktikon.captureText":"Text einblenden","didaktikon.crosswordAcross":"Waagerecht","didaktikon.crosswordCellAcross":"{number} waagerecht, Buchstabe {position}","didaktikon.crosswordCellDown":"{number} senkrecht, Buchstabe {position}","didaktikon.crosswordDown":"Senkrecht","didaktikon.crosswordHintLetter":"Tipp: Buchstabe","didaktikon.crosswordHintWord":"Tipp: Wort","didaktikon.crosswordRestart":"Neu beginnen","didaktikon.crosswordRestartText":"Deine Eingaben in diesem Rätsel werden gelöscht.","didaktikon.crosswordRestartTitle":"Kreuzworträtsel neu beginnen?","didaktikon.crosswordReveal":"Auflösen","didaktikon.crosswordRevealText":"Alle Felder werden ausgefüllt.","didaktikon.crosswordRevealTitle":"Kreuzworträtsel auflösen?","didaktikon.crosswordSolution":"Lösungswort","didaktikon.crosswordSolutionCell":"Lösungswort, Buchstabe {position}","didaktikon.crosswordSolved":"Gelöst – alle Begriffe stimmen.","didaktikon.doclinkCrossword":"Kreuzworträtsel","didaktikon.doclinkExercise":"Übung","didaktikon.doclinkQuiz":"Wissens-Check","didaktikon.doclinkSimulation":"Simulation","didaktikon.doclinkVisualization":"Visualisierung","didaktikon.exerciseObjectives":"Lernziele","didaktikon.exerciseQuestionsDone":"Du hast die Kontrollfragen beantwortet","didaktikon.exerciseReflectiveQuestions":"Reflexionsfragen","didaktikon.exerciseUserStory":"User Story","didaktikon.moduleBlock":"Grobthema: {block}","didaktikon.moduleDuration":"{minutes} Minuten","didaktikon.moduleMaterial":"Material","didaktikon.moduleMaterialOver":"Das Material dauert zusammen {material}′ – länger als das Modul mit {module}′.","didaktikon.quizAgain":"Noch einmal","didaktikon.quizCorrect":"Richtig.","didaktikon.quizCorrectCount":"{count} richtig","didaktikon.quizCorrectWouldBe":"Richtig wäre gewesen:","didaktikon.quizDone":"Fertig","didaktikon.quizEvaluate":"Auswertung","didaktikon.quizJump":"Zu Frage springen","didaktikon.quizNext":"Weiter","didaktikon.quizOverview":"Alle Fragen","didaktikon.quizOverviewClose":"Zurück zum Check","didaktikon.quizOverviewCorrect":"(richtig)","didaktikon.quizOverviewGoTo":"Zu dieser Frage","didaktikon.quizProgress":"Fortschritt","didaktikon.quizQuestionOf":"Frage {current} von {total}","didaktikon.quizRestart":"Neu beginnen","didaktikon.quizRestartText":"Deine Antworten in diesem Wissens-Check werden gelöscht.","didaktikon.quizRestartTitle":"Wissens-Check neu beginnen?","didaktikon.quizResult":"{correct} von {total} richtig","didaktikon.quizResultLong":"{correct} von {total} Fragen richtig","didaktikon.quizTrainerOnly":"Nur für Trainer:innen","didaktikon.quizWrong":"Nicht ganz.","didaktikon.scenarios":"Szenarien","didaktikon.simAllScenarios":"Alle Szenarien (Taste 0)","didaktikon.simControls":"Simulation steuern","didaktikon.simNext":"Schritt vor (→)","didaktikon.simNextAria":"Schritt vor","didaktikon.simOverview":"Übersicht","didaktikon.simPause":"Pause (Leertaste)","didaktikon.simPauseAria":"Pause","didaktikon.simPlay":"Abspielen (Leertaste)","didaktikon.simPlayAria":"Abspielen","didaktikon.simPrev":"Schritt zurück (←)","didaktikon.simPrevAria":"Schritt zurück","didaktikon.simPrintHint":"Diese Simulation lebt von der Bewegung. Auf Papier steht nur der gerade sichtbare Schritt – der QR-Code oben führt zurück zur laufenden Fassung.","didaktikon.simReset":"Zurück auf Anfang (Taste R)","didaktikon.simResetAria":"Zurück auf Anfang","didaktikon.simResize":"Breite der Erklärspalte (Pfeiltasten)","didaktikon.simScenarioCount":"{count} Szenarien","didaktikon.simScenarioKey":"{title} (Taste {number})","didaktikon.simScenarioTitle":"Szenario {number}","didaktikon.simSpeed":"Tempo wählen (Taste T)","didaktikon.simSpeedAria":"Tempo wählen","didaktikon.simSpeedMenu":"Tempo","didaktikon.simStepCount":"{count} Schritte","didaktikon.simStepCountOne":"{count} Schritt","didaktikon.simStepCounter":"Schritt {current} / {total}","didaktikon.speedFast":"zügig","didaktikon.speedNormal":"normal","didaktikon.speedSlow":"langsam","didaktikon.speedTurbo":"im Zeitraffer","didaktikon.speedValue":"{speed}×","didaktikon.stepNote":"Erklärung zum aktuellen Schritt","didaktikon.trainerNoteClose":"Schließen","didaktikon.trainerNoteOpen":"Hinweis für Trainer:innen anzeigen","didaktikon.trainerNoteTitle":"Hinweis für Trainer:innen","didaktikon.trainingCatalogEmpty":"Hier gibt es noch keine Schulung.","didaktikon.trainingCatalogTrainings":"Schulungen","didaktikon.trainingDays":"{days} Tage","didaktikon.trainingDaysOne":"{days} Tag","didaktikon.trainingHomeInfo":"Kursbeschreibung","didaktikon.trainingHomeManifest":"Didaktisches Manifest","didaktikon.trainingHomeSales":"Sales-Asset","didaktikon.trainingInfoAudience":"Zielgruppe","didaktikon.trainingInfoObjectives":"Lernziele","didaktikon.trainingInfoObjectivesLead":"Die Lernenden …","didaktikon.trainingInfoOverview":"Überblick","didaktikon.trainingInfoPrerequisites":"Voraussetzungen","didaktikon.trainingMaterials":"Kursmaterial","didaktikon.trainingMaterialsExercises":"Übungen","didaktikon.trainingMaterialsLead":"Links stehen die **Übungen**, an denen Du selbst arbeitest, rechts das **Material zum Nachschlagen**.","didaktikon.trainingMaterialsMore":"Weitere Themen","didaktikon.trainingMaterialsOther":"Sonstige Unterlagen","didaktikon.trainingMaterialsReference":"Zum Nachschlagen","didaktikon.trainingModules":"Module","didaktikon.trainingModulesBlock":"Grobthema","didaktikon.trainingModulesDuration":"Dauer","didaktikon.trainingModulesMaterial":"Material","didaktikon.trainingModulesModule":"Modul","didaktikon.trainingModulesOver":"länger als das Modul","didaktikon.trainingSalesBuyers":"Käufer","didaktikon.trainingSalesPitch":"Pitch","didaktikon.trainingSalesPricing":"Preisrahmen","didaktikon.trainingSalesUsp":"Unterscheidungsmerkmale","didaktikon.trainingSalesValueProposition":"Nutzenversprechen"}</script>
+
+<script src="../../skriptorium/client.js?v=756a5d69" defer></script>
+<script src="../../skriptorium/site.js?v=6472c794" defer></script>
+<script src="../../skriptorium/search-trail.js?v=31279378" data-skr-search-trail
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=672b8605" defer></script>
+<link rel="stylesheet" href="../../skriptorium/highlight.css?v=f8a3fc05">
+<script type="module" src="../../skriptorium/highlight.js?v=0b2d40aa" data-skr-highlight="[&#34;java&#34;,&#34;xml&#34;,&#34;bash&#34;,&#34;json&#34;,&#34;yaml&#34;]"></script>
+<link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
+<link rel="icon" sizes="32x32" href="../../themes/atvantage/assets/icon-32.png">
+<link rel="icon" sizes="16x16" href="../../themes/atvantage/assets/icon-16.png">
+
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+  <link rel="stylesheet" href="../../skriptorium/page-transitions.css?v=716872f0">
+<link rel="stylesheet" href="../../skriptorium/guide-layout.css?v=cc0ce1dd">
+<link rel="stylesheet" href="../../extensions/didaktikon/exercise.css?v=485b7c1d">
+<script src="../../skriptorium/guide-layout.js?v=00fd0360" defer></script>
+
+
+</head><body class="skr-guide" data-skr-layout="didaktikon.exercise" data-skr-layouts="didaktikon.exercise skriptorium.guide skriptorium.page" data-skr-lang="de" data-skr-audience="learner">
+<div class="skr-reading-progress" aria-hidden="true"></div>
+  <a class="skr-skip-link" href="#skr-content">Zum Inhalt springen</a>
+  <div class="skr-metanav"><span>ATVANTAGE Academy</span></div>
+  <header class="skr-header" data-skr-header>
+  <a class="skr-header__brand" href="../../" aria-label="Startseite"><img class="skr-header__logo" src="../../themes/didaktikon/assets/logo-schulung.svg" alt="ATVANTAGE Academy"><span class="skr-header__logo-mask" role="img" aria-label="ATVANTAGE Academy" data-skr-logo-mask></span>
+    <img class="skr-header__mark" src="../../themes/atvantage/assets/icon-180.png" alt="">
+  </a>
+  <button class="skr-tool skr-header__burger" data-skr-nav-toggle="#skr-main-nav"
+          aria-label="Navigation umschalten" aria-expanded="false"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <nav class="skr-header__nav" id="skr-main-nav">
+      <a href="../../">Start</a>
+      <div class="skr-header__group" data-skr-menu>
+        <button type="button" class="skr-header__grouptoggle"
+                aria-expanded="false" aria-haspopup="true">Schulungsprogramm<span class="skr-header__caret" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M5 8h14l-7 9z"/></svg></span></button>
+        <div class="skr-header__submenu" role="menu">
+          <a role="menuitem" href="../../java-basics/oop-mit-java/">Objektorientierte Programmierung mit Java</a>
+          <a role="menuitem" href="../../java-basics/oo-umsteiger/">Java für OO-Umsteiger</a>
+          <a role="menuitem" href="../../java-basics/java-aufbau/">Java-Aufbau</a>
+          <a role="menuitem" href="../../java-update/">Java-Update</a>
+          <a role="menuitem" href="../../jakarta-ee/">Jakarta EE und MicroProfile</a>
+          <a role="menuitem" href="../../intellij-umsteiger/">IntelliJ IDEA Ultimate für Umsteiger</a>
+        </div>
+      </div>
+  </nav>
+  <div class="skr-header__tools">
+<div class="skr-search" data-skr-search hidden
+     data-mode="expand" data-shortcut="double_shift"
+     data-index="../../skriptorium/search/de.json?v=672b8605"
+     data-base="../../">
+  <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
+          aria-expanded="false" aria-controls="skr-search-dialog"
+          title="Suchen (zweimal Umschalt)" aria-label="Suchen"><svg viewBox="0 0 24 24" width="1em" height="1em"
+          fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"
+          ><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+  <dialog class="skr-search__dialog" id="skr-search-dialog" aria-label="Suchen">
+    <div class="skr-search__bar" role="search"><label class="skr-search__field skr-search__field--scope" hidden>
+        <span class="skr-search__label">Bereich</span>
+        <select class="skr-search__scope">
+          <option value="">Alle</option>
+        </select>
+      </label>
+      <label class="skr-search__field skr-search__field--query">
+        <span class="skr-search__label">Suchbegriff</span>
+        <input type="search" class="skr-search__input"
+               placeholder="Diese Site durchsuchen" autocomplete="off" spellcheck="false"
+               aria-describedby="skr-search-status">
+      </label>
+      <button type="button" class="skr-tool skr-search__close" data-skr-search-close
+              title="Suche schließen" aria-label="Suche schließen"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <p class="skr-search__status" id="skr-search-status" data-skr-search-status role="status"></p>
+    <ul class="skr-search__results" data-skr-search-results aria-label="Suchergebnisse"></ul>
+  </dialog>
+</div>
+<script src="../../skriptorium/search.js?v=2be133a6" defer></script>
+<button type="button" class="skr-qr" data-skr-qr hidden
+        title="Diese Seite auf Deinem Smartphone öffnen"
+        aria-label="Diese Seite auf Deinem Smartphone öffnen"></button>
+<button type="button" class="skr-tool skr-tool--scheme" data-skr-scheme-toggle
+        title="Farbschema umschalten (hell/dunkel)"
+        aria-label="Dunkles Farbschema"><svg viewBox="0 0 24 24" width="1em" height="1em"
+        fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"
+        ><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+</div>
+</header>
+<section class="skr-guide-hero"
+         aria-labelledby="skr-page-title"><nav class="skr-guide-hero__crumbs" aria-label="Brotkrumen"><a href="../../jakarta-ee/">Jakarta EE und MicroProfile</a><span>/</span><span aria-current="page">Zuständige beim users-service prüfen mit MicroProfile REST Client</span></nav>
+  <div class="skr-guide-hero__meta">
+    <div class="skr-guide-hero__tags"><span class="skr-tag skr-tag--time">ca. 40 Minuten</span><span class="skr-tag">MicroProfile</span><span class="skr-tag">MicroProfile REST Client</span><span class="skr-tag">Onion Architecture</span><span class="skr-tag">Dependency Inversion</span><span class="skr-tag">WireMock</span><span class="skr-tag">Ticket-App</span>
+    </div>
+    <div class="skr-guide-hero__actions">
+      <button type="button" class="skr-btn skr-btn--ghost skr-copy-md"
+              data-skr-copy-md="#skr-md-source"
+              title="Markdown kopieren" aria-label="Markdown kopieren"></button>
+    </div>
+  </div><h1 id="skr-page-title">Zuständige beim users-service prüfen mit MicroProfile REST Client</h1>
+</section>
+
+  <div class="skr-guide-layout">
+    <main class="skr-guide-main" id="skr-content"><div class="skr-guide-panels" data-skr-arrangement="fold">
+<details class="skr-fold skr-didaktikon-guide-about" data-skr-slot="guide.about">
+<summary>User Story</summary>
+<div class="skr-didaktikon-user-story" data-skr-field="didaktikon.user_story">
+<p>Als Mitglied des Teams möchte ich ein Ticket einer Person zuweisen, die es im Team wirklich gibt, damit kein Ticket bei jemandem landet, der es nie sieht.</p>
+</div>
+</details>
+<details class="skr-fold skr-didaktikon-guide-about" data-skr-slot="guide.about">
+<summary>Lernziele</summary>
+<div class="skr-didaktikon-objectives" data-skr-field="didaktikon.objectives">
+<ul>
+<li>Du rufst einen anderen Dienst mit einem typsicheren Client von MicroProfile REST Client auf und konfigurierst seine Adresse über MicroProfile Config.</li>
+<li>Du definierst in der Domäne ein Interface für das, was sie vom anderen Dienst braucht, und setzt es in einem äußeren Ring um.</li>
+<li>Du übersetzt eine Ausnahme der Domäne in eine Fehlerantwort nach RFC 9457.</li>
+<li>Du testest die Regel ohne Server mit Mockito und gegen den laufenden Liberty mit WireMock statt des echten Dienstes.</li>
+</ul>
+</div>
+</details>
+<details class="skr-fold">
+<summary>Definition of Done</summary>
+<div class="skr-guide-done">
+<h3 id="users-service">users-service</h3>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Der users-service läuft neben der Ticket-App auf Port 9081; GET /api/users/alice antwortet mit 200, GET /api/users/nobody mit 404." disabled="disabled"> Der <code>users-service</code> läuft neben der Ticket-App auf Port 9081; <code>GET /api/users/alice</code> antwortet mit 200, <code>GET /api/users/nobody</code> mit 404.</li>
+</ul>
+<h3 id="ticket-app">Ticket-App</h3>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="In der server.xml steht mpRestClient-4.0, in der pom.xml die Abhängigkeit microprofile-rest-client-api mit Version als Property; die Adresse des Dienstes steht unter users-api/mp-rest/url in der microprofile-config.properties." disabled="disabled"> In der <code>server.xml</code> steht <code>mpRestClient-4.0</code>, in der <code>pom.xml</code> die Abhängigkeit <code>microprofile-rest-client-api</code> mit Version als Property; die Adresse des Dienstes steht unter <code>users-api/mp-rest/url</code> in der <code>microprofile-config.properties</code>.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Die Domäne enthält UserDirectory und UnknownAssigneeException; Ticket hat das optionale Feld assignee, und der TicketService lehnt unbekannte Zuständige ab, bevor er speichert." disabled="disabled"> Die Domäne enthält <code>UserDirectory</code> und <code>UnknownAssigneeException</code>; <code>Ticket</code> hat das optionale Feld <code>assignee</code>, und der <code>TicketService</code> lehnt unbekannte Zuständige ab, bevor er speichert.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Im Paket integration liegen UsersClient, UserDto und RestUserDirectory; die Domäne importiert nichts daraus." disabled="disabled"> Im Paket <code>integration</code> liegen <code>UsersClient</code>, <code>UserDto</code> und <code>RestUserDirectory</code>; die Domäne importiert nichts daraus.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="TicketEntity, NewTicketDto, TicketDto und ihre Mapper tragen assignee; ein Ticket für nobody beantwortet die API mit 400 und einer Verletzung am Feld assignee." disabled="disabled"> <code>TicketEntity</code>, <code>NewTicketDto</code>, <code>TicketDto</code> und ihre Mapper tragen <code>assignee</code>; ein Ticket für <code>nobody</code> beantwortet die API mit 400 und einer Verletzung am Feld <code>assignee</code>.</li>
+</ul>
+<h3 id="tests">Tests</h3>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="TicketServiceTest prüft mit einem Mock von UserDirectory eine bekannte und eine unbekannte zuständige Person." disabled="disabled"> <code>TicketServiceTest</code> prüft mit einem Mock von <code>UserDirectory</code> eine bekannte und eine unbekannte zuständige Person.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="AssigneeIT prüft beide Fälle gegen den laufenden Liberty, mit WireMock statt des users-service; mvn verify ist grün, auch wenn der users-service nicht läuft." disabled="disabled"> <code>AssigneeIT</code> prüft beide Fälle gegen den laufenden Liberty, mit WireMock statt des <code>users-service</code>; <code>mvn verify</code> ist grün, auch wenn der <code>users-service</code> nicht läuft.</li>
+</ul>
+<h3 id="fr-die-ganze-seite">Für die ganze Seite</h3>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Du hast die Kontrollfragen beantwortet" disabled="disabled"> Du hast die Kontrollfragen beantwortet</li>
+</ul>
+</div>
+</details>
+</div>
+<p>Das Team will Tickets einer Person zuweisen – aber nur Personen, die es gibt. Wer im Team ist,
+weiß ein anderer Dienst, der <code>users-service</code>. Die Ticket-App fragt ihn mit <strong>MicroProfile REST
+Client</strong>. Die Domäne erfährt davon nichts: Sie definiert ein Interface für das, was sie
+braucht, und ein äußerer Ring setzt es um – wie bei der Persistenz.</p>
+<p>Du arbeitest in Deinem Projekt <code>ticket-app</code> weiter, auf dem Stand nach <em>MicroProfile Config</em>.
+Der <code>users-service</code> kommt als zweites Projekt daneben.</p>
+<h2 id="arbeitsschritte">Arbeitsschritte</h2>
+<h3 id="den-users-service-anlegen-und-starten">Den users-service anlegen und starten</h3>
+<p>Leg neben <code>ticket-app</code> einen Ordner <code>users-service</code> an. Er ist ein eigenes Maven-Projekt mit
+fünf Dateien, die Du nur kopierst.</p>
+<p><code>users-service/pom.xml</code>:</p>
+<pre><code class="language-xml">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;project xmlns=&quot;http://maven.apache.org/POM/4.0.0&quot;
+         xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot;
+         xsi:schemaLocation=&quot;http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd&quot;&gt;
+  &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
+
+  &lt;!-- A second, deliberately small service: it knows the users tickets may be assigned to.
+       The ticket app calls it with MicroProfile REST Client. --&gt;
+  &lt;groupId&gt;de.schulung.jakartaee&lt;/groupId&gt;
+  &lt;artifactId&gt;users-service&lt;/artifactId&gt;
+  &lt;version&gt;1.0-SNAPSHOT&lt;/version&gt;
+  &lt;packaging&gt;war&lt;/packaging&gt;
+
+  &lt;properties&gt;
+    &lt;maven.compiler.release&gt;21&lt;/maven.compiler.release&gt;
+    &lt;project.build.sourceEncoding&gt;UTF-8&lt;/project.build.sourceEncoding&gt;
+
+    &lt;jakartaee-api.version&gt;11.0.0&lt;/jakartaee-api.version&gt;
+    &lt;junit.version&gt;6.1.3&lt;/junit.version&gt;
+    &lt;rest-assured.version&gt;7.0.0&lt;/rest-assured.version&gt;
+
+    &lt;maven-war-plugin.version&gt;3.5.1&lt;/maven-war-plugin.version&gt;
+    &lt;liberty-maven-plugin.version&gt;3.12.5&lt;/liberty-maven-plugin.version&gt;
+    &lt;maven-failsafe-plugin.version&gt;3.6.1&lt;/maven-failsafe-plugin.version&gt;
+    &lt;liberty.runtime.version&gt;26.0.0.11&lt;/liberty.runtime.version&gt;
+  &lt;/properties&gt;
+
+  &lt;dependencyManagement&gt;
+    &lt;dependencies&gt;
+      &lt;dependency&gt;
+        &lt;groupId&gt;org.junit&lt;/groupId&gt;
+        &lt;artifactId&gt;junit-bom&lt;/artifactId&gt;
+        &lt;version&gt;${junit.version}&lt;/version&gt;
+        &lt;type&gt;pom&lt;/type&gt;
+        &lt;scope&gt;import&lt;/scope&gt;
+      &lt;/dependency&gt;
+    &lt;/dependencies&gt;
+  &lt;/dependencyManagement&gt;
+
+  &lt;dependencies&gt;
+    &lt;dependency&gt;
+      &lt;groupId&gt;jakarta.platform&lt;/groupId&gt;
+      &lt;artifactId&gt;jakarta.jakartaee-api&lt;/artifactId&gt;
+      &lt;version&gt;${jakartaee-api.version}&lt;/version&gt;
+      &lt;scope&gt;provided&lt;/scope&gt;
+    &lt;/dependency&gt;
+
+    &lt;dependency&gt;
+      &lt;groupId&gt;org.junit.jupiter&lt;/groupId&gt;
+      &lt;artifactId&gt;junit-jupiter&lt;/artifactId&gt;
+      &lt;scope&gt;test&lt;/scope&gt;
+    &lt;/dependency&gt;
+    &lt;dependency&gt;
+      &lt;groupId&gt;io.rest-assured&lt;/groupId&gt;
+      &lt;artifactId&gt;rest-assured&lt;/artifactId&gt;
+      &lt;version&gt;${rest-assured.version}&lt;/version&gt;
+      &lt;scope&gt;test&lt;/scope&gt;
+    &lt;/dependency&gt;
+    &lt;dependency&gt;
+      &lt;groupId&gt;io.rest-assured&lt;/groupId&gt;
+      &lt;artifactId&gt;json-path&lt;/artifactId&gt;
+      &lt;version&gt;${rest-assured.version}&lt;/version&gt;
+      &lt;scope&gt;test&lt;/scope&gt;
+    &lt;/dependency&gt;
+  &lt;/dependencies&gt;
+
+  &lt;build&gt;
+    &lt;finalName&gt;users-service&lt;/finalName&gt;
+    &lt;pluginManagement&gt;
+      &lt;plugins&gt;
+        &lt;plugin&gt;
+          &lt;groupId&gt;org.apache.maven.plugins&lt;/groupId&gt;
+          &lt;artifactId&gt;maven-war-plugin&lt;/artifactId&gt;
+          &lt;version&gt;${maven-war-plugin.version}&lt;/version&gt;
+        &lt;/plugin&gt;
+        &lt;plugin&gt;
+          &lt;groupId&gt;io.openliberty.tools&lt;/groupId&gt;
+          &lt;artifactId&gt;liberty-maven-plugin&lt;/artifactId&gt;
+          &lt;version&gt;${liberty-maven-plugin.version}&lt;/version&gt;
+        &lt;/plugin&gt;
+        &lt;plugin&gt;
+          &lt;groupId&gt;org.apache.maven.plugins&lt;/groupId&gt;
+          &lt;artifactId&gt;maven-failsafe-plugin&lt;/artifactId&gt;
+          &lt;version&gt;${maven-failsafe-plugin.version}&lt;/version&gt;
+        &lt;/plugin&gt;
+      &lt;/plugins&gt;
+    &lt;/pluginManagement&gt;
+    &lt;plugins&gt;
+      &lt;plugin&gt;
+        &lt;groupId&gt;io.openliberty.tools&lt;/groupId&gt;
+        &lt;artifactId&gt;liberty-maven-plugin&lt;/artifactId&gt;
+        &lt;executions&gt;
+          &lt;execution&gt;
+            &lt;id&gt;start-server&lt;/id&gt;
+            &lt;phase&gt;pre-integration-test&lt;/phase&gt;
+            &lt;goals&gt;
+              &lt;goal&gt;create&lt;/goal&gt;
+              &lt;goal&gt;install-feature&lt;/goal&gt;
+              &lt;goal&gt;deploy&lt;/goal&gt;
+              &lt;goal&gt;start&lt;/goal&gt;
+            &lt;/goals&gt;
+          &lt;/execution&gt;
+          &lt;execution&gt;
+            &lt;id&gt;stop-server&lt;/id&gt;
+            &lt;phase&gt;post-integration-test&lt;/phase&gt;
+            &lt;goals&gt;
+              &lt;goal&gt;stop&lt;/goal&gt;
+            &lt;/goals&gt;
+          &lt;/execution&gt;
+        &lt;/executions&gt;
+      &lt;/plugin&gt;
+      &lt;plugin&gt;
+        &lt;groupId&gt;org.apache.maven.plugins&lt;/groupId&gt;
+        &lt;artifactId&gt;maven-failsafe-plugin&lt;/artifactId&gt;
+        &lt;configuration&gt;
+          &lt;systemPropertyVariables&gt;
+            &lt;app.url&gt;http://localhost:9081&lt;/app.url&gt;
+          &lt;/systemPropertyVariables&gt;
+        &lt;/configuration&gt;
+        &lt;executions&gt;
+          &lt;execution&gt;
+            &lt;goals&gt;
+              &lt;goal&gt;integration-test&lt;/goal&gt;
+              &lt;goal&gt;verify&lt;/goal&gt;
+            &lt;/goals&gt;
+          &lt;/execution&gt;
+        &lt;/executions&gt;
+      &lt;/plugin&gt;
+    &lt;/plugins&gt;
+  &lt;/build&gt;
+&lt;/project&gt;
+</code></pre>
+<p><code>users-service/src/main/liberty/config/server.xml</code>:</p>
+<pre><code class="language-xml">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;server description=&quot;Users-Service&quot;&gt;
+
+  &lt;featureManager&gt;
+    &lt;feature&gt;restfulWS-4.0&lt;/feature&gt;
+    &lt;feature&gt;jsonb-3.0&lt;/feature&gt;
+    &lt;feature&gt;cdi-4.1&lt;/feature&gt;
+  &lt;/featureManager&gt;
+
+  &lt;!-- Another port than the ticket app (9080), so both can run side by side --&gt;
+  &lt;httpEndpoint id=&quot;defaultHttpEndpoint&quot; host=&quot;*&quot; httpPort=&quot;9081&quot; httpsPort=&quot;9444&quot;/&gt;
+
+  &lt;webApplication location=&quot;users-service.war&quot; contextRoot=&quot;/&quot;/&gt;
+
+&lt;/server&gt;
+</code></pre>
+<p><code>users-service/src/main/java/de/schulung/users/User.java</code>:</p>
+<pre><code class="language-java">package de.schulung.users;
+
+public record User(String login, String name) {
+}
+</code></pre>
+<p><code>users-service/src/main/java/de/schulung/users/UsersApplication.java</code>:</p>
+<pre><code class="language-java">package de.schulung.users;
+
+import jakarta.ws.rs.ApplicationPath;
+import jakarta.ws.rs.core.Application;
+
+@ApplicationPath(&quot;api&quot;)
+public class UsersApplication extends Application {
+}
+</code></pre>
+<p><code>users-service/src/main/java/de/schulung/users/UsersResource.java</code>:</p>
+<pre><code class="language-java">package de.schulung.users;
+
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.ws.rs.GET;
+import jakarta.ws.rs.NotFoundException;
+import jakarta.ws.rs.Path;
+import jakarta.ws.rs.PathParam;
+import jakarta.ws.rs.Produces;
+import jakarta.ws.rs.core.MediaType;
+
+import java.util.Map;
+import java.util.Optional;
+
+/**
+ * GET /api/users/{login} - the user with this login, 404 if there is none.
+ */
+@Path(&quot;users&quot;)
+@Produces(MediaType.APPLICATION_JSON)
+@ApplicationScoped
+public class UsersResource {
+
+  private static final Map&lt;String, User&gt; USERS = Map.of(
+      &quot;alice&quot;, new User(&quot;alice&quot;, &quot;Alice Adams&quot;),
+      &quot;bob&quot;, new User(&quot;bob&quot;, &quot;Bob Brown&quot;),
+      &quot;carol&quot;, new User(&quot;carol&quot;, &quot;Carol Clark&quot;)
+  );
+
+  @GET
+  @Path(&quot;{login}&quot;)
+  public User findUser(@PathParam(&quot;login&quot;) String login) {
+    return Optional.ofNullable(USERS.get(login))
+        .orElseThrow(NotFoundException::new);
+  }
+}
+</code></pre>
+<p>Starte den <code>users-service</code> in einem eigenen Terminal, im Ordner <code>users-service</code>:</p>
+<pre><code class="language-bash">mvn liberty:run
+</code></pre>
+<p>Frag in einem weiteren Terminal einen Benutzer ab:</p>
+<pre><code class="language-bash">curl -i http://localhost:9081/api/users/alice
+</code></pre>
+<p>Frag auch <code>nobody</code> ab – die Antwort ist 404.</p>
+<blockquote>
+<p><strong>Hinweis:</strong> <code>liberty:run</code> startet den Server im Vordergrund, ohne Dev-Modus; am
+<code>users-service</code> änderst Du nichts. Beenden mit Strg+C.</p>
+</blockquote>
+<h3 id="microprofile-rest-client-einbinden">MicroProfile REST Client einbinden</h3>
+<p>Ergänze in der <code>pom.xml</code> der Ticket-App die Version als Property:</p>
+<pre><code class="language-xml">&lt;microprofile-rest-client-api.version&gt;4.0&lt;/microprofile-rest-client-api.version&gt;
+</code></pre>
+<p>Ergänze die Abhängigkeit in <code>dependencies</code>, unter <code>microprofile-config-api</code>:</p>
+<pre><code class="language-xml">&lt;dependency&gt;
+  &lt;groupId&gt;org.eclipse.microprofile.rest.client&lt;/groupId&gt;
+  &lt;artifactId&gt;microprofile-rest-client-api&lt;/artifactId&gt;
+  &lt;version&gt;${microprofile-rest-client-api.version}&lt;/version&gt;
+  &lt;scope&gt;provided&lt;/scope&gt;
+&lt;/dependency&gt;
+</code></pre>
+<p>Ergänze in der <code>server.xml</code> im <code>featureManager</code> das Feature:</p>
+<pre><code class="language-xml">&lt;feature&gt;mpRestClient-4.0&lt;/feature&gt;
+</code></pre>
+<p>Ergänze in der <code>microprofile-config.properties</code> die Adresse des Dienstes:</p>
+<pre><code class="language-properties"># MicroProfile REST Client: where the users-service runs (configuration key users-api)
+users-api/mp-rest/url=http://localhost:9081/api
+</code></pre>
+<h3 id="die-regel-in-der-domäne-festhalten">Die Regel in der Domäne festhalten</h3>
+<p>Die Domäne sagt, was sie braucht – nicht, woher es kommt. Leg im Paket <code>domain</code> an:</p>
+<ul>
+<li>das Interface <code>UserDirectory</code> mit der Methode <code>boolean exists(String login)</code>,</li>
+<li>die <code>UnknownAssigneeException</code> (eine <code>RuntimeException</code>), die das unbekannte Login
+kennt und in der Meldung nennt.</li>
+</ul>
+<p>Gib dem Domänenmodell <code>Ticket</code> das optionale Feld <code>assignee</code> (das Login, höchstens 50
+Zeichen) samt Getter und Setter.</p>
+<p>Der <code>TicketService</code> bekommt ein <code>UserDirectory</code> als zusätzlichen Parameter seines
+<code>@Inject</code>-Konstruktors. In <code>create</code> wirft er die <code>UnknownAssigneeException</code>, wenn ein
+Ticket eine zuständige Person hat, die das Verzeichnis nicht kennt – <strong>bevor</strong> er etwas
+setzt oder speichert.</p>
+<blockquote>
+<p><strong>Hinweis:</strong> Der parameterlose Konstruktor für den Stellvertreter ruft jetzt
+<code>this(null, null, null)</code>.</p>
+</blockquote>
+<h3 id="den-users-service-im-ring-integration-anbinden">Den users-service im Ring integration anbinden</h3>
+<p>Leg das neue Paket <code>de.schulung.tickets.integration</code> an – ein äußerer Ring wie
+<code>persistence</code>. Darin:</p>
+<ul>
+<li>den Record <code>UserDto(String login, String name)</code> – ein Benutzer, wie der Dienst ihn liefert,</li>
+<li>das Interface <code>UsersClient</code> mit der Methode <code>UserDto findUser(String login)</code> für
+<code>GET users/{login}</code>, als JSON,</li>
+<li>die Klasse <code>RestUserDirectory</code>, die <code>UserDirectory</code> umsetzt und dafür den <code>UsersClient</code>
+aufruft.</li>
+</ul>
+<blockquote>
+<p><strong>Hinweis:</strong> Das Interface trägt dieselben Annotationen wie eine Ressource (<code>@Path</code>, <code>@GET</code>,
+<code>@PathParam</code>, <code>@Produces</code>), dazu <code>@RegisterRestClient(configKey = &quot;users-api&quot;)</code>. Der
+Schlüssel verbindet es mit der Adresse in der Konfiguration. Die Implementierung erzeugt
+Liberty.</p>
+</blockquote>
+<blockquote>
+<p><strong>Hinweis:</strong> <code>RestUserDirectory</code> ist <code>@ApplicationScoped</code> und bekommt den Client mit
+<code>@Inject @RestClient</code>. Antwortet der Dienst mit 400 oder mehr, wirft der Client eine
+<code>WebApplicationException</code>; über <code>getResponse().getStatus()</code> erkennst Du 404 und gibst
+<code>false</code> zurück. Jeden anderen Fehler wirfst Du weiter.</p>
+</blockquote>
+<h3 id="assignee-durch-persistenz-und-rest-api-reichen">assignee durch Persistenz und REST-API reichen</h3>
+<p>Ergänze <code>assignee</code> an den Stellen, die das Ticket übersetzen:</p>
+<ul>
+<li><code>TicketEntity</code> und <code>TicketEntityMapper</code> (beide Richtungen),</li>
+<li><code>NewTicketDto</code> (optional, höchstens 50 Zeichen) und <code>TicketDto</code>,</li>
+<li><code>TicketDtoMapper</code> (beide Richtungen).</li>
+</ul>
+<p>Leg in <code>boundary.rest</code> den <code>UnknownAssigneeExceptionMapper</code> an. Er antwortet mit 400 und einem
+<code>Problem</code> mit dem Titel „Invalid ticket“, der Meldung der Ausnahme als <code>detail</code> und einer
+Verletzung am Feld <code>assignee</code> mit der Meldung „unbekannter Benutzer“.</p>
+<blockquote>
+<p><strong>Hinweis:</strong> Der Aufbau ist derselbe wie beim <code>ExceptionMapper</code> für die
+<code>ConstraintViolationException</code>: <code>@Provider</code>, <code>implements ExceptionMapper&lt;…&gt;</code>, Antwort mit
+<code>Problem.MEDIA_TYPE</code>.</p>
+</blockquote>
+<blockquote>
+<p><strong>Hinweis:</strong> Die Tabelle <code>TICKET</code> gibt es schon, und <code>create</code> in der <code>persistence.xml</code> legt
+nur fehlende Tabellen an – keine neuen Spalten. Lösch deshalb die Datei-DB, bevor Du den
+Dev-Modus startest:</p>
+<pre><code class="language-bash">mvn clean
+</code></pre>
+</blockquote>
+<p>Starte die Ticket-App im Dev-Modus (der <code>users-service</code> läuft weiter):</p>
+<pre><code class="language-bash">mvn liberty:dev
+</code></pre>
+<p>Leg ein Ticket für <code>alice</code> an:</p>
+<pre><code class="language-bash">curl -i -H &quot;Content-Type: application/json&quot; -d '{&quot;title&quot;:&quot;Printer is broken&quot;,&quot;assignee&quot;:&quot;alice&quot;}' http://localhost:9080/api/tickets
+</code></pre>
+<p>Die Antwort ist 201. Versuch es mit <code>nobody</code> – die Antwort ist 400 mit der Verletzung an
+<code>assignee</code>.</p>
+<h3 id="die-regel-ohne-server-testen">Die Regel ohne Server testen</h3>
+<p>Der <code>TicketServiceTest</code> kompiliert nicht mehr – der Konstruktor hat einen Parameter mehr.
+Gib dem Test einen <code>@Mock</code> für <code>UserDirectory</code> und reich ihn hinein.</p>
+<p>Ergänze zwei Tests:</p>
+<ul>
+<li><code>createWithKnownAssigneeSaves</code>: Das Verzeichnis kennt <code>alice</code>; das gespeicherte Ticket hat
+sie als zuständige Person.</li>
+<li><code>createWithUnknownAssigneeIsRejected</code>: Das Verzeichnis kennt <code>nobody</code> nicht; <code>create</code> wirft
+die <code>UnknownAssigneeException</code>, und der <code>TicketSink</code> speichert nichts.</li>
+</ul>
+<blockquote>
+<p><strong>Hinweis:</strong> <code>verify(sink, never()).save(any())</code> prüft, dass nicht gespeichert wurde.</p>
+</blockquote>
+<h3 id="den-users-service-im-integrationstest-mit-wiremock-nachstellen">Den users-service im Integrationstest mit WireMock nachstellen</h3>
+<p>Der Integrationstest soll nicht davon abhängen, dass jemand den <code>users-service</code> gestartet hat.
+<strong>WireMock</strong> stellt ihn nach: ein kleiner HTTP-Server in der JVM der Tests, der auf Port 9081
+vorbereitete Antworten gibt – ohne zweiten Liberty, ohne Container.</p>
+<p>Ergänze in der <code>pom.xml</code> die Version als Property:</p>
+<pre><code class="language-xml">&lt;wiremock.version&gt;3.13.2&lt;/wiremock.version&gt;
+</code></pre>
+<p>Ergänze die Abhängigkeit bei den anderen Test-Abhängigkeiten:</p>
+<pre><code class="language-xml">&lt;!-- Stands in for the users-service in tests, without starting it --&gt;
+&lt;dependency&gt;
+  &lt;groupId&gt;org.wiremock&lt;/groupId&gt;
+  &lt;artifactId&gt;wiremock-standalone&lt;/artifactId&gt;
+  &lt;version&gt;${wiremock.version}&lt;/version&gt;
+  &lt;scope&gt;test&lt;/scope&gt;
+&lt;/dependency&gt;
+</code></pre>
+<p>Leg <code>src/test/java/de/schulung/tickets/AssigneeIT.java</code> mit diesem Gerüst an:</p>
+<pre><code class="language-java">package de.schulung.tickets;
+
+import com.github.tomakehurst.wiremock.WireMockServer;
+import io.restassured.RestAssured;
+import io.restassured.http.ContentType;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+
+import java.io.IOException;
+import java.net.ServerSocket;
+import java.util.UUID;
+
+import static com.github.tomakehurst.wiremock.client.WireMock.aResponse;
+import static com.github.tomakehurst.wiremock.client.WireMock.get;
+import static com.github.tomakehurst.wiremock.client.WireMock.okJson;
+import static com.github.tomakehurst.wiremock.client.WireMock.urlEqualTo;
+import static com.github.tomakehurst.wiremock.client.WireMock.urlMatching;
+import static com.github.tomakehurst.wiremock.core.WireMockConfiguration.options;
+import static io.restassured.RestAssured.given;
+import static org.hamcrest.Matchers.equalTo;
+import static org.hamcrest.Matchers.hasItem;
+
+/**
+ * The ticket app asks the users-service whether an assignee exists. In the test, WireMock
+ * stands in for the users-service on its port 9081 - no second server, no container.
+ * If the real users-service is already running there, the test uses it instead:
+ * alice exists there, nobody does not.
+ */
+class AssigneeIT {
+
+  private static final int USERS_PORT = 9081;
+  private static WireMockServer usersService;
+
+  @BeforeAll
+  static void setUp() {
+    RestAssured.baseURI = System.getProperty(&quot;app.url&quot;, &quot;http://localhost:9080&quot;);
+    if (portIsFree(USERS_PORT)) {
+      usersService = new WireMockServer(options().port(USERS_PORT));
+      usersService.start();
+      usersService.stubFor(get(urlEqualTo(&quot;/api/users/alice&quot;))
+          .willReturn(okJson(&quot;&quot;&quot;
+              { &quot;login&quot;: &quot;alice&quot;, &quot;name&quot;: &quot;Alice Adams&quot; }
+              &quot;&quot;&quot;)));
+      usersService.stubFor(get(urlMatching(&quot;/api/users/(?!alice$).*&quot;))
+          .willReturn(aResponse().withStatus(404)));
+    }
+  }
+
+  @AfterAll
+  static void tearDown() {
+    if (usersService != null) {
+      usersService.stop();
+    }
+  }
+
+  private static boolean portIsFree(int port) {
+    try (ServerSocket ignored = new ServerSocket(port)) {
+      return true;
+    } catch (IOException e) {
+      return false;
+    }
+  }
+
+  // TODO ticketForKnownAssigneeIsCreated
+  // TODO ticketForUnknownAssigneeIsRejected
+}
+</code></pre>
+<p>Schreib die beiden Tests:</p>
+<ul>
+<li><code>ticketForKnownAssigneeIsCreated</code>: Ein Ticket mit eindeutigem Titel für <code>alice</code> anlegen;
+die Antwort ist 201, und <code>assignee</code> ist <code>alice</code>.</li>
+<li><code>ticketForUnknownAssigneeIsRejected</code>: Dasselbe für <code>nobody</code>; die Antwort ist 400, und
+<code>violations.field</code> enthält <code>assignee</code>.</li>
+</ul>
+<blockquote>
+<p><strong>Hinweis:</strong> Der Aufbau ist derselbe wie in Deinem <code>TicketsResourceIT</code>:
+<code>given().contentType(ContentType.JSON).body(…).when().post(&quot;/api/tickets&quot;).then()…</code>. Der
+eindeutige Titel (<code>&quot;Test &quot; + UUID.randomUUID()</code>) hält den Test robust gegen vorhandene Daten.</p>
+</blockquote>
+<p>Stopp den <code>users-service</code> mit Strg+C, damit WireMock den Port bekommt. Lass die Tests im
+Dev-Modus mit der Eingabetaste laufen. Beende den Dev-Modus mit <code>q</code> und lass zum Schluss alle
+Tests laufen:</p>
+<pre><code class="language-bash">mvn verify
+</code></pre>
+<div class="skr-didaktikon-guide-review" data-skr-slot="guide.review">
+<h2 id="reflexionsfragen">Reflexionsfragen</h2>
+<div class="skr-didaktikon-reflective-questions" data-skr-field="didaktikon.reflective_questions">
+<ul>
+<li>Warum liegt <code>UserDirectory</code> in der Domäne und <code>RestUserDirectory</code> im Paket <code>integration</code> – und nicht beides zusammen?</li>
+<li><code>RestUserDirectory</code> übersetzt 404 in <code>false</code>, reicht aber jeden anderen Fehler weiter. Warum nicht einfach bei jedem Fehler <code>false</code> liefern?</li>
+<li>Was prüft <code>AssigneeIT</code> mit WireMock, und was prüft der Test <strong>nicht</strong>?</li>
+<li>Das Feld <code>assignee</code> steht nicht in der vorgegebenen OpenAPI. Was hätte bei API-first zuerst passieren müssen?</li>
+</ul>
+</div>
+</div>
+<textarea id="skr-md-source" hidden aria-hidden="true"># Zuständige beim users-service prüfen mit MicroProfile REST Client
+&lt;div class=&#34;skr-guide-panels&#34; data-skr-arrangement=&#34;fold&#34; markdown=&#34;1&#34;&gt;
+
+&lt;details class=&#34;skr-fold skr-didaktikon-guide-about&#34; data-skr-slot=&#34;guide.about&#34; markdown=&#34;1&#34;&gt;
+&lt;summary markdown=&#34;span&#34;&gt;User Story&lt;/summary&gt;
+
+&lt;div class=&#34;skr-didaktikon-user-story&#34; data-skr-field=&#34;didaktikon.user_story&#34; markdown=&#34;1&#34;&gt;
+
+Als Mitglied des Teams möchte ich ein Ticket einer Person zuweisen, die es im Team wirklich gibt, damit kein Ticket bei jemandem landet, der es nie sieht.
+
+&lt;/div&gt;
+
+&lt;/details&gt;
+
+&lt;details class=&#34;skr-fold skr-didaktikon-guide-about&#34; data-skr-slot=&#34;guide.about&#34; markdown=&#34;1&#34;&gt;
+&lt;summary markdown=&#34;span&#34;&gt;Lernziele&lt;/summary&gt;
+
+&lt;div class=&#34;skr-didaktikon-objectives&#34; data-skr-field=&#34;didaktikon.objectives&#34; markdown=&#34;1&#34;&gt;
+
+- Du rufst einen anderen Dienst mit einem typsicheren Client von MicroProfile REST Client auf und konfigurierst seine Adresse über MicroProfile Config.
+- Du definierst in der Domäne ein Interface für das, was sie vom anderen Dienst braucht, und setzt es in einem äußeren Ring um.
+- Du übersetzt eine Ausnahme der Domäne in eine Fehlerantwort nach RFC 9457.
+- Du testest die Regel ohne Server mit Mockito und gegen den laufenden Liberty mit WireMock statt des echten Dienstes.
+
+&lt;/div&gt;
+
+&lt;/details&gt;
+
+&lt;details class=&#34;skr-fold&#34; markdown=&#34;1&#34;&gt;
+&lt;summary markdown=&#34;span&#34;&gt;Definition of Done&lt;/summary&gt;
+
+&lt;div class=&#34;skr-guide-done&#34; markdown=&#34;1&#34;&gt;
+
+### users-service
+
+- [ ] Der `users-service` läuft neben der Ticket-App auf Port 9081; `GET /api/users/alice` antwortet mit 200, `GET /api/users/nobody` mit 404.
+
+### Ticket-App
+
+- [ ] In der `server.xml` steht `mpRestClient-4.0`, in der `pom.xml` die Abhängigkeit `microprofile-rest-client-api` mit Version als Property; die Adresse des Dienstes steht unter `users-api/mp-rest/url` in der `microprofile-config.properties`.
+- [ ] Die Domäne enthält `UserDirectory` und `UnknownAssigneeException`; `Ticket` hat das optionale Feld `assignee`, und der `TicketService` lehnt unbekannte Zuständige ab, bevor er speichert.
+- [ ] Im Paket `integration` liegen `UsersClient`, `UserDto` und `RestUserDirectory`; die Domäne importiert nichts daraus.
+- [ ] `TicketEntity`, `NewTicketDto`, `TicketDto` und ihre Mapper tragen `assignee`; ein Ticket für `nobody` beantwortet die API mit 400 und einer Verletzung am Feld `assignee`.
+
+### Tests
+
+- [ ] `TicketServiceTest` prüft mit einem Mock von `UserDirectory` eine bekannte und eine unbekannte zuständige Person.
+- [ ] `AssigneeIT` prüft beide Fälle gegen den laufenden Liberty, mit WireMock statt des `users-service`; `mvn verify` ist grün, auch wenn der `users-service` nicht läuft.
+
+### Für die ganze Seite
+
+- [ ] Du hast die Kontrollfragen beantwortet
+
+&lt;/div&gt;
+
+&lt;/details&gt;
+
+&lt;/div&gt;
+
+
+
+
+
+
+Das Team will Tickets einer Person zuweisen – aber nur Personen, die es gibt. Wer im Team ist,
+weiß ein anderer Dienst, der `users-service`. Die Ticket-App fragt ihn mit **MicroProfile REST
+Client**. Die Domäne erfährt davon nichts: Sie definiert ein Interface für das, was sie
+braucht, und ein äußerer Ring setzt es um – wie bei der Persistenz.
+
+Du arbeitest in Deinem Projekt `ticket-app` weiter, auf dem Stand nach *MicroProfile Config*.
+Der `users-service` kommt als zweites Projekt daneben.
+
+## Arbeitsschritte
+
+### Den users-service anlegen und starten
+
+Leg neben `ticket-app` einen Ordner `users-service` an. Er ist ein eigenes Maven-Projekt mit
+fünf Dateien, die Du nur kopierst. 
+
+`users-service/pom.xml`:
+
+```xml
+&lt;?xml version=&#34;1.0&#34; encoding=&#34;UTF-8&#34;?&gt;
+&lt;project xmlns=&#34;http://maven.apache.org/POM/4.0.0&#34;
+         xmlns:xsi=&#34;http://www.w3.org/2001/XMLSchema-instance&#34;
+         xsi:schemaLocation=&#34;http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd&#34;&gt;
+  &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
+
+  &lt;!-- A second, deliberately small service: it knows the users tickets may be assigned to.
+       The ticket app calls it with MicroProfile REST Client. --&gt;
+  &lt;groupId&gt;de.schulung.jakartaee&lt;/groupId&gt;
+  &lt;artifactId&gt;users-service&lt;/artifactId&gt;
+  &lt;version&gt;1.0-SNAPSHOT&lt;/version&gt;
+  &lt;packaging&gt;war&lt;/packaging&gt;
+
+  &lt;properties&gt;
+    &lt;maven.compiler.release&gt;21&lt;/maven.compiler.release&gt;
+    &lt;project.build.sourceEncoding&gt;UTF-8&lt;/project.build.sourceEncoding&gt;
+
+    &lt;jakartaee-api.version&gt;11.0.0&lt;/jakartaee-api.version&gt;
+    &lt;junit.version&gt;6.1.3&lt;/junit.version&gt;
+    &lt;rest-assured.version&gt;7.0.0&lt;/rest-assured.version&gt;
+
+    &lt;maven-war-plugin.version&gt;3.5.1&lt;/maven-war-plugin.version&gt;
+    &lt;liberty-maven-plugin.version&gt;3.12.5&lt;/liberty-maven-plugin.version&gt;
+    &lt;maven-failsafe-plugin.version&gt;3.6.1&lt;/maven-failsafe-plugin.version&gt;
+    &lt;liberty.runtime.version&gt;26.0.0.11&lt;/liberty.runtime.version&gt;
+  &lt;/properties&gt;
+
+  &lt;dependencyManagement&gt;
+    &lt;dependencies&gt;
+      &lt;dependency&gt;
+        &lt;groupId&gt;org.junit&lt;/groupId&gt;
+        &lt;artifactId&gt;junit-bom&lt;/artifactId&gt;
+        &lt;version&gt;${junit.version}&lt;/version&gt;
+        &lt;type&gt;pom&lt;/type&gt;
+        &lt;scope&gt;import&lt;/scope&gt;
+      &lt;/dependency&gt;
+    &lt;/dependencies&gt;
+  &lt;/dependencyManagement&gt;
+
+  &lt;dependencies&gt;
+    &lt;dependency&gt;
+      &lt;groupId&gt;jakarta.platform&lt;/groupId&gt;
+      &lt;artifactId&gt;jakarta.jakartaee-api&lt;/artifactId&gt;
+      &lt;version&gt;${jakartaee-api.version}&lt;/version&gt;
+      &lt;scope&gt;provided&lt;/scope&gt;
+    &lt;/dependency&gt;
+
+    &lt;dependency&gt;
+      &lt;groupId&gt;org.junit.jupiter&lt;/groupId&gt;
+      &lt;artifactId&gt;junit-jupiter&lt;/artifactId&gt;
+      &lt;scope&gt;test&lt;/scope&gt;
+    &lt;/dependency&gt;
+    &lt;dependency&gt;
+      &lt;groupId&gt;io.rest-assured&lt;/groupId&gt;
+      &lt;artifactId&gt;rest-assured&lt;/artifactId&gt;
+      &lt;version&gt;${rest-assured.version}&lt;/version&gt;
+      &lt;scope&gt;test&lt;/scope&gt;
+    &lt;/dependency&gt;
+    &lt;dependency&gt;
+      &lt;groupId&gt;io.rest-assured&lt;/groupId&gt;
+      &lt;artifactId&gt;json-path&lt;/artifactId&gt;
+      &lt;version&gt;${rest-assured.version}&lt;/version&gt;
+      &lt;scope&gt;test&lt;/scope&gt;
+    &lt;/dependency&gt;
+  &lt;/dependencies&gt;
+
+  &lt;build&gt;
+    &lt;finalName&gt;users-service&lt;/finalName&gt;
+    &lt;pluginManagement&gt;
+      &lt;plugins&gt;
+        &lt;plugin&gt;
+          &lt;groupId&gt;org.apache.maven.plugins&lt;/groupId&gt;
+          &lt;artifactId&gt;maven-war-plugin&lt;/artifactId&gt;
+          &lt;version&gt;${maven-war-plugin.version}&lt;/version&gt;
+        &lt;/plugin&gt;
+        &lt;plugin&gt;
+          &lt;groupId&gt;io.openliberty.tools&lt;/groupId&gt;
+          &lt;artifactId&gt;liberty-maven-plugin&lt;/artifactId&gt;
+          &lt;version&gt;${liberty-maven-plugin.version}&lt;/version&gt;
+        &lt;/plugin&gt;
+        &lt;plugin&gt;
+          &lt;groupId&gt;org.apache.maven.plugins&lt;/groupId&gt;
+          &lt;artifactId&gt;maven-failsafe-plugin&lt;/artifactId&gt;
+          &lt;version&gt;${maven-failsafe-plugin.version}&lt;/version&gt;
+        &lt;/plugin&gt;
+      &lt;/plugins&gt;
+    &lt;/pluginManagement&gt;
+    &lt;plugins&gt;
+      &lt;plugin&gt;
+        &lt;groupId&gt;io.openliberty.tools&lt;/groupId&gt;
+        &lt;artifactId&gt;liberty-maven-plugin&lt;/artifactId&gt;
+        &lt;executions&gt;
+          &lt;execution&gt;
+            &lt;id&gt;start-server&lt;/id&gt;
+            &lt;phase&gt;pre-integration-test&lt;/phase&gt;
+            &lt;goals&gt;
+              &lt;goal&gt;create&lt;/goal&gt;
+              &lt;goal&gt;install-feature&lt;/goal&gt;
+              &lt;goal&gt;deploy&lt;/goal&gt;
+              &lt;goal&gt;start&lt;/goal&gt;
+            &lt;/goals&gt;
+          &lt;/execution&gt;
+          &lt;execution&gt;
+            &lt;id&gt;stop-server&lt;/id&gt;
+            &lt;phase&gt;post-integration-test&lt;/phase&gt;
+            &lt;goals&gt;
+              &lt;goal&gt;stop&lt;/goal&gt;
+            &lt;/goals&gt;
+          &lt;/execution&gt;
+        &lt;/executions&gt;
+      &lt;/plugin&gt;
+      &lt;plugin&gt;
+        &lt;groupId&gt;org.apache.maven.plugins&lt;/groupId&gt;
+        &lt;artifactId&gt;maven-failsafe-plugin&lt;/artifactId&gt;
+        &lt;configuration&gt;
+          &lt;systemPropertyVariables&gt;
+            &lt;app.url&gt;http://localhost:9081&lt;/app.url&gt;
+          &lt;/systemPropertyVariables&gt;
+        &lt;/configuration&gt;
+        &lt;executions&gt;
+          &lt;execution&gt;
+            &lt;goals&gt;
+              &lt;goal&gt;integration-test&lt;/goal&gt;
+              &lt;goal&gt;verify&lt;/goal&gt;
+            &lt;/goals&gt;
+          &lt;/execution&gt;
+        &lt;/executions&gt;
+      &lt;/plugin&gt;
+    &lt;/plugins&gt;
+  &lt;/build&gt;
+&lt;/project&gt;
+```
+
+`users-service/src/main/liberty/config/server.xml`:
+
+```xml
+&lt;?xml version=&#34;1.0&#34; encoding=&#34;UTF-8&#34;?&gt;
+&lt;server description=&#34;Users-Service&#34;&gt;
+
+  &lt;featureManager&gt;
+    &lt;feature&gt;restfulWS-4.0&lt;/feature&gt;
+    &lt;feature&gt;jsonb-3.0&lt;/feature&gt;
+    &lt;feature&gt;cdi-4.1&lt;/feature&gt;
+  &lt;/featureManager&gt;
+
+  &lt;!-- Another port than the ticket app (9080), so both can run side by side --&gt;
+  &lt;httpEndpoint id=&#34;defaultHttpEndpoint&#34; host=&#34;*&#34; httpPort=&#34;9081&#34; httpsPort=&#34;9444&#34;/&gt;
+
+  &lt;webApplication location=&#34;users-service.war&#34; contextRoot=&#34;/&#34;/&gt;
+
+&lt;/server&gt;
+```
+
+`users-service/src/main/java/de/schulung/users/User.java`:
+
+```java
+package de.schulung.users;
+
+public record User(String login, String name) {
+}
+```
+
+`users-service/src/main/java/de/schulung/users/UsersApplication.java`:
+
+```java
+package de.schulung.users;
+
+import jakarta.ws.rs.ApplicationPath;
+import jakarta.ws.rs.core.Application;
+
+@ApplicationPath(&#34;api&#34;)
+public class UsersApplication extends Application {
+}
+```
+
+`users-service/src/main/java/de/schulung/users/UsersResource.java`:
+
+```java
+package de.schulung.users;
+
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.ws.rs.GET;
+import jakarta.ws.rs.NotFoundException;
+import jakarta.ws.rs.Path;
+import jakarta.ws.rs.PathParam;
+import jakarta.ws.rs.Produces;
+import jakarta.ws.rs.core.MediaType;
+
+import java.util.Map;
+import java.util.Optional;
+
+/**
+ * GET /api/users/{login} - the user with this login, 404 if there is none.
+ */
+@Path(&#34;users&#34;)
+@Produces(MediaType.APPLICATION_JSON)
+@ApplicationScoped
+public class UsersResource {
+
+  private static final Map&lt;String, User&gt; USERS = Map.of(
+      &#34;alice&#34;, new User(&#34;alice&#34;, &#34;Alice Adams&#34;),
+      &#34;bob&#34;, new User(&#34;bob&#34;, &#34;Bob Brown&#34;),
+      &#34;carol&#34;, new User(&#34;carol&#34;, &#34;Carol Clark&#34;)
+  );
+
+  @GET
+  @Path(&#34;{login}&#34;)
+  public User findUser(@PathParam(&#34;login&#34;) String login) {
+    return Optional.ofNullable(USERS.get(login))
+        .orElseThrow(NotFoundException::new);
+  }
+}
+```
+
+Starte den `users-service` in einem eigenen Terminal, im Ordner `users-service`:
+
+```bash
+mvn liberty:run
+```
+
+Frag in einem weiteren Terminal einen Benutzer ab:
+
+```bash
+curl -i http://localhost:9081/api/users/alice
+```
+
+Frag auch `nobody` ab – die Antwort ist 404.
+
+&gt; **Hinweis:** `liberty:run` startet den Server im Vordergrund, ohne Dev-Modus; am
+&gt; `users-service` änderst Du nichts. Beenden mit Strg&#43;C.
+
+### MicroProfile REST Client einbinden
+
+Ergänze in der `pom.xml` der Ticket-App die Version als Property:
+
+```xml
+&lt;microprofile-rest-client-api.version&gt;4.0&lt;/microprofile-rest-client-api.version&gt;
+```
+
+Ergänze die Abhängigkeit in `dependencies`, unter `microprofile-config-api`:
+
+```xml
+&lt;dependency&gt;
+  &lt;groupId&gt;org.eclipse.microprofile.rest.client&lt;/groupId&gt;
+  &lt;artifactId&gt;microprofile-rest-client-api&lt;/artifactId&gt;
+  &lt;version&gt;${microprofile-rest-client-api.version}&lt;/version&gt;
+  &lt;scope&gt;provided&lt;/scope&gt;
+&lt;/dependency&gt;
+```
+
+Ergänze in der `server.xml` im `featureManager` das Feature:
+
+```xml
+&lt;feature&gt;mpRestClient-4.0&lt;/feature&gt;
+```
+
+Ergänze in der `microprofile-config.properties` die Adresse des Dienstes:
+
+```properties
+# MicroProfile REST Client: where the users-service runs (configuration key users-api)
+users-api/mp-rest/url=http://localhost:9081/api
+```
+
+### Die Regel in der Domäne festhalten
+
+Die Domäne sagt, was sie braucht – nicht, woher es kommt. Leg im Paket `domain` an:
+
+- das Interface `UserDirectory` mit der Methode `boolean exists(String login)`,
+- die `UnknownAssigneeException` (eine `RuntimeException`), die das unbekannte Login
+  kennt und in der Meldung nennt.
+
+Gib dem Domänenmodell `Ticket` das optionale Feld `assignee` (das Login, höchstens 50
+Zeichen) samt Getter und Setter.
+
+Der `TicketService` bekommt ein `UserDirectory` als zusätzlichen Parameter seines
+`@Inject`-Konstruktors. In `create` wirft er die `UnknownAssigneeException`, wenn ein
+Ticket eine zuständige Person hat, die das Verzeichnis nicht kennt – **bevor** er etwas
+setzt oder speichert.
+
+&gt; **Hinweis:** Der parameterlose Konstruktor für den Stellvertreter ruft jetzt
+&gt; `this(null, null, null)`.
+
+### Den users-service im Ring integration anbinden
+
+Leg das neue Paket `de.schulung.tickets.integration` an – ein äußerer Ring wie
+`persistence`. Darin:
+
+- den Record `UserDto(String login, String name)` – ein Benutzer, wie der Dienst ihn liefert,
+- das Interface `UsersClient` mit der Methode `UserDto findUser(String login)` für
+  `GET users/{login}`, als JSON,
+- die Klasse `RestUserDirectory`, die `UserDirectory` umsetzt und dafür den `UsersClient`
+  aufruft.
+
+&gt; **Hinweis:** Das Interface trägt dieselben Annotationen wie eine Ressource (`@Path`, `@GET`,
+&gt; `@PathParam`, `@Produces`), dazu `@RegisterRestClient(configKey = &#34;users-api&#34;)`. Der
+&gt; Schlüssel verbindet es mit der Adresse in der Konfiguration. Die Implementierung erzeugt
+&gt; Liberty.
+
+&gt; **Hinweis:** `RestUserDirectory` ist `@ApplicationScoped` und bekommt den Client mit
+&gt; `@Inject @RestClient`. Antwortet der Dienst mit 400 oder mehr, wirft der Client eine
+&gt; `WebApplicationException`; über `getResponse().getStatus()` erkennst Du 404 und gibst
+&gt; `false` zurück. Jeden anderen Fehler wirfst Du weiter.
+
+### assignee durch Persistenz und REST-API reichen
+
+Ergänze `assignee` an den Stellen, die das Ticket übersetzen:
+
+- `TicketEntity` und `TicketEntityMapper` (beide Richtungen),
+- `NewTicketDto` (optional, höchstens 50 Zeichen) und `TicketDto`,
+- `TicketDtoMapper` (beide Richtungen).
+
+Leg in `boundary.rest` den `UnknownAssigneeExceptionMapper` an. Er antwortet mit 400 und einem
+`Problem` mit dem Titel „Invalid ticket“, der Meldung der Ausnahme als `detail` und einer
+Verletzung am Feld `assignee` mit der Meldung „unbekannter Benutzer“.
+
+&gt; **Hinweis:** Der Aufbau ist derselbe wie beim `ExceptionMapper` für die
+&gt; `ConstraintViolationException`: `@Provider`, `implements ExceptionMapper&lt;…&gt;`, Antwort mit
+&gt; `Problem.MEDIA_TYPE`.
+
+&gt; **Hinweis:** Die Tabelle `TICKET` gibt es schon, und `create` in der `persistence.xml` legt
+&gt; nur fehlende Tabellen an – keine neuen Spalten. Lösch deshalb die Datei-DB, bevor Du den
+&gt; Dev-Modus startest:
+&gt;
+&gt; ```bash
+&gt; mvn clean
+&gt; ```
+
+Starte die Ticket-App im Dev-Modus (der `users-service` läuft weiter):
+
+```bash
+mvn liberty:dev
+```
+
+Leg ein Ticket für `alice` an:
+
+```bash
+curl -i -H &#34;Content-Type: application/json&#34; -d &#39;{&#34;title&#34;:&#34;Printer is broken&#34;,&#34;assignee&#34;:&#34;alice&#34;}&#39; http://localhost:9080/api/tickets
+```
+
+Die Antwort ist 201. Versuch es mit `nobody` – die Antwort ist 400 mit der Verletzung an
+`assignee`.
+
+### Die Regel ohne Server testen
+
+Der `TicketServiceTest` kompiliert nicht mehr – der Konstruktor hat einen Parameter mehr.
+Gib dem Test einen `@Mock` für `UserDirectory` und reich ihn hinein.
+
+Ergänze zwei Tests: 
+
+- `createWithKnownAssigneeSaves`: Das Verzeichnis kennt `alice`; das gespeicherte Ticket hat
+  sie als zuständige Person.
+- `createWithUnknownAssigneeIsRejected`: Das Verzeichnis kennt `nobody` nicht; `create` wirft
+  die `UnknownAssigneeException`, und der `TicketSink` speichert nichts.
+
+&gt; **Hinweis:** `verify(sink, never()).save(any())` prüft, dass nicht gespeichert wurde.
+
+### Den users-service im Integrationstest mit WireMock nachstellen
+
+Der Integrationstest soll nicht davon abhängen, dass jemand den `users-service` gestartet hat.
+**WireMock** stellt ihn nach: ein kleiner HTTP-Server in der JVM der Tests, der auf Port 9081
+vorbereitete Antworten gibt – ohne zweiten Liberty, ohne Container.
+
+Ergänze in der `pom.xml` die Version als Property:
+
+```xml
+&lt;wiremock.version&gt;3.13.2&lt;/wiremock.version&gt;
+```
+
+Ergänze die Abhängigkeit bei den anderen Test-Abhängigkeiten:
+
+```xml
+&lt;!-- Stands in for the users-service in tests, without starting it --&gt;
+&lt;dependency&gt;
+  &lt;groupId&gt;org.wiremock&lt;/groupId&gt;
+  &lt;artifactId&gt;wiremock-standalone&lt;/artifactId&gt;
+  &lt;version&gt;${wiremock.version}&lt;/version&gt;
+  &lt;scope&gt;test&lt;/scope&gt;
+&lt;/dependency&gt;
+```
+
+Leg `src/test/java/de/schulung/tickets/AssigneeIT.java` mit diesem Gerüst an:
+
+```java
+package de.schulung.tickets;
+
+import com.github.tomakehurst.wiremock.WireMockServer;
+import io.restassured.RestAssured;
+import io.restassured.http.ContentType;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+
+import java.io.IOException;
+import java.net.ServerSocket;
+import java.util.UUID;
+
+import static com.github.tomakehurst.wiremock.client.WireMock.aResponse;
+import static com.github.tomakehurst.wiremock.client.WireMock.get;
+import static com.github.tomakehurst.wiremock.client.WireMock.okJson;
+import static com.github.tomakehurst.wiremock.client.WireMock.urlEqualTo;
+import static com.github.tomakehurst.wiremock.client.WireMock.urlMatching;
+import static com.github.tomakehurst.wiremock.core.WireMockConfiguration.options;
+import static io.restassured.RestAssured.given;
+import static org.hamcrest.Matchers.equalTo;
+import static org.hamcrest.Matchers.hasItem;
+
+/**
+ * The ticket app asks the users-service whether an assignee exists. In the test, WireMock
+ * stands in for the users-service on its port 9081 - no second server, no container.
+ * If the real users-service is already running there, the test uses it instead:
+ * alice exists there, nobody does not.
+ */
+class AssigneeIT {
+
+  private static final int USERS_PORT = 9081;
+  private static WireMockServer usersService;
+
+  @BeforeAll
+  static void setUp() {
+    RestAssured.baseURI = System.getProperty(&#34;app.url&#34;, &#34;http://localhost:9080&#34;);
+    if (portIsFree(USERS_PORT)) {
+      usersService = new WireMockServer(options().port(USERS_PORT));
+      usersService.start();
+      usersService.stubFor(get(urlEqualTo(&#34;/api/users/alice&#34;))
+          .willReturn(okJson(&#34;&#34;&#34;
+              { &#34;login&#34;: &#34;alice&#34;, &#34;name&#34;: &#34;Alice Adams&#34; }
+              &#34;&#34;&#34;)));
+      usersService.stubFor(get(urlMatching(&#34;/api/users/(?!alice$).*&#34;))
+          .willReturn(aResponse().withStatus(404)));
+    }
+  }
+
+  @AfterAll
+  static void tearDown() {
+    if (usersService != null) {
+      usersService.stop();
+    }
+  }
+
+  private static boolean portIsFree(int port) {
+    try (ServerSocket ignored = new ServerSocket(port)) {
+      return true;
+    } catch (IOException e) {
+      return false;
+    }
+  }
+
+  // TODO ticketForKnownAssigneeIsCreated
+  // TODO ticketForUnknownAssigneeIsRejected
+}
+```
+
+Schreib die beiden Tests:
+
+- `ticketForKnownAssigneeIsCreated`: Ein Ticket mit eindeutigem Titel für `alice` anlegen;
+  die Antwort ist 201, und `assignee` ist `alice`.
+- `ticketForUnknownAssigneeIsRejected`: Dasselbe für `nobody`; die Antwort ist 400, und
+  `violations.field` enthält `assignee`.
+
+&gt; **Hinweis:** Der Aufbau ist derselbe wie in Deinem `TicketsResourceIT`:
+&gt; `given().contentType(ContentType.JSON).body(…).when().post(&#34;/api/tickets&#34;).then()…`. Der
+&gt; eindeutige Titel (`&#34;Test &#34; &#43; UUID.randomUUID()`) hält den Test robust gegen vorhandene Daten.
+
+Stopp den `users-service` mit Strg&#43;C, damit WireMock den Port bekommt. Lass die Tests im
+Dev-Modus mit der Eingabetaste laufen. Beende den Dev-Modus mit `q` und lass zum Schluss alle
+Tests laufen:
+
+```bash
+mvn verify
+```
+
+
+&lt;div class=&#34;skr-didaktikon-guide-review&#34; data-skr-slot=&#34;guide.review&#34; markdown=&#34;1&#34;&gt;
+
+## Reflexionsfragen
+
+&lt;div class=&#34;skr-didaktikon-reflective-questions&#34; data-skr-field=&#34;didaktikon.reflective_questions&#34; markdown=&#34;1&#34;&gt;
+
+- Warum liegt `UserDirectory` in der Domäne und `RestUserDirectory` im Paket `integration` – und nicht beides zusammen?
+- `RestUserDirectory` übersetzt 404 in `false`, reicht aber jeden anderen Fehler weiter. Warum nicht einfach bei jedem Fehler `false` liefern?
+- Was prüft `AssigneeIT` mit WireMock, und was prüft der Test **nicht**?
+- Das Feld `assignee` steht nicht in der vorgegebenen OpenAPI. Was hätte bei API-first zuerst passieren müssen?
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+## Weiterführende Informationen
+- [Open Liberty: Consuming RESTful services with template interfaces (Guide)](https://openliberty.io/guides/microprofile-rest-client.html)
+- [Open Liberty: Feature MicroProfile Rest Client 4.0](https://openliberty.io/docs/latest/reference/feature/mpRestClient-4.0.html)
+- [MicroProfile Rest Client: Spezifikation und API](https://github.com/eclipse/microprofile-rest-client)
+- [WireMock: Stubbing](https://wiremock.org/docs/stubbing/)
+</textarea>
+    </main><aside class="skr-guide-sidebar">
+  <details class="skr-guide-side skr-guide-side--toc skr-fold" data-skr-toc-box
+           data-skr-toc-limit="12" open>
+    <summary class="skr-guide-side__label">Auf dieser Seite</summary>
+    <nav class="skr-toc skr-fold__body" data-skr-toc aria-label="Inhaltsverzeichnis"><a href="#arbeitsschritte">Arbeitsschritte</a><a href="#den-users-service-anlegen-und-starten" class="skr-toc--h3">Den users-service anlegen und starten</a><a href="#microprofile-rest-client-einbinden" class="skr-toc--h3">MicroProfile REST Client einbinden</a><a href="#die-regel-in-der-domäne-festhalten" class="skr-toc--h3">Die Regel in der Domäne festhalten</a><a href="#den-users-service-im-ring-integration-anbinden" class="skr-toc--h3">Den users-service im Ring integration anbinden</a><a href="#assignee-durch-persistenz-und-rest-api-reichen" class="skr-toc--h3">assignee durch Persistenz und REST-API reichen</a><a href="#die-regel-ohne-server-testen" class="skr-toc--h3">Die Regel ohne Server testen</a><a href="#den-users-service-im-integrationstest-mit-wiremock-nachstellen" class="skr-toc--h3">Den users-service im Integrationstest mit WireMock nachstellen</a><a href="#reflexionsfragen">Reflexionsfragen</a></nav>
+  </details>
+  <section class="skr-guide-side skr-guide-side--bordered skr-guide-progress" data-skr-card="skriptorium.progress"
+           aria-labelledby="skr-card-skriptorium-progress" data-skr-progress-text="{done} / {total} erledigt">
+    <div class="skr-guide-side__label" id="skr-card-skriptorium-progress">Fortschritt</div>
+    <div class="skr-guide-side__body">
+      <div class="skr-guide-progress__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="skr-card-skriptorium-progress"><div class="skr-guide-progress__fill"></div></div>
+      <div class="skr-guide-progress__text" aria-live="polite">0 / 8 erledigt</div>
+    </div>
+  </section>
+  <template data-skr-sidebar-cards></template>
+  <div class="skr-guide-side skr-guide-side--bordered">
+    <div class="skr-guide-side__label">Weiterführende Informationen</div>
+    <div class="skr-guide-side__links">
+      <a href="https://openliberty.io/guides/microprofile-rest-client.html" target="_blank" rel="noopener"><span>Open Liberty: Consuming RESTful services with template interfaces (Guide)</span></a>
+      <a href="https://openliberty.io/docs/latest/reference/feature/mpRestClient-4.0.html" target="_blank" rel="noopener"><span>Open Liberty: Feature MicroProfile Rest Client 4.0</span></a>
+      <a href="https://github.com/eclipse/microprofile-rest-client" target="_blank" rel="noopener"><span>MicroProfile Rest Client: Spezifikation und API</span></a>
+      <a href="https://wiremock.org/docs/stubbing/" target="_blank" rel="noopener"><span>WireMock: Stubbing</span></a>
+    </div>
+  </div>
+</aside>
+
+  </div>
+  <div class="skr-print-contact" aria-hidden="true">
+  <span>Kontakt: https://atvantage-academy.github.io/academy-online/</span>
+  <span>academy@atvantage.com</span>
+</div>
+
+<footer class="skr-footer">
+  <div class="skr-footer__grid">
+    <div><strong>ATVANTAGE Academy</strong>
+      <p>Schulungen im Bereich „Java SE“</p>
+    </div><div>
+      <strong>Kontakt</strong>
+      <p><a href="https://atvantage-academy.github.io/academy-online/" target="_blank" rel="noopener">Website</a><br><a href="mailto:academy@atvantage.com">academy@atvantage.com</a><br>
+      </p>
+    </div>
+  </div>
+  <div class="skr-footer__legal">
+    © <span data-skr-year>2026</span> ATVANTAGE
+  </div>
+</footer>
+
+</body>
+</html>

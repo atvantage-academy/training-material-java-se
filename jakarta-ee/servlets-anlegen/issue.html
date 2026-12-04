@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="de" data-skr-effects="page-transitions translucent-header reading-progress">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="skr-root" content="../../">
+<script src="../../skriptorium/skr.js?v=c06299bd"></script>
+<title>Servlets: Tickets mit einem zweiten Servlet anlegen · ATVANTAGE Academy</title>
+<meta name="description" content="Leg Tickets über ein Formular an: Ein zweites Servlet nimmt den POST entgegen, prüft die Felder und leitet nach Post/Redirect/Get auf die Liste weiter.">
+
+<meta property="og:site_name" content="ATVANTAGE Academy">
+<meta property="og:title" content="Servlets: Tickets mit einem zweiten Servlet anlegen">
+<meta property="og:description" content="Leg Tickets über ein Formular an: Ein zweites Servlet nimmt den POST entgegen, prüft die Felder und leitet nach Post/Redirect/Get auf die Liste weiter.">
+<meta property="og:type" content="article">
+<link rel="preload" href="../../themes/atvantage/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../themes/default/theme.css?v=b795c99c" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/fonts.css?v=0f189d71" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/tokens/colors.css?v=8ed47a94" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/tokens/typography.css?v=6445d4d3" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/tokens/spacing.css?v=58e35278" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/tokens/components.css?v=3fcd65a3" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/tokens/base.css?v=b47b1e2d" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/theme.css?v=e7026433" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/didaktikon/theme.css?v=4a593b58" data-skr-source="theme">
+<link rel="stylesheet" href="../../skriptorium/tokens.css?v=28abf864">
+<link rel="stylesheet" href="../../extensions/didaktikon/tokens.css?v=5966d76a">
+<link rel="stylesheet" href="../../skriptorium/base.css?v=86e37c43">
+<link rel="stylesheet" href="../../skriptorium/components.css?v=3a968127">
+<link rel="stylesheet" href="../../skriptorium/doclinks.css?v=2ef23515">
+<link rel="stylesheet" href="../../skriptorium/linkmarks.css?v=a6e38666">
+<link rel="stylesheet" href="../../skriptorium/site.css?v=2a7f5baf">
+<link rel="stylesheet" href="../../skriptorium/logo.css?v=43a7fbaf">
+<link rel="stylesheet" href="../../skriptorium/guide.css?v=1237e482">
+<link rel="stylesheet" media="print" href="../../skriptorium/print.css?v=6c7ec44c">
+<meta name="generator" content="Skriptorium 2.0.0-rc.15">
+<script type="application/json" id="skr-build-info">{"audience":"learner","extensions":[{"name":"didaktikon","version":"2.0.0-rc.11"}],"internal":false,"languages":["de"],"skriptorium":"2.0.0-rc.15","theme":"didaktikon","themeOptions":["didaktikon"],"themes":[{"name":"didaktikon","version":"2.0.0-rc.11"},{"name":"atvantage","version":"2.2.0"},{"name":"default","version":"2.0.0-rc.15"}]}</script>
+<script type="application/json" id="skr-page-info">{"clientApi":"full","defaultLanguage":"de","description":"Leg Tickets über ein Formular an: Ein zweites Servlet nimmt den POST entgegen, prüft die Felder und leitet nach Post/Redirect/Get auf die Liste weiter.","duration":25,"fields":null,"language":"de","languages":["de"],"layout":"didaktikon.exercise","pageId":"jakarta-ee-servlets-anlegen-uebung","runtimeFragments":null,"siteIndex":"/skriptorium/site.json","title":"Servlets: Tickets mit einem zweiten Servlet anlegen","topics":["Jakarta Servlet","HTTP","Post/Redirect/Get","Ticket-App"],"untranslated":null,"url":"/jakarta-ee/servlets-anlegen/issue.html"}</script>
+<script type="application/json" id="skr-texts">{"didaktikon.capture":"Capture-Modus","didaktikon.captureExit":"beenden","didaktikon.captureText":"Text einblenden","didaktikon.crosswordAcross":"Waagerecht","didaktikon.crosswordCellAcross":"{number} waagerecht, Buchstabe {position}","didaktikon.crosswordCellDown":"{number} senkrecht, Buchstabe {position}","didaktikon.crosswordDown":"Senkrecht","didaktikon.crosswordHintLetter":"Tipp: Buchstabe","didaktikon.crosswordHintWord":"Tipp: Wort","didaktikon.crosswordRestart":"Neu beginnen","didaktikon.crosswordRestartText":"Deine Eingaben in diesem Rätsel werden gelöscht.","didaktikon.crosswordRestartTitle":"Kreuzworträtsel neu beginnen?","didaktikon.crosswordReveal":"Auflösen","didaktikon.crosswordRevealText":"Alle Felder werden ausgefüllt.","didaktikon.crosswordRevealTitle":"Kreuzworträtsel auflösen?","didaktikon.crosswordSolution":"Lösungswort","didaktikon.crosswordSolutionCell":"Lösungswort, Buchstabe {position}","didaktikon.crosswordSolved":"Gelöst – alle Begriffe stimmen.","didaktikon.doclinkCrossword":"Kreuzworträtsel","didaktikon.doclinkExercise":"Übung","didaktikon.doclinkQuiz":"Wissens-Check","didaktikon.doclinkSimulation":"Simulation","didaktikon.doclinkVisualization":"Visualisierung","didaktikon.exerciseObjectives":"Lernziele","didaktikon.exerciseQuestionsDone":"Du hast die Kontrollfragen beantwortet","didaktikon.exerciseReflectiveQuestions":"Reflexionsfragen","didaktikon.exerciseUserStory":"User Story","didaktikon.moduleBlock":"Grobthema: {block}","didaktikon.moduleDuration":"{minutes} Minuten","didaktikon.moduleMaterial":"Material","didaktikon.moduleMaterialOver":"Das Material dauert zusammen {material}′ – länger als das Modul mit {module}′.","didaktikon.quizAgain":"Noch einmal","didaktikon.quizCorrect":"Richtig.","didaktikon.quizCorrectCount":"{count} richtig","didaktikon.quizCorrectWouldBe":"Richtig wäre gewesen:","didaktikon.quizDone":"Fertig","didaktikon.quizEvaluate":"Auswertung","didaktikon.quizJump":"Zu Frage springen","didaktikon.quizNext":"Weiter","didaktikon.quizOverview":"Alle Fragen","didaktikon.quizOverviewClose":"Zurück zum Check","didaktikon.quizOverviewCorrect":"(richtig)","didaktikon.quizOverviewGoTo":"Zu dieser Frage","didaktikon.quizProgress":"Fortschritt","didaktikon.quizQuestionOf":"Frage {current} von {total}","didaktikon.quizRestart":"Neu beginnen","didaktikon.quizRestartText":"Deine Antworten in diesem Wissens-Check werden gelöscht.","didaktikon.quizRestartTitle":"Wissens-Check neu beginnen?","didaktikon.quizResult":"{correct} von {total} richtig","didaktikon.quizResultLong":"{correct} von {total} Fragen richtig","didaktikon.quizTrainerOnly":"Nur für Trainer:innen","didaktikon.quizWrong":"Nicht ganz.","didaktikon.scenarios":"Szenarien","didaktikon.simAllScenarios":"Alle Szenarien (Taste 0)","didaktikon.simControls":"Simulation steuern","didaktikon.simNext":"Schritt vor (→)","didaktikon.simNextAria":"Schritt vor","didaktikon.simOverview":"Übersicht","didaktikon.simPause":"Pause (Leertaste)","didaktikon.simPauseAria":"Pause","didaktikon.simPlay":"Abspielen (Leertaste)","didaktikon.simPlayAria":"Abspielen","didaktikon.simPrev":"Schritt zurück (←)","didaktikon.simPrevAria":"Schritt zurück","didaktikon.simPrintHint":"Diese Simulation lebt von der Bewegung. Auf Papier steht nur der gerade sichtbare Schritt – der QR-Code oben führt zurück zur laufenden Fassung.","didaktikon.simReset":"Zurück auf Anfang (Taste R)","didaktikon.simResetAria":"Zurück auf Anfang","didaktikon.simResize":"Breite der Erklärspalte (Pfeiltasten)","didaktikon.simScenarioCount":"{count} Szenarien","didaktikon.simScenarioKey":"{title} (Taste {number})","didaktikon.simScenarioTitle":"Szenario {number}","didaktikon.simSpeed":"Tempo wählen (Taste T)","didaktikon.simSpeedAria":"Tempo wählen","didaktikon.simSpeedMenu":"Tempo","didaktikon.simStepCount":"{count} Schritte","didaktikon.simStepCountOne":"{count} Schritt","didaktikon.simStepCounter":"Schritt {current} / {total}","didaktikon.speedFast":"zügig","didaktikon.speedNormal":"normal","didaktikon.speedSlow":"langsam","didaktikon.speedTurbo":"im Zeitraffer","didaktikon.speedValue":"{speed}×","didaktikon.stepNote":"Erklärung zum aktuellen Schritt","didaktikon.trainerNoteClose":"Schließen","didaktikon.trainerNoteOpen":"Hinweis für Trainer:innen anzeigen","didaktikon.trainerNoteTitle":"Hinweis für Trainer:innen","didaktikon.trainingCatalogEmpty":"Hier gibt es noch keine Schulung.","didaktikon.trainingCatalogTrainings":"Schulungen","didaktikon.trainingDays":"{days} Tage","didaktikon.trainingDaysOne":"{days} Tag","didaktikon.trainingHomeInfo":"Kursbeschreibung","didaktikon.trainingHomeManifest":"Didaktisches Manifest","didaktikon.trainingHomeSales":"Sales-Asset","didaktikon.trainingInfoAudience":"Zielgruppe","didaktikon.trainingInfoObjectives":"Lernziele","didaktikon.trainingInfoObjectivesLead":"Die Lernenden …","didaktikon.trainingInfoOverview":"Überblick","didaktikon.trainingInfoPrerequisites":"Voraussetzungen","didaktikon.trainingMaterials":"Kursmaterial","didaktikon.trainingMaterialsExercises":"Übungen","didaktikon.trainingMaterialsLead":"Links stehen die **Übungen**, an denen Du selbst arbeitest, rechts das **Material zum Nachschlagen**.","didaktikon.trainingMaterialsMore":"Weitere Themen","didaktikon.trainingMaterialsOther":"Sonstige Unterlagen","didaktikon.trainingMaterialsReference":"Zum Nachschlagen","didaktikon.trainingModules":"Module","didaktikon.trainingModulesBlock":"Grobthema","didaktikon.trainingModulesDuration":"Dauer","didaktikon.trainingModulesMaterial":"Material","didaktikon.trainingModulesModule":"Modul","didaktikon.trainingModulesOver":"länger als das Modul","didaktikon.trainingSalesBuyers":"Käufer","didaktikon.trainingSalesPitch":"Pitch","didaktikon.trainingSalesPricing":"Preisrahmen","didaktikon.trainingSalesUsp":"Unterscheidungsmerkmale","didaktikon.trainingSalesValueProposition":"Nutzenversprechen"}</script>
+
+<script src="../../skriptorium/client.js?v=756a5d69" defer></script>
+<script src="../../skriptorium/site.js?v=6472c794" defer></script>
+<script src="../../skriptorium/search-trail.js?v=31279378" data-skr-search-trail
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=672b8605" defer></script>
+<link rel="stylesheet" href="../../skriptorium/highlight.css?v=f8a3fc05">
+<script type="module" src="../../skriptorium/highlight.js?v=0b2d40aa" data-skr-highlight="[&#34;java&#34;,&#34;xml&#34;,&#34;bash&#34;,&#34;json&#34;,&#34;yaml&#34;]"></script>
+<link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
+<link rel="icon" sizes="32x32" href="../../themes/atvantage/assets/icon-32.png">
+<link rel="icon" sizes="16x16" href="../../themes/atvantage/assets/icon-16.png">
+
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+  <link rel="stylesheet" href="../../skriptorium/page-transitions.css?v=716872f0">
+<link rel="stylesheet" href="../../skriptorium/guide-layout.css?v=cc0ce1dd">
+<link rel="stylesheet" href="../../extensions/didaktikon/exercise.css?v=485b7c1d">
+<script src="../../skriptorium/guide-layout.js?v=00fd0360" defer></script>
+
+
+</head><body class="skr-guide" data-skr-layout="didaktikon.exercise" data-skr-layouts="didaktikon.exercise skriptorium.guide skriptorium.page" data-skr-lang="de" data-skr-audience="learner">
+<div class="skr-reading-progress" aria-hidden="true"></div>
+  <a class="skr-skip-link" href="#skr-content">Zum Inhalt springen</a>
+  <div class="skr-metanav"><span>ATVANTAGE Academy</span></div>
+  <header class="skr-header" data-skr-header>
+  <a class="skr-header__brand" href="../../" aria-label="Startseite"><img class="skr-header__logo" src="../../themes/didaktikon/assets/logo-schulung.svg" alt="ATVANTAGE Academy"><span class="skr-header__logo-mask" role="img" aria-label="ATVANTAGE Academy" data-skr-logo-mask></span>
+    <img class="skr-header__mark" src="../../themes/atvantage/assets/icon-180.png" alt="">
+  </a>
+  <button class="skr-tool skr-header__burger" data-skr-nav-toggle="#skr-main-nav"
+          aria-label="Navigation umschalten" aria-expanded="false"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <nav class="skr-header__nav" id="skr-main-nav">
+      <a href="../../">Start</a>
+      <div class="skr-header__group" data-skr-menu>
+        <button type="button" class="skr-header__grouptoggle"
+                aria-expanded="false" aria-haspopup="true">Schulungsprogramm<span class="skr-header__caret" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M5 8h14l-7 9z"/></svg></span></button>
+        <div class="skr-header__submenu" role="menu">
+          <a role="menuitem" href="../../java-basics/oop-mit-java/">Objektorientierte Programmierung mit Java</a>
+          <a role="menuitem" href="../../java-basics/oo-umsteiger/">Java für OO-Umsteiger</a>
+          <a role="menuitem" href="../../java-basics/java-aufbau/">Java-Aufbau</a>
+          <a role="menuitem" href="../../java-update/">Java-Update</a>
+          <a role="menuitem" href="../../jakarta-ee/">Jakarta EE und MicroProfile</a>
+          <a role="menuitem" href="../../intellij-umsteiger/">IntelliJ IDEA Ultimate für Umsteiger</a>
+        </div>
+      </div>
+  </nav>
+  <div class="skr-header__tools">
+<div class="skr-search" data-skr-search hidden
+     data-mode="expand" data-shortcut="double_shift"
+     data-index="../../skriptorium/search/de.json?v=672b8605"
+     data-base="../../">
+  <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
+          aria-expanded="false" aria-controls="skr-search-dialog"
+          title="Suchen (zweimal Umschalt)" aria-label="Suchen"><svg viewBox="0 0 24 24" width="1em" height="1em"
+          fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"
+          ><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+  <dialog class="skr-search__dialog" id="skr-search-dialog" aria-label="Suchen">
+    <div class="skr-search__bar" role="search"><label class="skr-search__field skr-search__field--scope" hidden>
+        <span class="skr-search__label">Bereich</span>
+        <select class="skr-search__scope">
+          <option value="">Alle</option>
+        </select>
+      </label>
+      <label class="skr-search__field skr-search__field--query">
+        <span class="skr-search__label">Suchbegriff</span>
+        <input type="search" class="skr-search__input"
+               placeholder="Diese Site durchsuchen" autocomplete="off" spellcheck="false"
+               aria-describedby="skr-search-status">
+      </label>
+      <button type="button" class="skr-tool skr-search__close" data-skr-search-close
+              title="Suche schließen" aria-label="Suche schließen"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <p class="skr-search__status" id="skr-search-status" data-skr-search-status role="status"></p>
+    <ul class="skr-search__results" data-skr-search-results aria-label="Suchergebnisse"></ul>
+  </dialog>
+</div>
+<script src="../../skriptorium/search.js?v=2be133a6" defer></script>
+<button type="button" class="skr-qr" data-skr-qr hidden
+        title="Diese Seite auf Deinem Smartphone öffnen"
+        aria-label="Diese Seite auf Deinem Smartphone öffnen"></button>
+<button type="button" class="skr-tool skr-tool--scheme" data-skr-scheme-toggle
+        title="Farbschema umschalten (hell/dunkel)"
+        aria-label="Dunkles Farbschema"><svg viewBox="0 0 24 24" width="1em" height="1em"
+        fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"
+        ><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+</div>
+</header>
+<section class="skr-guide-hero"
+         aria-labelledby="skr-page-title"><nav class="skr-guide-hero__crumbs" aria-label="Brotkrumen"><a href="../../jakarta-ee/">Jakarta EE und MicroProfile</a><span>/</span><span aria-current="page">Servlets: Tickets mit einem zweiten Servlet anlegen</span></nav>
+  <div class="skr-guide-hero__meta">
+    <div class="skr-guide-hero__tags"><span class="skr-tag skr-tag--time">ca. 25 Minuten</span><span class="skr-tag">Jakarta Servlet</span><span class="skr-tag">HTTP</span><span class="skr-tag">Post/Redirect/Get</span><span class="skr-tag">Ticket-App</span>
+    </div>
+    <div class="skr-guide-hero__actions">
+      <button type="button" class="skr-btn skr-btn--ghost skr-copy-md"
+              data-skr-copy-md="#skr-md-source"
+              title="Markdown kopieren" aria-label="Markdown kopieren"></button>
+    </div>
+  </div><h1 id="skr-page-title">Servlets: Tickets mit einem zweiten Servlet anlegen</h1>
+</section>
+
+  <div class="skr-guide-layout">
+    <main class="skr-guide-main" id="skr-content">
+<div class="skr-guide-panels" data-skr-arrangement="fold">
+<details class="skr-fold skr-didaktikon-guide-about" data-skr-slot="guide.about">
+<summary>User Story</summary>
+<div class="skr-didaktikon-user-story" data-skr-field="didaktikon.user_story">
+<p>Als Mitglied des Teams möchte ich ein Ticket über ein Formular anlegen, damit ich einen gefundenen Fehler selbst melden kann, ohne dass jemand den Code ändert.</p>
+</div>
+</details>
+<details class="skr-fold skr-didaktikon-guide-about" data-skr-slot="guide.about">
+<summary>Lernziele</summary>
+<div class="skr-didaktikon-objectives" data-skr-field="didaktikon.objectives">
+<ul>
+<li>Du schreibst ein Servlet, das Formulardaten per POST entgegennimmt und Umlaute richtig liest.</li>
+<li>Du prüfst die Felder von Hand und antwortest bei ungültigen Werten mit 400.</li>
+<li>Du leitest nach dem Anlegen mit Post/Redirect/Get auf die Liste weiter.</li>
+<li>Du prüfst Weiterleitung und Fehlerfälle von Hand im Browser und mit <code>curl -i</code>.</li>
+</ul>
+</div>
+</details>
+<details class="skr-fold">
+<summary>Definition of Done</summary>
+<div class="skr-guide-done">
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Die Startseite zeigt ein Formular mit Titel, Beschreibung, Priorität und Fälligkeitsdatum." disabled="disabled"> Die Startseite zeigt ein Formular mit Titel, Beschreibung, Priorität und Fälligkeitsdatum.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Ein über das Formular angelegtes Ticket erscheint danach in der Liste unter /tickets, Umlaute im Titel eingeschlossen." disabled="disabled"> Ein über das Formular angelegtes Ticket erscheint danach in der Liste unter <code>/tickets</code>, Umlaute im Titel eingeschlossen.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Ein Neuladen der Liste nach dem Anlegen legt kein zweites Ticket an." disabled="disabled"> Ein Neuladen der Liste nach dem Anlegen legt kein zweites Ticket an.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="curl -i zeigt für einen gültigen POST auf /create-ticket den Status 302 mit Location auf die Liste." disabled="disabled"> <code>curl -i</code> zeigt für einen gültigen POST auf <code>/create-ticket</code> den Status 302 mit <code>Location</code> auf die Liste.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Ohne Titel, mit unbekannter Priorität oder mit ungültigem Datum antwortet /create-ticket mit 400." disabled="disabled"> Ohne Titel, mit unbekannter Priorität oder mit ungültigem Datum antwortet <code>/create-ticket</code> mit 400.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Du hast die Kontrollfragen beantwortet" disabled="disabled"> Du hast die Kontrollfragen beantwortet</li>
+</ul>
+</div>
+</details>
+</div>
+<p>Das Team sieht, was offen ist – aber neue Tickets kommen nur über den Code in die App. Du
+baust ein Formular auf der Startseite und ein zweites Servlet, das daraus ein Ticket
+anlegt.</p>
+<p>Lass den Dev-Modus während der Übung laufen.</p>
+<h2 id="arbeitsschritte">Arbeitsschritte</h2>
+<h3 id="das-formular-auf-die-startseite-setzen">Das Formular auf die Startseite setzen</h3>
+<p>Ergänze Deine <code>index.html</code> unter den Links um dieses Formular:</p>
+<pre><code class="language-xml">&lt;h2&gt;Neues Ticket&lt;/h2&gt;
+&lt;form action=&quot;create-ticket&quot; method=&quot;post&quot;&gt;
+  &lt;p&gt;
+    &lt;label for=&quot;title&quot;&gt;Titel&lt;/label&gt;&lt;br&gt;
+    &lt;input id=&quot;title&quot; name=&quot;title&quot; required&gt;
+  &lt;/p&gt;
+  &lt;p&gt;
+    &lt;label for=&quot;description&quot;&gt;Beschreibung&lt;/label&gt;&lt;br&gt;
+    &lt;textarea id=&quot;description&quot; name=&quot;description&quot; rows=&quot;4&quot; cols=&quot;50&quot;&gt;&lt;/textarea&gt;
+  &lt;/p&gt;
+  &lt;p&gt;
+    &lt;label for=&quot;priority&quot;&gt;Priorität&lt;/label&gt;&lt;br&gt;
+    &lt;select id=&quot;priority&quot; name=&quot;priority&quot;&gt;
+      &lt;option value=&quot;LOW&quot;&gt;Niedrig&lt;/option&gt;
+      &lt;option value=&quot;MEDIUM&quot; selected&gt;Mittel&lt;/option&gt;
+      &lt;option value=&quot;HIGH&quot;&gt;Hoch&lt;/option&gt;
+    &lt;/select&gt;
+  &lt;/p&gt;
+  &lt;p&gt;
+    &lt;label for=&quot;dueDate&quot;&gt;Fällig am&lt;/label&gt;&lt;br&gt;
+    &lt;input id=&quot;dueDate&quot; name=&quot;dueDate&quot; type=&quot;date&quot;&gt;
+  &lt;/p&gt;
+  &lt;p&gt;
+    &lt;button type=&quot;submit&quot;&gt;Anlegen&lt;/button&gt;
+  &lt;/p&gt;
+&lt;/form&gt;
+</code></pre>
+<h3 id="das-servlet-zum-anlegen-schreiben">Das Servlet zum Anlegen schreiben</h3>
+<p>Schreib im Paket <code>de.schulung.tickets</code> die Klasse <code>CreateTicketServlet</code>. Sie nimmt
+<code>POST /create-ticket</code> entgegen, baut aus den Feldern ein <code>Ticket</code> mit dem Status <code>OPEN</code> und
+legt es mit <code>TicketStore.add(…)</code> an.</p>
+<p>Dabei gilt:</p>
+<ul>
+<li>Der <strong>Titel</strong> ist Pflicht. Fehlt er oder besteht er nur aus Leerzeichen: <strong>400</strong>.</li>
+<li>Die <strong>Priorität</strong> ist optional; ohne Angabe gilt <code>MEDIUM</code>. Ein unbekannter Wert: <strong>400</strong>.</li>
+<li>Das <strong>Fälligkeitsdatum</strong> ist optional. Ist es angegeben, aber kein Datum: <strong>400</strong>.</li>
+<li>Die <strong>Beschreibung</strong> übernimmst Du, wie sie kommt.</li>
+</ul>
+<blockquote>
+<p><strong>Hinweis:</strong> Formulardaten liest Du in <code>doPost</code> genauso mit <code>request.getParameter(…)</code> wie
+Parameter in der Adresse. Damit Umlaute ankommen, rufe <strong>vorher</strong>
+<code>request.setCharacterEncoding(&quot;UTF-8&quot;)</code> auf. Ein leeres Feld kommt als <code>&quot;&quot;</code> an, nicht als
+<code>null</code>.</p>
+</blockquote>
+<blockquote>
+<p><strong>Hinweis:</strong> Das Datumsfeld des Formulars schickt das Format <code>2026-12-24</code>;
+<code>LocalDate.parse(…)</code> liest genau dieses Format und wirft sonst eine
+<code>DateTimeParseException</code>.</p>
+</blockquote>
+<h3 id="auf-die-liste-weiterleiten">Auf die Liste weiterleiten</h3>
+<p>Nach dem Anlegen gibt das Servlet keine Seite aus, sondern leitet auf die Liste weiter.</p>
+<blockquote>
+<p><strong>Hinweis:</strong> <code>response.sendRedirect(…)</code> antwortet mit <code>302</code> und dem Header <code>Location</code>; der
+Browser ruft diese Adresse danach selbst per GET auf. Mit
+<code>request.getContextPath() + &quot;/tickets&quot;</code> stimmt die Adresse auch dann, wenn die App einmal
+nicht unter <code>/</code> läuft.</p>
+</blockquote>
+<h3 id="im-browser-prüfen">Im Browser prüfen</h3>
+<p>Lege über das Formular ein Ticket mit Umlauten im Titel an. Prüfe, dass es in der Liste
+erscheint. Lade die Liste danach neu und prüfe, dass kein zweites Ticket entstanden ist.</p>
+<h3 id="mit-curl-prüfen">Mit curl prüfen</h3>
+<p>Die Option <code>--data-urlencode</code> macht die Anfrage zum POST und kodiert den Wert wie ein
+Formular; ein <code>-X POST</code> brauchst Du nicht.</p>
+<p>Lege ein Ticket an und sieh Dir die Weiterleitung an:</p>
+<pre><code class="language-bash">curl -i --data-urlencode &quot;title=Drucker druckt nur leere Seiten&quot; --data-urlencode &quot;priority=HIGH&quot; http://localhost:9080/create-ticket
+</code></pre>
+<p>Schicke eine Anfrage ohne Titel:</p>
+<pre><code class="language-bash">curl -i --data-urlencode &quot;priority=HIGH&quot; http://localhost:9080/create-ticket
+</code></pre>
+<p>Schicke eine unbekannte Priorität:</p>
+<pre><code class="language-bash">curl -i --data-urlencode &quot;title=Test&quot; --data-urlencode &quot;priority=URGENT&quot; http://localhost:9080/create-ticket
+</code></pre>
+<p>Schicke ein ungültiges Datum:</p>
+<pre><code class="language-bash">curl -i --data-urlencode &quot;title=Test&quot; --data-urlencode &quot;dueDate=morgen&quot; http://localhost:9080/create-ticket
+</code></pre>
+<p>Vergleiche die Statuszeilen mit dem, was Du erwartet hast, und prüfe in der Liste, welche
+Tickets angelegt wurden.</p>
+<div class="skr-didaktikon-guide-review" data-skr-slot="guide.review">
+<h2 id="reflexionsfragen">Reflexionsfragen</h2>
+<div class="skr-didaktikon-reflective-questions" data-skr-field="didaktikon.reflective_questions">
+<ul>
+<li>Was passiert, wenn das Servlet nach dem Anlegen die Liste direkt ausgibt statt weiterzuleiten – und jemand die Seite neu lädt?</li>
+<li>Das Formular markiert den Titel mit <code>required</code>. Warum prüft das Servlet ihn trotzdem?</li>
+<li>Warum ist ein eigenes Servlet zum Anlegen besser, als <code>doPost</code> im <code>ReadTicketsServlet</code> zu ergänzen?</li>
+<li>Wie viele Zeilen Deines Servlets prüfen Eingaben, wie viele legen das Ticket an?</li>
+</ul>
+</div>
+</div>
+<textarea id="skr-md-source" hidden aria-hidden="true"># Servlets: Tickets mit einem zweiten Servlet anlegen
+
+&lt;div class=&#34;skr-guide-panels&#34; data-skr-arrangement=&#34;fold&#34; markdown=&#34;1&#34;&gt;
+
+&lt;details class=&#34;skr-fold skr-didaktikon-guide-about&#34; data-skr-slot=&#34;guide.about&#34; markdown=&#34;1&#34;&gt;
+&lt;summary markdown=&#34;span&#34;&gt;User Story&lt;/summary&gt;
+
+&lt;div class=&#34;skr-didaktikon-user-story&#34; data-skr-field=&#34;didaktikon.user_story&#34; markdown=&#34;1&#34;&gt;
+
+Als Mitglied des Teams möchte ich ein Ticket über ein Formular anlegen, damit ich einen gefundenen Fehler selbst melden kann, ohne dass jemand den Code ändert.
+
+&lt;/div&gt;
+
+&lt;/details&gt;
+
+&lt;details class=&#34;skr-fold skr-didaktikon-guide-about&#34; data-skr-slot=&#34;guide.about&#34; markdown=&#34;1&#34;&gt;
+&lt;summary markdown=&#34;span&#34;&gt;Lernziele&lt;/summary&gt;
+
+&lt;div class=&#34;skr-didaktikon-objectives&#34; data-skr-field=&#34;didaktikon.objectives&#34; markdown=&#34;1&#34;&gt;
+
+- Du schreibst ein Servlet, das Formulardaten per POST entgegennimmt und Umlaute richtig liest.
+- Du prüfst die Felder von Hand und antwortest bei ungültigen Werten mit 400.
+- Du leitest nach dem Anlegen mit Post/Redirect/Get auf die Liste weiter.
+- Du prüfst Weiterleitung und Fehlerfälle von Hand im Browser und mit `curl -i`.
+
+&lt;/div&gt;
+
+&lt;/details&gt;
+
+&lt;details class=&#34;skr-fold&#34; markdown=&#34;1&#34;&gt;
+&lt;summary markdown=&#34;span&#34;&gt;Definition of Done&lt;/summary&gt;
+
+&lt;div class=&#34;skr-guide-done&#34; markdown=&#34;1&#34;&gt;
+
+- [ ] Die Startseite zeigt ein Formular mit Titel, Beschreibung, Priorität und Fälligkeitsdatum.
+- [ ] Ein über das Formular angelegtes Ticket erscheint danach in der Liste unter `/tickets`, Umlaute im Titel eingeschlossen.
+- [ ] Ein Neuladen der Liste nach dem Anlegen legt kein zweites Ticket an.
+- [ ] `curl -i` zeigt für einen gültigen POST auf `/create-ticket` den Status 302 mit `Location` auf die Liste.
+- [ ] Ohne Titel, mit unbekannter Priorität oder mit ungültigem Datum antwortet `/create-ticket` mit 400.
+- [ ] Du hast die Kontrollfragen beantwortet
+
+&lt;/div&gt;
+
+&lt;/details&gt;
+
+&lt;/div&gt;
+
+
+Das Team sieht, was offen ist – aber neue Tickets kommen nur über den Code in die App. Du
+baust ein Formular auf der Startseite und ein zweites Servlet, das daraus ein Ticket
+anlegt.
+
+Lass den Dev-Modus während der Übung laufen.
+
+## Arbeitsschritte
+
+### Das Formular auf die Startseite setzen
+
+Ergänze Deine `index.html` unter den Links um dieses Formular:
+
+```xml
+&lt;h2&gt;Neues Ticket&lt;/h2&gt;
+&lt;form action=&#34;create-ticket&#34; method=&#34;post&#34;&gt;
+  &lt;p&gt;
+    &lt;label for=&#34;title&#34;&gt;Titel&lt;/label&gt;&lt;br&gt;
+    &lt;input id=&#34;title&#34; name=&#34;title&#34; required&gt;
+  &lt;/p&gt;
+  &lt;p&gt;
+    &lt;label for=&#34;description&#34;&gt;Beschreibung&lt;/label&gt;&lt;br&gt;
+    &lt;textarea id=&#34;description&#34; name=&#34;description&#34; rows=&#34;4&#34; cols=&#34;50&#34;&gt;&lt;/textarea&gt;
+  &lt;/p&gt;
+  &lt;p&gt;
+    &lt;label for=&#34;priority&#34;&gt;Priorität&lt;/label&gt;&lt;br&gt;
+    &lt;select id=&#34;priority&#34; name=&#34;priority&#34;&gt;
+      &lt;option value=&#34;LOW&#34;&gt;Niedrig&lt;/option&gt;
+      &lt;option value=&#34;MEDIUM&#34; selected&gt;Mittel&lt;/option&gt;
+      &lt;option value=&#34;HIGH&#34;&gt;Hoch&lt;/option&gt;
+    &lt;/select&gt;
+  &lt;/p&gt;
+  &lt;p&gt;
+    &lt;label for=&#34;dueDate&#34;&gt;Fällig am&lt;/label&gt;&lt;br&gt;
+    &lt;input id=&#34;dueDate&#34; name=&#34;dueDate&#34; type=&#34;date&#34;&gt;
+  &lt;/p&gt;
+  &lt;p&gt;
+    &lt;button type=&#34;submit&#34;&gt;Anlegen&lt;/button&gt;
+  &lt;/p&gt;
+&lt;/form&gt;
+```
+
+### Das Servlet zum Anlegen schreiben
+
+Schreib im Paket `de.schulung.tickets` die Klasse `CreateTicketServlet`. Sie nimmt
+`POST /create-ticket` entgegen, baut aus den Feldern ein `Ticket` mit dem Status `OPEN` und
+legt es mit `TicketStore.add(…)` an.
+
+Dabei gilt:
+
+- Der **Titel** ist Pflicht. Fehlt er oder besteht er nur aus Leerzeichen: **400**.
+- Die **Priorität** ist optional; ohne Angabe gilt `MEDIUM`. Ein unbekannter Wert: **400**.
+- Das **Fälligkeitsdatum** ist optional. Ist es angegeben, aber kein Datum: **400**.
+- Die **Beschreibung** übernimmst Du, wie sie kommt.
+
+&gt; **Hinweis:** Formulardaten liest Du in `doPost` genauso mit `request.getParameter(…)` wie
+&gt; Parameter in der Adresse. Damit Umlaute ankommen, rufe **vorher**
+&gt; `request.setCharacterEncoding(&#34;UTF-8&#34;)` auf. Ein leeres Feld kommt als `&#34;&#34;` an, nicht als
+&gt; `null`.
+
+&gt; **Hinweis:** Das Datumsfeld des Formulars schickt das Format `2026-12-24`;
+&gt; `LocalDate.parse(…)` liest genau dieses Format und wirft sonst eine
+&gt; `DateTimeParseException`.
+
+### Auf die Liste weiterleiten
+
+Nach dem Anlegen gibt das Servlet keine Seite aus, sondern leitet auf die Liste weiter.
+
+&gt; **Hinweis:** `response.sendRedirect(…)` antwortet mit `302` und dem Header `Location`; der
+&gt; Browser ruft diese Adresse danach selbst per GET auf. Mit
+&gt; `request.getContextPath() &#43; &#34;/tickets&#34;` stimmt die Adresse auch dann, wenn die App einmal
+&gt; nicht unter `/` läuft.
+
+### Im Browser prüfen
+
+Lege über das Formular ein Ticket mit Umlauten im Titel an. Prüfe, dass es in der Liste
+erscheint. Lade die Liste danach neu und prüfe, dass kein zweites Ticket entstanden ist.
+
+### Mit curl prüfen
+
+Die Option `--data-urlencode` macht die Anfrage zum POST und kodiert den Wert wie ein
+Formular; ein `-X POST` brauchst Du nicht.
+
+Lege ein Ticket an und sieh Dir die Weiterleitung an:
+
+```bash
+curl -i --data-urlencode &#34;title=Drucker druckt nur leere Seiten&#34; --data-urlencode &#34;priority=HIGH&#34; http://localhost:9080/create-ticket
+```
+
+Schicke eine Anfrage ohne Titel:
+
+```bash
+curl -i --data-urlencode &#34;priority=HIGH&#34; http://localhost:9080/create-ticket
+```
+
+Schicke eine unbekannte Priorität:
+
+```bash
+curl -i --data-urlencode &#34;title=Test&#34; --data-urlencode &#34;priority=URGENT&#34; http://localhost:9080/create-ticket
+```
+
+Schicke ein ungültiges Datum:
+
+```bash
+curl -i --data-urlencode &#34;title=Test&#34; --data-urlencode &#34;dueDate=morgen&#34; http://localhost:9080/create-ticket
+```
+
+Vergleiche die Statuszeilen mit dem, was Du erwartet hast, und prüfe in der Liste, welche
+Tickets angelegt wurden.
+
+
+&lt;div class=&#34;skr-didaktikon-guide-review&#34; data-skr-slot=&#34;guide.review&#34; markdown=&#34;1&#34;&gt;
+
+## Reflexionsfragen
+
+&lt;div class=&#34;skr-didaktikon-reflective-questions&#34; data-skr-field=&#34;didaktikon.reflective_questions&#34; markdown=&#34;1&#34;&gt;
+
+- Was passiert, wenn das Servlet nach dem Anlegen die Liste direkt ausgibt statt weiterzuleiten – und jemand die Seite neu lädt?
+- Das Formular markiert den Titel mit `required`. Warum prüft das Servlet ihn trotzdem?
+- Warum ist ein eigenes Servlet zum Anlegen besser, als `doPost` im `ReadTicketsServlet` zu ergänzen?
+- Wie viele Zeilen Deines Servlets prüfen Eingaben, wie viele legen das Ticket an?
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+## Weiterführende Informationen
+- [Jakarta Servlet 6.1: API-Dokumentation (HttpServletResponse.sendRedirect)](https://jakarta.ee/specifications/servlet/6.1/apidocs/)
+- [Jakarta Servlet 6.1: Spezifikation](https://jakarta.ee/specifications/servlet/6.1/)
+- [curl: Handbuch (--data-urlencode)](https://curl.se/docs/manpage.html#--data-urlencode)
+</textarea>
+    </main><aside class="skr-guide-sidebar">
+  <details class="skr-guide-side skr-guide-side--toc skr-fold" data-skr-toc-box
+           data-skr-toc-limit="12" open>
+    <summary class="skr-guide-side__label">Auf dieser Seite</summary>
+    <nav class="skr-toc skr-fold__body" data-skr-toc aria-label="Inhaltsverzeichnis"><a href="#arbeitsschritte">Arbeitsschritte</a><a href="#das-formular-auf-die-startseite-setzen" class="skr-toc--h3">Das Formular auf die Startseite setzen</a><a href="#das-servlet-zum-anlegen-schreiben" class="skr-toc--h3">Das Servlet zum Anlegen schreiben</a><a href="#auf-die-liste-weiterleiten" class="skr-toc--h3">Auf die Liste weiterleiten</a><a href="#im-browser-prüfen" class="skr-toc--h3">Im Browser prüfen</a><a href="#mit-curl-prüfen" class="skr-toc--h3">Mit curl prüfen</a><a href="#reflexionsfragen">Reflexionsfragen</a></nav>
+  </details>
+  <section class="skr-guide-side skr-guide-side--bordered skr-guide-progress" data-skr-card="skriptorium.progress"
+           aria-labelledby="skr-card-skriptorium-progress" data-skr-progress-text="{done} / {total} erledigt">
+    <div class="skr-guide-side__label" id="skr-card-skriptorium-progress">Fortschritt</div>
+    <div class="skr-guide-side__body">
+      <div class="skr-guide-progress__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="skr-card-skriptorium-progress"><div class="skr-guide-progress__fill"></div></div>
+      <div class="skr-guide-progress__text" aria-live="polite">0 / 6 erledigt</div>
+    </div>
+  </section>
+  <template data-skr-sidebar-cards></template>
+  <div class="skr-guide-side skr-guide-side--bordered">
+    <div class="skr-guide-side__label">Weiterführende Informationen</div>
+    <div class="skr-guide-side__links">
+      <a href="https://jakarta.ee/specifications/servlet/6.1/apidocs/" target="_blank" rel="noopener"><span>Jakarta Servlet 6.1: API-Dokumentation (HttpServletResponse.sendRedirect)</span></a>
+      <a href="https://jakarta.ee/specifications/servlet/6.1/" target="_blank" rel="noopener"><span>Jakarta Servlet 6.1: Spezifikation</span></a>
+      <a href="https://curl.se/docs/manpage.html#--data-urlencode" target="_blank" rel="noopener"><span>curl: Handbuch (--data-urlencode)</span></a>
+    </div>
+  </div>
+</aside>
+
+  </div>
+  <div class="skr-print-contact" aria-hidden="true">
+  <span>Kontakt: https://atvantage-academy.github.io/academy-online/</span>
+  <span>academy@atvantage.com</span>
+</div>
+
+<footer class="skr-footer">
+  <div class="skr-footer__grid">
+    <div><strong>ATVANTAGE Academy</strong>
+      <p>Schulungen im Bereich „Java SE“</p>
+    </div><div>
+      <strong>Kontakt</strong>
+      <p><a href="https://atvantage-academy.github.io/academy-online/" target="_blank" rel="noopener">Website</a><br><a href="mailto:academy@atvantage.com">academy@atvantage.com</a><br>
+      </p>
+    </div>
+  </div>
+  <div class="skr-footer__legal">
+    © <span data-skr-year>2026</span> ATVANTAGE
+  </div>
+</footer>
+
+</body>
+</html>

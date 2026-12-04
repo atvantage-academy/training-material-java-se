@@ -1,0 +1,70 @@
+.ez-lead{color:var(--skr-color-ink-muted);margin:0 0 .75rem;}
+.ez-marken{display:flex;flex-wrap:wrap;gap:.35rem;margin:0 0 1.5rem;}
+.ez-schritt{font-weight:700;color:var(--skr-color-headline);margin:0 0 .5rem;}
+
+/* Kennzeichnung von Geplantem und Diskutiertem: gestrichelt, damit es auch ohne Farbe lesbar bleibt. */
+.ez-badge--plan,.ez-badge--diskutiert,.ez-badge--teil{background:transparent;border:1px dashed var(--skr-color-warning);color:var(--skr-color-warning-ink);}
+
+/* Auswahl: Knöpfe erst mit Skript, ohne Skript sind alle Teile sichtbar. */
+.ez-knoepfe{display:none;}
+.ez-aktiv .ez-knoepfe{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 1rem;}
+.ez-knopf{font:inherit;font-size:.9rem;padding:.4rem .7rem;border:1px solid var(--skr-color-border);border-radius:var(--skr-radius,6px);background:var(--skr-color-bg);color:var(--skr-color-ink);cursor:pointer;text-align:left;}
+.ez-knopf:hover{border-color:var(--skr-color-accent);}
+.ez-knopf[aria-pressed="true"]{background:var(--skr-color-accent);border-color:var(--skr-color-accent);color:var(--skr-color-accent-contrast);}
+.ez-knopf--plan{border-style:dashed;}
+
+/* Zeitstrahl: die Versionsknöpfe auf einer Linie, schmal als Raster. */
+.ez-aktiv .ez-zeitstrahl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.4rem;position:relative;padding-top:.9rem;}
+.ez-zeitstrahl::before{content:"";position:absolute;left:0;right:0;top:.3rem;border-top:3px solid var(--skr-color-border);}
+.ez-zeitstrahl .ez-knopf{position:relative;display:flex;flex-direction:column;gap:.1rem;}
+.ez-zeitstrahl .ez-knopf::before{content:"";position:absolute;top:-.9rem;left:.7rem;width:.75rem;height:.75rem;border-radius:50%;background:var(--skr-color-bg);border:3px solid var(--skr-color-accent);}
+.ez-zeitstrahl .ez-knopf--plan::before{border-style:dashed;}
+.ez-zeitstrahl .ez-knopf span{font-size:.75rem;color:var(--skr-color-ink-muted);}
+.ez-zeitstrahl .ez-knopf[aria-pressed="true"] span{color:inherit;}
+
+.ez-panel{margin:0 0 1.25rem;padding:1rem 1.1rem;border:1px solid var(--skr-color-border);border-left:4px solid var(--skr-color-accent);border-radius:var(--skr-radius,8px);background:var(--skr-color-bg-subtle);}
+.ez-panel pre{overflow-x:auto;}
+.ez-panel > :last-child{margin-bottom:0;}
+
+/* Tabelle „Wohin gewandert?“: Mit Skript wird die erste Zelle zum Knopf, die gewählte Zeile ist markiert. */
+.ez-tabelle{width:100%;margin:0 0 1rem;}
+.ez-zeile{font:inherit;font-weight:600;padding:0;border:0;background:none;color:var(--skr-color-accent-ink);cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:.2em;}
+.ez-zeile[aria-pressed="true"]{text-decoration:none;color:var(--skr-color-ink);}
+.ez-tabelle tr:has(.ez-zeile[aria-pressed="true"]) td{background:var(--skr-color-accent-soft,var(--skr-color-bg-subtle));}
+.ez-tabelle tr:has(.ez-zeile[aria-pressed="true"]) td:first-child{box-shadow:inset 4px 0 0 var(--skr-color-accent);}
+
+/* Weg einer Funktion: Stationen von EJB zum neuen Standard. */
+.ez-weg{list-style:none;margin:0 0 1rem;padding:0;display:flex;flex-wrap:wrap;gap:.5rem;align-items:stretch;}
+.ez-station{flex:1 1 11rem;min-width:0;position:relative;padding:.5rem .65rem;border:1px solid var(--skr-color-border);border-radius:var(--skr-radius,6px);background:var(--skr-color-bg);font-size:.85rem;overflow-wrap:anywhere;}
+.ez-station__wo{display:block;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;color:var(--skr-color-ink-muted);margin-bottom:.15rem;}
+.ez-station--ejb{border-color:var(--skr-color-ink-muted);}
+.ez-station--neu{border-color:var(--skr-color-accent);box-shadow:0 0 0 1px var(--skr-color-accent);}
+.ez-station--plan{border:2px dashed var(--skr-color-warning);}
+.ez-station + .ez-station::before{content:"→";position:absolute;left:-.55rem;top:50%;transform:translate(-50%,-50%);font-weight:700;color:var(--skr-color-ink-muted);}
+.ez-station code{font-size:.8rem;}
+
+/* Karten „Was nur EJB kann“. */
+.ez-karten{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,16rem),1fr));gap:.75rem;margin:0 0 1rem;}
+.ez-karte{padding:.75rem .9rem;border:1px solid var(--skr-color-border);border-radius:var(--skr-radius,8px);background:var(--skr-color-bg-subtle);font-size:.92rem;}
+.ez-karte > :first-child{margin-top:0;}
+.ez-karte > :last-child{margin-bottom:0;}
+
+@media (max-width:48rem){
+  .ez-aktiv .ez-zeitstrahl{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .ez-weg{flex-direction:column;}
+  .ez-station{flex:0 0 auto;}
+  .ez-station + .ez-station{margin-top:.6rem;}
+  .ez-station + .ez-station::before{content:"↓";left:1rem;top:-.65rem;transform:translate(0,-50%);}
+}
+
+@media print{
+  .ez-knoepfe{display:none !important;}
+  .ez-panel[hidden]{display:block !important;}
+  .ez-panel{break-inside:avoid;}
+  .ez-karte{break-inside:avoid;}
+}
+
+/* Abstand über den Markdown-Überschriften, wie in den anderen Visualisierungen.
+   Workaround, siehe ABWEICHUNGEN.md, Eintrag A-035. */
+body .skr-stage__main > h2{margin-top:var(--skr-rhythm-section,3.75rem);margin-bottom:var(--skr-rhythm-heading,1.5rem);}
+body .skr-stage__main > .skr-callout + h2{margin-top:var(--skr-rhythm-subsection,2.5rem);}

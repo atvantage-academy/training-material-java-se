@@ -1,0 +1,106 @@
+.jel-lead{color:var(--skr-color-ink-muted);margin:0 0 1.25rem;}
+.jel-ohne-skript{padding:.6rem .9rem;border:1px solid var(--skr-color-border);border-radius:var(--skr-radius,6px);color:var(--skr-color-ink-muted);}
+.jel-filter{display:flex;flex-wrap:wrap;gap:.4rem .9rem;margin:0 0 .75rem;align-items:center;}
+.jel-filter__label{font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--skr-color-ink-muted);min-width:9.5rem;}
+.jel-filter__knoepfe{display:flex;flex-wrap:wrap;gap:.35rem;}
+.jel-knopf{font:inherit;font-size:.8rem;padding:.3rem .75rem;border-radius:999px;border:1px solid var(--skr-color-border);background:var(--skr-color-bg);color:var(--skr-color-ink);cursor:pointer;}
+.jel-knopf:hover{border-color:var(--skr-color-accent);}
+.jel-knopf:focus-visible{outline:2px solid var(--skr-color-accent);outline-offset:2px;}
+.jel-knopf[aria-pressed="true"]{background:var(--skr-color-accent);border-color:var(--skr-color-accent);color:var(--skr-color-accent-contrast);font-weight:700;}
+.jel-hinweis{color:var(--skr-color-ink-muted);font-size:.9rem;}
+.jel-legende{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin:1rem 0;font-size:.8rem;color:var(--skr-color-ink-muted);}
+.jel-legende__eintrag{display:inline-flex;align-items:center;gap:.3rem;}
+
+/* Die Karte ist eine echte Tabelle: Das Skriptorium legt sie in seinen Scrollrahmen
+   (`skr-tablescroll`), nur sie scrollt waagerecht, nie die Seite. */
+.jel-tabelle{min-width:56rem;font-size:.82rem;}
+.jel-tabelle th,.jel-tabelle td{padding:.2rem .25rem;border-bottom:1px solid var(--skr-color-border);vertical-align:middle;}
+.jel-tabelle thead th{text-align:center;font-weight:400;color:var(--skr-color-ink-muted);line-height:1.2;padding:.4rem .25rem;}
+.jel-tabelle thead th b{display:block;font-size:.85rem;color:var(--skr-color-ink);}
+.jel-tabelle thead th small{display:block;font-size:.62rem;}
+.jel-tabelle thead th:first-child{text-align:left;}
+.jel-spalte--javax{background:var(--skr-color-bg-subtle);}
+.jel-spalte--arbeit{border-left:1px dashed var(--skr-color-ink-muted);}
+.jel-spalte.is-gewaehlt{box-shadow:inset 0 3px 0 var(--skr-color-accent);}
+.jel-gruppe th{text-align:left;font-size:.9rem;color:var(--skr-color-headline);padding:1rem 0 .3rem;}
+.jel-gruppe th small{font-weight:400;color:var(--skr-color-ink-muted);}
+.jel-name{width:13rem;text-align:left;font-weight:400;}
+.jel-zeilenknopf{display:block;width:100%;font:inherit;text-align:left;padding:.2rem .35rem;border:1px solid transparent;border-radius:var(--skr-radius,6px);background:none;color:var(--skr-color-ink);cursor:pointer;}
+.jel-zeilenknopf b{display:block;font-size:.82rem;}
+.jel-zeilenknopf small{display:block;font-size:.68rem;color:var(--skr-color-ink-muted);}
+.jel-zeile.is-markiert .jel-zeilenknopf{border-color:var(--skr-color-accent);box-shadow:0 0 0 2px var(--skr-color-accent);background:var(--skr-color-bg-subtle);}
+.jel-zelle{text-align:center;}
+.jel-zelle.is-gewaehlt{background:var(--skr-color-bg-subtle);}
+.jel-zellknopf{display:inline-flex;flex-direction:column;align-items:center;gap:.1rem;min-width:4.2rem;font:inherit;padding:.2rem .3rem;border:1px solid transparent;border-radius:var(--skr-radius,6px);background:none;color:var(--skr-color-ink);cursor:pointer;}
+.jel-zeilenknopf:hover,.jel-zellknopf:hover{border-color:var(--skr-color-accent);}
+.jel-zeilenknopf:focus-visible,.jel-zellknopf:focus-visible{outline:2px solid var(--skr-color-accent);outline-offset:1px;}
+.jel-zellknopf.is-aktiv{border-color:var(--skr-color-accent);box-shadow:0 0 0 2px var(--skr-color-accent);}
+.jel-spaltenname{display:none;}
+
+/* Zustand: nie nur Farbe – jede Marke trägt ein Kürzel, die Legende erklärt es. */
+.jel-marke{display:inline-flex;align-items:center;gap:.25rem;padding:.05rem .4rem;border-radius:999px;font-weight:700;line-height:1.35;border:1.5px solid var(--skr-color-ink-muted);background:var(--skr-color-bg);color:var(--skr-color-ink);white-space:nowrap;}
+.jel-marke i{font-style:normal;font-size:.6rem;letter-spacing:.03em;}
+.jel-marke--neu{background:var(--skr-color-accent);border-color:var(--skr-color-accent);color:var(--skr-color-accent-contrast);}
+.jel-marke--geaendert{border-color:var(--skr-color-accent);color:var(--skr-color-ink);}
+.jel-marke--gleich{border-color:var(--skr-color-border);font-weight:400;color:var(--skr-color-ink-muted);}
+.jel-marke--optional{border-style:dotted;}
+.jel-marke--abgekuendigt{border-style:dashed;}
+.jel-marke--entfernt{border-color:var(--skr-color-border);color:var(--skr-color-ink-muted);text-decoration:line-through;font-weight:400;}
+.jel-marke--kandidat{border-style:dotted;border-color:var(--skr-color-ink-muted);color:var(--skr-color-ink-muted);}
+.jel-marke.is-geplant{border-style:dashed;}
+.jel-marke--neu.is-geplant{background:var(--skr-color-bg);color:var(--skr-color-ink);border-color:var(--skr-color-accent);}
+.jel-profil{font-size:.6rem;font-weight:700;letter-spacing:.04em;color:var(--skr-color-ink-muted);}
+.jel-leer{color:var(--skr-color-ink-muted);}
+
+/* MicroProfile-Strang: eine gewöhnliche Tabelle, ebenfalls im Scrollrahmen des Skriptoriums. */
+.jel-mp{font-size:.8rem;min-width:48rem;}
+.jel-mp th,.jel-mp td{text-align:center;padding:.25rem .3rem;}
+.jel-mp th:first-child,.jel-mp td:first-child{text-align:left;}
+.jel-mp td.is-weg{color:var(--skr-color-ink-muted);}
+.jel-mp .is-gewaehlt{background:var(--skr-color-bg-subtle);}
+.jel-merksatz{margin-top:1.5rem;}
+
+.jel-dialog{width:min(94vw,760px);max-height:min(88vh,720px);overflow:hidden;padding:0;border:1px solid var(--skr-color-border);border-radius:var(--skr-radius,8px);background:var(--skr-color-bg);color:var(--skr-color-ink);}
+.jel-dialog[open]{display:flex;flex-direction:column;}
+.jel-dialog::backdrop{background:rgba(2,6,23,.6);}
+.jel-dialog__kopf{display:flex;justify-content:space-between;gap:1rem;padding:1.1rem 1.4rem;border-bottom:1px solid var(--skr-color-border);}
+.jel-dialog__kopf h2{margin:0;font-size:1.5rem;line-height:1.15;color:var(--skr-color-headline);}
+.jel-dialog__unter{margin:.35rem 0 0;font-size:.85rem;color:var(--skr-color-ink-muted);}
+.jel-schliessen{flex:none;font:inherit;font-size:1.6rem;line-height:1;background:none;border:none;color:var(--skr-color-ink);cursor:pointer;padding:.1rem .4rem;}
+.jel-dialog__inhalt{flex:1 1 auto;min-height:0;padding:1rem 1.4rem 1.4rem;overflow-y:auto;}
+.jel-dialog__inhalt h3{font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;color:var(--skr-color-ink-muted);margin:1rem 0 .3rem;}
+.jel-dialog__inhalt p{margin:0;}
+.jel-dialog__inhalt ul{margin:.2rem 0 0;padding-left:1.2rem;}
+.jel-verlauf{list-style:none;padding:0 !important;display:flex;flex-wrap:wrap;gap:.35rem;}
+.jel-verlauf button{font:inherit;font-size:.78rem;padding:.2rem .5rem;border:1px solid var(--skr-color-border);border-radius:999px;background:var(--skr-color-bg);color:var(--skr-color-ink);cursor:pointer;}
+.jel-verlauf button[aria-current="true"]{border-color:var(--skr-color-accent);box-shadow:0 0 0 1px var(--skr-color-accent);font-weight:700;}
+.jel-quelle{margin-top:1rem !important;}
+.jel-druck{display:none;}
+
+/* Schmal: Jede Spezifikation wird zur Karte, die Versionen stehen darunter
+   nebeneinander und tragen ihren Spaltennamen selbst – kein Scrollen nötig. */
+@media (max-width: 48rem){
+  .jel-tabelle{min-width:0;}
+  .jel-tabelle thead{display:none;}
+  .jel-tabelle,.jel-tabelle tbody{display:block;}
+  .jel-tabelle tr{display:flex;flex-wrap:wrap;gap:.25rem;padding:.4rem 0;border-bottom:1px solid var(--skr-color-border);}
+  .jel-tabelle tr[hidden],.jel-tabelle tbody[hidden]{display:none;}
+  .jel-tabelle th,.jel-tabelle td{display:block;border:0;padding:0;}
+  .jel-name{width:100%;}
+  .jel-gruppe th{width:100%;}
+  .jel-zellknopf{min-width:5.2rem;}
+  .jel-spaltenname{display:block;font-size:.62rem;color:var(--skr-color-ink-muted);}
+  .jel-zelle.is-leer{display:none;}
+}
+
+@media print{
+  .jel-filter,.jel-dialog,.jel-ohne-skript{display:none !important;}
+  .jel-tabelle{min-width:0;font-size:7.5pt;}
+  .jel-mp{min-width:0;font-size:7.5pt;}
+  .jel-tabelle tr[hidden]{display:table-row !important;}
+  .jel-tabelle tbody[hidden]{display:table-row-group !important;}
+  .jel-druck{display:block;break-before:page;}
+  .jel-druck section{break-inside:avoid;margin:0 0 8pt;}
+  .jel-druck h3{font-size:10.5pt;margin:0 0 2pt;}
+  .jel-druck p,.jel-druck li{font-size:9pt;margin:0 0 1pt;}
+}

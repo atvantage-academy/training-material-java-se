@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="de" data-skr-effects="page-transitions translucent-header reading-progress">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="skr-root" content="../../">
+<script src="../../skriptorium/skr.js?v=c06299bd"></script>
+<title>Die Standardpriorität neuer Tickets mit MicroProfile Config konfigurieren · ATVANTAGE Academy</title>
+<meta name="description" content="Hol die Priorität für Tickets ohne Angabe aus der Konfiguration statt aus dem Code – voreingestellt in einer Datei, von außen überschreibbar ohne neuen Build.">
+
+<meta property="og:site_name" content="ATVANTAGE Academy">
+<meta property="og:title" content="Die Standardpriorität neuer Tickets mit MicroProfile Config konfigurieren">
+<meta property="og:description" content="Hol die Priorität für Tickets ohne Angabe aus der Konfiguration statt aus dem Code – voreingestellt in einer Datei, von außen überschreibbar ohne neuen Build.">
+<meta property="og:type" content="article">
+<link rel="preload" href="../../themes/atvantage/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../themes/default/theme.css?v=b795c99c" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/fonts.css?v=0f189d71" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/tokens/colors.css?v=8ed47a94" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/tokens/typography.css?v=6445d4d3" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/tokens/spacing.css?v=58e35278" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/tokens/components.css?v=3fcd65a3" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/tokens/base.css?v=b47b1e2d" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/theme.css?v=e7026433" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/didaktikon/theme.css?v=4a593b58" data-skr-source="theme">
+<link rel="stylesheet" href="../../skriptorium/tokens.css?v=28abf864">
+<link rel="stylesheet" href="../../extensions/didaktikon/tokens.css?v=5966d76a">
+<link rel="stylesheet" href="../../skriptorium/base.css?v=86e37c43">
+<link rel="stylesheet" href="../../skriptorium/components.css?v=3a968127">
+<link rel="stylesheet" href="../../skriptorium/doclinks.css?v=2ef23515">
+<link rel="stylesheet" href="../../skriptorium/linkmarks.css?v=a6e38666">
+<link rel="stylesheet" href="../../skriptorium/site.css?v=2a7f5baf">
+<link rel="stylesheet" href="../../skriptorium/logo.css?v=43a7fbaf">
+<link rel="stylesheet" href="../../skriptorium/guide.css?v=1237e482">
+<link rel="stylesheet" media="print" href="../../skriptorium/print.css?v=6c7ec44c">
+<meta name="generator" content="Skriptorium 2.0.0-rc.15">
+<script type="application/json" id="skr-build-info">{"audience":"learner","extensions":[{"name":"didaktikon","version":"2.0.0-rc.11"}],"internal":false,"languages":["de"],"skriptorium":"2.0.0-rc.15","theme":"didaktikon","themeOptions":["didaktikon"],"themes":[{"name":"didaktikon","version":"2.0.0-rc.11"},{"name":"atvantage","version":"2.2.0"},{"name":"default","version":"2.0.0-rc.15"}]}</script>
+<script type="application/json" id="skr-page-info">{"clientApi":"full","defaultLanguage":"de","description":"Hol die Priorität für Tickets ohne Angabe aus der Konfiguration statt aus dem Code – voreingestellt in einer Datei, von außen überschreibbar ohne neuen Build.","duration":25,"fields":null,"language":"de","languages":["de"],"layout":"didaktikon.exercise","pageId":"jakarta-ee-microprofile-config-uebung","runtimeFragments":null,"siteIndex":"/skriptorium/site.json","title":"Die Standardpriorität neuer Tickets mit MicroProfile Config konfigurieren","topics":["MicroProfile","MicroProfile Config","12-Factor-App","CDI","Ticket-App"],"untranslated":null,"url":"/jakarta-ee/microprofile-config/issue.html"}</script>
+<script type="application/json" id="skr-texts">{"didaktikon.capture":"Capture-Modus","didaktikon.captureExit":"beenden","didaktikon.captureText":"Text einblenden","didaktikon.crosswordAcross":"Waagerecht","didaktikon.crosswordCellAcross":"{number} waagerecht, Buchstabe {position}","didaktikon.crosswordCellDown":"{number} senkrecht, Buchstabe {position}","didaktikon.crosswordDown":"Senkrecht","didaktikon.crosswordHintLetter":"Tipp: Buchstabe","didaktikon.crosswordHintWord":"Tipp: Wort","didaktikon.crosswordRestart":"Neu beginnen","didaktikon.crosswordRestartText":"Deine Eingaben in diesem Rätsel werden gelöscht.","didaktikon.crosswordRestartTitle":"Kreuzworträtsel neu beginnen?","didaktikon.crosswordReveal":"Auflösen","didaktikon.crosswordRevealText":"Alle Felder werden ausgefüllt.","didaktikon.crosswordRevealTitle":"Kreuzworträtsel auflösen?","didaktikon.crosswordSolution":"Lösungswort","didaktikon.crosswordSolutionCell":"Lösungswort, Buchstabe {position}","didaktikon.crosswordSolved":"Gelöst – alle Begriffe stimmen.","didaktikon.doclinkCrossword":"Kreuzworträtsel","didaktikon.doclinkExercise":"Übung","didaktikon.doclinkQuiz":"Wissens-Check","didaktikon.doclinkSimulation":"Simulation","didaktikon.doclinkVisualization":"Visualisierung","didaktikon.exerciseObjectives":"Lernziele","didaktikon.exerciseQuestionsDone":"Du hast die Kontrollfragen beantwortet","didaktikon.exerciseReflectiveQuestions":"Reflexionsfragen","didaktikon.exerciseUserStory":"User Story","didaktikon.moduleBlock":"Grobthema: {block}","didaktikon.moduleDuration":"{minutes} Minuten","didaktikon.moduleMaterial":"Material","didaktikon.moduleMaterialOver":"Das Material dauert zusammen {material}′ – länger als das Modul mit {module}′.","didaktikon.quizAgain":"Noch einmal","didaktikon.quizCorrect":"Richtig.","didaktikon.quizCorrectCount":"{count} richtig","didaktikon.quizCorrectWouldBe":"Richtig wäre gewesen:","didaktikon.quizDone":"Fertig","didaktikon.quizEvaluate":"Auswertung","didaktikon.quizJump":"Zu Frage springen","didaktikon.quizNext":"Weiter","didaktikon.quizOverview":"Alle Fragen","didaktikon.quizOverviewClose":"Zurück zum Check","didaktikon.quizOverviewCorrect":"(richtig)","didaktikon.quizOverviewGoTo":"Zu dieser Frage","didaktikon.quizProgress":"Fortschritt","didaktikon.quizQuestionOf":"Frage {current} von {total}","didaktikon.quizRestart":"Neu beginnen","didaktikon.quizRestartText":"Deine Antworten in diesem Wissens-Check werden gelöscht.","didaktikon.quizRestartTitle":"Wissens-Check neu beginnen?","didaktikon.quizResult":"{correct} von {total} richtig","didaktikon.quizResultLong":"{correct} von {total} Fragen richtig","didaktikon.quizTrainerOnly":"Nur für Trainer:innen","didaktikon.quizWrong":"Nicht ganz.","didaktikon.scenarios":"Szenarien","didaktikon.simAllScenarios":"Alle Szenarien (Taste 0)","didaktikon.simControls":"Simulation steuern","didaktikon.simNext":"Schritt vor (→)","didaktikon.simNextAria":"Schritt vor","didaktikon.simOverview":"Übersicht","didaktikon.simPause":"Pause (Leertaste)","didaktikon.simPauseAria":"Pause","didaktikon.simPlay":"Abspielen (Leertaste)","didaktikon.simPlayAria":"Abspielen","didaktikon.simPrev":"Schritt zurück (←)","didaktikon.simPrevAria":"Schritt zurück","didaktikon.simPrintHint":"Diese Simulation lebt von der Bewegung. Auf Papier steht nur der gerade sichtbare Schritt – der QR-Code oben führt zurück zur laufenden Fassung.","didaktikon.simReset":"Zurück auf Anfang (Taste R)","didaktikon.simResetAria":"Zurück auf Anfang","didaktikon.simResize":"Breite der Erklärspalte (Pfeiltasten)","didaktikon.simScenarioCount":"{count} Szenarien","didaktikon.simScenarioKey":"{title} (Taste {number})","didaktikon.simScenarioTitle":"Szenario {number}","didaktikon.simSpeed":"Tempo wählen (Taste T)","didaktikon.simSpeedAria":"Tempo wählen","didaktikon.simSpeedMenu":"Tempo","didaktikon.simStepCount":"{count} Schritte","didaktikon.simStepCountOne":"{count} Schritt","didaktikon.simStepCounter":"Schritt {current} / {total}","didaktikon.speedFast":"zügig","didaktikon.speedNormal":"normal","didaktikon.speedSlow":"langsam","didaktikon.speedTurbo":"im Zeitraffer","didaktikon.speedValue":"{speed}×","didaktikon.stepNote":"Erklärung zum aktuellen Schritt","didaktikon.trainerNoteClose":"Schließen","didaktikon.trainerNoteOpen":"Hinweis für Trainer:innen anzeigen","didaktikon.trainerNoteTitle":"Hinweis für Trainer:innen","didaktikon.trainingCatalogEmpty":"Hier gibt es noch keine Schulung.","didaktikon.trainingCatalogTrainings":"Schulungen","didaktikon.trainingDays":"{days} Tage","didaktikon.trainingDaysOne":"{days} Tag","didaktikon.trainingHomeInfo":"Kursbeschreibung","didaktikon.trainingHomeManifest":"Didaktisches Manifest","didaktikon.trainingHomeSales":"Sales-Asset","didaktikon.trainingInfoAudience":"Zielgruppe","didaktikon.trainingInfoObjectives":"Lernziele","didaktikon.trainingInfoObjectivesLead":"Die Lernenden …","didaktikon.trainingInfoOverview":"Überblick","didaktikon.trainingInfoPrerequisites":"Voraussetzungen","didaktikon.trainingMaterials":"Kursmaterial","didaktikon.trainingMaterialsExercises":"Übungen","didaktikon.trainingMaterialsLead":"Links stehen die **Übungen**, an denen Du selbst arbeitest, rechts das **Material zum Nachschlagen**.","didaktikon.trainingMaterialsMore":"Weitere Themen","didaktikon.trainingMaterialsOther":"Sonstige Unterlagen","didaktikon.trainingMaterialsReference":"Zum Nachschlagen","didaktikon.trainingModules":"Module","didaktikon.trainingModulesBlock":"Grobthema","didaktikon.trainingModulesDuration":"Dauer","didaktikon.trainingModulesMaterial":"Material","didaktikon.trainingModulesModule":"Modul","didaktikon.trainingModulesOver":"länger als das Modul","didaktikon.trainingSalesBuyers":"Käufer","didaktikon.trainingSalesPitch":"Pitch","didaktikon.trainingSalesPricing":"Preisrahmen","didaktikon.trainingSalesUsp":"Unterscheidungsmerkmale","didaktikon.trainingSalesValueProposition":"Nutzenversprechen"}</script>
+
+<script src="../../skriptorium/client.js?v=756a5d69" defer></script>
+<script src="../../skriptorium/site.js?v=6472c794" defer></script>
+<script src="../../skriptorium/search-trail.js?v=31279378" data-skr-search-trail
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=672b8605" defer></script>
+<link rel="stylesheet" href="../../skriptorium/highlight.css?v=f8a3fc05">
+<script type="module" src="../../skriptorium/highlight.js?v=0b2d40aa" data-skr-highlight="[&#34;java&#34;,&#34;xml&#34;,&#34;bash&#34;,&#34;json&#34;,&#34;yaml&#34;]"></script>
+<link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
+<link rel="icon" sizes="32x32" href="../../themes/atvantage/assets/icon-32.png">
+<link rel="icon" sizes="16x16" href="../../themes/atvantage/assets/icon-16.png">
+
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+  <link rel="stylesheet" href="../../skriptorium/page-transitions.css?v=716872f0">
+<link rel="stylesheet" href="../../skriptorium/guide-layout.css?v=cc0ce1dd">
+<link rel="stylesheet" href="../../extensions/didaktikon/exercise.css?v=485b7c1d">
+<script src="../../skriptorium/guide-layout.js?v=00fd0360" defer></script>
+
+
+</head><body class="skr-guide" data-skr-layout="didaktikon.exercise" data-skr-layouts="didaktikon.exercise skriptorium.guide skriptorium.page" data-skr-lang="de" data-skr-audience="learner">
+<div class="skr-reading-progress" aria-hidden="true"></div>
+  <a class="skr-skip-link" href="#skr-content">Zum Inhalt springen</a>
+  <div class="skr-metanav"><span>ATVANTAGE Academy</span></div>
+  <header class="skr-header" data-skr-header>
+  <a class="skr-header__brand" href="../../" aria-label="Startseite"><img class="skr-header__logo" src="../../themes/didaktikon/assets/logo-schulung.svg" alt="ATVANTAGE Academy"><span class="skr-header__logo-mask" role="img" aria-label="ATVANTAGE Academy" data-skr-logo-mask></span>
+    <img class="skr-header__mark" src="../../themes/atvantage/assets/icon-180.png" alt="">
+  </a>
+  <button class="skr-tool skr-header__burger" data-skr-nav-toggle="#skr-main-nav"
+          aria-label="Navigation umschalten" aria-expanded="false"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <nav class="skr-header__nav" id="skr-main-nav">
+      <a href="../../">Start</a>
+      <div class="skr-header__group" data-skr-menu>
+        <button type="button" class="skr-header__grouptoggle"
+                aria-expanded="false" aria-haspopup="true">Schulungsprogramm<span class="skr-header__caret" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M5 8h14l-7 9z"/></svg></span></button>
+        <div class="skr-header__submenu" role="menu">
+          <a role="menuitem" href="../../java-basics/oop-mit-java/">Objektorientierte Programmierung mit Java</a>
+          <a role="menuitem" href="../../java-basics/oo-umsteiger/">Java für OO-Umsteiger</a>
+          <a role="menuitem" href="../../java-basics/java-aufbau/">Java-Aufbau</a>
+          <a role="menuitem" href="../../java-update/">Java-Update</a>
+          <a role="menuitem" href="../../jakarta-ee/">Jakarta EE und MicroProfile</a>
+          <a role="menuitem" href="../../intellij-umsteiger/">IntelliJ IDEA Ultimate für Umsteiger</a>
+        </div>
+      </div>
+  </nav>
+  <div class="skr-header__tools">
+<div class="skr-search" data-skr-search hidden
+     data-mode="expand" data-shortcut="double_shift"
+     data-index="../../skriptorium/search/de.json?v=672b8605"
+     data-base="../../">
+  <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
+          aria-expanded="false" aria-controls="skr-search-dialog"
+          title="Suchen (zweimal Umschalt)" aria-label="Suchen"><svg viewBox="0 0 24 24" width="1em" height="1em"
+          fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"
+          ><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+  <dialog class="skr-search__dialog" id="skr-search-dialog" aria-label="Suchen">
+    <div class="skr-search__bar" role="search"><label class="skr-search__field skr-search__field--scope" hidden>
+        <span class="skr-search__label">Bereich</span>
+        <select class="skr-search__scope">
+          <option value="">Alle</option>
+        </select>
+      </label>
+      <label class="skr-search__field skr-search__field--query">
+        <span class="skr-search__label">Suchbegriff</span>
+        <input type="search" class="skr-search__input"
+               placeholder="Diese Site durchsuchen" autocomplete="off" spellcheck="false"
+               aria-describedby="skr-search-status">
+      </label>
+      <button type="button" class="skr-tool skr-search__close" data-skr-search-close
+              title="Suche schließen" aria-label="Suche schließen"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <p class="skr-search__status" id="skr-search-status" data-skr-search-status role="status"></p>
+    <ul class="skr-search__results" data-skr-search-results aria-label="Suchergebnisse"></ul>
+  </dialog>
+</div>
+<script src="../../skriptorium/search.js?v=2be133a6" defer></script>
+<button type="button" class="skr-qr" data-skr-qr hidden
+        title="Diese Seite auf Deinem Smartphone öffnen"
+        aria-label="Diese Seite auf Deinem Smartphone öffnen"></button>
+<button type="button" class="skr-tool skr-tool--scheme" data-skr-scheme-toggle
+        title="Farbschema umschalten (hell/dunkel)"
+        aria-label="Dunkles Farbschema"><svg viewBox="0 0 24 24" width="1em" height="1em"
+        fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"
+        ><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+</div>
+</header>
+<section class="skr-guide-hero"
+         aria-labelledby="skr-page-title"><nav class="skr-guide-hero__crumbs" aria-label="Brotkrumen"><a href="../../jakarta-ee/">Jakarta EE und MicroProfile</a><span>/</span><span aria-current="page">Die Standardpriorität neuer Tickets mit MicroProfile Config konfigurieren</span></nav>
+  <div class="skr-guide-hero__meta">
+    <div class="skr-guide-hero__tags"><span class="skr-tag skr-tag--time">ca. 25 Minuten</span><span class="skr-tag">MicroProfile</span><span class="skr-tag">MicroProfile Config</span><span class="skr-tag">12-Factor-App</span><span class="skr-tag">CDI</span><span class="skr-tag">Ticket-App</span>
+    </div>
+    <div class="skr-guide-hero__actions">
+      <button type="button" class="skr-btn skr-btn--ghost skr-copy-md"
+              data-skr-copy-md="#skr-md-source"
+              title="Markdown kopieren" aria-label="Markdown kopieren"></button>
+    </div>
+  </div><h1 id="skr-page-title">Die Standardpriorität neuer Tickets mit MicroProfile Config konfigurieren</h1>
+</section>
+
+  <div class="skr-guide-layout">
+    <main class="skr-guide-main" id="skr-content"><div class="skr-guide-panels" data-skr-arrangement="fold">
+<details class="skr-fold skr-didaktikon-guide-about" data-skr-slot="guide.about">
+<summary>User Story</summary>
+<div class="skr-didaktikon-user-story" data-skr-field="didaktikon.user_story">
+<p>Als Betreiber:in der Ticket-App möchte ich festlegen, welche Priorität ein Ticket ohne Angabe bekommt, ohne dass dafür ein neuer Build nötig ist, damit derselbe Build in jeder Umgebung laufen kann.</p>
+</div>
+</details>
+<details class="skr-fold skr-didaktikon-guide-about" data-skr-slot="guide.about">
+<summary>Lernziele</summary>
+<div class="skr-didaktikon-objectives" data-skr-field="didaktikon.objectives">
+<ul>
+<li>Du bindest MicroProfile Config ein und injizierst einen Konfigurationswert mit <code>@ConfigProperty</code> in den Konstruktor einer Bean.</li>
+<li>Du legst einen Vorgabewert in <code>META-INF/microprofile-config.properties</code> ab und überschreibst ihn von außen mit einer Umgebungsvariablen.</li>
+<li>Du verlegst eine Regel, die für alle Boundaries gilt, aus den Boundaries in die Domäne.</li>
+</ul>
+</div>
+</details>
+<details class="skr-fold">
+<summary>Definition of Done</summary>
+<div class="skr-guide-done">
+<h3 id="konfiguration">Konfiguration</h3>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="In der server.xml steht das Feature mpConfig-3.1, in der pom.xml die Abhängigkeit microprofile-config-api mit Version als Property." disabled="disabled"> In der <code>server.xml</code> steht das Feature <code>mpConfig-3.1</code>, in der <code>pom.xml</code> die Abhängigkeit <code>microprofile-config-api</code> mit Version als Property.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="src/main/resources/META-INF/microprofile-config.properties enthält tickets.default-priority=MEDIUM." disabled="disabled"> <code>src/main/resources/META-INF/microprofile-config.properties</code> enthält <code>tickets.default-priority=MEDIUM</code>.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Der TicketService bekommt die Standardpriorität über @ConfigProperty im Konstruktor und setzt sie in create, wenn ein Ticket keine Priorität hat." disabled="disabled"> Der <code>TicketService</code> bekommt die Standardpriorität über <code>@ConfigProperty</code> im Konstruktor und setzt sie in <code>create</code>, wenn ein Ticket keine Priorität hat.</li>
+</ul>
+<h3 id="boundaries">Boundaries</h3>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="CreateTicketServlet und TicketDtoMapper geben eine fehlende Priorität als null weiter; im Code der Boundaries steht kein MEDIUM mehr." disabled="disabled"> <code>CreateTicketServlet</code> und <code>TicketDtoMapper</code> geben eine fehlende Priorität als <code>null</code> weiter; im Code der Boundaries steht kein <code>MEDIUM</code> mehr.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Das Formular bietet die Auswahl „Standard“ an und wählt sie vor." disabled="disabled"> Das Formular bietet die Auswahl „Standard“ an und wählt sie vor.</li>
+</ul>
+<h3 id="wirkung">Wirkung</h3>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Mit TICKETS_DEFAULT_PRIORITY=HIGH in der server.env bekommt ein neues Ticket ohne Angabe die Priorität HIGH – ohne Änderung am Code." disabled="disabled"> Mit <code>TICKETS_DEFAULT_PRIORITY=HIGH</code> in der <code>server.env</code> bekommt ein neues Ticket ohne Angabe die Priorität <code>HIGH</code> – ohne Änderung am Code.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Ohne diese Zeile ist mvn verify grün, mit zwei neuen Unit-Tests für die Standardpriorität." disabled="disabled"> Ohne diese Zeile ist <code>mvn verify</code> grün, mit zwei neuen Unit-Tests für die Standardpriorität.</li>
+</ul>
+<h3 id="fr-die-ganze-seite">Für die ganze Seite</h3>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Du hast die Kontrollfragen beantwortet" disabled="disabled"> Du hast die Kontrollfragen beantwortet</li>
+</ul>
+</div>
+</details>
+</div>
+<p>Ein Ticket ohne Angabe bekommt heute die Priorität <code>MEDIUM</code> – fest im Code, und zwar im
+Servlet und im Mapper der REST-API. Ein Team will dort <code>HIGH</code>, ein anderes <code>MEDIUM</code>. Nach
+Faktor III der <a class="skr-doclink skr-doclink--visualization" href="../../shared/zwoelf-faktoren/zwoelf-faktoren.html#/?faktor=config">12-Factor-App</a>
+gehört ein solcher Wert in die Umgebung, nicht in den Build. Du holst ihn mit <strong>MicroProfile
+Config</strong>.</p>
+<p>Du arbeitest in Deinem Projekt <code>ticket-app</code> weiter.</p>
+<h2 id="arbeitsschritte">Arbeitsschritte</h2>
+<h3 id="microprofile-config-einbinden">MicroProfile Config einbinden</h3>
+<p>Ergänze in der <code>pom.xml</code> die Version als Property:</p>
+<pre><code class="language-xml">&lt;microprofile-config-api.version&gt;3.1&lt;/microprofile-config-api.version&gt;
+</code></pre>
+<p>Ergänze die Abhängigkeit in <code>dependencies</code>, direkt unter <code>jakarta.jakartaee-api</code>:</p>
+<pre><code class="language-xml">&lt;!-- MicroProfile Config; die Implementierung bringt Open Liberty mit --&gt;
+&lt;dependency&gt;
+  &lt;groupId&gt;org.eclipse.microprofile.config&lt;/groupId&gt;
+  &lt;artifactId&gt;microprofile-config-api&lt;/artifactId&gt;
+  &lt;version&gt;${microprofile-config-api.version}&lt;/version&gt;
+  &lt;scope&gt;provided&lt;/scope&gt;
+&lt;/dependency&gt;
+</code></pre>
+<p>Ergänze in der <code>server.xml</code> im <code>featureManager</code> das Feature:</p>
+<pre><code class="language-xml">&lt;feature&gt;mpConfig-3.1&lt;/feature&gt;
+</code></pre>
+<h3 id="den-vorgabewert-ablegen">Den Vorgabewert ablegen</h3>
+<p>Lege die Datei <code>src/main/resources/META-INF/microprofile-config.properties</code> an:</p>
+<pre><code class="language-properties"># Configuration of the ticket app. Every value can be overridden from outside without a new
+# build - as an environment variable (TICKETS_DEFAULT_PRIORITY=HIGH, e.g. in server.env)
+# or as a system property. This file has the lowest priority (ordinal 100).
+
+# The priority of a new ticket if nobody gives one
+tickets.default-priority=MEDIUM
+</code></pre>
+<h3 id="die-standardpriorität-im-ticketservice-setzen">Die Standardpriorität im TicketService setzen</h3>
+<p>Gib dem <code>TicketService</code> ein Feld <code>defaultPriority</code> vom Typ <code>TicketPriority</code>. Er bekommt den
+Wert als zweiten Parameter seines <code>@Inject</code>-Konstruktors aus der Konfiguration. In <code>create</code>
+setzt er ihn, wenn das Ticket keine Priorität hat.</p>
+<blockquote>
+<p><strong>Hinweis:</strong> Der Parameter trägt <code>@ConfigProperty</code> aus
+<code>org.eclipse.microprofile.config.inject</code> mit dem Schlüssel <code>tickets.default-priority</code>.
+Mit <code>defaultValue = &quot;MEDIUM&quot;</code> läuft die App auch ohne Datei. Den Text wandelt MicroProfile
+Config selbst in das Enum um.</p>
+</blockquote>
+<blockquote>
+<p><strong>Hinweis:</strong> Der parameterlose Konstruktor für den Stellvertreter muss den neuen Konstruktor
+mit zwei Argumenten aufrufen: <code>this(null, null)</code>.</p>
+</blockquote>
+<p>Entferne im Domänenmodell <code>Ticket</code> das <code>@NotNull</code> an <code>priority</code> und ersetze es durch einen
+Kommentar, der sagt, wer die Lücke füllt.</p>
+<blockquote>
+<p><strong>Hinweis:</strong> <code>create</code> prüft das Ticket mit <code>@Valid</code>, <strong>bevor</strong> der Methodenrumpf läuft. Steht
+<code>@NotNull</code> noch an <code>priority</code>, scheitert ein Ticket ohne Angabe, bevor der Service die
+Vorgabe setzen kann.</p>
+</blockquote>
+<h3 id="die-boundaries-entlasten">Die Boundaries entlasten</h3>
+<p>Die Regel gilt jetzt im Service. Ändere die beiden Stellen, an denen heute <code>MEDIUM</code> steht:</p>
+<ul>
+<li><code>CreateTicketServlet</code>: Ist die Priorität im Formular leer, setzt das Servlet <code>null</code>.</li>
+<li><code>TicketDtoMapper</code> (REST): Er übernimmt die Priorität aus dem <code>NewTicketDto</code> unverändert,
+auch wenn sie <code>null</code> ist.</li>
+</ul>
+<p>Ergänze im Formular der <code>tickets.jsp</code> in der Auswahl der Priorität eine erste Option mit
+leerem Wert und der Beschriftung „Standard“ und wähle sie vor.</p>
+<h3 id="den-unit-test-anpassen-und-ergänzen">Den Unit-Test anpassen und ergänzen</h3>
+<p>Der <code>TicketServiceTest</code> kompiliert nicht mehr – der Konstruktor hat einen Parameter mehr.
+Reich im Test eine feste Priorität hinein, etwa <code>TicketPriority.LOW</code>.</p>
+<p>Ergänze zwei Tests: Ein Ticket ohne Priorität bekommt die hineingereichte Vorgabe; ein Ticket
+mit Priorität behält seine.</p>
+<p>Benenne im Integrationstest der REST-API den Test, der ein Ticket ohne Priorität anlegt, so
+um, dass er von der konfigurierten Vorgabe spricht statt von <code>MEDIUM</code>.</p>
+<h3 id="die-vorgabe-von-außen-überschreiben">Die Vorgabe von außen überschreiben</h3>
+<p>Starte den Dev-Modus:</p>
+<pre><code class="language-bash">mvn liberty:dev
+</code></pre>
+<p>Lege ein Ticket an und wähle „Standard“: Es bekommt <code>MEDIUM</code>. Lege dann die Datei
+<code>src/main/liberty/config/server.env</code> an:</p>
+<pre><code class="language-properties">TICKETS_DEFAULT_PRIORITY=HIGH
+</code></pre>
+<p>Der Dev-Modus startet den Server neu. Lege noch ein Ticket ohne Angabe an – es bekommt <code>HIGH</code>,
+ohne dass Du eine Zeile Code geändert hast.</p>
+<blockquote>
+<p><strong>Hinweis:</strong> Aus dem Schlüssel <code>tickets.default-priority</code> wird der Name der
+Umgebungsvariablen: Zeichen außer Buchstaben und Ziffern werden zu <code>_</code>, alles in
+Großbuchstaben. Umgebungsvariablen haben eine höhere Ordinalzahl (300) als die Datei im
+Artefakt (100) und gewinnen. Ändert sich nichts, beende den Dev-Modus mit <code>q</code> und starte
+ihn neu.</p>
+</blockquote>
+<p>Entferne die Zeile aus der <code>server.env</code> wieder (der Integrationstest erwartet die Vorgabe
+<code>MEDIUM</code>), beende den Dev-Modus mit <code>q</code> und lass alle Tests laufen:</p>
+<pre><code class="language-bash">mvn verify
+</code></pre>
+<div class="skr-didaktikon-guide-review" data-skr-slot="guide.review">
+<h2 id="reflexionsfragen">Reflexionsfragen</h2>
+<div class="skr-didaktikon-reflective-questions" data-skr-field="didaktikon.reflective_questions">
+<ul>
+<li>Warum steht die Standardpriorität jetzt im <code>TicketService</code> und nicht mehr in den Boundaries?</li>
+<li>Der Wert steht in <code>microprofile-config.properties</code> <strong>und</strong> in <code>defaultValue</code> der Annotation. Brauchst Du beides?</li>
+<li>Steht <code>HIGH</code> in der <code>server.env</code>, wird <code>mvn verify</code> rot. Warum – und was sagt Dir das über Tests und Umgebungen?</li>
+<li>Wie hilft Dir die Konstruktor-Injection aus <em>Onion Architecture 2/3</em> beim Testen der neuen Regel?</li>
+</ul>
+</div>
+</div>
+<textarea id="skr-md-source" hidden aria-hidden="true"># Die Standardpriorität neuer Tickets mit MicroProfile Config konfigurieren
+&lt;div class=&#34;skr-guide-panels&#34; data-skr-arrangement=&#34;fold&#34; markdown=&#34;1&#34;&gt;
+
+&lt;details class=&#34;skr-fold skr-didaktikon-guide-about&#34; data-skr-slot=&#34;guide.about&#34; markdown=&#34;1&#34;&gt;
+&lt;summary markdown=&#34;span&#34;&gt;User Story&lt;/summary&gt;
+
+&lt;div class=&#34;skr-didaktikon-user-story&#34; data-skr-field=&#34;didaktikon.user_story&#34; markdown=&#34;1&#34;&gt;
+
+Als Betreiber:in der Ticket-App möchte ich festlegen, welche Priorität ein Ticket ohne Angabe bekommt, ohne dass dafür ein neuer Build nötig ist, damit derselbe Build in jeder Umgebung laufen kann.
+
+&lt;/div&gt;
+
+&lt;/details&gt;
+
+&lt;details class=&#34;skr-fold skr-didaktikon-guide-about&#34; data-skr-slot=&#34;guide.about&#34; markdown=&#34;1&#34;&gt;
+&lt;summary markdown=&#34;span&#34;&gt;Lernziele&lt;/summary&gt;
+
+&lt;div class=&#34;skr-didaktikon-objectives&#34; data-skr-field=&#34;didaktikon.objectives&#34; markdown=&#34;1&#34;&gt;
+
+- Du bindest MicroProfile Config ein und injizierst einen Konfigurationswert mit `@ConfigProperty` in den Konstruktor einer Bean.
+- Du legst einen Vorgabewert in `META-INF/microprofile-config.properties` ab und überschreibst ihn von außen mit einer Umgebungsvariablen.
+- Du verlegst eine Regel, die für alle Boundaries gilt, aus den Boundaries in die Domäne.
+
+&lt;/div&gt;
+
+&lt;/details&gt;
+
+&lt;details class=&#34;skr-fold&#34; markdown=&#34;1&#34;&gt;
+&lt;summary markdown=&#34;span&#34;&gt;Definition of Done&lt;/summary&gt;
+
+&lt;div class=&#34;skr-guide-done&#34; markdown=&#34;1&#34;&gt;
+
+### Konfiguration
+
+- [ ] In der `server.xml` steht das Feature `mpConfig-3.1`, in der `pom.xml` die Abhängigkeit `microprofile-config-api` mit Version als Property.
+- [ ] `src/main/resources/META-INF/microprofile-config.properties` enthält `tickets.default-priority=MEDIUM`.
+- [ ] Der `TicketService` bekommt die Standardpriorität über `@ConfigProperty` im Konstruktor und setzt sie in `create`, wenn ein Ticket keine Priorität hat.
+
+### Boundaries
+
+- [ ] `CreateTicketServlet` und `TicketDtoMapper` geben eine fehlende Priorität als `null` weiter; im Code der Boundaries steht kein `MEDIUM` mehr.
+- [ ] Das Formular bietet die Auswahl „Standard“ an und wählt sie vor.
+
+### Wirkung
+
+- [ ] Mit `TICKETS_DEFAULT_PRIORITY=HIGH` in der `server.env` bekommt ein neues Ticket ohne Angabe die Priorität `HIGH` – ohne Änderung am Code.
+- [ ] Ohne diese Zeile ist `mvn verify` grün, mit zwei neuen Unit-Tests für die Standardpriorität.
+
+### Für die ganze Seite
+
+- [ ] Du hast die Kontrollfragen beantwortet
+
+&lt;/div&gt;
+
+&lt;/details&gt;
+
+&lt;/div&gt;
+
+
+
+
+
+
+Ein Ticket ohne Angabe bekommt heute die Priorität `MEDIUM` – fest im Code, und zwar im
+Servlet und im Mapper der REST-API. Ein Team will dort `HIGH`, ein anderes `MEDIUM`. Nach
+Faktor III der [12-Factor-App](../../shared/zwoelf-faktoren/zwoelf-faktoren.md#/?faktor=config)
+gehört ein solcher Wert in die Umgebung, nicht in den Build. Du holst ihn mit **MicroProfile
+Config**.
+
+Du arbeitest in Deinem Projekt `ticket-app` weiter.
+
+## Arbeitsschritte
+
+### MicroProfile Config einbinden
+
+Ergänze in der `pom.xml` die Version als Property:
+
+```xml
+&lt;microprofile-config-api.version&gt;3.1&lt;/microprofile-config-api.version&gt;
+```
+
+Ergänze die Abhängigkeit in `dependencies`, direkt unter `jakarta.jakartaee-api`:
+
+```xml
+&lt;!-- MicroProfile Config; die Implementierung bringt Open Liberty mit --&gt;
+&lt;dependency&gt;
+  &lt;groupId&gt;org.eclipse.microprofile.config&lt;/groupId&gt;
+  &lt;artifactId&gt;microprofile-config-api&lt;/artifactId&gt;
+  &lt;version&gt;${microprofile-config-api.version}&lt;/version&gt;
+  &lt;scope&gt;provided&lt;/scope&gt;
+&lt;/dependency&gt;
+```
+
+Ergänze in der `server.xml` im `featureManager` das Feature:
+
+```xml
+&lt;feature&gt;mpConfig-3.1&lt;/feature&gt;
+```
+
+### Den Vorgabewert ablegen
+
+Lege die Datei `src/main/resources/META-INF/microprofile-config.properties` an:
+
+```properties
+# Configuration of the ticket app. Every value can be overridden from outside without a new
+# build - as an environment variable (TICKETS_DEFAULT_PRIORITY=HIGH, e.g. in server.env)
+# or as a system property. This file has the lowest priority (ordinal 100).
+
+# The priority of a new ticket if nobody gives one
+tickets.default-priority=MEDIUM
+```
+
+### Die Standardpriorität im TicketService setzen
+
+Gib dem `TicketService` ein Feld `defaultPriority` vom Typ `TicketPriority`. Er bekommt den
+Wert als zweiten Parameter seines `@Inject`-Konstruktors aus der Konfiguration. In `create`
+setzt er ihn, wenn das Ticket keine Priorität hat.
+
+&gt; **Hinweis:** Der Parameter trägt `@ConfigProperty` aus
+&gt; `org.eclipse.microprofile.config.inject` mit dem Schlüssel `tickets.default-priority`.
+&gt; Mit `defaultValue = &#34;MEDIUM&#34;` läuft die App auch ohne Datei. Den Text wandelt MicroProfile
+&gt; Config selbst in das Enum um.
+
+&gt; **Hinweis:** Der parameterlose Konstruktor für den Stellvertreter muss den neuen Konstruktor
+&gt; mit zwei Argumenten aufrufen: `this(null, null)`.
+
+Entferne im Domänenmodell `Ticket` das `@NotNull` an `priority` und ersetze es durch einen
+Kommentar, der sagt, wer die Lücke füllt.
+
+&gt; **Hinweis:** `create` prüft das Ticket mit `@Valid`, **bevor** der Methodenrumpf läuft. Steht
+&gt; `@NotNull` noch an `priority`, scheitert ein Ticket ohne Angabe, bevor der Service die
+&gt; Vorgabe setzen kann.
+
+### Die Boundaries entlasten
+
+Die Regel gilt jetzt im Service. Ändere die beiden Stellen, an denen heute `MEDIUM` steht:
+
+- `CreateTicketServlet`: Ist die Priorität im Formular leer, setzt das Servlet `null`.
+- `TicketDtoMapper` (REST): Er übernimmt die Priorität aus dem `NewTicketDto` unverändert,
+  auch wenn sie `null` ist.
+
+Ergänze im Formular der `tickets.jsp` in der Auswahl der Priorität eine erste Option mit
+leerem Wert und der Beschriftung „Standard“ und wähle sie vor.
+
+### Den Unit-Test anpassen und ergänzen
+
+Der `TicketServiceTest` kompiliert nicht mehr – der Konstruktor hat einen Parameter mehr.
+Reich im Test eine feste Priorität hinein, etwa `TicketPriority.LOW`.
+
+Ergänze zwei Tests: Ein Ticket ohne Priorität bekommt die hineingereichte Vorgabe; ein Ticket 
+mit Priorität behält seine.
+
+Benenne im Integrationstest der REST-API den Test, der ein Ticket ohne Priorität anlegt, so
+um, dass er von der konfigurierten Vorgabe spricht statt von `MEDIUM`.
+
+### Die Vorgabe von außen überschreiben
+
+Starte den Dev-Modus:
+
+```bash
+mvn liberty:dev
+```
+
+Lege ein Ticket an und wähle „Standard“: Es bekommt `MEDIUM`. Lege dann die Datei
+`src/main/liberty/config/server.env` an:
+
+```properties
+TICKETS_DEFAULT_PRIORITY=HIGH
+```
+
+Der Dev-Modus startet den Server neu. Lege noch ein Ticket ohne Angabe an – es bekommt `HIGH`,
+ohne dass Du eine Zeile Code geändert hast.
+
+&gt; **Hinweis:** Aus dem Schlüssel `tickets.default-priority` wird der Name der
+&gt; Umgebungsvariablen: Zeichen außer Buchstaben und Ziffern werden zu `_`, alles in
+&gt; Großbuchstaben. Umgebungsvariablen haben eine höhere Ordinalzahl (300) als die Datei im
+&gt; Artefakt (100) und gewinnen. Ändert sich nichts, beende den Dev-Modus mit `q` und starte
+&gt; ihn neu.
+
+Entferne die Zeile aus der `server.env` wieder (der Integrationstest erwartet die Vorgabe
+`MEDIUM`), beende den Dev-Modus mit `q` und lass alle Tests laufen:
+
+```bash
+mvn verify
+```
+
+
+&lt;div class=&#34;skr-didaktikon-guide-review&#34; data-skr-slot=&#34;guide.review&#34; markdown=&#34;1&#34;&gt;
+
+## Reflexionsfragen
+
+&lt;div class=&#34;skr-didaktikon-reflective-questions&#34; data-skr-field=&#34;didaktikon.reflective_questions&#34; markdown=&#34;1&#34;&gt;
+
+- Warum steht die Standardpriorität jetzt im `TicketService` und nicht mehr in den Boundaries?
+- Der Wert steht in `microprofile-config.properties` **und** in `defaultValue` der Annotation. Brauchst Du beides?
+- Steht `HIGH` in der `server.env`, wird `mvn verify` rot. Warum – und was sagt Dir das über Tests und Umgebungen?
+- Wie hilft Dir die Konstruktor-Injection aus *Onion Architecture 2/3* beim Testen der neuen Regel?
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+## Weiterführende Informationen
+- [Open Liberty: Separating configuration from code in microservices (Guide)](https://openliberty.io/guides/microprofile-config-intro.html)
+- [Open Liberty: Feature MicroProfile Config 3.1](https://openliberty.io/docs/latest/reference/feature/mpConfig-3.1.html)
+- [MicroProfile Config: Spezifikation und API](https://github.com/eclipse/microprofile-config)
+- [MicroProfile: Übersicht der Spezifikationen](https://microprofile.io/)
+</textarea>
+    </main><aside class="skr-guide-sidebar">
+  <details class="skr-guide-side skr-guide-side--toc skr-fold" data-skr-toc-box
+           data-skr-toc-limit="12" open>
+    <summary class="skr-guide-side__label">Auf dieser Seite</summary>
+    <nav class="skr-toc skr-fold__body" data-skr-toc aria-label="Inhaltsverzeichnis"><a href="#arbeitsschritte">Arbeitsschritte</a><a href="#microprofile-config-einbinden" class="skr-toc--h3">MicroProfile Config einbinden</a><a href="#den-vorgabewert-ablegen" class="skr-toc--h3">Den Vorgabewert ablegen</a><a href="#die-standardpriorität-im-ticketservice-setzen" class="skr-toc--h3">Die Standardpriorität im TicketService setzen</a><a href="#die-boundaries-entlasten" class="skr-toc--h3">Die Boundaries entlasten</a><a href="#den-unit-test-anpassen-und-ergänzen" class="skr-toc--h3">Den Unit-Test anpassen und ergänzen</a><a href="#die-vorgabe-von-außen-überschreiben" class="skr-toc--h3">Die Vorgabe von außen überschreiben</a><a href="#reflexionsfragen">Reflexionsfragen</a></nav>
+  </details>
+  <section class="skr-guide-side skr-guide-side--bordered skr-guide-progress" data-skr-card="skriptorium.progress"
+           aria-labelledby="skr-card-skriptorium-progress" data-skr-progress-text="{done} / {total} erledigt">
+    <div class="skr-guide-side__label" id="skr-card-skriptorium-progress">Fortschritt</div>
+    <div class="skr-guide-side__body">
+      <div class="skr-guide-progress__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="skr-card-skriptorium-progress"><div class="skr-guide-progress__fill"></div></div>
+      <div class="skr-guide-progress__text" aria-live="polite">0 / 8 erledigt</div>
+    </div>
+  </section>
+  <template data-skr-sidebar-cards></template>
+  <div class="skr-guide-side skr-guide-side--bordered">
+    <div class="skr-guide-side__label">Weiterführende Informationen</div>
+    <div class="skr-guide-side__links">
+      <a href="https://openliberty.io/guides/microprofile-config-intro.html" target="_blank" rel="noopener"><span>Open Liberty: Separating configuration from code in microservices (Guide)</span></a>
+      <a href="https://openliberty.io/docs/latest/reference/feature/mpConfig-3.1.html" target="_blank" rel="noopener"><span>Open Liberty: Feature MicroProfile Config 3.1</span></a>
+      <a href="https://github.com/eclipse/microprofile-config" target="_blank" rel="noopener"><span>MicroProfile Config: Spezifikation und API</span></a>
+      <a href="https://microprofile.io/" target="_blank" rel="noopener"><span>MicroProfile: Übersicht der Spezifikationen</span></a>
+    </div>
+  </div>
+</aside>
+
+  </div>
+  <div class="skr-print-contact" aria-hidden="true">
+  <span>Kontakt: https://atvantage-academy.github.io/academy-online/</span>
+  <span>academy@atvantage.com</span>
+</div>
+
+<footer class="skr-footer">
+  <div class="skr-footer__grid">
+    <div><strong>ATVANTAGE Academy</strong>
+      <p>Schulungen im Bereich „Java SE“</p>
+    </div><div>
+      <strong>Kontakt</strong>
+      <p><a href="https://atvantage-academy.github.io/academy-online/" target="_blank" rel="noopener">Website</a><br><a href="mailto:academy@atvantage.com">academy@atvantage.com</a><br>
+      </p>
+    </div>
+  </div>
+  <div class="skr-footer__legal">
+    © <span data-skr-year>2026</span> ATVANTAGE
+  </div>
+</footer>
+
+</body>
+</html>

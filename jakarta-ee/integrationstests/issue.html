@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="de" data-skr-effects="page-transitions translucent-header reading-progress">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="skr-root" content="../../">
+<script src="../../skriptorium/skr.js?v=c06299bd"></script>
+<title>Die Servlets mit REST Assured gegen den laufenden Liberty testen · ATVANTAGE Academy</title>
+<meta name="description" content="Ersetze das Klicken im Browser durch Integrationstests: REST Assured prüft die Servlets über HTTP, mvn verify startet und stoppt Liberty dafür, und im Dev-Modus laufen die Tests auf Tastendruck.">
+
+<meta property="og:site_name" content="ATVANTAGE Academy">
+<meta property="og:title" content="Die Servlets mit REST Assured gegen den laufenden Liberty testen">
+<meta property="og:description" content="Ersetze das Klicken im Browser durch Integrationstests: REST Assured prüft die Servlets über HTTP, mvn verify startet und stoppt Liberty dafür, und im Dev-Modus laufen die Tests auf Tastendruck.">
+<meta property="og:type" content="article">
+<link rel="preload" href="../../themes/atvantage/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../themes/default/theme.css?v=b795c99c" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/fonts.css?v=0f189d71" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/tokens/colors.css?v=8ed47a94" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/tokens/typography.css?v=6445d4d3" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/tokens/spacing.css?v=58e35278" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/tokens/components.css?v=3fcd65a3" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/tokens/base.css?v=b47b1e2d" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/theme.css?v=e7026433" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/didaktikon/theme.css?v=4a593b58" data-skr-source="theme">
+<link rel="stylesheet" href="../../skriptorium/tokens.css?v=28abf864">
+<link rel="stylesheet" href="../../extensions/didaktikon/tokens.css?v=5966d76a">
+<link rel="stylesheet" href="../../skriptorium/base.css?v=86e37c43">
+<link rel="stylesheet" href="../../skriptorium/components.css?v=3a968127">
+<link rel="stylesheet" href="../../skriptorium/doclinks.css?v=2ef23515">
+<link rel="stylesheet" href="../../skriptorium/linkmarks.css?v=a6e38666">
+<link rel="stylesheet" href="../../skriptorium/site.css?v=2a7f5baf">
+<link rel="stylesheet" href="../../skriptorium/logo.css?v=43a7fbaf">
+<link rel="stylesheet" href="../../skriptorium/guide.css?v=1237e482">
+<link rel="stylesheet" media="print" href="../../skriptorium/print.css?v=6c7ec44c">
+<meta name="generator" content="Skriptorium 2.0.0-rc.15">
+<script type="application/json" id="skr-build-info">{"audience":"learner","extensions":[{"name":"didaktikon","version":"2.0.0-rc.11"}],"internal":false,"languages":["de"],"skriptorium":"2.0.0-rc.15","theme":"didaktikon","themeOptions":["didaktikon"],"themes":[{"name":"didaktikon","version":"2.0.0-rc.11"},{"name":"atvantage","version":"2.2.0"},{"name":"default","version":"2.0.0-rc.15"}]}</script>
+<script type="application/json" id="skr-page-info">{"clientApi":"full","defaultLanguage":"de","description":"Ersetze das Klicken im Browser durch Integrationstests: REST Assured prüft die Servlets über HTTP, mvn verify startet und stoppt Liberty dafür, und im Dev-Modus laufen die Tests auf Tastendruck.","duration":25,"fields":null,"language":"de","languages":["de"],"layout":"didaktikon.exercise","pageId":"jakarta-ee-integrationstests-uebung","runtimeFragments":null,"siteIndex":"/skriptorium/site.json","title":"Die Servlets mit REST Assured gegen den laufenden Liberty testen","topics":["Integrationstests","REST Assured","Maven Failsafe","Open Liberty","Ticket-App"],"untranslated":null,"url":"/jakarta-ee/integrationstests/issue.html"}</script>
+<script type="application/json" id="skr-texts">{"didaktikon.capture":"Capture-Modus","didaktikon.captureExit":"beenden","didaktikon.captureText":"Text einblenden","didaktikon.crosswordAcross":"Waagerecht","didaktikon.crosswordCellAcross":"{number} waagerecht, Buchstabe {position}","didaktikon.crosswordCellDown":"{number} senkrecht, Buchstabe {position}","didaktikon.crosswordDown":"Senkrecht","didaktikon.crosswordHintLetter":"Tipp: Buchstabe","didaktikon.crosswordHintWord":"Tipp: Wort","didaktikon.crosswordRestart":"Neu beginnen","didaktikon.crosswordRestartText":"Deine Eingaben in diesem Rätsel werden gelöscht.","didaktikon.crosswordRestartTitle":"Kreuzworträtsel neu beginnen?","didaktikon.crosswordReveal":"Auflösen","didaktikon.crosswordRevealText":"Alle Felder werden ausgefüllt.","didaktikon.crosswordRevealTitle":"Kreuzworträtsel auflösen?","didaktikon.crosswordSolution":"Lösungswort","didaktikon.crosswordSolutionCell":"Lösungswort, Buchstabe {position}","didaktikon.crosswordSolved":"Gelöst – alle Begriffe stimmen.","didaktikon.doclinkCrossword":"Kreuzworträtsel","didaktikon.doclinkExercise":"Übung","didaktikon.doclinkQuiz":"Wissens-Check","didaktikon.doclinkSimulation":"Simulation","didaktikon.doclinkVisualization":"Visualisierung","didaktikon.exerciseObjectives":"Lernziele","didaktikon.exerciseQuestionsDone":"Du hast die Kontrollfragen beantwortet","didaktikon.exerciseReflectiveQuestions":"Reflexionsfragen","didaktikon.exerciseUserStory":"User Story","didaktikon.moduleBlock":"Grobthema: {block}","didaktikon.moduleDuration":"{minutes} Minuten","didaktikon.moduleMaterial":"Material","didaktikon.moduleMaterialOver":"Das Material dauert zusammen {material}′ – länger als das Modul mit {module}′.","didaktikon.quizAgain":"Noch einmal","didaktikon.quizCorrect":"Richtig.","didaktikon.quizCorrectCount":"{count} richtig","didaktikon.quizCorrectWouldBe":"Richtig wäre gewesen:","didaktikon.quizDone":"Fertig","didaktikon.quizEvaluate":"Auswertung","didaktikon.quizJump":"Zu Frage springen","didaktikon.quizNext":"Weiter","didaktikon.quizOverview":"Alle Fragen","didaktikon.quizOverviewClose":"Zurück zum Check","didaktikon.quizOverviewCorrect":"(richtig)","didaktikon.quizOverviewGoTo":"Zu dieser Frage","didaktikon.quizProgress":"Fortschritt","didaktikon.quizQuestionOf":"Frage {current} von {total}","didaktikon.quizRestart":"Neu beginnen","didaktikon.quizRestartText":"Deine Antworten in diesem Wissens-Check werden gelöscht.","didaktikon.quizRestartTitle":"Wissens-Check neu beginnen?","didaktikon.quizResult":"{correct} von {total} richtig","didaktikon.quizResultLong":"{correct} von {total} Fragen richtig","didaktikon.quizTrainerOnly":"Nur für Trainer:innen","didaktikon.quizWrong":"Nicht ganz.","didaktikon.scenarios":"Szenarien","didaktikon.simAllScenarios":"Alle Szenarien (Taste 0)","didaktikon.simControls":"Simulation steuern","didaktikon.simNext":"Schritt vor (→)","didaktikon.simNextAria":"Schritt vor","didaktikon.simOverview":"Übersicht","didaktikon.simPause":"Pause (Leertaste)","didaktikon.simPauseAria":"Pause","didaktikon.simPlay":"Abspielen (Leertaste)","didaktikon.simPlayAria":"Abspielen","didaktikon.simPrev":"Schritt zurück (←)","didaktikon.simPrevAria":"Schritt zurück","didaktikon.simPrintHint":"Diese Simulation lebt von der Bewegung. Auf Papier steht nur der gerade sichtbare Schritt – der QR-Code oben führt zurück zur laufenden Fassung.","didaktikon.simReset":"Zurück auf Anfang (Taste R)","didaktikon.simResetAria":"Zurück auf Anfang","didaktikon.simResize":"Breite der Erklärspalte (Pfeiltasten)","didaktikon.simScenarioCount":"{count} Szenarien","didaktikon.simScenarioKey":"{title} (Taste {number})","didaktikon.simScenarioTitle":"Szenario {number}","didaktikon.simSpeed":"Tempo wählen (Taste T)","didaktikon.simSpeedAria":"Tempo wählen","didaktikon.simSpeedMenu":"Tempo","didaktikon.simStepCount":"{count} Schritte","didaktikon.simStepCountOne":"{count} Schritt","didaktikon.simStepCounter":"Schritt {current} / {total}","didaktikon.speedFast":"zügig","didaktikon.speedNormal":"normal","didaktikon.speedSlow":"langsam","didaktikon.speedTurbo":"im Zeitraffer","didaktikon.speedValue":"{speed}×","didaktikon.stepNote":"Erklärung zum aktuellen Schritt","didaktikon.trainerNoteClose":"Schließen","didaktikon.trainerNoteOpen":"Hinweis für Trainer:innen anzeigen","didaktikon.trainerNoteTitle":"Hinweis für Trainer:innen","didaktikon.trainingCatalogEmpty":"Hier gibt es noch keine Schulung.","didaktikon.trainingCatalogTrainings":"Schulungen","didaktikon.trainingDays":"{days} Tage","didaktikon.trainingDaysOne":"{days} Tag","didaktikon.trainingHomeInfo":"Kursbeschreibung","didaktikon.trainingHomeManifest":"Didaktisches Manifest","didaktikon.trainingHomeSales":"Sales-Asset","didaktikon.trainingInfoAudience":"Zielgruppe","didaktikon.trainingInfoObjectives":"Lernziele","didaktikon.trainingInfoObjectivesLead":"Die Lernenden …","didaktikon.trainingInfoOverview":"Überblick","didaktikon.trainingInfoPrerequisites":"Voraussetzungen","didaktikon.trainingMaterials":"Kursmaterial","didaktikon.trainingMaterialsExercises":"Übungen","didaktikon.trainingMaterialsLead":"Links stehen die **Übungen**, an denen Du selbst arbeitest, rechts das **Material zum Nachschlagen**.","didaktikon.trainingMaterialsMore":"Weitere Themen","didaktikon.trainingMaterialsOther":"Sonstige Unterlagen","didaktikon.trainingMaterialsReference":"Zum Nachschlagen","didaktikon.trainingModules":"Module","didaktikon.trainingModulesBlock":"Grobthema","didaktikon.trainingModulesDuration":"Dauer","didaktikon.trainingModulesMaterial":"Material","didaktikon.trainingModulesModule":"Modul","didaktikon.trainingModulesOver":"länger als das Modul","didaktikon.trainingSalesBuyers":"Käufer","didaktikon.trainingSalesPitch":"Pitch","didaktikon.trainingSalesPricing":"Preisrahmen","didaktikon.trainingSalesUsp":"Unterscheidungsmerkmale","didaktikon.trainingSalesValueProposition":"Nutzenversprechen"}</script>
+
+<script src="../../skriptorium/client.js?v=756a5d69" defer></script>
+<script src="../../skriptorium/site.js?v=6472c794" defer></script>
+<script src="../../skriptorium/search-trail.js?v=31279378" data-skr-search-trail
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=672b8605" defer></script>
+<link rel="stylesheet" href="../../skriptorium/highlight.css?v=f8a3fc05">
+<script type="module" src="../../skriptorium/highlight.js?v=0b2d40aa" data-skr-highlight="[&#34;java&#34;,&#34;xml&#34;,&#34;bash&#34;,&#34;json&#34;,&#34;yaml&#34;]"></script>
+<link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
+<link rel="icon" sizes="32x32" href="../../themes/atvantage/assets/icon-32.png">
+<link rel="icon" sizes="16x16" href="../../themes/atvantage/assets/icon-16.png">
+
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+  <link rel="stylesheet" href="../../skriptorium/page-transitions.css?v=716872f0">
+<link rel="stylesheet" href="../../skriptorium/guide-layout.css?v=cc0ce1dd">
+<link rel="stylesheet" href="../../extensions/didaktikon/exercise.css?v=485b7c1d">
+<script src="../../skriptorium/guide-layout.js?v=00fd0360" defer></script>
+
+
+</head><body class="skr-guide" data-skr-layout="didaktikon.exercise" data-skr-layouts="didaktikon.exercise skriptorium.guide skriptorium.page" data-skr-lang="de" data-skr-audience="learner">
+<div class="skr-reading-progress" aria-hidden="true"></div>
+  <a class="skr-skip-link" href="#skr-content">Zum Inhalt springen</a>
+  <div class="skr-metanav"><span>ATVANTAGE Academy</span></div>
+  <header class="skr-header" data-skr-header>
+  <a class="skr-header__brand" href="../../" aria-label="Startseite"><img class="skr-header__logo" src="../../themes/didaktikon/assets/logo-schulung.svg" alt="ATVANTAGE Academy"><span class="skr-header__logo-mask" role="img" aria-label="ATVANTAGE Academy" data-skr-logo-mask></span>
+    <img class="skr-header__mark" src="../../themes/atvantage/assets/icon-180.png" alt="">
+  </a>
+  <button class="skr-tool skr-header__burger" data-skr-nav-toggle="#skr-main-nav"
+          aria-label="Navigation umschalten" aria-expanded="false"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <nav class="skr-header__nav" id="skr-main-nav">
+      <a href="../../">Start</a>
+      <div class="skr-header__group" data-skr-menu>
+        <button type="button" class="skr-header__grouptoggle"
+                aria-expanded="false" aria-haspopup="true">Schulungsprogramm<span class="skr-header__caret" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M5 8h14l-7 9z"/></svg></span></button>
+        <div class="skr-header__submenu" role="menu">
+          <a role="menuitem" href="../../java-basics/oop-mit-java/">Objektorientierte Programmierung mit Java</a>
+          <a role="menuitem" href="../../java-basics/oo-umsteiger/">Java für OO-Umsteiger</a>
+          <a role="menuitem" href="../../java-basics/java-aufbau/">Java-Aufbau</a>
+          <a role="menuitem" href="../../java-update/">Java-Update</a>
+          <a role="menuitem" href="../../jakarta-ee/">Jakarta EE und MicroProfile</a>
+          <a role="menuitem" href="../../intellij-umsteiger/">IntelliJ IDEA Ultimate für Umsteiger</a>
+        </div>
+      </div>
+  </nav>
+  <div class="skr-header__tools">
+<div class="skr-search" data-skr-search hidden
+     data-mode="expand" data-shortcut="double_shift"
+     data-index="../../skriptorium/search/de.json?v=672b8605"
+     data-base="../../">
+  <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
+          aria-expanded="false" aria-controls="skr-search-dialog"
+          title="Suchen (zweimal Umschalt)" aria-label="Suchen"><svg viewBox="0 0 24 24" width="1em" height="1em"
+          fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"
+          ><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+  <dialog class="skr-search__dialog" id="skr-search-dialog" aria-label="Suchen">
+    <div class="skr-search__bar" role="search"><label class="skr-search__field skr-search__field--scope" hidden>
+        <span class="skr-search__label">Bereich</span>
+        <select class="skr-search__scope">
+          <option value="">Alle</option>
+        </select>
+      </label>
+      <label class="skr-search__field skr-search__field--query">
+        <span class="skr-search__label">Suchbegriff</span>
+        <input type="search" class="skr-search__input"
+               placeholder="Diese Site durchsuchen" autocomplete="off" spellcheck="false"
+               aria-describedby="skr-search-status">
+      </label>
+      <button type="button" class="skr-tool skr-search__close" data-skr-search-close
+              title="Suche schließen" aria-label="Suche schließen"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <p class="skr-search__status" id="skr-search-status" data-skr-search-status role="status"></p>
+    <ul class="skr-search__results" data-skr-search-results aria-label="Suchergebnisse"></ul>
+  </dialog>
+</div>
+<script src="../../skriptorium/search.js?v=2be133a6" defer></script>
+<button type="button" class="skr-qr" data-skr-qr hidden
+        title="Diese Seite auf Deinem Smartphone öffnen"
+        aria-label="Diese Seite auf Deinem Smartphone öffnen"></button>
+<button type="button" class="skr-tool skr-tool--scheme" data-skr-scheme-toggle
+        title="Farbschema umschalten (hell/dunkel)"
+        aria-label="Dunkles Farbschema"><svg viewBox="0 0 24 24" width="1em" height="1em"
+        fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"
+        ><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+</div>
+</header>
+<section class="skr-guide-hero"
+         aria-labelledby="skr-page-title"><nav class="skr-guide-hero__crumbs" aria-label="Brotkrumen"><a href="../../jakarta-ee/">Jakarta EE und MicroProfile</a><span>/</span><span aria-current="page">Die Servlets mit REST Assured gegen den laufenden Liberty testen</span></nav>
+  <div class="skr-guide-hero__meta">
+    <div class="skr-guide-hero__tags"><span class="skr-tag skr-tag--time">ca. 25 Minuten</span><span class="skr-tag">Integrationstests</span><span class="skr-tag">REST Assured</span><span class="skr-tag">Maven Failsafe</span><span class="skr-tag">Open Liberty</span><span class="skr-tag">Ticket-App</span>
+    </div>
+    <div class="skr-guide-hero__actions">
+      <button type="button" class="skr-btn skr-btn--ghost skr-copy-md"
+              data-skr-copy-md="#skr-md-source"
+              title="Markdown kopieren" aria-label="Markdown kopieren"></button>
+    </div>
+  </div><h1 id="skr-page-title">Die Servlets mit REST Assured gegen den laufenden Liberty testen</h1>
+</section>
+
+  <div class="skr-guide-layout">
+    <main class="skr-guide-main" id="skr-content">
+<div class="skr-guide-panels" data-skr-arrangement="fold">
+<details class="skr-fold skr-didaktikon-guide-about" data-skr-slot="guide.about">
+<summary>User Story</summary>
+<div class="skr-didaktikon-user-story" data-skr-field="didaktikon.user_story">
+<p>Als Entwickler:in der Ticket-App möchte ich mit einem Befehl prüfen, ob Liste, Filter und Anlegen noch funktionieren, damit ich die App umbauen kann, ohne nach jeder Änderung im Browser zu klicken.</p>
+</div>
+</details>
+<details class="skr-fold skr-didaktikon-guide-about" data-skr-slot="guide.about">
+<summary>Lernziele</summary>
+<div class="skr-didaktikon-objectives" data-skr-field="didaktikon.objectives">
+<ul>
+<li>Du bindest Failsafe und den Start und Stopp von Liberty so in den Maven-Build ein, dass <code>mvn verify</code> die Integrationstests gegen den laufenden Server ausführt.</li>
+<li>Du schreibst Blackbox-Tests mit REST Assured, die Statuscodes, Weiterleitungen und Inhalte einer HTML-Seite prüfen.</li>
+<li>Du schreibst Tests, die keine bestimmten Daten voraussetzen und deshalb beliebig oft hintereinander laufen.</li>
+<li>Du startest dieselben Tests im Dev-Modus auf Tastendruck.</li>
+</ul>
+</div>
+</details>
+<details class="skr-fold">
+<summary>Definition of Done</summary>
+<div class="skr-guide-done">
+<h3 id="build">Build</h3>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Die POM trägt junit-jupiter (über die junit-bom) und rest-assured als Testabhängigkeiten, alle Versionen als Properties." disabled="disabled"> Die POM trägt <code>junit-jupiter</code> (über die <code>junit-bom</code>) und <code>rest-assured</code> als Testabhängigkeiten, alle Versionen als Properties.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="mvn verify startet Liberty vor den Integrationstests und stoppt ihn danach." disabled="disabled"> <code>mvn verify</code> startet Liberty vor den Integrationstests und stoppt ihn danach.</li>
+</ul>
+<h3 id="tests">Tests</h3>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="TicketServletsIT prüft: Die Liste antwortet mit 200 und HTML, eine unbekannte ID mit 404, ein unbekannter Status mit 400." disabled="disabled"> <code>TicketServletsIT</code> prüft: Die Liste antwortet mit 200 und HTML, eine unbekannte ID mit 404, ein unbekannter Status mit 400.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="TicketServletsIT prüft: Ein angelegtes Ticket antwortet mit 302 auf /tickets, erscheint in der Liste und im Filter OPEN, aber nicht im Filter DONE." disabled="disabled"> <code>TicketServletsIT</code> prüft: Ein angelegtes Ticket antwortet mit 302 auf <code>/tickets</code>, erscheint in der Liste und im Filter <code>OPEN</code>, aber nicht im Filter <code>DONE</code>.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="TicketServletsIT prüft: Ein Formular ohne Titel wird mit 400 abgelehnt." disabled="disabled"> <code>TicketServletsIT</code> prüft: Ein Formular ohne Titel wird mit 400 abgelehnt.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="mvn verify ist grün, auch wenn Du ihn zweimal hintereinander ausführst." disabled="disabled"> <code>mvn verify</code> ist grün, auch wenn Du ihn zweimal hintereinander ausführst.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Im laufenden Dev-Modus starten die Tests mit der Eingabetaste und sind grün." disabled="disabled"> Im laufenden Dev-Modus starten die Tests mit der Eingabetaste und sind grün.</li>
+</ul>
+<h3 id="fr-die-ganze-seite">Für die ganze Seite</h3>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Du hast die Kontrollfragen beantwortet" disabled="disabled"> Du hast die Kontrollfragen beantwortet</li>
+</ul>
+</div>
+</details>
+</div>
+<p>Bisher prüfst Du nach jeder Änderung im Browser und mit <code>curl</code>, ob noch alles geht. Bald
+baust Du die App um, ohne dass sich von außen etwas ändern darf. Dafür brauchst Du ein
+Sicherheitsnetz: Tests, die die App so benutzen wie der Browser – über HTTP gegen den
+laufenden Liberty. Wo dabei Test, Anwendung und Datenbank laufen, zeigt Reiter A der
+Visualisierung
+<a class="skr-doclink skr-doclink--visualization" href="../../shared/liberty-testen/liberty-testen.html#/?open=variante-a">Testen mit Open Liberty</a>.</p>
+<p>Du arbeitest in Deinem Projekt <code>ticket-app</code> weiter, mit dem Stand nach <em>Jakarta
+Persistence</em>.</p>
+<h2 id="arbeitsschritte">Arbeitsschritte</h2>
+<h3 id="die-testabhängigkeiten-eintragen">Die Testabhängigkeiten eintragen</h3>
+<p>Ergänze die Versionen von
+<a href="https://central.sonatype.com/artifact/org.junit/junit-bom"><code>org.junit:junit-bom</code></a> und
+<a href="https://central.sonatype.com/artifact/io.rest-assured/rest-assured"><code>io.rest-assured:rest-assured</code></a>
+in den <code>properties</code> der <code>pom.xml</code> – erprobt sind die angegebenen:</p>
+<pre><code class="language-xml">&lt;junit.version&gt;6.1.3&lt;/junit.version&gt;
+&lt;rest-assured.version&gt;7.0.0&lt;/rest-assured.version&gt;
+</code></pre>
+<p>Ergänze vor den <code>dependencies</code> die BOM von JUnit:</p>
+<pre><code class="language-xml">&lt;dependencyManagement&gt;
+  &lt;dependencies&gt;
+    &lt;dependency&gt;
+      &lt;groupId&gt;org.junit&lt;/groupId&gt;
+      &lt;artifactId&gt;junit-bom&lt;/artifactId&gt;
+      &lt;version&gt;${junit.version}&lt;/version&gt;
+      &lt;type&gt;pom&lt;/type&gt;
+      &lt;scope&gt;import&lt;/scope&gt;
+    &lt;/dependency&gt;
+  &lt;/dependencies&gt;
+&lt;/dependencyManagement&gt;
+</code></pre>
+<p>Ergänze in den <code>dependencies</code> die beiden Testabhängigkeiten:</p>
+<pre><code class="language-xml">&lt;dependency&gt;
+  &lt;groupId&gt;org.junit.jupiter&lt;/groupId&gt;
+  &lt;artifactId&gt;junit-jupiter&lt;/artifactId&gt;
+  &lt;scope&gt;test&lt;/scope&gt;
+&lt;/dependency&gt;
+&lt;dependency&gt;
+  &lt;groupId&gt;io.rest-assured&lt;/groupId&gt;
+  &lt;artifactId&gt;rest-assured&lt;/artifactId&gt;
+  &lt;version&gt;${rest-assured.version}&lt;/version&gt;
+  &lt;scope&gt;test&lt;/scope&gt;
+&lt;/dependency&gt;
+</code></pre>
+<h3 id="den-server-an-die-integrationstests-binden">Den Server an die Integrationstests binden</h3>
+<p>Ergänze die Versionen des
+<a href="https://central.sonatype.com/artifact/org.apache.maven.plugins/maven-failsafe-plugin"><code>maven-failsafe-plugin</code></a>
+und des <code>maven-surefire-plugin</code> (beide gleich) als Properties – erprobt sind die angegebenen:</p>
+<pre><code class="language-xml">&lt;maven-surefire-plugin.version&gt;3.6.1&lt;/maven-surefire-plugin.version&gt;
+&lt;maven-failsafe-plugin.version&gt;3.6.1&lt;/maven-failsafe-plugin.version&gt;
+</code></pre>
+<p>Lege die Versionen der beiden Plugins im <code>pluginManagement</code> fest, neben den vorhandenen
+Einträgen:</p>
+<pre><code class="language-xml">&lt;plugin&gt;
+  &lt;groupId&gt;org.apache.maven.plugins&lt;/groupId&gt;
+  &lt;artifactId&gt;maven-surefire-plugin&lt;/artifactId&gt;
+  &lt;version&gt;${maven-surefire-plugin.version}&lt;/version&gt;
+&lt;/plugin&gt;
+&lt;plugin&gt;
+  &lt;groupId&gt;org.apache.maven.plugins&lt;/groupId&gt;
+  &lt;artifactId&gt;maven-failsafe-plugin&lt;/artifactId&gt;
+  &lt;version&gt;${maven-failsafe-plugin.version}&lt;/version&gt;
+&lt;/plugin&gt;
+</code></pre>
+<p>Ergänze unter <code>plugins</code> am <code>liberty-maven-plugin</code>, nach seiner <code>configuration</code>, die
+Ausführungen für Start und Stopp:</p>
+<pre><code class="language-xml">&lt;executions&gt;
+  &lt;!-- mvn verify: start the server before the integration tests, stop it afterwards --&gt;
+  &lt;execution&gt;
+    &lt;id&gt;start-server&lt;/id&gt;
+    &lt;phase&gt;pre-integration-test&lt;/phase&gt;
+    &lt;goals&gt;
+      &lt;goal&gt;create&lt;/goal&gt;
+      &lt;goal&gt;install-feature&lt;/goal&gt;
+      &lt;goal&gt;deploy&lt;/goal&gt;
+      &lt;goal&gt;start&lt;/goal&gt;
+    &lt;/goals&gt;
+  &lt;/execution&gt;
+  &lt;execution&gt;
+    &lt;id&gt;stop-server&lt;/id&gt;
+    &lt;phase&gt;post-integration-test&lt;/phase&gt;
+    &lt;goals&gt;
+      &lt;goal&gt;stop&lt;/goal&gt;
+    &lt;/goals&gt;
+  &lt;/execution&gt;
+&lt;/executions&gt;
+</code></pre>
+<p>Binde unter <code>plugins</code> Failsafe ein. Es führt die Klassen <code>*IT</code> aus und gibt ihnen die
+Adresse der App als System-Property mit:</p>
+<pre><code class="language-xml">&lt;plugin&gt;
+  &lt;groupId&gt;org.apache.maven.plugins&lt;/groupId&gt;
+  &lt;artifactId&gt;maven-failsafe-plugin&lt;/artifactId&gt;
+  &lt;configuration&gt;
+    &lt;systemPropertyVariables&gt;
+      &lt;app.url&gt;http://localhost:9080&lt;/app.url&gt;
+    &lt;/systemPropertyVariables&gt;
+  &lt;/configuration&gt;
+  &lt;executions&gt;
+    &lt;execution&gt;
+      &lt;goals&gt;
+        &lt;goal&gt;integration-test&lt;/goal&gt;
+        &lt;goal&gt;verify&lt;/goal&gt;
+      &lt;/goals&gt;
+    &lt;/execution&gt;
+  &lt;/executions&gt;
+&lt;/plugin&gt;
+</code></pre>
+<h3 id="den-ersten-test-schreiben">Den ersten Test schreiben</h3>
+<p>Lege unter <code>src/test/java</code> im Paket <code>de.schulung.tickets</code> die Klasse <code>TicketServletsIT</code> an.
+Das Gerüst setzt die Basis-URL und liefert eindeutige Titel; der erste Test prüft die Liste.
+Die Importe für die weiteren Tests stehen schon darin:</p>
+<pre><code class="language-java">package de.schulung.tickets;
+
+import io.restassured.RestAssured;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+
+import java.util.UUID;
+
+import static io.restassured.RestAssured.given;
+import static io.restassured.RestAssured.when;
+import static org.hamcrest.Matchers.containsString;
+import static org.hamcrest.Matchers.endsWith;
+import static org.hamcrest.Matchers.not;
+
+/**
+ * Black-box tests against the running server: they only know HTTP, not the classes behind it.
+ * They do not assume a particular set of data - each test creates what it needs.
+ */
+class TicketServletsIT {
+
+  @BeforeAll
+  static void setUp() {
+    RestAssured.baseURI = System.getProperty(&quot;app.url&quot;, &quot;http://localhost:9080&quot;);
+  }
+
+  private static String uniqueTitle() {
+    return &quot;Test &quot; + UUID.randomUUID();
+  }
+
+  @Test
+  void listShowsTickets() {
+    when()
+        .get(&quot;/tickets&quot;)
+        .then()
+        .statusCode(200)
+        .contentType(containsString(&quot;text/html&quot;))
+        .body(containsString(&quot;&lt;table&gt;&quot;));
+  }
+}
+</code></pre>
+<h3 id="die-tests-mit-maven-ausführen">Die Tests mit Maven ausführen</h3>
+<p>Beende den Dev-Modus, falls er läuft – Liberty kann nicht zweimal auf Port 9080 starten.
+Führe dann den ganzen Build mit den Integrationstests aus:</p>
+<pre><code class="language-bash">mvn verify
+</code></pre>
+<p>In der Ausgabe siehst Du, wie der Server startet, <code>TicketServletsIT</code> läuft und der Server
+wieder stoppt. Am Ende steht <code>BUILD SUCCESS</code>.</p>
+<h3 id="die-übrigen-fälle-als-tests-schreiben">Die übrigen Fälle als Tests schreiben</h3>
+<p>Schreib für jeden dieser Fälle einen eigenen Test in <code>TicketServletsIT</code>:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Test</th>
+					<th>Anfrage</th>
+					<th>Erwartung</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>unknownIdIsNotFound</code></td>
+					<td><code>GET /tickets?id=999999</code></td>
+					<td>Status 404</td>
+			</tr>
+			<tr>
+					<td><code>unknownStatusIsBadRequest</code></td>
+					<td><code>GET /tickets?status=SOMETIMES</code></td>
+					<td>Status 400</td>
+			</tr>
+			<tr>
+					<td><code>createdTicketAppearsInList</code></td>
+					<td><code>POST /create-ticket</code> mit eindeutigem Titel und Priorität <code>HIGH</code></td>
+					<td>Status 302, Header <code>Location</code> endet auf <code>/tickets</code>; danach enthält die Liste den Titel</td>
+			</tr>
+			<tr>
+					<td><code>createdTicketIsOpen</code></td>
+					<td><code>POST /create-ticket</code> mit eindeutigem Titel</td>
+					<td>Der Filter <code>OPEN</code> enthält den Titel, der Filter <code>DONE</code> nicht</td>
+			</tr>
+			<tr>
+					<td><code>ticketWithoutTitleIsRejected</code></td>
+					<td><code>POST /create-ticket</code> mit leerem Titel</td>
+					<td>Status 400</td>
+			</tr>
+	</tbody>
+</table>
+<blockquote>
+<p><strong>Hinweis:</strong> Formularfelder schickst Du mit <code>given().formParam(&quot;title&quot;, title)</code>, danach
+<code>.when().post(&quot;/create-ticket&quot;)</code>. REST Assured folgt einer Weiterleitung von selbst; um
+den Status 302 und den Header <code>Location</code> zu sehen, schalte das mit
+<code>given().redirects().follow(false)</code> ab.</p>
+</blockquote>
+<blockquote>
+<p><strong>Hinweis:</strong> Erwarte nie eine bestimmte Anzahl Tickets. Die Datenbank überlebt jeden
+Testlauf – Dein Test findet sein Ticket am eindeutigen Titel.</p>
+</blockquote>
+<p>Führe <code>mvn verify</code> zweimal hintereinander aus. Beide Läufe müssen grün sein.</p>
+<h3 id="die-tests-im-dev-modus-starten">Die Tests im Dev-Modus starten</h3>
+<p>Starte den Dev-Modus:</p>
+<pre><code class="language-bash">mvn liberty:dev
+</code></pre>
+<p>Sobald der Server läuft, drück <kbd>Enter</kbd> im Terminal: Die Integrationstests laufen
+gegen den Server, der schon läuft. Ändere zur Probe im <code>ReadTicketsServlet</code> den Status für
+einen unbekannten Status von 400 auf 500, speichere und drück wieder <kbd>Enter</kbd>. Ein
+Test wird rot. Nimm die Änderung zurück.</p>
+<blockquote>
+<p><strong>Hinweis:</strong> Mit <code>mvn liberty:dev -DhotTests=true</code> laufen die Tests nach jeder
+gespeicherten Änderung von selbst.</p>
+</blockquote>
+<div class="skr-didaktikon-guide-review" data-skr-slot="guide.review">
+<h2 id="reflexionsfragen">Reflexionsfragen</h2>
+<div class="skr-didaktikon-reflective-questions" data-skr-field="didaktikon.reflective_questions">
+<ul>
+<li>Deine Tests wissen nichts von <code>TicketService</code> oder JSP. Warum ist genau das vor dem Umbau zur Schichtenarchitektur ein Vorteil?</li>
+<li>Warum legt jeder Test sein Ticket mit einem eindeutigen Titel an, statt etwa „genau vier Tickets“ zu erwarten?</li>
+<li>Ein Test ist rot. Was weißt Du jetzt – und was nicht?</li>
+<li>Warum laufen die Integrationstests mit Failsafe und nicht mit Surefire wie gewöhnliche Unit-Tests?</li>
+</ul>
+</div>
+</div>
+<textarea id="skr-md-source" hidden aria-hidden="true"># Die Servlets mit REST Assured gegen den laufenden Liberty testen
+
+&lt;div class=&#34;skr-guide-panels&#34; data-skr-arrangement=&#34;fold&#34; markdown=&#34;1&#34;&gt;
+
+&lt;details class=&#34;skr-fold skr-didaktikon-guide-about&#34; data-skr-slot=&#34;guide.about&#34; markdown=&#34;1&#34;&gt;
+&lt;summary markdown=&#34;span&#34;&gt;User Story&lt;/summary&gt;
+
+&lt;div class=&#34;skr-didaktikon-user-story&#34; data-skr-field=&#34;didaktikon.user_story&#34; markdown=&#34;1&#34;&gt;
+
+Als Entwickler:in der Ticket-App möchte ich mit einem Befehl prüfen, ob Liste, Filter und Anlegen noch funktionieren, damit ich die App umbauen kann, ohne nach jeder Änderung im Browser zu klicken.
+
+&lt;/div&gt;
+
+&lt;/details&gt;
+
+&lt;details class=&#34;skr-fold skr-didaktikon-guide-about&#34; data-skr-slot=&#34;guide.about&#34; markdown=&#34;1&#34;&gt;
+&lt;summary markdown=&#34;span&#34;&gt;Lernziele&lt;/summary&gt;
+
+&lt;div class=&#34;skr-didaktikon-objectives&#34; data-skr-field=&#34;didaktikon.objectives&#34; markdown=&#34;1&#34;&gt;
+
+- Du bindest Failsafe und den Start und Stopp von Liberty so in den Maven-Build ein, dass `mvn verify` die Integrationstests gegen den laufenden Server ausführt.
+- Du schreibst Blackbox-Tests mit REST Assured, die Statuscodes, Weiterleitungen und Inhalte einer HTML-Seite prüfen.
+- Du schreibst Tests, die keine bestimmten Daten voraussetzen und deshalb beliebig oft hintereinander laufen.
+- Du startest dieselben Tests im Dev-Modus auf Tastendruck.
+
+&lt;/div&gt;
+
+&lt;/details&gt;
+
+&lt;details class=&#34;skr-fold&#34; markdown=&#34;1&#34;&gt;
+&lt;summary markdown=&#34;span&#34;&gt;Definition of Done&lt;/summary&gt;
+
+&lt;div class=&#34;skr-guide-done&#34; markdown=&#34;1&#34;&gt;
+
+### Build
+
+- [ ] Die POM trägt `junit-jupiter` (über die `junit-bom`) und `rest-assured` als Testabhängigkeiten, alle Versionen als Properties.
+- [ ] `mvn verify` startet Liberty vor den Integrationstests und stoppt ihn danach.
+
+### Tests
+
+- [ ] `TicketServletsIT` prüft: Die Liste antwortet mit 200 und HTML, eine unbekannte ID mit 404, ein unbekannter Status mit 400.
+- [ ] `TicketServletsIT` prüft: Ein angelegtes Ticket antwortet mit 302 auf `/tickets`, erscheint in der Liste und im Filter `OPEN`, aber nicht im Filter `DONE`.
+- [ ] `TicketServletsIT` prüft: Ein Formular ohne Titel wird mit 400 abgelehnt.
+- [ ] `mvn verify` ist grün, auch wenn Du ihn zweimal hintereinander ausführst.
+- [ ] Im laufenden Dev-Modus starten die Tests mit der Eingabetaste und sind grün.
+
+### Für die ganze Seite
+
+- [ ] Du hast die Kontrollfragen beantwortet
+
+&lt;/div&gt;
+
+&lt;/details&gt;
+
+&lt;/div&gt;
+
+
+Bisher prüfst Du nach jeder Änderung im Browser und mit `curl`, ob noch alles geht. Bald
+baust Du die App um, ohne dass sich von außen etwas ändern darf. Dafür brauchst Du ein
+Sicherheitsnetz: Tests, die die App so benutzen wie der Browser – über HTTP gegen den
+laufenden Liberty. Wo dabei Test, Anwendung und Datenbank laufen, zeigt Reiter A der
+Visualisierung
+[Testen mit Open Liberty](../../shared/liberty-testen/liberty-testen.md#/?open=variante-a).
+
+Du arbeitest in Deinem Projekt `ticket-app` weiter, mit dem Stand nach *Jakarta
+Persistence*.
+
+## Arbeitsschritte
+
+### Die Testabhängigkeiten eintragen
+
+Ergänze die Versionen von
+[`org.junit:junit-bom`](https://central.sonatype.com/artifact/org.junit/junit-bom) und
+[`io.rest-assured:rest-assured`](https://central.sonatype.com/artifact/io.rest-assured/rest-assured)
+in den `properties` der `pom.xml` – erprobt sind die angegebenen:
+
+```xml
+&lt;junit.version&gt;6.1.3&lt;/junit.version&gt;
+&lt;rest-assured.version&gt;7.0.0&lt;/rest-assured.version&gt;
+```
+
+Ergänze vor den `dependencies` die BOM von JUnit:
+
+```xml
+&lt;dependencyManagement&gt;
+  &lt;dependencies&gt;
+    &lt;dependency&gt;
+      &lt;groupId&gt;org.junit&lt;/groupId&gt;
+      &lt;artifactId&gt;junit-bom&lt;/artifactId&gt;
+      &lt;version&gt;${junit.version}&lt;/version&gt;
+      &lt;type&gt;pom&lt;/type&gt;
+      &lt;scope&gt;import&lt;/scope&gt;
+    &lt;/dependency&gt;
+  &lt;/dependencies&gt;
+&lt;/dependencyManagement&gt;
+```
+
+Ergänze in den `dependencies` die beiden Testabhängigkeiten:
+
+```xml
+&lt;dependency&gt;
+  &lt;groupId&gt;org.junit.jupiter&lt;/groupId&gt;
+  &lt;artifactId&gt;junit-jupiter&lt;/artifactId&gt;
+  &lt;scope&gt;test&lt;/scope&gt;
+&lt;/dependency&gt;
+&lt;dependency&gt;
+  &lt;groupId&gt;io.rest-assured&lt;/groupId&gt;
+  &lt;artifactId&gt;rest-assured&lt;/artifactId&gt;
+  &lt;version&gt;${rest-assured.version}&lt;/version&gt;
+  &lt;scope&gt;test&lt;/scope&gt;
+&lt;/dependency&gt;
+```
+
+### Den Server an die Integrationstests binden
+
+Ergänze die Versionen des
+[`maven-failsafe-plugin`](https://central.sonatype.com/artifact/org.apache.maven.plugins/maven-failsafe-plugin)
+und des `maven-surefire-plugin` (beide gleich) als Properties – erprobt sind die angegebenen:
+
+```xml
+&lt;maven-surefire-plugin.version&gt;3.6.1&lt;/maven-surefire-plugin.version&gt;
+&lt;maven-failsafe-plugin.version&gt;3.6.1&lt;/maven-failsafe-plugin.version&gt;
+```
+
+Lege die Versionen der beiden Plugins im `pluginManagement` fest, neben den vorhandenen
+Einträgen:
+
+```xml
+&lt;plugin&gt;
+  &lt;groupId&gt;org.apache.maven.plugins&lt;/groupId&gt;
+  &lt;artifactId&gt;maven-surefire-plugin&lt;/artifactId&gt;
+  &lt;version&gt;${maven-surefire-plugin.version}&lt;/version&gt;
+&lt;/plugin&gt;
+&lt;plugin&gt;
+  &lt;groupId&gt;org.apache.maven.plugins&lt;/groupId&gt;
+  &lt;artifactId&gt;maven-failsafe-plugin&lt;/artifactId&gt;
+  &lt;version&gt;${maven-failsafe-plugin.version}&lt;/version&gt;
+&lt;/plugin&gt;
+```
+
+Ergänze unter `plugins` am `liberty-maven-plugin`, nach seiner `configuration`, die
+Ausführungen für Start und Stopp:
+
+```xml
+&lt;executions&gt;
+  &lt;!-- mvn verify: start the server before the integration tests, stop it afterwards --&gt;
+  &lt;execution&gt;
+    &lt;id&gt;start-server&lt;/id&gt;
+    &lt;phase&gt;pre-integration-test&lt;/phase&gt;
+    &lt;goals&gt;
+      &lt;goal&gt;create&lt;/goal&gt;
+      &lt;goal&gt;install-feature&lt;/goal&gt;
+      &lt;goal&gt;deploy&lt;/goal&gt;
+      &lt;goal&gt;start&lt;/goal&gt;
+    &lt;/goals&gt;
+  &lt;/execution&gt;
+  &lt;execution&gt;
+    &lt;id&gt;stop-server&lt;/id&gt;
+    &lt;phase&gt;post-integration-test&lt;/phase&gt;
+    &lt;goals&gt;
+      &lt;goal&gt;stop&lt;/goal&gt;
+    &lt;/goals&gt;
+  &lt;/execution&gt;
+&lt;/executions&gt;
+```
+
+Binde unter `plugins` Failsafe ein. Es führt die Klassen `*IT` aus und gibt ihnen die
+Adresse der App als System-Property mit:
+
+```xml
+&lt;plugin&gt;
+  &lt;groupId&gt;org.apache.maven.plugins&lt;/groupId&gt;
+  &lt;artifactId&gt;maven-failsafe-plugin&lt;/artifactId&gt;
+  &lt;configuration&gt;
+    &lt;systemPropertyVariables&gt;
+      &lt;app.url&gt;http://localhost:9080&lt;/app.url&gt;
+    &lt;/systemPropertyVariables&gt;
+  &lt;/configuration&gt;
+  &lt;executions&gt;
+    &lt;execution&gt;
+      &lt;goals&gt;
+        &lt;goal&gt;integration-test&lt;/goal&gt;
+        &lt;goal&gt;verify&lt;/goal&gt;
+      &lt;/goals&gt;
+    &lt;/execution&gt;
+  &lt;/executions&gt;
+&lt;/plugin&gt;
+```
+
+### Den ersten Test schreiben
+
+Lege unter `src/test/java` im Paket `de.schulung.tickets` die Klasse `TicketServletsIT` an.
+Das Gerüst setzt die Basis-URL und liefert eindeutige Titel; der erste Test prüft die Liste.
+Die Importe für die weiteren Tests stehen schon darin:
+
+```java
+package de.schulung.tickets;
+
+import io.restassured.RestAssured;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+
+import java.util.UUID;
+
+import static io.restassured.RestAssured.given;
+import static io.restassured.RestAssured.when;
+import static org.hamcrest.Matchers.containsString;
+import static org.hamcrest.Matchers.endsWith;
+import static org.hamcrest.Matchers.not;
+
+/**
+ * Black-box tests against the running server: they only know HTTP, not the classes behind it.
+ * They do not assume a particular set of data - each test creates what it needs.
+ */
+class TicketServletsIT {
+
+  @BeforeAll
+  static void setUp() {
+    RestAssured.baseURI = System.getProperty(&#34;app.url&#34;, &#34;http://localhost:9080&#34;);
+  }
+
+  private static String uniqueTitle() {
+    return &#34;Test &#34; &#43; UUID.randomUUID();
+  }
+
+  @Test
+  void listShowsTickets() {
+    when()
+        .get(&#34;/tickets&#34;)
+        .then()
+        .statusCode(200)
+        .contentType(containsString(&#34;text/html&#34;))
+        .body(containsString(&#34;&lt;table&gt;&#34;));
+  }
+}
+```
+
+### Die Tests mit Maven ausführen
+
+Beende den Dev-Modus, falls er läuft – Liberty kann nicht zweimal auf Port 9080 starten.
+Führe dann den ganzen Build mit den Integrationstests aus:
+
+```bash
+mvn verify
+```
+
+In der Ausgabe siehst Du, wie der Server startet, `TicketServletsIT` läuft und der Server
+wieder stoppt. Am Ende steht `BUILD SUCCESS`.
+
+### Die übrigen Fälle als Tests schreiben
+
+Schreib für jeden dieser Fälle einen eigenen Test in `TicketServletsIT`:
+
+| Test | Anfrage | Erwartung |
+| --- | --- | --- |
+| `unknownIdIsNotFound` | `GET /tickets?id=999999` | Status 404 |
+| `unknownStatusIsBadRequest` | `GET /tickets?status=SOMETIMES` | Status 400 |
+| `createdTicketAppearsInList` | `POST /create-ticket` mit eindeutigem Titel und Priorität `HIGH` | Status 302, Header `Location` endet auf `/tickets`; danach enthält die Liste den Titel |
+| `createdTicketIsOpen` | `POST /create-ticket` mit eindeutigem Titel | Der Filter `OPEN` enthält den Titel, der Filter `DONE` nicht |
+| `ticketWithoutTitleIsRejected` | `POST /create-ticket` mit leerem Titel | Status 400 |
+
+&gt; **Hinweis:** Formularfelder schickst Du mit `given().formParam(&#34;title&#34;, title)`, danach
+&gt; `.when().post(&#34;/create-ticket&#34;)`. REST Assured folgt einer Weiterleitung von selbst; um
+&gt; den Status 302 und den Header `Location` zu sehen, schalte das mit
+&gt; `given().redirects().follow(false)` ab.
+
+&gt; **Hinweis:** Erwarte nie eine bestimmte Anzahl Tickets. Die Datenbank überlebt jeden
+&gt; Testlauf – Dein Test findet sein Ticket am eindeutigen Titel.
+
+Führe `mvn verify` zweimal hintereinander aus. Beide Läufe müssen grün sein.
+
+### Die Tests im Dev-Modus starten
+
+Starte den Dev-Modus:
+
+```bash
+mvn liberty:dev
+```
+
+Sobald der Server läuft, drück &lt;kbd&gt;Enter&lt;/kbd&gt; im Terminal: Die Integrationstests laufen
+gegen den Server, der schon läuft. Ändere zur Probe im `ReadTicketsServlet` den Status für
+einen unbekannten Status von 400 auf 500, speichere und drück wieder &lt;kbd&gt;Enter&lt;/kbd&gt;. Ein
+Test wird rot. Nimm die Änderung zurück.
+
+&gt; **Hinweis:** Mit `mvn liberty:dev -DhotTests=true` laufen die Tests nach jeder
+&gt; gespeicherten Änderung von selbst.
+
+
+&lt;div class=&#34;skr-didaktikon-guide-review&#34; data-skr-slot=&#34;guide.review&#34; markdown=&#34;1&#34;&gt;
+
+## Reflexionsfragen
+
+&lt;div class=&#34;skr-didaktikon-reflective-questions&#34; data-skr-field=&#34;didaktikon.reflective_questions&#34; markdown=&#34;1&#34;&gt;
+
+- Deine Tests wissen nichts von `TicketService` oder JSP. Warum ist genau das vor dem Umbau zur Schichtenarchitektur ein Vorteil?
+- Warum legt jeder Test sein Ticket mit einem eindeutigen Titel an, statt etwa „genau vier Tickets“ zu erwarten?
+- Ein Test ist rot. Was weißt Du jetzt – und was nicht?
+- Warum laufen die Integrationstests mit Failsafe und nicht mit Surefire wie gewöhnliche Unit-Tests?
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+## Weiterführende Informationen
+- [Open Liberty: Dev-Modus (Tests auf Tastendruck)](https://openliberty.io/docs/latest/development-mode.html)
+- [liberty-maven-plugin: Dev-Modus und seine Parameter](https://github.com/OpenLiberty/ci.maven/blob/main/docs/dev.md)
+- [Maven Failsafe Plugin](https://maven.apache.org/surefire/maven-failsafe-plugin/)
+- [REST Assured: Usage](https://github.com/rest-assured/rest-assured/wiki/Usage)
+</textarea>
+    </main><aside class="skr-guide-sidebar">
+  <details class="skr-guide-side skr-guide-side--toc skr-fold" data-skr-toc-box
+           data-skr-toc-limit="12" open>
+    <summary class="skr-guide-side__label">Auf dieser Seite</summary>
+    <nav class="skr-toc skr-fold__body" data-skr-toc aria-label="Inhaltsverzeichnis"><a href="#arbeitsschritte">Arbeitsschritte</a><a href="#die-testabhängigkeiten-eintragen" class="skr-toc--h3">Die Testabhängigkeiten eintragen</a><a href="#den-server-an-die-integrationstests-binden" class="skr-toc--h3">Den Server an die Integrationstests binden</a><a href="#den-ersten-test-schreiben" class="skr-toc--h3">Den ersten Test schreiben</a><a href="#die-tests-mit-maven-ausführen" class="skr-toc--h3">Die Tests mit Maven ausführen</a><a href="#die-übrigen-fälle-als-tests-schreiben" class="skr-toc--h3">Die übrigen Fälle als Tests schreiben</a><a href="#die-tests-im-dev-modus-starten" class="skr-toc--h3">Die Tests im Dev-Modus starten</a><a href="#reflexionsfragen">Reflexionsfragen</a></nav>
+  </details>
+  <section class="skr-guide-side skr-guide-side--bordered skr-guide-progress" data-skr-card="skriptorium.progress"
+           aria-labelledby="skr-card-skriptorium-progress" data-skr-progress-text="{done} / {total} erledigt">
+    <div class="skr-guide-side__label" id="skr-card-skriptorium-progress">Fortschritt</div>
+    <div class="skr-guide-side__body">
+      <div class="skr-guide-progress__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="skr-card-skriptorium-progress"><div class="skr-guide-progress__fill"></div></div>
+      <div class="skr-guide-progress__text" aria-live="polite">0 / 8 erledigt</div>
+    </div>
+  </section>
+  <template data-skr-sidebar-cards></template>
+  <div class="skr-guide-side skr-guide-side--bordered">
+    <div class="skr-guide-side__label">Weiterführende Informationen</div>
+    <div class="skr-guide-side__links">
+      <a href="https://openliberty.io/docs/latest/development-mode.html" target="_blank" rel="noopener"><span>Open Liberty: Dev-Modus (Tests auf Tastendruck)</span></a>
+      <a href="https://github.com/OpenLiberty/ci.maven/blob/main/docs/dev.md" target="_blank" rel="noopener"><span>liberty-maven-plugin: Dev-Modus und seine Parameter</span></a>
+      <a href="https://maven.apache.org/surefire/maven-failsafe-plugin/" target="_blank" rel="noopener"><span>Maven Failsafe Plugin</span></a>
+      <a href="https://github.com/rest-assured/rest-assured/wiki/Usage" target="_blank" rel="noopener"><span>REST Assured: Usage</span></a>
+    </div>
+  </div>
+</aside>
+
+  </div>
+  <div class="skr-print-contact" aria-hidden="true">
+  <span>Kontakt: https://atvantage-academy.github.io/academy-online/</span>
+  <span>academy@atvantage.com</span>
+</div>
+
+<footer class="skr-footer">
+  <div class="skr-footer__grid">
+    <div><strong>ATVANTAGE Academy</strong>
+      <p>Schulungen im Bereich „Java SE“</p>
+    </div><div>
+      <strong>Kontakt</strong>
+      <p><a href="https://atvantage-academy.github.io/academy-online/" target="_blank" rel="noopener">Website</a><br><a href="mailto:academy@atvantage.com">academy@atvantage.com</a><br>
+      </p>
+    </div>
+  </div>
+  <div class="skr-footer__legal">
+    © <span data-skr-year>2026</span> ATVANTAGE
+  </div>
+</footer>
+
+</body>
+</html>
