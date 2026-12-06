@@ -43,7 +43,7 @@
 <script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=585e3d6a" defer></script>
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=d04fdfac" defer></script>
 <link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
@@ -93,7 +93,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=585e3d6a"
+     data-index="../../skriptorium/search/de.json?v=d04fdfac"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -275,6 +275,8 @@ die URL der Datenbank – ebenfalls mit <code>AUTO_SERVER=TRUE</code>:</p>
 <p>Lege unter <code>src/test/java</code> im Paket <code>de.schulung.tickets</code> die Klasse <code>TicketDatabaseIT</code> an.
 Das Gerüst öffnet die Verbindung einmal und bereitet vor jedem Test die Aufzeichnung der
 Tabelle <code>TICKET</code> vor:</p>
+<details class="skr-reveal">
+<summary>TicketDatabaseIT</summary>
 <pre><code class="language-java">package de.schulung.tickets;
 
 import io.restassured.RestAssured;
@@ -326,6 +328,7 @@ class TicketDatabaseIT {
   }
 }
 </code></pre>
+</details>
 <p>Ersetze die beiden <code>TODO</code>s: Schick das Formular wie in <code>TicketServletsIT</code> an
 <code>/create-ticket</code> und prüfe danach die aufgezeichneten Änderungen.</p>
 <blockquote>

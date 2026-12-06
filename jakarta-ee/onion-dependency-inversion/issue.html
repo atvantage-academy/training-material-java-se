@@ -43,7 +43,7 @@
 <script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=585e3d6a" defer></script>
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=d04fdfac" defer></script>
 <link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
@@ -93,7 +93,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=585e3d6a"
+     data-index="../../skriptorium/search/de.json?v=d04fdfac"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -328,6 +328,8 @@ Pfad zu ihrer JAR, die <code>argLine</code> von Surefire nutzt sie:</p>
 <h3 id="den-ersten-unit-test-für-die-domäne-schreiben">Den ersten Unit-Test für die Domäne schreiben</h3>
 <p>Leg unter <code>src/test/java</code> im Package <code>de.schulung.tickets.domain</code> die Klasse
 <code>TicketServiceTest</code> an. Das Gerüst mit einem fertigen Test:</p>
+<details class="skr-reveal">
+<summary>TicketServiceTest</summary>
 <pre><code class="language-java">package de.schulung.tickets.domain;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -368,6 +370,7 @@ class TicketServiceTest {
   // TODO: create sets the creation time and passes the ticket to the sink.
 }
 </code></pre>
+</details>
 <p>Schreib den Test <code>createSetsCreationTimeAndSaves</code>: Er legt ein Ticket über den Service an und
 prüft, dass <code>createdAt</code> gesetzt ist und das Ticket an <code>save</code> übergeben wurde.</p>
 <blockquote>

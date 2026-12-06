@@ -43,7 +43,7 @@
 <script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=585e3d6a" defer></script>
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=d04fdfac" defer></script>
 <link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
@@ -98,7 +98,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=585e3d6a"
+     data-index="../../skriptorium/search/de.json?v=d04fdfac"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -274,7 +274,7 @@ und für die Tests den Reiter A der Visualisierung <em>Testen mit Open Liberty</
 <h3 id="den-service-um-das-schließen-erweitern">Den Service um das Schließen erweitern</h3>
 <p>Du arbeitest in Deinem Projekt <code>ticket-app</code>, mit dem Stand nach <em>Integrationstests</em>. Der
 Dev-Modus läuft.</p>
-<p>Ergänze im <code>TicketService</code> eine Methode <code>boolean close(long id)</code>: Sie sucht das Ticket,
+<p>Ergänze im <code>TicketService</code> eine Methode <code>boolean close(UUID id)</code>: Sie sucht das Ticket,
 setzt seinen Status auf <code>DONE</code> und gibt <code>true</code> zurück – oder <code>false</code>, wenn es kein Ticket mit
 dieser ID gibt.</p>
 <blockquote>
@@ -312,7 +312,7 @@ ein Ticket und prüfe die Filter <code>OPEN</code> und <code>DONE</code>.</p>
 <li><code>closedTicketIsDone</code>: ein Ticket mit eindeutigem Titel anlegen, seine ID aus der Liste
 lesen, per <code>POST /close-ticket</code> schließen (Status 302) und prüfen, dass der Titel im
 Filter <code>DONE</code> erscheint.</li>
-<li><code>closingUnknownTicketIsNotFound</code>: <code>POST /close-ticket</code> mit der ID <code>999999</code> ergibt 404.</li>
+<li><code>closingUnknownTicketIsNotFound</code>: <code>POST /close-ticket</code> mit einer zufälligen UUID ergibt 404.</li>
 </ul>
 <p>Die ID kennt der Test von außen nicht; sie steht nur im HTML. So liest Du sie aus der Zeile
 mit Deinem Titel (Imports <code>java.util.regex.Matcher</code> und <code>java.util.regex.Pattern</code>):</p>

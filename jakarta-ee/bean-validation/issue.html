@@ -43,7 +43,7 @@
 <script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=585e3d6a" defer></script>
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=d04fdfac" defer></script>
 <link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
@@ -93,7 +93,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=585e3d6a"
+     data-index="../../skriptorium/search/de.json?v=d04fdfac"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -299,9 +299,8 @@ sonst ließe Dich der Browser die Prüfung des Servers gar nicht sehen:</p>
 <p>Schick im Browser ein Formular ohne Titel ab, dann eines mit einem Titel aus zwei Zeichen,
 dann eines mit einem Fälligkeitsdatum in der Vergangenheit. Jedes Mal muss das Formular mit
 Meldung und den übrigen Werten wieder erscheinen.
-Prüfe den Statuscode mit <code>curl</code>; die erste Zeile der Antwort muss <code>400</code> melden:</p>
-<pre><code class="language-bash">curl -i -d &quot;title=&quot; -d &quot;priority=HIGH&quot; http://localhost:9080/create-ticket
-</code></pre>
+Prüfe in den Entwicklerwerkzeugen des Browsers (F12, Reiter „Netzwerk“), dass die Antwort
+auf ein ungültiges Formular den Status <code>400</code> meldet.</p>
 <h3 id="die-methode-im-service-absichern">Die Methode im Service absichern</h3>
 <p>Setze in <code>TicketService.create</code> an den Parameter <code>@Valid</code> (aus <code>jakarta.validation</code>) und
 <code>@NotNull</code>. Damit prüft der Container jedes Ticket, bevor die Methode läuft – egal, wer sie

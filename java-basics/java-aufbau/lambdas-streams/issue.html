@@ -43,7 +43,7 @@
 <script src="../../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../../" data-index="../../../skriptorium/search/de.json?v=585e3d6a" defer></script>
+        data-base="../../../" data-index="../../../skriptorium/search/de.json?v=d04fdfac" defer></script>
 <link rel="stylesheet" href="../../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../../themes/atvantage/assets/icon-180.png">
@@ -93,7 +93,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../../skriptorium/search/de.json?v=585e3d6a"
+     data-index="../../../skriptorium/search/de.json?v=d04fdfac"
      data-base="../../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -201,6 +201,8 @@ testen</em> im Package <code>aufbau.junit</code> – mit der <code>RoomAlreadyBo
 früh scheitern, nicht spät</em>. Du kopierst ihn nicht, sondern importierst ihn. Kopiere die
 folgende Klasse ins Package <code>aufbau.lambdas</code> unter <code>src/main/java</code>.</p>
 <p><code>RoomManager.java</code> – die Suchen, die Du umbaust:</p>
+<details class="skr-reveal">
+<summary>RoomManager</summary>
 <pre><code class="language-java">package aufbau.lambdas;
 
 import aufbau.junit.Room;
@@ -248,8 +250,11 @@ public class RoomManager {
     }
 }
 </code></pre>
+</details>
 <p>Kopiere den Test ins Package <code>aufbau.lambdas</code> unter <code>src/test/java</code>.</p>
 <p><code>RoomManagerTest.java</code>:</p>
+<details class="skr-reveal">
+<summary>RoomManagerTest</summary>
 <pre><code class="language-java">package aufbau.lambdas;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -321,6 +326,7 @@ class RoomManagerTest {
     }
 }
 </code></pre>
+</details>
 <p>Starte die Tests in der IDE: Alle fünf sind grün.</p>
 <h3 id="bau-die-schleifen-zu-pipelines-um">Bau die Schleifen zu Pipelines um</h3>
 <p>Bau <code>findBookedRooms</code> zu einer Stream-Pipeline um: Räume filtern und den Stream zurückgeben –

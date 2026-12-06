@@ -43,7 +43,7 @@
 <script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=585e3d6a" defer></script>
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=d04fdfac" defer></script>
 <link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
@@ -93,7 +93,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=585e3d6a"
+     data-index="../../skriptorium/search/de.json?v=d04fdfac"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -242,6 +242,8 @@ zusammenstellt.</p>
 </div>
 <p>Leg das Package <code>de.schulung.tickets.boundary.rest</code> an und darin die Klasse, die Jakarta REST
 unter <code>/api</code> aktiviert:</p>
+<details class="skr-reveal">
+<summary>TicketsApplication</summary>
 <pre><code class="language-java">package de.schulung.tickets.boundary.rest;
 
 import jakarta.ws.rs.ApplicationPath;
@@ -254,6 +256,7 @@ import jakarta.ws.rs.core.Application;
 public class TicketsApplication extends Application {
 }
 </code></pre>
+</details>
 <h3 id="beschreiben-was-nach-außen-geht">Beschreiben, was nach außen geht</h3>
 <p>Leg in <code>boundary.rest</code> den Record <code>TicketDto</code> an. Er hat genau die Felder des Schemas <code>Ticket</code>
 der OpenAPI. Status und Priorität sind die Enums der Domäne – die API spricht in Codes wie
@@ -271,7 +274,7 @@ und bekommt <code>TicketService</code> und <code>TicketDtoMapper</code> per <cod
 Tickets, mit <code>?status=…</code> nur die mit diesem Status – immer als Liste von <code>TicketDto</code>.</p>
 <blockquote>
 <p><strong>Hinweis:</strong> Nimm den Parameter als <code>@QueryParam(&quot;status&quot;) String status</code> entgegen, nicht als
-<code>TicketStatus</code>. Mit einem Enum antwortet Jakarta REST auf einen unbekannten Wert mit 404 – so
+<code>Ticket.Status</code>. Mit einem Enum antwortet Jakarta REST auf einen unbekannten Wert mit 404 – so
 legt es die Spezifikation fest. Die OpenAPI verspricht aber 400. Wandle deshalb selbst um und
 wirf bei einem unbekannten Wert eine <code>BadRequestException</code>.</p>
 </blockquote>
@@ -284,6 +287,12 @@ antwortet sie mit 404.</p>
 wird so zu <code>….orElseThrow(NotFoundException::new)</code>.</p>
 </blockquote>
 <h3 id="die-api-mit-curl-prüfen">Die API mit curl prüfen</h3>
+<p>Eine API prüfst Du am besten auf der Kommandozeile mit <code>curl</code>; die Option <code>-i</code> zeigt
+Statuszeile und Header mit an.</p>
+<blockquote>
+<p><strong>Hinweis:</strong> In der Windows PowerShell heißt der Befehl <code>curl.exe</code>, sonst startet ein
+anderes Werkzeug.</p>
+</blockquote>
 <p>Ruf die Liste mit den Kopfzeilen der Antwort ab:</p>
 <pre><code class="language-bash">curl -i http://localhost:9080/api/tickets
 </code></pre>
@@ -293,11 +302,11 @@ wird so zu <code>….orElseThrow(NotFoundException::new)</code>.</p>
 <p>Prüf, dass ein unbekannter Status mit 400 abgelehnt wird:</p>
 <pre><code class="language-bash">curl -i &quot;http://localhost:9080/api/tickets?status=SOMETIMES&quot;
 </code></pre>
-<p>Ruf ein einzelnes Ticket ab:</p>
-<pre><code class="language-bash">curl -i http://localhost:9080/api/tickets/1
+<p>Ruf ein einzelnes Ticket ab – setze statt <code>«ID»</code> die ID eines Tickets aus der Liste ein:</p>
+<pre><code class="language-bash">curl -i http://localhost:9080/api/tickets/«ID»
 </code></pre>
 <p>Prüf, dass eine unbekannte ID mit 404 beantwortet wird:</p>
-<pre><code class="language-bash">curl -i http://localhost:9080/api/tickets/999999
+<pre><code class="language-bash">curl -i http://localhost:9080/api/tickets/00000000-0000-0000-0000-000000000000
 </code></pre>
 <h3 id="das-frontend-starten">Das Frontend starten</h3>
 <p>Lade die vier Dateien des
@@ -356,6 +365,8 @@ es als nicht vorhanden. Das ist erwartet.</p>
 <p>Leg unter <code>src/test/java</code> im Package <code>de.schulung.tickets</code> die Klasse <code>TicketsResourceIT</code> an.
 Das Gerüst mit einem fertigen Test – angelegt wird noch über das Formular, weil die API das noch
 nicht kann:</p>
+<details class="skr-reveal">
+<summary>TicketsResourceIT</summary>
 <pre><code class="language-java">package de.schulung.tickets;
 
 import io.restassured.RestAssured;
@@ -376,7 +387,7 @@ class TicketsResourceIT {
   }
 
   // Creates a ticket over the form (the API cannot create yet) and returns its id.
-  private static long createTicket(String title) {
+  private static String createTicket(String title) {
     given()
         .formParam(&quot;title&quot;, title)
         .when()
@@ -388,7 +399,7 @@ class TicketsResourceIT {
         .then()
         .extract()
         .jsonPath()
-        .getLong(&quot;find { it.title == '&quot; + title + &quot;' }.id&quot;);
+        .getString(&quot;find { it.title == '&quot; + title + &quot;' }.id&quot;);
   }
 
   @Test
@@ -410,6 +421,7 @@ class TicketsResourceIT {
   // TODO: the response carries Access-Control-Allow-Origin for the frontend origin
 }
 </code></pre>
+</details>
 <p>Schreib die Tests für die <code>TODO</code>s und führe sie aus.</p>
 <div class="skr-tabs" data-skr-tabs-group="server">
 <details class="skr-tabs__panel" name="tests" open>
@@ -437,7 +449,7 @@ Antwort.</p>
 <ul>
 <li>Welche Klasse der Domäne hast Du für die REST-API geändert – und was sagt das über den Umbau von gestern?</li>
 <li>Warum hat die REST-API ein eigenes <code>TicketDto</code>, statt das <code>TicketWebDto</code> der JSP wiederzuverwenden?</li>
-<li>Warum nimmst Du den Status als <code>String</code> entgegen und nicht als <code>TicketStatus</code>?</li>
+<li>Warum nimmst Du den Status als <code>String</code> entgegen und nicht als <code>Ticket.Status</code>?</li>
 <li>Warum bekommt <code>curl</code> die Tickets auch ohne CORS-Eintrag, das Frontend im Browser aber nicht?</li>
 </ul>
 </div>

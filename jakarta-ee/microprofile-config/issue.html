@@ -43,7 +43,7 @@
 <script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=585e3d6a" defer></script>
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=d04fdfac" defer></script>
 <link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
@@ -93,7 +93,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=585e3d6a"
+     data-index="../../skriptorium/search/de.json?v=d04fdfac"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -235,6 +235,8 @@ Config</strong>.</p>
 </div>
 <h3 id="den-vorgabewert-ablegen">Den Vorgabewert ablegen</h3>
 <p>Lege die Datei <code>src/main/resources/META-INF/microprofile-config.properties</code> an:</p>
+<details class="skr-reveal">
+<summary>microprofile-config.properties</summary>
 <pre><code class="language-properties"># Configuration of the ticket app. Every value can be overridden from outside without a new
 # build - as an environment variable (TICKETS_DEFAULT_PRIORITY=HIGH)
 # or as a system property. This file has the lowest priority (ordinal 100).
@@ -242,8 +244,9 @@ Config</strong>.</p>
 # The priority of a new ticket if nobody gives one
 tickets.default-priority=MEDIUM
 </code></pre>
+</details>
 <h3 id="die-standardpriorität-im-ticketservice-setzen">Die Standardpriorität im TicketService setzen</h3>
-<p>Gib dem <code>TicketService</code> ein Feld <code>defaultPriority</code> vom Typ <code>TicketPriority</code>. Er bekommt den
+<p>Gib dem <code>TicketService</code> ein Feld <code>defaultPriority</code> vom Typ <code>Ticket.Priority</code>. Er bekommt den
 Wert als zweiten Parameter seines <code>@Inject</code>-Konstruktors aus der Konfiguration. In <code>create</code>
 setzt er ihn, wenn das Ticket keine Priorität hat.</p>
 <blockquote>
@@ -274,7 +277,7 @@ auch wenn sie <code>null</code> ist.</li>
 leerem Wert und der Beschriftung „Standard“ und wähle sie vor.</p>
 <h3 id="den-unit-test-anpassen-und-ergänzen">Den Unit-Test anpassen und ergänzen</h3>
 <p>Der <code>TicketServiceTest</code> kompiliert nicht mehr – der Konstruktor hat einen Parameter mehr.
-Reich im Test eine feste Priorität hinein, etwa <code>TicketPriority.LOW</code>.</p>
+Reich im Test eine feste Priorität hinein, etwa <code>Ticket.Priority.LOW</code>.</p>
 <p>Ergänze zwei Tests: Ein Ticket ohne Priorität bekommt die hineingereichte Vorgabe; ein Ticket
 mit Priorität behält seine.</p>
 <p>Benenne im Integrationstest der REST-API den Test, der ein Ticket ohne Priorität anlegt, so

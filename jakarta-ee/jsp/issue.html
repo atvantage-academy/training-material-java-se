@@ -43,7 +43,7 @@
 <script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=585e3d6a" defer></script>
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=d04fdfac" defer></script>
 <link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
@@ -93,7 +93,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=585e3d6a"
+     data-index="../../skriptorium/search/de.json?v=d04fdfac"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -169,7 +169,7 @@
 <div class="skr-didaktikon-objectives" data-skr-field="didaktikon.objectives">
 <ul>
 <li>Du lässt ein Servlet Daten als Attribut ablegen und an eine JSP unter <code>WEB-INF</code> weiterleiten.</li>
-<li>Du stellst eine Liste in der JSP mit Expression Language und <code>c:forEach</code> dar.</li>
+<li>Du erklärst, wie die JSP die Liste mit Expression Language und <code>c:forEach</code> darstellt.</li>
 <li>Du gibst Werte, die aus Eingaben stammen, mit <code>c:out</code> maskiert aus und zeigst den Unterschied zu <code>${…}</code>.</li>
 <li>Du aktivierst Jakarta Pages in Open Liberty über ein Feature – unter WildFly bringt es der Layer <code>web-server</code> schon mit.</li>
 </ul>
@@ -180,16 +180,17 @@
 <div class="skr-guide-done">
 <h3 id="server-und-servlet">Server und Servlet</h3>
 <ul class="task-list">
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Die pom.xml enthält zusätzlich org.glassfish.web:jakarta.servlet.jsp.jstl (provided) mit Version als Property." disabled="disabled"> Die <code>pom.xml</code> enthält zusätzlich <code>org.glassfish.web:jakarta.servlet.jsp.jstl</code> (<code>provided</code>) mit Version als Property.</li>
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Die server.xml aktiviert zusätzlich das Feature pages-4.0 (unter WildFly genügt der Layer web-server)." disabled="disabled"> Die <code>server.xml</code> aktiviert zusätzlich das Feature <code>pages-4.0</code> (unter WildFly genügt der Layer <code>web-server</code>).</li>
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Das ReadTicketsServlet enthält kein HTML mehr; es legt die Tickets als Attribut ab und leitet an /WEB-INF/views/tickets.jsp weiter." disabled="disabled"> Das <code>ReadTicketsServlet</code> enthält kein HTML mehr; es legt die Tickets als Attribut ab und leitet an <code>/WEB-INF/views/tickets.jsp</code> weiter.</li>
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Unbekannte Tickets ergeben weiter 404, ungültige Parameter weiter 400." disabled="disabled"> Unbekannte Tickets ergeben weiter 404, ungültige Parameter weiter 400.</li>
 </ul>
 <h3 id="jsp">JSP</h3>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="/tickets zeigt die Tickets als Tabelle mit Nummer, Titel, Status, Priorität und Fälligkeitsdatum, darüber Filterlinks für jeden Status." disabled="disabled"> <code>/tickets</code> zeigt die Tickets als Tabelle mit Nummer, Titel, Status, Priorität und Fälligkeitsdatum, darüber Filterlinks für jeden Status.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="/tickets zeigt die Tickets als Tabelle mit ID, Titel, Status, Priorität und Fälligkeitsdatum, darüber Filterlinks für jeden Status." disabled="disabled"> <code>/tickets</code> zeigt die Tickets als Tabelle mit ID, Titel, Status, Priorität und Fälligkeitsdatum, darüber Filterlinks für jeden Status.</li>
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Unter der Tabelle steht das Formular zum Anlegen; ein angelegtes Ticket erscheint danach in der Tabelle." disabled="disabled"> Unter der Tabelle steht das Formular zum Anlegen; ein angelegtes Ticket erscheint danach in der Tabelle.</li>
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Ein Filter ohne Treffer zeigt „Keine Tickets gefunden.“" disabled="disabled"> Ein Filter ohne Treffer zeigt „Keine Tickets gefunden.“</li>
-<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Ein Ticket mit dem Titel &lt;b&gt;fett&lt;/b&gt; erscheint in der Tabelle als Text, nicht fett." disabled="disabled"> Ein Ticket mit dem Titel <code>&lt;b&gt;fett&lt;/b&gt;</code> erscheint in der Tabelle als Text, nicht fett.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Ein Ticket, dessen Titel ein Skript enthält, erscheint in der Tabelle als Text; das Skript läuft nicht." disabled="disabled"> Ein Ticket, dessen Titel ein Skript enthält, erscheint in der Tabelle als Text; das Skript läuft nicht.</li>
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Die Tabelle ist über styles.css gestaltet." disabled="disabled"> Die Tabelle ist über <code>styles.css</code> gestaltet.</li>
 </ul>
 <h3 id="fr-die-ganze-seite">Für die ganze Seite</h3>
@@ -225,62 +226,24 @@ Darstellung in eine JSP: Das Servlet entscheidet, <strong>was</strong> gezeigt w
 Expression Language und den Jakarta Tags schon mit.</p>
 </details>
 </div>
-<h3 id="das-servlet-weiterleiten-lassen">Das Servlet weiterleiten lassen</h3>
-<p>Bau das <code>ReadTicketsServlet</code> um: Die Auswertung von <code>id</code> und <code>status</code> samt 404 und 400
-bleibt, wie sie ist. Statt die Tickets mit <code>println</code> auszugeben, legt das Servlet die Liste
-als Attribut <code>tickets</code> an der Anfrage ab und leitet an <code>/WEB-INF/views/tickets.jsp</code> weiter.
-Die Methode <code>escape</code> und das HTML im Servlet entfallen.</p>
-<blockquote>
-<p><strong>Hinweis:</strong> Ein Attribut setzt <code>request.setAttribute(&quot;tickets&quot;, tickets)</code>. Weiter geht es
-mit <code>request.getRequestDispatcher(&quot;/WEB-INF/views/tickets.jsp&quot;).forward(request, response)</code>;
-<code>forward</code> kann eine <code>ServletException</code> werfen, die <code>doGet</code> deklariert.</p>
-</blockquote>
-<h3 id="die-stylesheet-datei-übernehmen">Die Stylesheet-Datei übernehmen</h3>
-<p>Lege unter <code>src/main/webapp/</code> die Datei <code>styles.css</code> an:</p>
-<pre><code class="language-text">body {
-    font-family: system-ui, sans-serif;
-    margin: 2rem;
-    color: #1d2033;
-}
-
-table {
-    border-collapse: collapse;
-    margin: 1rem 0 2rem;
-}
-
-th, td {
-    border-bottom: 1px solid #d7d9e6;
-    padding: .4rem .8rem;
-    text-align: left;
-}
+<p>Für die Unterstützung in der IDE kann neben der API auch eine Implementierung im
+Compiler-Classpath hilfreich sein. Ergänze deshalb in der <code>pom.xml</code> die Version als
+Property:</p>
+<pre><code class="language-xml">&lt;jakarta.servlet.jsp.jstl.version&gt;3.0.1&lt;/jakarta.servlet.jsp.jstl.version&gt;
 </code></pre>
-<h3 id="die-jsp-schreiben">Die JSP schreiben</h3>
-<p>Lege unter <code>src/main/webapp/WEB-INF/views/</code> die Datei <code>tickets.jsp</code> an. Sie zeigt:</p>
-<ul>
-<li>eine Überschrift und darunter <strong>Filterlinks</strong>: alle, offen, in Arbeit, erledigt
-(<code>tickets</code>, <code>tickets?status=OPEN</code> …),</li>
-<li>eine <strong>Tabelle</strong> mit Nummer, Titel, Status, Priorität und Fälligkeitsdatum, je Ticket
-eine Zeile – und „Keine Tickets gefunden.“, wenn die Liste leer ist,</li>
-<li>darunter das <strong>Formular</strong> zum Anlegen. Verschiebe es dafür aus der <code>index.html</code> hierher;
-auf der Startseite bleiben nur die Links.</li>
-</ul>
-<p>Binde <code>styles.css</code> im Kopf der Seite ein.</p>
-<blockquote>
-<p><strong>Hinweis:</strong> Die erste Zeile der JSP legt die Kodierung fest:
-<code>&lt;%@ page contentType=&quot;text/html;charset=UTF-8&quot; pageEncoding=&quot;UTF-8&quot; %&gt;</code>. Die Tags bindest
-Du mit <code>&lt;%@ taglib prefix=&quot;c&quot; uri=&quot;jakarta.tags.core&quot; %&gt;</code> ein. Beispiele im Netz mit der
-URI <code>http://java.sun.com/jsp/jstl/core</code> stammen aus der Zeit vor <code>jakarta</code>.</p>
-</blockquote>
-<blockquote>
-<p><strong>Hinweis:</strong> <code>${tickets}</code> findet das Attribut, <code>${ticket.title}</code> ruft <code>getTitle()</code> auf.
-Über eine Liste läuft <code>&lt;c:forEach var=&quot;ticket&quot; items=&quot;${tickets}&quot;&gt;</code>, eine Bedingung prüft
-<code>&lt;c:if test=&quot;${empty tickets}&quot;&gt;</code>. Den Kontextpfad für den Link auf die CSS-Datei liefert
-<code>${pageContext.request.contextPath}</code>.</p>
-</blockquote>
-<p>Kommst Du mit dem HTML nicht voran, deck die Vorlage auf und konzentriere Dich auf das
-Servlet und den nächsten Schritt:</p>
+<p>Ergänze die Abhängigkeit in <code>dependencies</code>, unter <code>jakarta.jakartaee-api</code>:</p>
+<pre><code class="language-xml">&lt;!-- Only for the IDE: the server brings its own implementation --&gt;
+&lt;dependency&gt;
+  &lt;groupId&gt;org.glassfish.web&lt;/groupId&gt;
+  &lt;artifactId&gt;jakarta.servlet.jsp.jstl&lt;/artifactId&gt;
+  &lt;version&gt;${jakarta.servlet.jsp.jstl.version}&lt;/version&gt;
+  &lt;scope&gt;provided&lt;/scope&gt;
+&lt;/dependency&gt;
+</code></pre>
+<h3 id="die-jsp-und-das-stylesheet-übernehmen">Die JSP und das Stylesheet übernehmen</h3>
+<p>Lege unter <code>src/main/webapp/WEB-INF/views/</code> die Datei <code>tickets.jsp</code> an:</p>
 <details class="skr-reveal">
-<summary>Vorlage: tickets.jsp</summary>
+<summary>tickets.jsp</summary>
 <pre><code class="language-xml">&lt;%@ page contentType=&quot;text/html;charset=UTF-8&quot; pageEncoding=&quot;UTF-8&quot; %&gt;
 &lt;%@ taglib prefix=&quot;c&quot; uri=&quot;jakarta.tags.core&quot; %&gt;
 &lt;!doctype html&gt;
@@ -309,7 +272,7 @@ Servlet und den nächsten Schritt:</p>
   &lt;c:forEach var=&quot;ticket&quot; items=&quot;${tickets}&quot;&gt;
     &lt;tr&gt;
       &lt;td&gt;${ticket.id}&lt;/td&gt;
-      &lt;td&gt;&lt;c:out value=&quot;${ticket.title}&quot;/&gt;&lt;/td&gt;
+      &lt;td&gt;${ticket.title}&lt;/td&gt;
       &lt;td&gt;${ticket.status}&lt;/td&gt;
       &lt;td&gt;${ticket.priority}&lt;/td&gt;
       &lt;td&gt;${ticket.dueDate}&lt;/td&gt;
@@ -351,32 +314,63 @@ Servlet und den nächsten Schritt:</p>
 &lt;/html&gt;
 </code></pre>
 </details>
-<h3 id="das-maskieren-prüfen">Das Maskieren prüfen</h3>
-<p>Lege über das Formular ein Ticket mit dem Titel <code>&lt;b&gt;fett&lt;/b&gt;</code> an. Prüfe, dass der Titel in
-der Tabelle als Text erscheint.</p>
-<p>Ersetze danach in der JSP für den Titel <code>&lt;c:out value=&quot;${ticket.title}&quot;/&gt;</code> probeweise
-durch <code>${ticket.title}</code> und lade die Seite neu. Notiere, was sich ändert – und stell
-<code>c:out</code> wieder her.</p>
-<h3 id="die-seite-von-hand-prüfen">Die Seite von Hand prüfen</h3>
-<p>Klicke die Filterlinks durch, lege ein Ticket an und prüfe, dass es in der Tabelle steht.
-Prüfe, dass die Fehlerfälle unverändert antworten.</p>
-<p>Rufe ein Ticket ab, das es nicht gibt:</p>
-<pre><code class="language-bash">curl -i &quot;http://localhost:9080/tickets?id=99&quot;
+<p>Lege unter <code>src/main/webapp/</code> die Datei <code>styles.css</code> an:</p>
+<details class="skr-reveal">
+<summary>styles.css</summary>
+<pre><code class="language-text">body {
+    font-family: system-ui, sans-serif;
+    margin: 2rem;
+    color: #1d2033;
+}
+
+table {
+    border-collapse: collapse;
+    margin: 1rem 0 2rem;
+}
+
+th, td {
+    border-bottom: 1px solid #d7d9e6;
+    padding: .4rem .8rem;
+    text-align: left;
+}
 </code></pre>
-<p>Rufe einen Status ab, den es nicht gibt:</p>
-<pre><code class="language-bash">curl -i &quot;http://localhost:9080/tickets?status=CLOSED&quot;
+</details>
+<p>Das Formular steht jetzt in der JSP. Lösch es aus der <code>index.html</code>; auf der Startseite
+bleiben nur die Links.</p>
+<h3 id="das-servlet-weiterleiten-lassen">Das Servlet weiterleiten lassen</h3>
+<p>Bau das <code>ReadTicketsServlet</code> um: Die Auswertung von <code>id</code> und <code>status</code> samt 404 und 400
+bleibt, wie sie ist. Ersetze die bisherige Antwortgenerierung im Servlet durch eine
+Weiterleitung auf die JSP:</p>
+<pre><code class="language-java">// The servlet decides what to show, the JSP how to show it (Model 2).
+request.setAttribute(&quot;tickets&quot;, tickets);
+request
+  .getRequestDispatcher(&quot;/WEB-INF/views/tickets.jsp&quot;)
+  .forward(request, response);
 </code></pre>
-<p>Versuche, die JSP direkt aufzurufen:</p>
-<pre><code class="language-bash">curl -i http://localhost:9080/WEB-INF/views/tickets.jsp
+<p>Ergänze <code>ServletException</code> in der Signatur von <code>doGet</code>:</p>
+<pre><code class="language-java">protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 </code></pre>
+<h3 id="sonderzeichen-eingeben">Sonderzeichen eingeben</h3>
+<p>Lege über das Formular ein Ticket an, dessen Titel ein kleines Skript enthält:</p>
+<pre><code class="language-text">&lt;script&gt;alert(&quot;Hallo aus dem Titel&quot;)&lt;/script&gt;Login kaputt
+</code></pre>
+<p>Lade danach die Tabelle neu. Notiere, was passiert – und was jemand an dieser Stelle statt
+eines <code>alert</code> anrichten könnte, wenn andere die Liste öffnen.</p>
+<h3 id="den-titel-maskieren">Den Titel maskieren</h3>
+<p>Gib den Titel in der JSP mit <code>&lt;c:out value=&quot;${ticket.title}&quot;/&gt;</code> aus statt mit
+<code>${ticket.title}</code> und lade die Seite neu. Prüfe, dass der Titel jetzt als Text in der
+Tabelle steht und kein Fenster mehr aufgeht.</p>
+<blockquote>
+<p><strong>Hinweis:</strong> <code>c:out</code> maskiert <code>&lt;</code>, <code>&gt;</code>, <code>&amp;</code> und Anführungszeichen, bevor der Wert im HTML
+landet. <code>${…}</code> allein gibt ihn roh aus.</p>
+</blockquote>
 <div class="skr-didaktikon-guide-review" data-skr-slot="guide.review">
 <h2 id="reflexionsfragen">Reflexionsfragen</h2>
 <div class="skr-didaktikon-reflective-questions" data-skr-field="didaktikon.reflective_questions">
 <ul>
 <li>Warum liegt die JSP unter <code>WEB-INF</code> und nicht neben der <code>index.html</code>?</li>
-<li>Nach dem Anlegen leitet das <code>CreateTicketServlet</code> mit einem Redirect weiter, das <code>ReadTicketsServlet</code> an die JSP mit einem Forward. Warum nicht beide gleich?</li>
-<li>Den Titel gibst Du mit <code>c:out</code> aus, den Status mit <code>${ticket.status}</code>. Woran entscheidest Du das?</li>
-<li>Was hat das Servlet nach dem Umbau noch zu tun – und was nicht mehr?</li>
+<li>Was geben wir in der Servlet-Klasse bei einem Forward mit <code>/WEB-INF/views/tickets.jsp</code> an, und was bei einem Redirect?</li>
+<li>Müssen wir bei <code>${ticket.status}</code> ebenfalls mit <code>c:out</code> umkodieren?</li>
 </ul>
 </div>
 </div>
@@ -385,14 +379,14 @@ Prüfe, dass die Fehlerfälle unverändert antworten.</p>
   <details class="skr-guide-side skr-guide-side--toc skr-fold" data-skr-toc-box
            data-skr-toc-limit="12" open>
     <summary class="skr-guide-side__label">Auf dieser Seite</summary>
-    <nav class="skr-toc skr-fold__body" data-skr-toc aria-label="Inhaltsverzeichnis"><a href="#user-story">User Story</a><a href="#lernziele">Lernziele</a><a href="#definition-of-done">Definition of Done</a><a href="#arbeitsschritte">Arbeitsschritte</a><a href="#jakarta-pages-einschalten" class="skr-toc--h3">Jakarta Pages einschalten</a><a href="#das-servlet-weiterleiten-lassen" class="skr-toc--h3">Das Servlet weiterleiten lassen</a><a href="#die-stylesheet-datei-übernehmen" class="skr-toc--h3">Die Stylesheet-Datei übernehmen</a><a href="#die-jsp-schreiben" class="skr-toc--h3">Die JSP schreiben</a><a href="#das-maskieren-prüfen" class="skr-toc--h3">Das Maskieren prüfen</a><a href="#die-seite-von-hand-prüfen" class="skr-toc--h3">Die Seite von Hand prüfen</a><a href="#reflexionsfragen">Reflexionsfragen</a></nav>
+    <nav class="skr-toc skr-fold__body" data-skr-toc aria-label="Inhaltsverzeichnis"><a href="#user-story">User Story</a><a href="#lernziele">Lernziele</a><a href="#definition-of-done">Definition of Done</a><a href="#arbeitsschritte">Arbeitsschritte</a><a href="#jakarta-pages-einschalten" class="skr-toc--h3">Jakarta Pages einschalten</a><a href="#die-jsp-und-das-stylesheet-übernehmen" class="skr-toc--h3">Die JSP und das Stylesheet übernehmen</a><a href="#das-servlet-weiterleiten-lassen" class="skr-toc--h3">Das Servlet weiterleiten lassen</a><a href="#sonderzeichen-eingeben" class="skr-toc--h3">Sonderzeichen eingeben</a><a href="#den-titel-maskieren" class="skr-toc--h3">Den Titel maskieren</a><a href="#reflexionsfragen">Reflexionsfragen</a></nav>
   </details>
   <section class="skr-guide-side skr-guide-side--bordered skr-guide-progress" data-skr-card="skriptorium.progress"
            aria-labelledby="skr-card-skriptorium-progress" data-skr-progress-text="{done} / {total} erledigt">
     <div class="skr-guide-side__label" id="skr-card-skriptorium-progress">Fortschritt</div>
     <div class="skr-guide-side__body">
       <div class="skr-guide-progress__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="skr-card-skriptorium-progress"><div class="skr-guide-progress__fill"></div></div>
-      <div class="skr-guide-progress__text" aria-live="polite">0 / 9 erledigt</div>
+      <div class="skr-guide-progress__text" aria-live="polite">0 / 10 erledigt</div>
     </div>
   </section>
   <template data-skr-sidebar-cards></template>

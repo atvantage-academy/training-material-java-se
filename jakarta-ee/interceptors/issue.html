@@ -43,7 +43,7 @@
 <script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=585e3d6a" defer></script>
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=d04fdfac" defer></script>
 <link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
@@ -93,7 +93,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=585e3d6a"
+     data-index="../../skriptorium/search/de.json?v=d04fdfac"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -282,6 +282,8 @@ Stellvertreter noch gebraucht wird.</p>
 <p>Lege unter <code>src/test/java</code> im Paket <code>de.schulung.tickets.shared.interceptors</code> den Test
 <code>LogPerformanceInterceptorTest</code> an. Das Gerüst startet einen CDI-Container mit einer kleinen
 Bean, die nur für den Test da ist, und fängt die Log-Einträge ab:</p>
+<details class="skr-reveal">
+<summary>LogPerformanceInterceptorTest</summary>
 <pre><code class="language-java">package de.schulung.tickets.shared.interceptors;
 
 import jakarta.enterprise.context.ApplicationScoped;
@@ -351,6 +353,7 @@ class LogPerformanceInterceptorTest {
   // TODO: call bean.work() and check the result and the log records
 }
 </code></pre>
+</details>
 <p>Schreibe die Testmethode: Sie ruft <code>bean.work()</code> auf und prüft, dass das Ergebnis <code>&quot;done&quot;</code>
 unverändert ankommt und dass genau ein Log-Eintrag entstanden ist, der die Klasse
 <code>SampleBean</code> und die Methode <code>work</code> nennt.</p>

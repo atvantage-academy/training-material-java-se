@@ -43,7 +43,7 @@
 <script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=585e3d6a" defer></script>
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=d04fdfac" defer></script>
 <link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
@@ -93,7 +93,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=585e3d6a"
+     data-index="../../skriptorium/search/de.json?v=d04fdfac"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -179,7 +179,7 @@
 <div class="skr-guide-done">
 <ul class="task-list">
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Die pom.xml enthält Lombok (provided) und MapStruct mit Versionen als Properties; das maven-compiler-plugin steht mit Version in pluginManagement und nennt Lombok, mapstruct-processor und lombok-mapstruct-binding in annotationProcessorPaths." disabled="disabled"> Die <code>pom.xml</code> enthält Lombok (<code>provided</code>) und MapStruct mit Versionen als Properties; das <code>maven-compiler-plugin</code> steht mit Version in <code>pluginManagement</code> und nennt Lombok, <code>mapstruct-processor</code> und <code>lombok-mapstruct-binding</code> in <code>annotationProcessorPaths</code>.</li>
-<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Ticket und TicketEntity tragen @Getter und @Setter und enthalten keine handgeschriebenen Getter und Setter mehr." disabled="disabled"> <code>Ticket</code> und <code>TicketEntity</code> tragen <code>@Getter</code> und <code>@Setter</code> und enthalten keine handgeschriebenen Getter und Setter mehr.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Ticket und TicketEntity tragen @Getter und @Setter und enthalten keine handgeschriebenen Getter und Setter mehr; Ticket trägt außerdem @Accessors(chain = true)." disabled="disabled"> <code>Ticket</code> und <code>TicketEntity</code> tragen <code>@Getter</code> und <code>@Setter</code> und enthalten keine handgeschriebenen Getter und Setter mehr; <code>Ticket</code> trägt außerdem <code>@Accessors(chain = true)</code>.</li>
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="TicketEntityMapper und TicketWebDtoMapper sind Interfaces mit @Mapper(componentModel = MappingConstants.ComponentModel.JAKARTA_CDI); die Beschriftungen von Status und Priorität sind default-Methoden." disabled="disabled"> <code>TicketEntityMapper</code> und <code>TicketWebDtoMapper</code> sind Interfaces mit <code>@Mapper(componentModel = MappingConstants.ComponentModel.JAKARTA_CDI)</code>; die Beschriftungen von Status und Priorität sind <code>default</code>-Methoden.</li>
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Unter target/generated-sources/annotations liegen TicketEntityMapperImpl und TicketWebDtoMapperImpl." disabled="disabled"> Unter <code>target/generated-sources/annotations</code> liegen <code>TicketEntityMapperImpl</code> und <code>TicketWebDtoMapperImpl</code>.</li>
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Die Ticketliste zeigt weiter „Offen“ statt OPEN; mvn verify bzw. mvn -Pwildfly verify ist grün, ohne dass ein Test geändert wurde." disabled="disabled"> Die Ticketliste zeigt weiter „Offen“ statt <code>OPEN</code>; <code>mvn verify</code> bzw. <code>mvn -Pwildfly verify</code> ist grün, ohne dass ein Test geändert wurde.</li>
@@ -267,6 +267,12 @@ zur Laufzeit nur seine Annotationen und ein paar Hilfsklassen mit; die Arbeit ma
 <p><strong>Hinweis:</strong> <code>@Getter</code> und <code>@Setter</code> aus <code>lombok</code> an der Klasse erzeugen beides für jedes
 Feld. Die Annotationen der Felder (Bean Validation, JPA) bleiben, wo sie sind.</p>
 </blockquote>
+<blockquote>
+<p><strong>Hinweis:</strong> Lombok erzeugt Setter, die <code>void</code> zurückgeben. Die Setter von <code>Ticket</code> geben
+bisher das Ticket zurück, damit sich Aufrufe verketten lassen – das erhält
+<code>@Accessors(chain = true)</code> aus <code>lombok.experimental</code> an dieser Klasse. Für alle Klassen
+zugleich ließe es sich in einer <code>lombok.config</code> einstellen; gebraucht wird es nur hier.</p>
+</blockquote>
 <p>Übersetze das Projekt, um zu sehen, ob alle Aufrufer die Getter und Setter noch finden:</p>
 <pre><code class="language-bash">mvn compile
 </code></pre>
@@ -281,7 +287,7 @@ Implementierung als CDI-Bean.</p>
 <blockquote>
 <p><strong>Hinweis:</strong> Im <code>TicketWebDtoMapper</code> werden aus Status und Priorität Beschriftungen wie
 „Offen“. Mach aus den beiden <code>private static</code>-Methoden <code>label</code> <code>default</code>-Methoden des
-Interfaces: MapStruct sucht selbst eine Methode, die <code>TicketStatus</code> in <code>String</code> übersetzt,
+Interfaces: MapStruct sucht selbst eine Methode, die <code>Ticket.Status</code> in <code>String</code> übersetzt,
 und nimmt sie.</p>
 </blockquote>
 <p>Übersetze das Projekt und öffne die erzeugten Klassen <code>TicketEntityMapperImpl</code> und

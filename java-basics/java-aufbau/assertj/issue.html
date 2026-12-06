@@ -43,7 +43,7 @@
 <script src="../../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../../" data-index="../../../skriptorium/search/de.json?v=585e3d6a" defer></script>
+        data-base="../../../" data-index="../../../skriptorium/search/de.json?v=d04fdfac" defer></script>
 <link rel="stylesheet" href="../../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../../themes/atvantage/assets/icon-180.png">
@@ -93,7 +93,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../../skriptorium/search/de.json?v=585e3d6a"
+     data-index="../../../skriptorium/search/de.json?v=d04fdfac"
      data-base="../../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -402,6 +402,8 @@ Version steht wie bei JUnit als Property <code>assertj.version</code> in <code>&
 <p>Leg im Package <code>aufbau.junit</code> unter <code>src/test/java</code> die Klasse <code>RoomAssertjTest</code> an. Sie steht
 neben Deinem <code>RoomTest</code>, damit Du beide vergleichen kannst, und bringt den ersten Test
 schon in der neuen Form mit:</p>
+<details class="skr-reveal">
+<summary>RoomAssertjTest</summary>
 <pre><code class="language-java">package aufbau.junit;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -430,6 +432,7 @@ class RoomAssertjTest {
     }
 }
 </code></pre>
+</details>
 <p>Übertrag die übrigen Tests aus Deinem <code>RoomTest</code> und starte die Testklasse nach jedem in der IDE:</p>
 <ol>
 <li>Ein neuer Raum behält Name <strong>und</strong> Kapazität – beides in <strong>einem</strong> Test mit
@@ -447,6 +450,8 @@ vorschlagen, was folgen kann – die Vorschläge hängen vom Typ des Werts ab.</
 </blockquote>
 <h3 id="mehrere-räume-auf-einmal-prüfen">Mehrere Räume auf einmal prüfen</h3>
 <p>Leg daneben die Klasse <code>RoomListTest</code> an. Sie prüft eine Liste von Räumen:</p>
+<details class="skr-reveal">
+<summary>RoomListTest</summary>
 <pre><code class="language-java">package aufbau.junit;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -470,6 +475,7 @@ class RoomListTest {
     }
 }
 </code></pre>
+</details>
 <p>Ergänze drei Tests:</p>
 <ol>
 <li>Genau „Seminar 1“ und „Auditorium“ können 10 Personen aufnehmen: Filter die Liste mit
@@ -481,6 +487,8 @@ class RoomListTest {
 <h3 id="die-fehlermeldungen-vergleichen">Die Fehlermeldungen vergleichen</h3>
 <p>Leg die Klasse <code>FailureMessageTest</code> an. Jeder Test darin scheitert absichtlich, immer
 paarweise: dieselbe falsche Erwartung einmal mit JUnit, einmal mit AssertJ.</p>
+<details class="skr-reveal">
+<summary>FailureMessageTest</summary>
 <pre><code class="language-java">package aufbau.junit;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -538,6 +546,7 @@ class FailureMessageTest {
     }
 }
 </code></pre>
+</details>
 <p>Entferne <code>@Disabled</code> und starte die Testklasse in der IDE.</p>
 <p>Leg die Meldungen jedes Paars nebeneinander: Welche sagt Dir, <strong>was</strong> nicht stimmt, ohne
 dass Du den Testcode öffnest? Bei der Liste: Welche nennt, welche Elemente an der falschen

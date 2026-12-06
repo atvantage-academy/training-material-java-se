@@ -43,7 +43,7 @@
 <script src="../../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../../" data-index="../../../skriptorium/search/de.json?v=585e3d6a" defer></script>
+        data-base="../../../" data-index="../../../skriptorium/search/de.json?v=d04fdfac" defer></script>
 <link rel="stylesheet" href="../../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../../themes/atvantage/assets/icon-180.png">
@@ -93,7 +93,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../../skriptorium/search/de.json?v=585e3d6a"
+     data-index="../../../skriptorium/search/de.json?v=d04fdfac"
      data-base="../../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -199,6 +199,8 @@ dabei, wo der Compiler zu streng scheint und wie Wildcards ihn überzeugen.</p>
 je das Package <code>aufbau.generics</code> an. Kopiere die folgenden Typen ins Package unter
 <code>src/main/java</code>.</p>
 <p><code>Room.java</code>:</p>
+<details class="skr-reveal">
+<summary>Room</summary>
 <pre><code class="language-java">package aufbau.generics;
 
 public interface Room {
@@ -210,19 +212,28 @@ public interface Room {
     int seats();
 }
 </code></pre>
+</details>
 <p><code>MeetingRoom.java</code>:</p>
+<details class="skr-reveal">
+<summary>MeetingRoom</summary>
 <pre><code class="language-java">package aufbau.generics;
 
 public record MeetingRoom(String id, String name, int seats, boolean hasVideo) implements Room {
 }
 </code></pre>
+</details>
 <p><code>TrainingRoom.java</code>:</p>
+<details class="skr-reveal">
+<summary>TrainingRoom</summary>
 <pre><code class="language-java">package aufbau.generics;
 
 public record TrainingRoom(String id, String name, int seats, int computers) implements Room {
 }
 </code></pre>
+</details>
 <p><code>Catalog.java</code>:</p>
+<details class="skr-reveal">
+<summary>Catalog</summary>
 <pre><code class="language-java">package aufbau.generics;
 
 import java.util.ArrayList;
@@ -266,7 +277,10 @@ public class Catalog {
     }
 }
 </code></pre>
+</details>
 <p><code>Lists.java</code>:</p>
+<details class="skr-reveal">
+<summary>Lists</summary>
 <pre><code class="language-java">package aufbau.generics;
 
 import java.util.List;
@@ -281,8 +295,11 @@ public final class Lists {
     }
 }
 </code></pre>
+</details>
 <p>Kopiere den Test ins Package <code>aufbau.generics</code> unter <code>src/test/java</code>.</p>
 <p><code>CatalogTest.java</code>:</p>
+<details class="skr-reveal">
+<summary>CatalogTest</summary>
 <pre><code class="language-java">package aufbau.generics;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -304,6 +321,7 @@ class CatalogTest {
     }
 }
 </code></pre>
+</details>
 <p>Baue erneut mit Maven.</p>
 <p>Der Test ist grün – aber nur dank des Casts.</p>
 <h3 id="mach-den-katalog-generisch">Mach den Katalog generisch</h3>
@@ -369,6 +387,8 @@ Kommentarzeichen wieder, damit das Projekt baut.</p>
 <h3 id="öffne-den-katalog-für-untertypen">Öffne den Katalog für Untertypen</h3>
 <p>Kopiere die Klasse ins Package <code>aufbau.generics</code> unter <code>src/test/java</code>.</p>
 <p><code>WildcardTest.java</code>:</p>
+<details class="skr-reveal">
+<summary>WildcardTest</summary>
 <pre><code class="language-java">package aufbau.generics;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -445,6 +465,7 @@ class WildcardTest {
     }
 }
 </code></pre>
+</details>
 <p>Vier Tests tragen <code>@Disabled</code>, weil der eigentliche Aufruf auskommentiert ist.
 Nimm sie Dir einzeln vor: <code>@Disabled</code> und die Kommentarzeichen entfernen, die Meldung
 des Compilers lesen, die Signatur in <code>Catalog</code> bzw. <code>Lists</code> so ändern, dass der
@@ -463,6 +484,8 @@ Ausstattung vom Typ <code>E</code> – einen Beamer, eine Videoanlage, ein White
 Videoanlage <strong>ist</strong> ein Beamer. Kopiere die folgenden Typen ins
 Package <code>aufbau.generics</code> unter <code>src/main/java</code>.</p>
 <p><code>Equipment.java</code>:</p>
+<details class="skr-reveal">
+<summary>Equipment</summary>
 <pre><code class="language-java">package aufbau.generics;
 
 public interface Equipment {
@@ -470,7 +493,10 @@ public interface Equipment {
     String label();
 }
 </code></pre>
+</details>
 <p><code>Projector.java</code>:</p>
+<details class="skr-reveal">
+<summary>Projector</summary>
 <pre><code class="language-java">package aufbau.generics;
 
 public class Projector implements Equipment {
@@ -481,7 +507,10 @@ public class Projector implements Equipment {
     }
 }
 </code></pre>
+</details>
 <p><code>VideoSystem.java</code>:</p>
+<details class="skr-reveal">
+<summary>VideoSystem</summary>
 <pre><code class="language-java">package aufbau.generics;
 
 public class VideoSystem extends Projector {
@@ -492,7 +521,10 @@ public class VideoSystem extends Projector {
     }
 }
 </code></pre>
+</details>
 <p><code>Whiteboard.java</code>:</p>
+<details class="skr-reveal">
+<summary>Whiteboard</summary>
 <pre><code class="language-java">package aufbau.generics;
 
 public class Whiteboard implements Equipment {
@@ -503,7 +535,10 @@ public class Whiteboard implements Equipment {
     }
 }
 </code></pre>
+</details>
 <p><code>EquippedRoom.java</code>:</p>
+<details class="skr-reveal">
+<summary>EquippedRoom</summary>
 <pre><code class="language-java">package aufbau.generics;
 
 public class EquippedRoom&lt;E extends Equipment&gt; implements Room {
@@ -544,8 +579,11 @@ public class EquippedRoom&lt;E extends Equipment&gt; implements Room {
     }
 }
 </code></pre>
+</details>
 <p><code>Presentations.java</code> – zwei Methoden der Raumbuchung, die einen ausgestatteten Raum
 brauchen:</p>
+<details class="skr-reveal">
+<summary>Presentations</summary>
 <pre><code class="language-java">package aufbau.generics;
 
 public final class Presentations {
@@ -564,8 +602,11 @@ public final class Presentations {
     }
 }
 </code></pre>
+</details>
 <p>Kopiere den Test ins Package <code>aufbau.generics</code> unter <code>src/test/java</code>.</p>
 <p><code>EquipmentTest.java</code>:</p>
+<details class="skr-reveal">
+<summary>EquipmentTest</summary>
 <pre><code class="language-java">package aufbau.generics;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -615,6 +656,7 @@ class EquipmentTest {
     }
 }
 </code></pre>
+</details>
 <p>Geh vor wie beim Katalog: <code>@Disabled</code> und Kommentarzeichen entfernen, die Meldung des
 Compilers lesen, die Signatur in <code>Presentations</code> ändern.</p>
 <ol>

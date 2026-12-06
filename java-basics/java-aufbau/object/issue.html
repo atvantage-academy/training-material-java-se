@@ -43,7 +43,7 @@
 <script src="../../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../../" data-index="../../../skriptorium/search/de.json?v=585e3d6a" defer></script>
+        data-base="../../../" data-index="../../../skriptorium/search/de.json?v=d04fdfac" defer></script>
 <link rel="stylesheet" href="../../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../../themes/atvantage/assets/icon-180.png">
@@ -93,7 +93,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../../skriptorium/search/de.json?v=585e3d6a"
+     data-index="../../../skriptorium/search/de.json?v=d04fdfac"
      data-base="../../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -199,6 +199,8 @@ danach laufen gar nicht erst. Deshalb prüfen die Tests hier je nur eine Sache.<
 <p>Im Ordner <code>src/main/java</code> lege das Package <code>aufbau.object</code> an und kopiere die drei Klassen
 hinein.</p>
 <p><code>RoomInventory.java</code>:</p>
+<details class="skr-reveal">
+<summary>RoomInventory</summary>
 <pre><code class="language-java">package aufbau.object;
 
 public abstract class RoomInventory {
@@ -220,7 +222,10 @@ public abstract class RoomInventory {
     }
 }
 </code></pre>
+</details>
 <p><code>Projector.java</code>:</p>
+<details class="skr-reveal">
+<summary>Projector</summary>
 <pre><code class="language-java">package aufbau.object;
 
 public class Projector extends RoomInventory {
@@ -257,7 +262,10 @@ public class Projector extends RoomInventory {
     }
 }
 </code></pre>
+</details>
 <p><code>Whiteboard.java</code>:</p>
+<details class="skr-reveal">
+<summary>Whiteboard</summary>
 <pre><code class="language-java">package aufbau.object;
 
 public class Whiteboard extends RoomInventory {
@@ -274,6 +282,7 @@ public class Whiteboard extends RoomInventory {
     }
 }
 </code></pre>
+</details>
 <p>Lege das Package <code>aufbau.object</code> auch unter <code>src/test/java</code> an – dorthin gehören die Tests.</p>
 <h3 id="lass-das-inventar-sich-vorstellen">Lass das Inventar sich vorstellen</h3>
 <p>Speichere den Test als <code>InventoryToStringTest.java</code>:</p>
@@ -414,6 +423,8 @@ ruft es auf, wann er will – oder nie.</p>
 <p>Lass <code>Projector</code> stattdessen <code>AutoCloseable</code> implementieren; <code>close()</code> schaltet die Lampe aus.
 Speichere danach den Test als <code>ProjectorLampTest.java</code> – er kompiliert erst, wenn <code>Projector</code>
 ein <code>AutoCloseable</code> ist:</p>
+<details class="skr-reveal">
+<summary>ProjectorLampTest</summary>
 <pre><code class="language-java">package aufbau.object;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -434,6 +445,7 @@ class ProjectorLampTest {
     }
 }
 </code></pre>
+</details>
 <details class="skr-reveal skr-reveal--screen-only">
 <summary>Lösung</summary>
 <p>Ohne <code>throws</code> an <code>close()</code> braucht auch der Test kein <code>throws</code>.</p>

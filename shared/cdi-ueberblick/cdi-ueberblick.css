@@ -1,0 +1,71 @@
+.cu-lead{color:var(--skr-color-ink-muted);margin:0 0 .75rem;}
+.cu-marken{display:flex;flex-wrap:wrap;gap:.35rem;margin:0 0 1.5rem;}
+.cu-schritt{font-weight:700;color:var(--skr-color-headline);margin:0 0 .5rem;overflow-wrap:anywhere;}
+.cu-paket{margin:0 0 .6rem;font-size:.85rem;color:var(--skr-color-ink-muted);}
+
+/* Kennzeichnung von CDI 5.0: gestrichelt, damit es auch ohne Farbe lesbar bleibt. */
+.cu-badge--neu{background:transparent;border:1px dashed var(--skr-color-warning);color:var(--skr-color-warning-ink);}
+
+/* Auswahl: Knöpfe erst mit Skript, ohne Skript sind alle Teile sichtbar. */
+.cu-knoepfe{display:none;}
+.cu-aktiv .cu-knoepfe{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 1rem;}
+.cu-knopf{font:inherit;font-size:.9rem;padding:.4rem .7rem;border:1px solid var(--skr-color-border);border-radius:var(--skr-radius,6px);background:var(--skr-color-bg);color:var(--skr-color-ink);cursor:pointer;text-align:left;}
+.cu-knopf:hover{border-color:var(--skr-color-accent);}
+.cu-knopf[aria-pressed="true"]{background:var(--skr-color-accent);border-color:var(--skr-color-accent);color:var(--skr-color-accent-contrast);}
+.cu-knopf[aria-pressed="true"] code{color:inherit;background:transparent;}
+.cu-knopf--neu{border-style:dashed;}
+
+/* Reiter der Themen: als Leiste über die volle Breite, schmal als Raster. */
+.cu-aktiv .cu-reiter{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:.4rem;padding-bottom:.75rem;border-bottom:3px solid var(--skr-color-border);margin-bottom:1.5rem;}
+.cu-reiter .cu-knopf{font-weight:600;}
+
+.cu-panel{margin:0 0 1.25rem;padding:1rem 1.1rem;border:1px solid var(--skr-color-border);border-left:4px solid var(--skr-color-accent);border-radius:var(--skr-radius,8px);background:var(--skr-color-bg-subtle);min-width:0;}
+.cu-panel > :last-child{margin-bottom:0;}
+/* Die Themen selbst sind keine Kästen, nur die Teile darin. */
+.cu-panel--thema{padding:0;border:0;background:none;border-radius:0;}
+.cu-panel--thema > h2:first-child{margin-top:0;}
+
+.cu-tabelle{width:100%;margin:0 0 1rem;}
+.cu-tabelle code{overflow-wrap:anywhere;}
+
+/* Karten: drei Spezifikationen, Fehlerarten. */
+.cu-karten{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.75rem;margin:0 0 1.25rem;}
+.cu-karte{padding:.75rem .9rem;border:1px solid var(--skr-color-border);border-radius:var(--skr-radius,8px);background:var(--skr-color-bg-subtle);font-size:.92rem;min-width:0;overflow-wrap:anywhere;}
+.cu-karte > :first-child{margin-top:0;}
+.cu-karte > :last-child{margin-bottom:0;}
+.cu-karte--annotations{border-top:4px solid var(--skr-color-ink-muted);}
+.cu-karte--inject{border-top:4px solid var(--skr-color-warning);}
+.cu-karte--cdi{border-top:4px solid var(--skr-color-accent);}
+
+/* Reihenfolge der Injektion als Kette nummerierter Schritte. */
+.cu-ablauf{list-style:none;counter-reset:cu-schritt;display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1rem;padding:0;}
+.cu-ablauf li{counter-increment:cu-schritt;flex:1 1 10rem;min-width:0;padding:.55rem .7rem .55rem 2.4rem;position:relative;border:1px solid var(--skr-color-border);border-radius:var(--skr-radius,6px);background:var(--skr-color-bg);font-size:.9rem;}
+.cu-ablauf li::before{content:counter(cu-schritt);position:absolute;left:.6rem;top:.5rem;width:1.4rem;height:1.4rem;border-radius:50%;background:var(--skr-color-accent);color:var(--skr-color-accent-contrast);font-weight:700;font-size:.8rem;display:flex;align-items:center;justify-content:center;}
+
+/* Zeitleiste der Scopes, vom Skript als Tabelle eingefügt. */
+.cu-zeitleiste:empty{display:none;}
+.cu-zeitleiste{margin:0 0 1rem;}
+.cu-zeitleiste__tabelle caption{text-align:left;font-weight:700;color:var(--skr-color-headline);padding-bottom:.35rem;}
+.cu-notiz{color:var(--skr-color-ink-muted);font-weight:400;}
+.cu-zahl{text-align:center;font-weight:700;}
+.cu-fazit{margin:0;color:var(--skr-color-ink-muted);}
+.cu-instanz{display:inline-block;padding:.1rem .45rem;border-radius:999px;border:2px solid var(--skr-color-border);font-size:.85rem;font-weight:600;white-space:nowrap;background:var(--skr-color-bg);}
+.cu-instanz--1{border-color:var(--skr-color-accent);}
+.cu-instanz--2{border-color:var(--skr-color-warning);}
+.cu-instanz--3{border-color:var(--skr-color-ink-muted);border-style:dashed;}
+.cu-instanz--4{border-color:var(--skr-color-accent);border-style:dotted;}
+.cu-instanz--5{border-color:var(--skr-color-warning);border-style:dashed;}
+.cu-instanz--6{border-color:var(--skr-color-ink);border-style:dotted;}
+
+@media (max-width:48rem){
+  .cu-ablauf{flex-direction:column;}
+  .cu-ablauf li{flex:0 0 auto;}
+}
+
+@media print{
+  .cu-knoepfe{display:none !important;}
+  .cu-panel[hidden]{display:block !important;}
+  .cu-panel{break-inside:avoid;}
+  .cu-panel--thema{break-inside:auto;}
+  .cu-karte{break-inside:avoid;}
+}

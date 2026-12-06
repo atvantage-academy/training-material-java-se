@@ -43,7 +43,7 @@
 <script src="../../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../../" data-index="../../../skriptorium/search/de.json?v=585e3d6a" defer></script>
+        data-base="../../../" data-index="../../../skriptorium/search/de.json?v=d04fdfac" defer></script>
 <link rel="stylesheet" href="../../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../../themes/atvantage/assets/icon-180.png">
@@ -93,7 +93,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../../skriptorium/search/de.json?v=585e3d6a"
+     data-index="../../../skriptorium/search/de.json?v=d04fdfac"
      data-base="../../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -348,21 +348,30 @@ wählen, sonst übersetzt die IDE die <code>module-info.java</code> noch mit Rel
 </blockquote>
 <p>Die Lösung: Leg diese drei Dateien an.</p>
 <p><code>schwerpunkte/modulsystem/modell/src/main/java/module-info.java</code>:</p>
+<details class="skr-reveal">
+<summary>module-info.java</summary>
 <pre><code class="language-java">module bestellwesen.modell {
     exports bestellwesen.modell;
     exports bestellwesen.export;
 }
 </code></pre>
+</details>
 <p><code>schwerpunkte/modulsystem/csv/src/main/java/module-info.java</code>:</p>
+<details class="skr-reveal">
+<summary>module-info.java</summary>
 <pre><code class="language-java">module bestellwesen.csv {
     requires bestellwesen.modell;
 }
 </code></pre>
+</details>
 <p><code>schwerpunkte/modulsystem/anwendung/src/main/java/module-info.java</code>:</p>
+<details class="skr-reveal">
+<summary>module-info.java</summary>
 <pre><code class="language-java">module bestellwesen.anwendung {
     requires bestellwesen.modell;
 }
 </code></pre>
+</details>
 <p>Der Compiler meldet danach „package bestellwesen.modell.intern is not visible“ – in <code>Exportlauf</code>. Die Anwendung nutzt stattdessen die API <code>Betrag.alsEuro(…)</code> aus <code>bestellwesen.modell</code>. Ersetze in <code>schwerpunkte/modulsystem/anwendung/src/main/java/bestellwesen/anwendung/Exportlauf.java</code> Zeile 12 durch:</p>
 <pre><code class="language-java">import bestellwesen.modell.Betrag;
 </code></pre>
@@ -400,19 +409,25 @@ Tests grün sind.</p>
 und warum genügt die Datei unter <code>META-INF/services</code> nicht mehr? Ergänze es, baue und
 starte noch einmal.</p>
 <p>Die Lösung: Die Anwendung meldet mit <code>uses</code>, dass sie den Dienst nutzt – ohne meldet der <code>ServiceLoader</code> „module bestellwesen.anwendung does not declare <code>uses</code>“. Ersetze den Inhalt von <code>schwerpunkte/modulsystem/anwendung/src/main/java/module-info.java</code> durch:</p>
+<details class="skr-reveal">
+<summary>module-info.java</summary>
 <pre><code class="language-java">module bestellwesen.anwendung {
     requires bestellwesen.modell;
 
     uses bestellwesen.export.Exportformat;
 }
 </code></pre>
+</details>
 <p>Das CSV-Format bietet den Dienst mit <code>provides</code> an; in einem benannten Modul beachtet die JVM <code>META-INF/services</code> nicht. Ersetze den Inhalt von <code>schwerpunkte/modulsystem/csv/src/main/java/module-info.java</code> durch:</p>
+<details class="skr-reveal">
+<summary>module-info.java</summary>
 <pre><code class="language-java">module bestellwesen.csv {
     requires bestellwesen.modell;
 
     provides bestellwesen.export.Exportformat with bestellwesen.csv.CsvFormat;
 }
 </code></pre>
+</details>
 <p>Warum die Tests schon vorher grün waren: Surefire legt das CSV-JAR auf den Klassenpfad, weil die Anwendung es nicht mit <code>requires</code> nennt – und dort gilt die Datei unter <code>META-INF/services</code>. Lass sie deshalb stehen.</p>
 <h3 id="ein-eigenes-laufzeit-image-bauen">Ein eigenes Laufzeit-Image bauen</h3>
 <p>Baue mit <code>jlink</code> eine Laufzeitumgebung, die nur die Anwendung und das enthält, was

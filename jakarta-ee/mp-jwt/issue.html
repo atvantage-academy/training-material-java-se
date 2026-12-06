@@ -43,7 +43,7 @@
 <script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=585e3d6a" defer></script>
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=d04fdfac" defer></script>
 <link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
@@ -93,7 +93,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=585e3d6a"
+     data-index="../../skriptorium/search/de.json?v=d04fdfac"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -261,6 +261,8 @@ für <code>OPTIONS</code>) den Header <code>Authorization</code>, damit ein Brow
 <p>Unter WildFly prüft <code>@RolesAllowed</code> allein nur die Rolle: Ohne Token käme 403 statt 401.
 Leg deshalb <code>src/main/config/wildfly/web.xml</code> an – die Einschränkung darin lässt den
 Container ein Token verlangen, und das Profil <code>wildfly</code> legt die Datei nach <code>WEB-INF/</code>:</p>
+<details class="skr-reveal">
+<summary>web.xml</summary>
 <pre><code class="language-xml">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
 &lt;!-- MicroProfile JWT on WildFly: there, @RolesAllowed alone only checks the role - without a
      token the answer would be 403 instead of 401. This constraint makes the servlet container
@@ -292,6 +294,7 @@ Container ein Token verlangen, und das Profil <code>wildfly</code> legt die Date
 
 &lt;/web-app&gt;
 </code></pre>
+</details>
 </details>
 </div>
 <p>Ergänze in der <code>microprofile-config.properties</code>:</p>
@@ -334,6 +337,8 @@ bekannt. Erlaube in der <code>TicketsResource</code> das Lesen allen und das Anl
 <p>Die Antwort ist 401.</p>
 <h3 id="tokens-ausstellen">Tokens ausstellen</h3>
 <p>Leg im Testcode die Klasse <code>src/test/java/de/schulung/tickets/JwtTokens.java</code> an:</p>
+<details class="skr-reveal">
+<summary>JwtTokens</summary>
 <pre><code class="language-java">package de.schulung.tickets;
 
 import java.io.IOException;
@@ -412,6 +417,7 @@ public final class JwtTokens {
   }
 }
 </code></pre>
+</details>
 <p>Lass Dir im Ordner <code>ticket-app</code> zwei Tokens ausgeben:</p>
 <pre><code class="language-bash">java src/test/java/de/schulung/tickets/JwtTokens.java
 </code></pre>

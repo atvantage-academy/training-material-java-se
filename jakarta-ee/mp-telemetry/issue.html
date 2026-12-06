@@ -43,7 +43,7 @@
 <script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=585e3d6a" defer></script>
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=d04fdfac" defer></script>
 <link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
@@ -93,7 +93,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=585e3d6a"
+     data-index="../../skriptorium/search/de.json?v=d04fdfac"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -204,6 +204,8 @@ Ticket-App schreibt sie deshalb auf die Konsole.</p>
 <pre><code class="language-xml">&lt;feature&gt;mpTelemetry-2.1&lt;/feature&gt;
 </code></pre>
 <p>Leg die Datei <code>src/main/config/liberty/bootstrap.properties</code> an:</p>
+<details class="skr-reveal">
+<summary>bootstrap.properties</summary>
 <pre><code class="language-properties"># Switch on MicroProfile Telemetry (OpenTelemetry) for the whole server.
 # Without container and without collector: traces and metrics go to the console
 # (messages.log). With a collector, this would say otlp and its address.
@@ -214,6 +216,7 @@ otel.metrics.exporter=console
 otel.logs.exporter=none
 otel.metric.export.interval=60000
 </code></pre>
+</details>
 <blockquote>
 <p><strong>Hinweis:</strong> Die <code>bootstrap.properties</code> setzt Systemeigenschaften des Servers. So gilt
 Telemetry für den ganzen Liberty, auch für die Spans, die er selbst für jede HTTP-Anfrage

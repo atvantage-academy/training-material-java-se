@@ -43,7 +43,7 @@
 <script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=585e3d6a" defer></script>
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=d04fdfac" defer></script>
 <link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
@@ -93,7 +93,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=585e3d6a"
+     data-index="../../skriptorium/search/de.json?v=d04fdfac"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -219,6 +219,8 @@ die neue <code>UsersResource</code> und seine <code>microprofile-config.properti
 Maven-Projekt, das die Benutzer kennt und sich zum Ausprobieren verlangsamen lässt. Wie die
 Ticket-App kennt seine <code>pom.xml</code> die Profile <code>liberty</code> und <code>wildfly</code>.</p>
 <p><code>users-service/pom.xml</code>:</p>
+<details class="skr-reveal">
+<summary>pom.xml</summary>
 <pre><code class="language-xml">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
 &lt;project xmlns=&quot;http://maven.apache.org/POM/4.0.0&quot;
          xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot;
@@ -360,10 +362,13 @@ Ticket-App kennt seine <code>pom.xml</code> die Profile <code>liberty</code> und
   &lt;/profiles&gt;
 &lt;/project&gt;
 </code></pre>
+</details>
 <div class="skr-tabs" data-skr-tabs-group="server">
 <details class="skr-tabs__panel" name="users-service-konfigurieren" open>
 <summary>Open Liberty</summary>
 <p><code>users-service/src/main/config/liberty/server.xml</code>:</p>
+<details class="skr-reveal">
+<summary>server.xml</summary>
 <pre><code class="language-xml">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
 &lt;server description=&quot;Users-Service&quot;&gt;
 
@@ -382,6 +387,7 @@ Ticket-App kennt seine <code>pom.xml</code> die Profile <code>liberty</code> und
 &lt;/server&gt;
 </code></pre>
 </details>
+</details>
 <details class="skr-tabs__panel" name="users-service-konfigurieren">
 <summary>WildFly</summary>
 <p>Eine eigene Datei brauchst Du nicht: Die Layer <code>jaxrs</code>, <code>jsonb</code>, <code>cdi</code> und
@@ -391,6 +397,8 @@ HTTP, 8444 für HTTPS und 9991 für die Verwaltung.</p>
 </details>
 </div>
 <p><code>users-service/src/main/resources/META-INF/microprofile-config.properties</code>:</p>
+<details class="skr-reveal">
+<summary>microprofile-config.properties</summary>
 <pre><code class="language-properties"># Disturbances to try out Fault Tolerance - in dev mode, changing them here is enough.
 # From outside, e.g. as environment variables: USERS_DELAY_MS=2000, USERS_FAILURE_RATE=0.5
 
@@ -399,13 +407,19 @@ users.delay-ms=0
 # This share of requests (0.0 to 1.0) fails with 503
 users.failure-rate=0.0
 </code></pre>
+</details>
 <p><code>users-service/src/main/java/de/schulung/users/User.java</code>:</p>
+<details class="skr-reveal">
+<summary>User</summary>
 <pre><code class="language-java">package de.schulung.users;
 
 public record User(String login, String name) {
 }
 </code></pre>
+</details>
 <p><code>users-service/src/main/java/de/schulung/users/UsersApplication.java</code>:</p>
+<details class="skr-reveal">
+<summary>UsersApplication</summary>
 <pre><code class="language-java">package de.schulung.users;
 
 import jakarta.ws.rs.ApplicationPath;
@@ -415,7 +429,10 @@ import jakarta.ws.rs.core.Application;
 public class UsersApplication extends Application {
 }
 </code></pre>
+</details>
 <p><code>users-service/src/main/java/de/schulung/users/UsersResource.java</code>:</p>
+<details class="skr-reveal">
+<summary>UsersResource</summary>
 <pre><code class="language-java">package de.schulung.users;
 
 import jakarta.enterprise.context.RequestScoped;
@@ -468,6 +485,7 @@ public class UsersResource {
   }
 }
 </code></pre>
+</details>
 <p><strong>Der REST Client der Ticket-App.</strong> Ergänze in der <code>pom.xml</code> der Ticket-App die Versionen
 als Properties:</p>
 <pre><code class="language-xml">&lt;microprofile-rest-client-api.version&gt;4.0&lt;/microprofile-rest-client-api.version&gt;
@@ -509,6 +527,8 @@ Test-Abhängigkeiten WireMock:</p>
 users-api/mp-rest/url=http://localhost:9081/api
 </code></pre>
 <p>Leg in der Domäne (<code>de.schulung.tickets.domain</code>) zwei Typen an:</p>
+<details class="skr-reveal">
+<summary>UserDirectory</summary>
 <pre><code class="language-java">package de.schulung.tickets.domain;
 
 /**
@@ -520,6 +540,9 @@ public interface UserDirectory {
   boolean exists(String login);
 }
 </code></pre>
+</details>
+<details class="skr-reveal">
+<summary>UnknownAssigneeException</summary>
 <pre><code class="language-java">package de.schulung.tickets.domain;
 
 /**
@@ -539,6 +562,7 @@ public class UnknownAssigneeException extends RuntimeException {
   }
 }
 </code></pre>
+</details>
 <p>Ergänze im Domänenmodell <code>Ticket</code> das Feld samt Getter und Setter:</p>
 <pre><code class="language-java">// The login of the person the ticket is assigned to - optional, checked against the user directory.
 @Size(max = 50)
@@ -547,13 +571,13 @@ private String assignee;
 <p>Ändere im <code>TicketService</code> den Konstruktor und <code>create</code>:</p>
 <pre><code class="language-java">private final TicketSink sink;
 private final UserDirectory userDirectory;
-private final TicketPriority defaultPriority;
+private final Ticket.Priority defaultPriority;
 
 @Inject
 public TicketService(TicketSink sink,
                      UserDirectory userDirectory,
                      @ConfigProperty(name = &quot;tickets.default-priority&quot;, defaultValue = &quot;MEDIUM&quot;)
-                     TicketPriority defaultPriority) {
+                     Ticket.Priority defaultPriority) {
   this.sink = sink;
   this.userDirectory = userDirectory;
   this.defaultPriority = defaultPriority;
@@ -578,9 +602,11 @@ public Ticket create(@Valid @NotNull Ticket ticket) {
 <pre><code class="language-java">@Mock
 UserDirectory userDirectory;
 </code></pre>
-<pre><code class="language-java">service = new TicketService(sink, userDirectory, TicketPriority.LOW);
+<pre><code class="language-java">service = new TicketService(sink, userDirectory, Ticket.Priority.LOW);
 </code></pre>
 <p>Leg im neuen Paket <code>de.schulung.tickets.integration</code> drei Typen an:</p>
+<details class="skr-reveal">
+<summary>UserDto</summary>
 <pre><code class="language-java">package de.schulung.tickets.integration;
 
 /**
@@ -589,6 +615,9 @@ UserDirectory userDirectory;
 public record UserDto(String login, String name) {
 }
 </code></pre>
+</details>
+<details class="skr-reveal">
+<summary>UsersClient</summary>
 <pre><code class="language-java">package de.schulung.tickets.integration;
 
 import jakarta.ws.rs.GET;
@@ -614,6 +643,9 @@ public interface UsersClient {
   UserDto findUser(@PathParam(&quot;login&quot;) String login);
 }
 </code></pre>
+</details>
+<details class="skr-reveal">
+<summary>RestUserDirectory</summary>
 <pre><code class="language-java">package de.schulung.tickets.integration;
 
 import de.schulung.tickets.domain.UserDirectory;
@@ -648,11 +680,14 @@ public class RestUserDirectory implements UserDirectory {
   }
 }
 </code></pre>
+</details>
 <p>Reich das Feld <code>assignee</code> (ein <code>String</code>) durch Persistenz und REST-API: Ergänze es in
 <code>TicketEntity</code> samt Getter und Setter und in beiden Richtungen des <code>TicketEntityMapper</code>, als
 letzte Komponente in <code>TicketDto</code> und – mit <code>@Size(max = 50)</code> – in <code>NewTicketDto</code>, und in
 beiden Richtungen des <code>TicketDtoMapper</code>.</p>
 <p>Leg in <code>de.schulung.tickets.boundary.rest</code> den Mapper für die neue Ausnahme an:</p>
+<details class="skr-reveal">
+<summary>UnknownAssigneeExceptionMapper</summary>
 <pre><code class="language-java">package de.schulung.tickets.boundary.rest;
 
 import de.schulung.tickets.domain.UnknownAssigneeException;
@@ -684,6 +719,7 @@ public class UnknownAssigneeExceptionMapper implements ExceptionMapper&lt;Unknow
   }
 }
 </code></pre>
+</details>
 <blockquote>
 <p><strong>Hinweis:</strong> Die Tabelle <code>TICKET</code> gibt es schon, und <code>create</code> in der <code>persistence.xml</code> legt
 keine neuen Spalten an. Lösch deshalb einmal die Datei-DB der Ticket-App, bevor Du sie
@@ -783,6 +819,8 @@ Ticket-App fragt gar nicht mehr. Setz danach <code>users.delay-ms=0</code> zurü
 </blockquote>
 <h3 id="den-langsamen-dienst-im-integrationstest-nachstellen">Den langsamen Dienst im Integrationstest nachstellen</h3>
 <p>Leg <code>src/test/java/de/schulung/tickets/FaultToleranceIT.java</code> mit diesem Gerüst an:</p>
+<details class="skr-reveal">
+<summary>FaultToleranceIT</summary>
 <pre><code class="language-java">package de.schulung.tickets;
 
 import com.github.tomakehurst.wiremock.WireMockServer;
@@ -845,6 +883,7 @@ class FaultToleranceIT {
   // TODO slowUsersServiceDoesNotBlockTheTicketApp
 }
 </code></pre>
+</details>
 <p>Schreib den Test <code>slowUsersServiceDoesNotBlockTheTicketApp</code>: Ein Ticket mit eindeutigem Titel
 für <code>slowpoke</code> anlegen; die Antwort ist 201, <code>assignee</code> ist <code>slowpoke</code>, und sie kommt in weniger
 als 4000 ms.</p>

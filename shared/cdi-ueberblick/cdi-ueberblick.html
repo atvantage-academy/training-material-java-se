@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="skr-root" content="../../">
+<meta name="skr-scope" content="training-concept-java-se">
+<script src="../../skriptorium/skr.js?v=597e5686"></script>
+<title>CDI im Überblick · ATVANTAGE Academy</title>
+<meta name="description" content="Welche Annotation aus welcher Spezifikation kommt, wie lange eine Bean in welchem Scope lebt, wie CDI eine Abhängigkeit auflöst, welche Arten der Injektion es gibt, Producer und Disposer – und was CDI 5.0 mit @AutoClose und @Reserve dazubringt.">
+
+<meta property="og:site_name" content="ATVANTAGE Academy">
+<meta property="og:title" content="CDI im Überblick">
+<meta property="og:description" content="Welche Annotation aus welcher Spezifikation kommt, wie lange eine Bean in welchem Scope lebt, wie CDI eine Abhängigkeit auflöst, welche Arten der Injektion es gibt, Producer und Disposer – und was CDI 5.0 mit @AutoClose und @Reserve dazubringt.">
+<meta property="og:type" content="website">
+<link rel="preload" href="../../themes/atvantage/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../themes/default/theme.css?v=b795c99c" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/fonts.css?v=0f189d71" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/tokens/colors.css?v=8ed47a94" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/tokens/typography.css?v=6445d4d3" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/tokens/spacing.css?v=58e35278" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/tokens/components.css?v=3fcd65a3" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/tokens/base.css?v=b47b1e2d" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/theme.css?v=e7026433" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/didaktikon/theme.css?v=4a593b58" data-skr-source="theme">
+<link rel="stylesheet" href="../../skriptorium/tokens.css?v=28abf864">
+<link rel="stylesheet" href="../../extensions/didaktikon/tokens.css?v=5966d76a">
+<link rel="stylesheet" href="../../skriptorium/base.css?v=86e37c43">
+<link rel="stylesheet" href="../../skriptorium/components.css?v=84326c7a">
+<link rel="stylesheet" href="../../skriptorium/doclinks.css?v=2ef23515">
+<link rel="stylesheet" href="../../skriptorium/linkmarks.css?v=a6e38666">
+<link rel="stylesheet" href="../../skriptorium/site.css?v=825d2514">
+<link rel="stylesheet" href="../../skriptorium/logo.css?v=43a7fbaf">
+<link rel="stylesheet" media="print" href="../../skriptorium/print.css?v=f344e618">
+
+<meta name="generator" content="Skriptorium 2.0.0-rc.32">
+<script type="application/json" id="skr-build-info">{"audience":"learner","extensions":[{"name":"didaktikon","version":"2.0.0-rc.15"},{"name":"fill-table-share","version":null},{"name":"fill-table-choices","version":null}],"internal":false,"languages":["de"],"skriptorium":"2.0.0-rc.32","theme":"didaktikon","themeOptions":["didaktikon"],"themes":[{"name":"didaktikon","version":"2.0.0-rc.15"},{"name":"atvantage","version":"2.2.0"},{"name":"default","version":"2.0.0-rc.32"}]}</script>
+<script type="application/json" id="skr-page-info">{"clientApi":"full","defaultLanguage":"de","description":"Welche Annotation aus welcher Spezifikation kommt, wie lange eine Bean in welchem Scope lebt, wie CDI eine Abhängigkeit auflöst, welche Arten der Injektion es gibt, Producer und Disposer – und was CDI 5.0 mit @AutoClose und @Reserve dazubringt.","duration":null,"fields":null,"language":"de","languages":["de"],"layout":"didaktikon.visualization","pageAssets":[{"path":"shared/cdi-ueberblick/cdi-ueberblick.css","src":"cdi-ueberblick.css","type":"style"},{"path":"shared/cdi-ueberblick/cdi-ueberblick.js","src":"cdi-ueberblick.js","type":"script"}],"pageId":"shared-cdi-ueberblick","runtimeFragments":null,"siteIndex":"/skriptorium/site.json","title":"CDI im Überblick","topics":null,"untranslated":null,"url":"/shared/cdi-ueberblick/cdi-ueberblick.html"}</script>
+<script type="application/json" id="skr-texts">{"didaktikon.capture":"Capture-Modus","didaktikon.captureExit":"beenden","didaktikon.captureText":"Text einblenden","didaktikon.crosswordAcross":"Waagerecht","didaktikon.crosswordCellAcross":"{number} waagerecht, Buchstabe {position}","didaktikon.crosswordCellDown":"{number} senkrecht, Buchstabe {position}","didaktikon.crosswordDown":"Senkrecht","didaktikon.crosswordHintLetter":"Tipp: Buchstabe","didaktikon.crosswordHintWord":"Tipp: Wort","didaktikon.crosswordRestart":"Neu beginnen","didaktikon.crosswordRestartText":"Deine Eingaben in diesem Rätsel werden gelöscht.","didaktikon.crosswordRestartTitle":"Kreuzworträtsel neu beginnen?","didaktikon.crosswordReveal":"Auflösen","didaktikon.crosswordRevealText":"Alle Felder werden ausgefüllt.","didaktikon.crosswordRevealTitle":"Kreuzworträtsel auflösen?","didaktikon.crosswordSolution":"Lösungswort","didaktikon.crosswordSolutionCell":"Lösungswort, Buchstabe {position}","didaktikon.crosswordSolved":"Gelöst – alle Begriffe stimmen.","didaktikon.doclinkCrossword":"Kreuzworträtsel","didaktikon.doclinkExercise":"Übung","didaktikon.doclinkQuiz":"Wissens-Check","didaktikon.doclinkSimulation":"Simulation","didaktikon.doclinkVisualization":"Visualisierung","didaktikon.exerciseObjectives":"Lernziele","didaktikon.exerciseQuestionsDone":"Du hast die Kontrollfragen beantwortet","didaktikon.exerciseReflectiveQuestions":"Reflexionsfragen","didaktikon.exerciseUserStory":"User Story","didaktikon.fillTableCell":"{row}, {column}","didaktikon.fillTableClear":"Eingaben löschen","didaktikon.fillTableNoStorage":"Dein Browser speichert hier nichts – die Eingaben bleiben nur, solange die Seite offen ist.","didaktikon.moduleBlock":"Grobthema: {block}","didaktikon.moduleDuration":"{minutes} Minuten","didaktikon.moduleMaterial":"Material","didaktikon.moduleMaterialOver":"Das Material dauert zusammen {material}′ – länger als das Modul mit {module}′.","didaktikon.puzzleCancel":"Abbrechen","didaktikon.puzzleClear":"Alle Begriffe löschen","didaktikon.puzzleClearText":"Begriffe, Hinweise und Dein Stand im Rätsel werden gelöscht.","didaktikon.puzzleClearTitle":"Alle Begriffe löschen?","didaktikon.puzzleClue":"Hinweis","didaktikon.puzzleClueAria":"Hinweis zu Begriff {number}","didaktikon.puzzleCopied":"Kopiert!","didaktikon.puzzleDiscard":"Änderungen verwerfen","didaktikon.puzzleDiscardConfirm":"Verwerfen","didaktikon.puzzleDiscardText":"Was Du seit dem Öffnen des Editors an Begriffen und Hinweisen geändert hast, geht verloren.","didaktikon.puzzleDiscardTitle":"Änderungen verwerfen?","didaktikon.puzzleDuplicate":"„{term}“ steht doppelt.","didaktikon.puzzleExport":"Exportieren","didaktikon.puzzleExportLabel":"Code des Rätsels","didaktikon.puzzleExportManual":"Die Zwischenablage ist gesperrt – kopier den Code von Hand.","didaktikon.puzzleHelp":"Hilfe","didaktikon.puzzleImport":"Code importieren","didaktikon.puzzleImportContinue":"Weiter","didaktikon.puzzleImportLabel":"Code einfügen","didaktikon.puzzleImportLoad":"Laden","didaktikon.puzzleImportText":"Die aktuellen Fragen verfallen – das Rätsel aus dem Code ersetzt sie.","didaktikon.puzzleImportTitle":"Rätsel ersetzen?","didaktikon.puzzleImported":"Importiert: {count} Begriffe.","didaktikon.puzzleInvalid":"Dieser Code enthält kein Kreuzworträtsel mit mindestens zwei Begriffen.","didaktikon.puzzleModeEdit":"Bearbeiten","didaktikon.puzzleNoClue":"„{term}“ hat noch keinen Hinweis.","didaktikon.puzzleNoScript":"Das Kreuzworträtsel zum Selbstbauen braucht JavaScript.","didaktikon.puzzleNoSolution":"Das Lösungswort lässt sich nicht im Gitter legen – ein Buchstabe fehlt oder ist zu selten.","didaktikon.puzzlePanel":"Hinweise und Werkzeuge","didaktikon.puzzleRemoveAria":"Begriff {number} entfernen","didaktikon.puzzleSave":"Speichern","didaktikon.puzzleShort":"„{term}“ hat weniger als zwei Buchstaben.","didaktikon.puzzleSolution":"Lösungswort (optional)","didaktikon.puzzleSplitter":"Breite der Spalte","didaktikon.puzzleStartEdit":"Begriffe eingeben","didaktikon.puzzleStartText":"Denk Dir selbst Begriffe und Hinweise aus – oder lade das Rätsel von jemand anderem über einen Code.","didaktikon.puzzleStartTitle":"Noch kein Rätsel","didaktikon.puzzleTerm":"Begriff","didaktikon.puzzleTermAria":"Begriff {number}","didaktikon.puzzleTerms":"Begriffe und Hinweise","didaktikon.puzzleZoom":"Zoom","didaktikon.puzzleZoomFit":"Einpassen","didaktikon.puzzleZoomIn":"Vergrößern","didaktikon.puzzleZoomOut":"Verkleinern","didaktikon.quizAgain":"Noch einmal","didaktikon.quizCorrect":"Richtig.","didaktikon.quizCorrectCount":"{count} richtig","didaktikon.quizCorrectWouldBe":"Richtig wäre gewesen:","didaktikon.quizDone":"Fertig","didaktikon.quizEvaluate":"Auswertung","didaktikon.quizJump":"Zu Frage springen","didaktikon.quizNext":"Weiter","didaktikon.quizOverview":"Alle Fragen","didaktikon.quizOverviewClose":"Zurück zum Check","didaktikon.quizOverviewCorrect":"(richtig)","didaktikon.quizOverviewGoTo":"Zu dieser Frage","didaktikon.quizProgress":"Fortschritt","didaktikon.quizQuestionOf":"Frage {current} von {total}","didaktikon.quizRestart":"Neu beginnen","didaktikon.quizRestartText":"Deine Antworten in diesem Wissens-Check werden gelöscht.","didaktikon.quizRestartTitle":"Wissens-Check neu beginnen?","didaktikon.quizResult":"{correct} von {total} richtig","didaktikon.quizResultLong":"{correct} von {total} Fragen richtig","didaktikon.quizTrainerOnly":"Nur für Trainer:innen","didaktikon.quizWrong":"Nicht ganz.","didaktikon.scenarios":"Szenarien","didaktikon.simAllScenarios":"Alle Szenarien (Taste 0)","didaktikon.simNext":"Schritt vor (→)","didaktikon.simNextAria":"Schritt vor","didaktikon.simOverview":"Übersicht","didaktikon.simPause":"Pause (Leertaste)","didaktikon.simPauseAria":"Pause","didaktikon.simPlay":"Abspielen (Leertaste)","didaktikon.simPlayAria":"Abspielen","didaktikon.simPrev":"Schritt zurück (←)","didaktikon.simPrevAria":"Schritt zurück","didaktikon.simPrintHint":"Diese Simulation lebt von der Bewegung. Auf Papier steht nur der gerade sichtbare Schritt – der QR-Code oben führt zurück zur laufenden Fassung.","didaktikon.simReset":"Zurück auf Anfang (Taste R)","didaktikon.simResetAria":"Zurück auf Anfang","didaktikon.simResize":"Breite der Erklärspalte (Pfeiltasten)","didaktikon.simScenarioCount":"{count} Szenarien","didaktikon.simScenarioKey":"{title} (Taste {number})","didaktikon.simScenarioTitle":"Szenario {number}","didaktikon.simSpeed":"Tempo wählen (Taste T)","didaktikon.simSpeedAria":"Tempo wählen","didaktikon.simSpeedMenu":"Tempo","didaktikon.simStepCount":"{count} Schritte","didaktikon.simStepCountOne":"{count} Schritt","didaktikon.simStepCounter":"Schritt {current} / {total}","didaktikon.speedFast":"zügig","didaktikon.speedNormal":"normal","didaktikon.speedSlow":"langsam","didaktikon.speedTurbo":"im Zeitraffer","didaktikon.speedValue":"{speed}×","didaktikon.stepNote":"Erklärung zum aktuellen Schritt","didaktikon.trainerNoteClose":"Schließen","didaktikon.trainerNoteOpen":"Hinweis für Trainer:innen anzeigen","didaktikon.trainerNoteTitle":"Hinweis für Trainer:innen","didaktikon.trainingCatalogEmpty":"Hier gibt es noch keine Schulung.","didaktikon.trainingCatalogTrainings":"Schulungen","didaktikon.trainingDays":"{days} Tage","didaktikon.trainingDaysOne":"{days} Tag","didaktikon.trainingHomeInfo":"Kursbeschreibung","didaktikon.trainingHomeManifest":"Didaktisches Manifest","didaktikon.trainingHomeSales":"Sales-Asset","didaktikon.trainingInfoAudience":"Zielgruppe","didaktikon.trainingInfoContents":"Inhalte","didaktikon.trainingInfoObjectives":"Lernziele","didaktikon.trainingInfoObjectivesLead":"Die Lernenden …","didaktikon.trainingInfoOverview":"Überblick","didaktikon.trainingInfoPrerequisites":"Voraussetzungen","didaktikon.trainingMaterials":"Kursmaterial","didaktikon.trainingMaterialsExercises":"Übungen","didaktikon.trainingMaterialsLead":"Links stehen die **Übungen**, an denen Du selbst arbeitest, rechts das **Material zum Nachschlagen**.","didaktikon.trainingMaterialsMore":"Weitere Themen","didaktikon.trainingMaterialsOther":"Sonstige Unterlagen","didaktikon.trainingMaterialsReference":"Zum Nachschlagen","didaktikon.trainingModules":"Module","didaktikon.trainingModulesBlock":"Grobthema","didaktikon.trainingModulesDuration":"Dauer","didaktikon.trainingModulesMaterial":"Material","didaktikon.trainingModulesModule":"Modul","didaktikon.trainingModulesOver":"länger als das Modul","didaktikon.trainingSalesBuyers":"Käufer","didaktikon.trainingSalesPitch":"Pitch","didaktikon.trainingSalesPricing":"Preisrahmen","didaktikon.trainingSalesUsp":"Unterscheidungsmerkmale","didaktikon.trainingSalesValueProposition":"Nutzenversprechen","didaktikon.wheel":"Glücksrad","didaktikon.wheelAllDrawn":"Alle gezogen","didaktikon.wheelClear":"Leeren","didaktikon.wheelClearText":"Die Liste wird geleert, auch die Markierungen der Gezogenen.","didaktikon.wheelClearTitle":"Alle Einträge löschen?","didaktikon.wheelDecide":"Aus dem Rad nehmen?","didaktikon.wheelDrawnMark":"gezogen","didaktikon.wheelEmpty":"Noch keine Einträge","didaktikon.wheelEntries":"Einträge","didaktikon.wheelEntriesHint":"Ein Eintrag je Zeile – Namen, Themen, Gruppen.","didaktikon.wheelKeep":"Behalten","didaktikon.wheelKept":"{entry} bleibt im Rad.","didaktikon.wheelLabel":"Glücksrad mit {count} Einträgen","didaktikon.wheelPanel":"Einträge und Werkzeuge","didaktikon.wheelRemove":"Entfernen","didaktikon.wheelRemoved":"{entry} ist aus dem Rad.","didaktikon.wheelRestart":"Neu beginnen","didaktikon.wheelResult":"Gezogen: {entry}","didaktikon.wheelShuffle":"Mischen","didaktikon.wheelSound":"Ton","didaktikon.wheelSoundOff":"Ton aus","didaktikon.wheelSoundOn":"Ton an","didaktikon.wheelSpin":"Drehen","didaktikon.wheelSpinHint":"Drehen (Leertaste)","didaktikon.wheelVolume":"Lautstärke","fill-table-choices.armed":"„{term}“ gewählt – klicke ein Feld der Spalte „{column}“ an oder drücke darin Enter. Escape bricht ab.","fill-table-choices.cancelled":"Auswahl aufgehoben.","fill-table-choices.placed":"„{term}“ steht in der Zeile „{row}“.","fill-table-choices.removed":"Begriff in der Zeile „{row}“ entfernt.","fill-table-choices.solve":"Auflösen","fill-table-choices.solveTitle":"Trägt die Lösung in die Tabelle ein (nur für Trainer:innen).","fill-table-choices.solved":"Lösung eingetragen.","fill-table-choices.targetHint":"Nimmt nur Begriffe von oben an. Entf entfernt den Begriff.","fill-table-choices.terms":"Begriffe zum Zuordnen","fill-table-choices.termsHint":"Ziehe einen Begriff in ein Feld der Spalte „{column}“ – oder klicke ihn an und dann das Feld. Entf entfernt ihn wieder.","fill-table-choices.used":"{term} (vergeben)","fill-table-share.clear":"Eingaben löschen","fill-table-share.copied":"Als Markdown kopiert.","fill-table-share.copy":"Als Markdown kopieren","fill-table-share.copyManual":"Die Zwischenablage ist hier nicht erreichbar – kopiere den markierten Text von Hand.","fill-table-share.export":"Die Tabelle als Markdown","fill-table-share.pasted":"Übernommen: {count} Zeilen."}</script>
+
+<script src="../../skriptorium/client.js?v=0722cc91" defer></script>
+<script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
+
+<script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=d04fdfac" defer></script>
+<link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
+<script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
+<link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
+<link rel="icon" sizes="32x32" href="../../themes/atvantage/assets/icon-32.png">
+<link rel="icon" sizes="16x16" href="../../themes/atvantage/assets/icon-16.png">
+
+<link rel="stylesheet" href="../../skriptorium/stage.css?v=d27e4af2">
+<script src="../../skriptorium/stage.js?v=18edfff2" defer></script>
+
+<link rel="stylesheet" href="../../shared/cdi-ueberblick/cdi-ueberblick.css?v=9a09afa0">
+<script src="../../shared/cdi-ueberblick/cdi-ueberblick.js?v=6503fc44" defer></script>
+
+</head>
+<body class="skr-stage" data-skr-layout="didaktikon.visualization" data-skr-layouts="didaktikon.visualization skriptorium.stage" data-skr-lang="de" data-skr-stage-home="../../" data-skr-audience="learner">
+  <a class="skr-skip-link" href="#skr-stage-main">Zum Inhalt springen</a>
+  
+<header class="skr-stage__bar">
+  <div class="skr-reading-progress" aria-hidden="true"></div>
+  <img class="skr-stage__logo" src="../../themes/didaktikon/assets/logo-schulung.svg" alt="ATVANTAGE Academy"><span class="skr-stage__logo-mask" role="img" aria-label="ATVANTAGE Academy" data-skr-logo-mask></span><span class="skr-stage__title">CDI im Überblick</span>
+  <div class="skr-stage__tools">
+<div class="skr-search" data-skr-search hidden
+     data-mode="expand" data-shortcut="double_shift"
+     data-index="../../skriptorium/search/de.json?v=d04fdfac"
+     data-base="../../">
+  <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
+          aria-expanded="false" aria-controls="skr-search-dialog"
+          title="Suchen (zweimal Umschalt)" aria-label="Suchen"><svg viewBox="0 0 24 24" width="1em" height="1em"
+          fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"
+          ><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+  <dialog class="skr-search__dialog" id="skr-search-dialog" aria-label="Suchen">
+    <div class="skr-search__bar" role="search"><label class="skr-search__field skr-search__field--scope" hidden>
+        <span class="skr-search__label">Bereich</span>
+        <select class="skr-search__scope">
+          <option value="">Alle</option>
+        </select>
+      </label>
+      <div class="skr-search__field skr-search__field--kind" hidden>
+        <span class="skr-search__label" id="skr-search-kind-label">Art</span>
+        <button type="button" class="skr-search__kind" aria-expanded="false" aria-controls="skr-search-kinds"
+                aria-labelledby="skr-search-kind-label skr-search-kind-value"
+                data-all="Alle Arten" data-count="{n} Arten"
+                data-none="Keine Art"><span
+                class="skr-search__kind-value" id="skr-search-kind-value">Alle Arten</span></button>
+      </div>
+      <fieldset class="skr-search__kinds" id="skr-search-kinds" hidden
+                data-label-only="nur" data-none-selected="Keine Art gewählt.">
+        <legend class="skr-visually-hidden">Art</legend>
+        <ul class="skr-search__kind-list"></ul>
+        <button type="button" class="skr-search__kind-all">Alle auswählen</button>
+      </fieldset>
+      <label class="skr-search__field skr-search__field--query">
+        <span class="skr-search__label">Suchbegriff</span>
+        <input type="search" class="skr-search__input"
+               placeholder="Diese Site durchsuchen" autocomplete="off" spellcheck="false"
+               aria-describedby="skr-search-status">
+      </label>
+      <button type="button" class="skr-tool skr-search__close" data-skr-search-close
+              title="Suche schließen" aria-label="Suche schließen"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <p class="skr-search__status" id="skr-search-status" data-skr-search-status role="status"></p>
+    <ul class="skr-search__results" data-skr-search-results aria-label="Suchergebnisse"></ul>
+  </dialog>
+</div>
+<script src="../../skriptorium/search.js?v=679c2a13" defer></script>
+<button type="button" class="skr-qr" data-skr-qr hidden
+        title="Diese Seite auf Deinem Smartphone öffnen"
+        aria-label="Diese Seite auf Deinem Smartphone öffnen"></button>
+<button type="button" class="skr-tool skr-tool--scheme" data-skr-scheme-toggle
+        title="Farbschema umschalten (hell/dunkel)"
+        aria-label="Dunkles Farbschema"><svg viewBox="0 0 24 24" width="1em" height="1em"
+        fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"
+        ><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+<button type="button" class="skr-tool skr-tool--print"
+        data-skr-print=""
+        title="Diese Seite drucken" aria-label="Diese Seite drucken"></button>
+<button type="button" class="skr-tool skr-tool--full"
+        data-skr-stage-full=""
+        title="Vollbild (Taste F)" aria-label="Vollbild"><svg viewBox="0 0 24 24" width="1em" height="1em"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"
+        ><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+</div>
+  <button type="button" class="skr-stage__nav skr-stage__close" data-skr-stage-close hidden
+        title="Schließen" aria-label="Schließen"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+
+</header>
+  
+  <main class="skr-stage__main" id="skr-stage-main">
+    <p class="cu-lead">CDI (Jakarta Contexts and Dependency Injection) erzeugt die Objekte Deiner Anwendung, verdrahtet sie miteinander und räumt sie wieder ab. Diese Seite ist zum Nachschlagen: woher die Annotationen kommen, wie lange eine Bean lebt, wie CDI entscheidet, was es injiziert – und was CDI 5.0 dazubringt.</p>
+<p class="cu-marken"><span class="skr-badge">CDI 4.1 · Jakarta EE 11</span> <span class="skr-badge cu-badge--neu">Ausblick: CDI 5.0 · Jakarta EE 12</span> <span class="skr-badge">recherchiert am 06.12.2026</span></p> 
+<div class="cu-wahl" data-cu-key="thema">
+<div class="cu-knoepfe cu-reiter" role="group" aria-label="Thema wählen">
+<button type="button" class="cu-knopf" data-cu-wert="annotationen">Woher kommt die Annotation?</button>
+<button type="button" class="cu-knopf" data-cu-wert="scopes">Scopes</button>
+<button type="button" class="cu-knopf" data-cu-wert="aufloesung">Typ, Name, Qualifier</button>
+<button type="button" class="cu-knopf" data-cu-wert="injektion">Arten der Injektion</button>
+<button type="button" class="cu-knopf" data-cu-wert="producer">Producer und Disposer</button>
+<button type="button" class="cu-knopf" data-cu-wert="weitere">Weitere Annotationen</button>
+</div>
+<div class="cu-panel cu-panel--thema" data-cu-id="annotationen">
+<h2 id="annotationen">Woher kommt die Annotation?</h2>
+<p>Was Du an einer CDI-Bean siehst, stammt aus <strong>drei Spezifikationen</strong>. Die IDE schlägt beim
+Import oft mehrere gleichnamige Klassen vor – entscheidend ist das <strong>Paket</strong>.</p>
+<div class="cu-karten">
+<div class="cu-karte cu-karte--annotations">
+<p class="cu-schritt">Jakarta Annotations</p>
+<p class="cu-paket"><code>jakarta.annotation</code> · 3.0 in EE 11</p>
+<p>Allgemeine Annotationen, die <strong>viele</strong> Spezifikationen auswerten – nicht nur CDI, auch
+Servlets, EJB oder Jakarta REST.</p>
+<ul>
+<li><code>@PostConstruct</code>, <code>@PreDestroy</code> – Lebenszyklus</li>
+<li><code>@Resource</code> – Ressource aus JNDI (etwa eine <code>DataSource</code>)</li>
+<li><code>@Priority</code> – Reihenfolge und Auswahl, in CDI für Alternativen, Interceptors, Observer</li>
+<li><code>@Generated</code> – markiert erzeugten Quelltext</li>
+<li><code>@Nonnull</code>, <code>@Nullable</code> – seit 2.1 (EE 10)</li>
+<li><code>jakarta.annotation.security.*</code> – <code>@RolesAllowed</code>, <code>@PermitAll</code> …</li>
+</ul>
+</div>
+<div class="cu-karte cu-karte--inject">
+<p class="cu-schritt">Jakarta Dependency Injection</p>
+<p class="cu-paket"><code>jakarta.inject</code> · 2.0 (früher JSR 330)</p>
+<p>Das kleinste gemeinsame Vokabular für Dependency Injection – auch Spring und Guice verstehen
+es.</p>
+<ul>
+<li><code>@Inject</code> – hier bitte injizieren</li>
+<li><code>@Named</code> – ein Name für die Bean (EL, JSP)</li>
+<li><code>@Qualifier</code> – macht eine eigene Annotation zum Qualifier</li>
+<li><code>@Singleton</code> – Pseudo-Scope: eine Instanz, ohne Proxy</li>
+<li><code>@Scope</code>, <code>Provider&lt;T&gt;</code></li>
+</ul>
+</div>
+<div class="cu-karte cu-karte--cdi">
+<p class="cu-schritt">CDI selbst</p>
+<p class="cu-paket"><code>jakarta.enterprise.*</code> · 4.1 in EE 11</p>
+<p>Alles, was Kontexte, Auswahl und Ereignisse betrifft.</p>
+<ul>
+<li><code>…context</code>: <code>@ApplicationScoped</code>, <code>@RequestScoped</code>, <code>@SessionScoped</code>,
+<code>@ConversationScoped</code>, <code>@Dependent</code>; ab 5.0 <code>@AutoClose</code>, <code>@Eager</code></li>
+<li><code>…inject</code>: <code>@Produces</code>, <code>@Disposes</code>, <code>@Default</code>, <code>@Any</code>, <code>@Alternative</code>, <code>@Typed</code>,
+<code>@Vetoed</code>, <code>@Stereotype</code>, <code>Instance&lt;T&gt;</code>; ab 5.0 <code>@Reserve</code></li>
+<li><code>…event</code>: <code>Event&lt;T&gt;</code>, <code>@Observes</code>, <code>Startup</code>, <code>Shutdown</code></li>
+<li><code>jakarta.interceptor</code> (eigene Spezifikation): <code>@Interceptor</code>, <code>@AroundInvoke</code></li>
+</ul>
+</div>
+</div>
+<h3 id="voller-name">Warum der vollständige Name zählt</h3>
+<table class="cu-tabelle">
+<caption class="skr-visually-hidden">Gleichnamige Annotationen aus verschiedenen Paketen</caption>
+<thead><tr><th scope="col">Du meinst</th><th scope="col">Richtig</th><th scope="col">Verwechslung</th></tr></thead>
+<tbody>
+<tr><td>Eine Instanz je Anwendung, mit Proxy</td><td><code>jakarta.enterprise.context.ApplicationScoped</code></td><td><code>jakarta.inject.Singleton</code> (kein Proxy), <code>jakarta.ejb.Singleton</code> (ein EJB mit Sperren und Transaktionen)</td></tr>
+<tr><td>Eine Instanz je Request</td><td><code>jakarta.enterprise.context.RequestScoped</code></td><td><code>jakarta.faces.bean.RequestScoped</code> – alte Faces-Beans, seit Faces 4.0 entfernt</td></tr>
+<tr><td>Eine Instanz je Sitzung</td><td><code>jakarta.enterprise.context.SessionScoped</code></td><td><code>jakarta.faces.bean.SessionScoped</code> – ebenso entfernt</td></tr>
+<tr><td>Injektion</td><td><code>jakarta.inject.Inject</code></td><td><code>javax.inject.Inject</code> – Java EE 8 und älter; ein Jakarta-EE-Server ab 9 sieht es nicht</td></tr>
+<tr><td>Auswahl und Reihenfolge</td><td><code>jakarta.annotation.Priority</code></td><td>Es gibt keine CDI-eigene <code>@Priority</code> – CDI verwendet die aus Jakarta Annotations</td></tr>
+</tbody>
+</table>
+<div class="skr-callout skr-callout--warning">
+<p><strong>Die Falle mit <code>@Singleton</code>:</strong> Eine Klasse nur mit <code>jakarta.inject.Singleton</code> ist in einem
+Archiv ohne <code>beans.xml</code> <strong>keine Bean</strong> – <code>@Singleton</code> ist ein Pseudo-Scope und zählt nicht
+als <em>bean-defining annotation</em>. Und <code>jakarta.ejb.Singleton</code> macht aus derselben Klasse ein
+EJB mit Container-Sperren. Drei gleiche Namen, drei verschiedene Dinge.</p>
+</div>
+<p><code>@Resource</code> und <code>@Inject</code> sehen ähnlich aus, arbeiten aber verschieden: <code>@Resource</code> sucht
+<strong>nach Namen in JNDI</strong>, was der Server konfiguriert hat. <code>@Inject</code> löst <strong>nach Typ und
+Qualifier</strong> unter den Beans auf und prüft das schon beim Deployment.</p>
+</div>
+<div class="cu-panel cu-panel--thema" data-cu-id="scopes">
+<h2 id="scopes">Scopes: Wie lange lebt eine Bean?</h2>
+<p>Der Scope bestimmt, <strong>wann CDI eine Instanz erzeugt und wann es sie zerstört</strong> – und wer sie
+sich teilt. Wähle einen Scope: Die Zeitleiste zeigt fünf Requests von zwei Personen (A und B)
+und welche Instanz dabei in zwei Klassen ankommt – im <code>TicketServlet</code> (eine Instanz für die
+ganze Anwendung) und in der <code>TicketResource</code> (Jakarta REST, eine Instanz je Request).</p>
+<div class="cu-wahl" data-cu-key="scope">
+<div class="cu-knoepfe" role="group" aria-label="Scope wählen">
+<button type="button" class="cu-knopf" data-cu-wert="application"><code>@ApplicationScoped</code></button>
+<button type="button" class="cu-knopf" data-cu-wert="request"><code>@RequestScoped</code></button>
+<button type="button" class="cu-knopf" data-cu-wert="session"><code>@SessionScoped</code></button>
+<button type="button" class="cu-knopf" data-cu-wert="conversation"><code>@ConversationScoped</code></button>
+<button type="button" class="cu-knopf" data-cu-wert="dependent"><code>@Dependent</code></button>
+<button type="button" class="cu-knopf" data-cu-wert="singleton"><code>@Singleton</code></button>
+</div>
+<div class="cu-zeitleiste" data-cu-zeitleiste aria-live="polite"></div>
+<div class="cu-panel" data-cu-id="application">
+<p class="cu-schritt"><code>jakarta.enterprise.context.ApplicationScoped</code> – normaler Scope</p>
+<ul>
+<li><strong>Lebensdauer:</strong> eine Instanz für die ganze Anwendung, erzeugt beim ersten Aufruf einer
+Methode, zerstört beim Herunterfahren.</li>
+<li><strong>Proxy:</strong> ja. Wer sie injiziert, bekommt einen Stellvertreter (Client-Proxy), der jeden
+Aufruf an die eine Instanz weiterreicht.</li>
+<li><strong>Typisch:</strong> Services, Repositories, Konfiguration – der <code>TicketService</code> der Ticket-App.</li>
+<li><strong>Threads:</strong> Alle Requests teilen sich die Instanz <strong>gleichzeitig</strong>. Zustand in Feldern muss
+threadsicher sein (<code>ConcurrentHashMap</code>, unveränderliche Objekte) – oder es gibt keinen.</li>
+<li><strong>Ab CDI 5.0:</strong> <code>@Eager</code> erzeugt die Instanz schon beim Start der Anwendung, spätestens mit
+dem Ereignis <code>Startup</code> – nur für <code>@ApplicationScoped</code> erlaubt.
+<span class="skr-badge cu-badge--neu">ab CDI 5.0</span></li>
+</ul>
+</div>
+<div class="cu-panel" data-cu-id="request">
+<p class="cu-schritt"><code>jakarta.enterprise.context.RequestScoped</code> – normaler Scope</p>
+<ul>
+<li><strong>Lebensdauer:</strong> eine Instanz je HTTP-Request (auch je Aufruf einer Remote-Methode, eines
+asynchronen Observers und Ähnlichem), zerstört am Ende des Requests.</li>
+<li><strong>Proxy:</strong> ja. Das Servlet bekommt <strong>einmal</strong> einen Proxy injiziert – und der leitet in
+jedem Request an die Instanz <strong>dieses</strong> Requests weiter.</li>
+<li><strong>Typisch:</strong> Daten, die nur für einen Request gelten – angemeldeter Benutzer, Korrelations-ID,
+ein Formular.</li>
+<li><strong>Threads:</strong> Ein Request läuft in einem Thread, die Instanz braucht keine Synchronisation.</li>
+</ul>
+</div>
+<div class="cu-panel" data-cu-id="session">
+<p class="cu-schritt"><code>jakarta.enterprise.context.SessionScoped</code> – normaler Scope, nur CDI Full</p>
+<ul>
+<li><strong>Lebensdauer:</strong> eine Instanz je HTTP-Sitzung, zerstört, wenn die Sitzung abläuft oder
+ungültig wird.</li>
+<li><strong>Proxy:</strong> ja, wie bei <code>@RequestScoped</code>.</li>
+<li><strong>Typisch:</strong> Warenkorb, Sprache, Filtereinstellungen einer Person.</li>
+<li><strong>Bedingung:</strong> Die Klasse muss <code>Serializable</code> sein – der Server darf Sitzungen auslagern oder
+auf einen anderen Knoten übertragen.</li>
+<li><strong>Threads:</strong> Eine Person kann mehrere Requests <strong>gleichzeitig</strong> schicken (zwei Tabs) – Zustand
+daher threadsicher halten.</li>
+</ul>
+</div>
+<div class="cu-panel" data-cu-id="conversation">
+<p class="cu-schritt"><code>jakarta.enterprise.context.ConversationScoped</code> – normaler Scope, nur CDI Full</p>
+<ul>
+<li><strong>Lebensdauer:</strong> standardmäßig wie ein Request (<em>transient</em>). Ruft die Anwendung
+<code>conversation.begin()</code> auf, lebt die Instanz über mehrere Requests derselben Sitzung, bis
+<code>conversation.end()</code> sie beendet (<em>long-running</em>). In der Zeitleiste beginnt A in Request 1
+eine Conversation und beendet sie in Request 2.</li>
+<li><strong>Proxy:</strong> ja. <strong>Bedingung:</strong> <code>Serializable</code>.</li>
+<li><strong>Typisch:</strong> mehrstufige Dialoge in Jakarta Faces (Assistent, Buchungsstrecke). Ohne Faces
+muss der Client die Kennung <code>cid</code> selbst weiterreichen – in REST-Anwendungen selten
+sinnvoll.</li>
+<li><strong>Threads:</strong> Requests in dieselbe Conversation lässt der Container nur nacheinander zu,
+sonst meldet er eine <code>BusyConversationException</code>.</li>
+</ul>
+<pre><code class="language-java">@Inject
+Conversation conversation; // jakarta.enterprise.context.Conversation
+
+void startWizard() {
+  conversation.begin(); // from now on: long-running
+}
+</code></pre>
+</div>
+<div class="cu-panel" data-cu-id="dependent">
+<p class="cu-schritt"><code>jakarta.enterprise.context.Dependent</code> – Pseudo-Scope, die Vorgabe</p>
+<ul>
+<li><strong>Lebensdauer:</strong> Jede Injektionsstelle bekommt eine <strong>eigene</strong> Instanz; sie lebt so lange wie
+das Objekt, in das sie injiziert wurde. Im <code>TicketServlet</code> lebt sie deshalb so lange wie
+die Anwendung, in der <code>TicketResource</code> nur einen Request.</li>
+<li><strong>Proxy:</strong> nein – injiziert wird das Objekt selbst.</li>
+<li><strong>Vorgabe:</strong> Wer keinen Scope angibt, bekommt <code>@Dependent</code>. Auch Producer ohne Scope liefern
+<code>@Dependent</code>.</li>
+<li><strong>Typisch:</strong> kleine Helfer ohne geteilten Zustand, Werte aus Producern (<code>Clock</code>).</li>
+<li><strong>Threads:</strong> So sicher wie das Objekt, das sie hält.</li>
+</ul>
+</div>
+<div class="cu-panel" data-cu-id="singleton">
+<p class="cu-schritt"><code>jakarta.inject.Singleton</code> – Pseudo-Scope aus Jakarta Dependency Injection</p>
+<ul>
+<li><strong>Lebensdauer:</strong> eine Instanz für die ganze Anwendung – wie <code>@ApplicationScoped</code>.</li>
+<li><strong>Proxy:</strong> <strong>nein.</strong> Injiziert wird die Instanz selbst. Das spart den Umweg über den
+Stellvertreter, aber CDI muss die Instanz schon bei der Injektion erzeugen, und die
+Klasse muss nicht proxyfähig sein – auch <code>final</code> geht.</li>
+<li><strong>Kein bean-defining annotation:</strong> In einem Archiv ohne <code>beans.xml</code> findet CDI eine Klasse
+nur mit <code>@Singleton</code> nicht. Die CDI-Spezifikation definiert ihn nicht als eingebauten Scope;
+Weld, das CDI von Open Liberty, unterstützt ihn.</li>
+<li><strong>Typisch:</strong> selten. Im Zweifel <code>@ApplicationScoped</code> nehmen.</li>
+<li><strong>Threads:</strong> wie <code>@ApplicationScoped</code> – alle teilen sich die Instanz.</li>
+</ul>
+</div>
+</div>
+<h3 id="proxy">Normaler Scope gegen Pseudo-Scope</h3>
+<table class="cu-tabelle">
+<caption class="skr-visually-hidden">Normale Scopes und Pseudo-Scopes im Vergleich</caption>
+<thead><tr><th scope="col"></th><th scope="col">Normaler Scope</th><th scope="col">Pseudo-Scope</th></tr></thead>
+<tbody>
+<tr><th scope="row">Scopes</th><td><code>@ApplicationScoped</code>, <code>@RequestScoped</code>, <code>@SessionScoped</code>, <code>@ConversationScoped</code></td><td><code>@Dependent</code>, <code>@Singleton</code></td></tr>
+<tr><th scope="row">Injiziert wird</th><td>ein Client-Proxy</td><td>die Instanz selbst</td></tr>
+<tr><th scope="row">Kürzer lebende Bean in länger lebender</th><td>geht – der Proxy findet die passende Instanz</td><td>die Instanz bleibt die, die bei der Injektion da war</td></tr>
+<tr><th scope="row">Bedingung an die Klasse</th><td>proxyfähig: nicht <code>final</code>, keine <code>final</code>-Methoden, ein nicht-privater Konstruktor ohne Parameter</td><td>keine</td></tr>
+</tbody>
+</table>
+</div>
+<div class="cu-panel cu-panel--thema" data-cu-id="aufloesung">
+<h2 id="aufloesung">Typ, Name, Qualifier: Was injiziert CDI?</h2>
+<p>CDI sucht zu jeder Injektionsstelle <strong>genau eine</strong> passende Bean (<em>typesafe resolution</em>).
+Passend heißt: Die Bean hat den verlangten <strong>Typ</strong> unter ihren Bean-Typen und <strong>alle</strong>
+verlangten <strong>Qualifier</strong>. Geprüft wird beim Deployment – nicht erst beim ersten Aufruf.</p>
+<div class="cu-wahl" data-cu-key="aufloesung">
+<div class="cu-knoepfe" role="group" aria-label="Art der Auflösung wählen">
+<button type="button" class="cu-knopf" data-cu-wert="typ">Nach Typ</button>
+<button type="button" class="cu-knopf" data-cu-wert="qualifier">Nach Qualifier</button>
+<button type="button" class="cu-knopf" data-cu-wert="name">Nach Name</button>
+<button type="button" class="cu-knopf" data-cu-wert="fehler">Fehler beim Deployment</button>
+</div>
+<div class="cu-panel" data-cu-id="typ">
+<p class="cu-schritt">Nach Typ – der Normalfall</p>
+<p>Die <strong>Bean-Typen</strong> einer Klasse sind die Klasse selbst, alle Oberklassen und alle
+Interfaces, die sie (auch indirekt) implementiert – und <code>Object</code>.</p>
+<pre><code class="language-java">@ApplicationScoped
+public class JpaTicketRepository implements TicketRepository { … }
+// bean types: JpaTicketRepository, TicketRepository, Object
+</code></pre>
+<pre><code class="language-java">@Inject
+TicketRepository repository; // finds JpaTicketRepository
+</code></pre>
+<p>Ohne Qualifier verlangt eine Injektionsstelle stillschweigend <code>@Default</code>, und jede Bean ohne
+eigenen Qualifier hat <code>@Default</code> und <code>@Any</code>. Deshalb passt die eine Implementierung.</p>
+</div>
+<div class="cu-panel" data-cu-id="qualifier">
+<p class="cu-schritt">Nach Qualifier – mehrere Beans eines Typs</p>
+<p>Gibt es zwei Implementierungen, unterscheidet ein <strong>eigener Qualifier</strong> sie – eine
+Annotation, die selbst <code>@Qualifier</code> trägt:</p>
+<pre><code class="language-java">@Qualifier
+@Retention(RetentionPolicy.RUNTIME)
+@Target({ElementType.TYPE, ElementType.FIELD, ElementType.METHOD, ElementType.PARAMETER})
+public @interface Mail {
+}
+</code></pre>
+<pre><code class="language-java">@Mail
+@ApplicationScoped
+public class MailNotifier implements TicketNotifier { … }
+
+@ApplicationScoped
+public class LogNotifier implements TicketNotifier { … } // @Default
+</code></pre>
+<pre><code class="language-java">@Inject
+@Mail
+TicketNotifier notifier; // MailNotifier
+
+@Inject
+TicketNotifier fallback; // LogNotifier – the only one with @Default
+</code></pre>
+<table class="cu-tabelle">
+<caption class="skr-visually-hidden">Eingebaute Qualifier</caption>
+<thead><tr><th scope="col">Qualifier</th><th scope="col">Hat eine Bean …</th><th scope="col">Verlangt eine Injektionsstelle …</th></tr></thead>
+<tbody>
+<tr><td><code>@Default</code></td><td>… wenn sie keinen anderen Qualifier als <code>@Named</code> und <code>@Any</code> trägt</td><td>… wenn sie keinen Qualifier angibt</td></tr>
+<tr><td><code>@Any</code></td><td>… immer</td><td>… nur, wenn sie ausdrücklich <code>@Any</code> sagt – dann passt jede Bean des Typs (meist mit <code>Instance&lt;T&gt;</code>)</td></tr>
+<tr><td><code>@Named</code></td><td>… wenn sie einen Namen trägt</td><td>… mit <code>@Named("…")</code></td></tr>
+</tbody>
+</table>
+</div>
+<div class="cu-panel" data-cu-id="name">
+<p class="cu-schritt">Nach Name – für Ausdrücke, nicht für Java</p>
+<p><code>@Named</code> gibt einer Bean einen Namen, unter dem sie <strong>in Ausdrücken</strong> erreichbar ist – in JSP
+und Jakarta Faces über die Expression Language. Ohne Wert gilt der Klassenname mit kleinem
+Anfangsbuchstaben.</p>
+<pre><code class="language-java">@Named // name: &quot;ticketService&quot;
+@RequestScoped
+public class TicketService { … }
+</code></pre>
+<pre><code class="language-jsp">&lt;p&gt;${ticketService.openCount} offene Tickets&lt;/p&gt;
+</code></pre>
+<p><code>@Named</code> ist zwar ein Qualifier, <strong>nimmt der Bean aber nicht <code>@Default</code></strong> – <code>@Inject TicketService</code> findet sie weiterhin. In Java nach Namen zu injizieren
+(<code>@Inject @Named(&quot;ticketService&quot;)</code>) geht, ist aber nur eine Zeichenkette: Ein Tippfehler fällt
+erst beim Deployment auf, und die IDE hilft nicht. Für Java gibt es Typ und Qualifier.</p>
+</div>
+<div class="cu-panel" data-cu-id="fehler">
+<p class="cu-schritt">Keine oder mehr als eine passende Bean</p>
+<p>Beides bricht das <strong>Deployment</strong> ab – gut so, der Fehler zeigt sich vor dem ersten Request.</p>
+<div class="cu-karten">
+<div class="cu-karte">
+<p><strong>Unsatisfied dependency</strong> – keine Bean passt. Weld meldet <code>WELD-001408: Unsatisfied dependencies for type TicketRepository with qualifiers @Default</code>.</p>
+<p>Ursachen: Klasse ohne bean-defining annotation (kein Scope), Qualifier vergessen oder zu
+viel, Klasse mit <code>@Vetoed</code> oder <code>@Typed</code> ausgeschlossen, nicht ausgewählte Alternative.</p>
+</div>
+<div class="cu-karte">
+<p><strong>Ambiguous dependency</strong> – mehrere Beans passen. Weld meldet <code>WELD-001409: Ambiguous dependencies for type TicketNotifier with qualifiers @Default</code>.</p>
+<p>Abhilfe: Qualifier, <code>@Typed</code>, eine Alternative mit <code>@Priority</code> auswählen, ab CDI 5.0 eine
+der Beans zur Reserve machen – oder zur Laufzeit wählen mit <code>Instance&lt;T&gt;</code>.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cu-panel cu-panel--thema" data-cu-id="injektion">
+<h2 id="injektion">Konstruktor, Feld oder Methode?</h2>
+<p>CDI kann an drei Stellen injizieren. Unabhängig davon, welche Du nutzt, ist die
+<strong>Reihenfolge</strong> festgelegt:</p>
+<ol class="cu-ablauf">
+<li><strong>Konstruktor</strong> – der mit <code>@Inject</code>, sonst der ohne Parameter</li>
+<li><strong>Felder</strong> mit <code>@Inject</code></li>
+<li><strong>Initialisierungsmethoden</strong> mit <code>@Inject</code></li>
+<li><strong><code>@PostConstruct</code></strong> – jetzt ist alles injiziert</li>
+</ol>
+<p>Bei Vererbung ist die Oberklasse zuerst dran: ihre Felder, dann ihre Methoden, danach die der
+Unterklasse. Im Konstruktor sind Felder und Methoden <strong>noch nicht</strong> injiziert. Was alle Abhängigkeiten
+braucht, gehört nach <code>@PostConstruct</code>.</p>
+<div class="cu-wahl" data-cu-key="injektion">
+<div class="cu-knoepfe" role="group" aria-label="Art der Injektion wählen">
+<button type="button" class="cu-knopf" data-cu-wert="konstruktor">Konstruktor</button>
+<button type="button" class="cu-knopf" data-cu-wert="feld">Feld</button>
+<button type="button" class="cu-knopf" data-cu-wert="methode">Initialisierungsmethode</button>
+</div>
+<div class="cu-panel" data-cu-id="konstruktor">
+<p class="cu-schritt">Konstruktor-Injektion</p>
+<pre><code class="language-java">@ApplicationScoped
+public class TicketService {
+
+  private final TicketRepository repository;
+  private final Clock clock;
+
+  @Inject
+  public TicketService(TicketRepository repository, Clock clock) {
+    this.repository = repository;
+    this.clock = clock;
+  }
+
+  protected TicketService() { // required for the client proxy
+    this(null, null);
+  }
+}
+</code></pre>
+<ul>
+<li><strong>Für:</strong> Abhängigkeiten sind sichtbar und <code>final</code>; ein Test ruft einfach <code>new TicketService(repo, clock)</code> auf, ohne Container. Höchstens ein Konstruktor darf <code>@Inject</code>
+tragen.</li>
+<li><strong>Gegen:</strong> Eine Bean mit <strong>normalem Scope</strong> braucht für den Proxy zusätzlich einen
+nicht-privaten Konstruktor ohne Parameter – er darf <code>protected</code> sein und wird nie für die
+eigentliche Instanz verwendet.</li>
+</ul>
+</div>
+<div class="cu-panel" data-cu-id="feld">
+<p class="cu-schritt">Feld-Injektion</p>
+<pre><code class="language-java">@ApplicationScoped
+public class TicketService {
+
+  @Inject
+  TicketRepository repository;
+
+  @Inject
+  Clock clock;
+}
+</code></pre>
+<ul>
+<li><strong>Für:</strong> kurz, kein Konstruktor nötig – so führt das Modul <em>CDI</em> ein.</li>
+<li><strong>Gegen:</strong> Felder können nicht <code>final</code> sein; ein Test ohne Container muss sie selbst setzen
+(paketsichtbar lassen oder Reflection). Viele Abhängigkeiten fallen weniger auf als in einer
+langen Parameterliste.</li>
+</ul>
+</div>
+<div class="cu-panel" data-cu-id="methode">
+<p class="cu-schritt">Initialisierungsmethode</p>
+<pre><code class="language-java">@ApplicationScoped
+public class TicketService {
+
+  private TicketRepository repository;
+
+  @Inject
+  void init(TicketRepository repository, Config config) {
+    this.repository = config.cacheEnabled()
+        ? new CachingTicketRepository(repository)
+        : repository;
+  }
+}
+</code></pre>
+<ul>
+<li><strong>Für:</strong> Die Abhängigkeiten lassen sich gleich verarbeiten; eine Oberklasse kann eigene
+Abhängigkeiten anfordern, ohne den Konstruktor der Unterklasse zu ändern. Auch mehrere
+solcher Methoden sind erlaubt.</li>
+<li><strong>Gegen:</strong> selten gebraucht; die Reihenfolge mehrerer Methoden derselben Klasse ist nicht
+festgelegt.</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="cu-panel cu-panel--thema" data-cu-id="producer">
+<h2 id="producer">Producer und Disposer</h2>
+<p>Nicht jede Klasse kannst Du mit einem Scope versehen – <code>java.time.Clock</code>,
+<code>java.net.http.HttpClient</code> oder ein Objekt aus einer Fabrik gehören nicht Dir. Ein
+<strong>Producer</strong> sagt CDI, wie es so ein Objekt bekommt; ein <strong>Disposer</strong> räumt es wieder ab.</p>
+<div class="cu-wahl" data-cu-key="producer">
+<div class="cu-knoepfe" role="group" aria-label="Producer-Variante wählen">
+<button type="button" class="cu-knopf" data-cu-wert="methode">Producer-Methode und -Feld</button>
+<button type="button" class="cu-knopf" data-cu-wert="disposer">Disposer</button>
+<button type="button" class="cu-knopf cu-knopf--neu" data-cu-wert="autoclose"><code>@AutoClose</code> (ab CDI 5.0)</button>
+</div>
+<div class="cu-panel" data-cu-id="methode">
+<p class="cu-schritt">Producer-Methode: <code>@Produces</code> aus <code>jakarta.enterprise.inject</code></p>
+<pre><code class="language-java">@ApplicationScoped
+public class ClockProducer {
+
+  @Produces // @Dependent unless a scope is given
+  Clock clock() {
+    return Clock.systemDefaultZone();
+  }
+}
+</code></pre>
+<pre><code class="language-java">@Inject
+Clock clock; // tests can replace the producer with a fixed clock
+</code></pre>
+<ul>
+<li>Der <strong>Rückgabetyp</strong> ist der Bean-Typ, Qualifier und Scope stehen an der Methode.</li>
+<li>Die Parameter einer Producer-Methode sind selbst Injektionsstellen.</li>
+<li>Ein <strong>Producer-Feld</strong> geht auch, für Werte ohne Logik:
+<code>@Produces @Named(&quot;appVersion&quot;) String version = &quot;1.0&quot;;</code></li>
+<li>Gibt eine Producer-Methode mit <code>@Dependent</code> <code>null</code> zurück, wird <code>null</code> injiziert – mit einem
+normalen Scope ist das ein Fehler.</li>
+</ul>
+</div>
+<div class="cu-panel" data-cu-id="disposer">
+<p class="cu-schritt">Disposer-Methode: <code>@Disposes</code> am Parameter</p>
+<pre><code class="language-java">@ApplicationScoped
+public class HttpClientProducer {
+
+  @Produces
+  @ApplicationScoped
+  HttpClient httpClient() {
+    return HttpClient.newHttpClient();
+  }
+
+  void close(@Disposes HttpClient client) {
+    client.close(); // HttpClient is AutoCloseable since Java 21
+  }
+}
+</code></pre>
+<ul>
+<li>CDI ruft den Disposer auf, <strong>wenn die produzierte Instanz zerstört wird</strong> – bei
+<code>@ApplicationScoped</code> beim Herunterfahren, bei <code>@Dependent</code> mit dem Objekt, das sie hält.</li>
+<li>Der Disposer steht <strong>in derselben Klasse</strong> wie der Producer und passt nach Typ und
+Qualifier. Weitere Parameter werden injiziert.</li>
+<li>Je Producer höchstens ein Disposer.</li>
+</ul>
+</div>
+<div class="cu-panel" data-cu-id="autoclose">
+<p class="cu-schritt"><code>jakarta.enterprise.context.AutoClose</code> <span class="skr-badge cu-badge--neu">ab CDI 5.0 · Jakarta EE 12</span></p>
+<p>Viele Disposer tun nur eines: <code>close()</code> aufrufen. Ab CDI 5.0 übernimmt das <code>@AutoClose</code>.</p>
+<pre><code class="language-java">@ApplicationScoped
+public class HttpClientProducer {
+
+  @Produces
+  @ApplicationScoped
+  @AutoClose // the container calls close() when the bean is destroyed
+  HttpClient httpClient() {
+    return HttpClient.newHttpClient();
+  }
+}
+</code></pre>
+<ul>
+<li><strong>Wo:</strong> an einer Bean-Klasse, einer Producer-Methode, einem Producer-Feld oder einem
+Stereotyp.</li>
+<li><strong>Wann:</strong> beim Zerstören der Instanz, <strong>nach</strong> einem Disposer bzw. <code>@PreDestroy</code>, vor dem
+Zerstören ihrer abhängigen Objekte.</li>
+<li><strong>Nur mit Annotation:</strong> <code>close()</code> ruft CDI nur auf, wenn <code>@AutoClose</code> dasteht <strong>und</strong> die
+Instanz zur Laufzeit <code>AutoCloseable</code> implementiert. Eine Bean, die nur <code>AutoCloseable</code>
+implementiert, wird nicht geschlossen.</li>
+<li><strong>Ausnahmen</strong> aus <code>close()</code> schluckt der Container – Zerstören darf nicht scheitern.</li>
+</ul>
+<p>Der Kurs arbeitet mit Jakarta EE 11 und CDI 4.1. Dort bleibt es beim Disposer.</p>
+</div>
+</div>
+</div>
+<div class="cu-panel cu-panel--thema" data-cu-id="weitere">
+<h2 id="weitere">Weitere Annotationen</h2>
+<p>Alle aus <code>jakarta.enterprise.inject</code>, <code>@Priority</code> aus <code>jakarta.annotation</code>.</p>
+<div class="cu-wahl" data-cu-key="weitere">
+<div class="cu-knoepfe" role="group" aria-label="Annotation wählen">
+<button type="button" class="cu-knopf" data-cu-wert="alternative"><code>@Alternative</code></button>
+<button type="button" class="cu-knopf cu-knopf--neu" data-cu-wert="reserve"><code>@Reserve</code> (ab CDI 5.0)</button>
+<button type="button" class="cu-knopf" data-cu-wert="typed"><code>@Typed</code></button>
+<button type="button" class="cu-knopf" data-cu-wert="vetoed"><code>@Vetoed</code></button>
+<button type="button" class="cu-knopf" data-cu-wert="stereotyp"><code>@Stereotype</code></button>
+<button type="button" class="cu-knopf" data-cu-wert="instance"><code>Instance&lt;T&gt;</code></button>
+</div>
+<div class="cu-panel" data-cu-id="alternative">
+<p class="cu-schritt"><code>@Alternative</code> mit <code>@Priority</code> – eine Bean, die eine andere ersetzt</p>
+<p>Eine Alternative ist <strong>abgeschaltet</strong>, bis man sie auswählt. Mit <code>@Priority</code> ist sie für die
+ganze Anwendung ausgewählt und <strong>verdrängt</strong> die gewöhnliche Bean desselben Typs.</p>
+<pre><code class="language-java">@Alternative
+@Priority(1)
+@ApplicationScoped
+public class FixedClockProducer {
+
+  @Produces
+  Clock clock() {
+    return Clock.fixed(Instant.parse(&quot;2026-01-01T09:00:00Z&quot;), ZoneOffset.UTC);
+  }
+}
+</code></pre>
+<ul>
+<li>Typisch für <strong>Tests</strong> und Umgebungen: eine feste Uhr, ein Repository im Speicher.</li>
+<li>Mehrere ausgewählte Alternativen: Die <strong>höchste</strong> Priorität gewinnt.</li>
+<li>Ohne <code>@Priority</code> wählt man sie je Archiv in der <code>beans.xml</code> aus (<code>&lt;alternatives&gt;</code>).</li>
+</ul>
+</div>
+<div class="cu-panel" data-cu-id="reserve">
+<p class="cu-schritt"><code>jakarta.enterprise.inject.Reserve</code> <span class="skr-badge cu-badge--neu">ab CDI 5.0 · Jakarta EE 12</span></p>
+<p>Das Gegenstück zur Alternative: Eine Reserve ist die <strong>Rückfallebene</strong>. Sie kommt nur zum Zug,
+wenn <strong>keine gewöhnliche Bean</strong> passt – eine Vorgabe, die jede echte Implementierung
+überschreibt, ohne dass jemand etwas auswählen muss.</p>
+<pre><code class="language-java">@Reserve
+@Priority(1) // selects the reserve for the application
+@ApplicationScoped
+public class InMemoryTicketRepository implements TicketRepository { … }
+</code></pre>
+<pre><code class="language-java">@ApplicationScoped
+public class JpaTicketRepository implements TicketRepository { … } // wins, if present
+</code></pre>
+<ul>
+<li><strong>Auswählen mit <code>@Priority</code>:</strong> Ohne Auswahl ist eine Reserve für Injektion, Lookup und
+Namen unsichtbar. Anders als eine Alternative lässt sie sich <strong>nicht</strong> in der <code>beans.xml</code>
+auswählen.</li>
+<li><strong>Mehrere Reserven:</strong> Die <strong>höchste</strong> Priorität gewinnt; bei Gleichstand ist die Abhängigkeit
+mehrdeutig.</li>
+<li><code>@Alternative</code> und <code>@Reserve</code> an derselben Bean sind ein Definitionsfehler.</li>
+<li>Möglich an Klasse, Producer-Methode, Producer-Feld und Stereotyp. Ein Reserve-Producer erbt
+die Priorität seiner Klasse <strong>nicht</strong>.</li>
+<li>Vorbild ist <code>@DefaultBean</code> aus Quarkus.</li>
+</ul>
+</div>
+<div class="cu-panel" data-cu-id="typed">
+<p class="cu-schritt"><code>@Typed</code> – die Bean-Typen einschränken</p>
+<pre><code class="language-java">@Typed(CachingTicketRepository.class) // not a TicketRepository for CDI
+@ApplicationScoped
+public class CachingTicketRepository implements TicketRepository { … }
+</code></pre>
+<ul>
+<li>Ohne <code>@Typed</code> wären <code>JpaTicketRepository</code> und <code>CachingTicketRepository</code> beide ein
+<code>TicketRepository</code> – mehrdeutig. Mit <code>@Typed</code> zählt nur der genannte Typ (und <code>Object</code>).</li>
+<li>Auch an Producer-Methoden und -Feldern möglich.</li>
+</ul>
+</div>
+<div class="cu-panel" data-cu-id="vetoed">
+<p class="cu-schritt"><code>@Vetoed</code> – keine Bean, auch wenn sie so aussieht</p>
+<pre><code class="language-java">@Vetoed
+public class TicketTestData { … } // CDI ignores this class completely
+</code></pre>
+<ul>
+<li>An einer Klasse oder an einem Paket (<code>package-info.java</code>). Nützlich in Archiven mit
+<code>bean-discovery-mode=&quot;all&quot;</code>, wo sonst jede Klasse eine Bean wäre.</li>
+<li>Typisch: JPA-Entities, Hilfsklassen, Testdaten.</li>
+</ul>
+</div>
+<div class="cu-panel" data-cu-id="stereotyp">
+<p class="cu-schritt"><code>@Stereotype</code> – mehrere Annotationen unter einem Namen</p>
+<pre><code class="language-java">@Stereotype
+@ApplicationScoped
+@Transactional // jakarta.transaction
+@Retention(RetentionPolicy.RUNTIME)
+@Target(ElementType.TYPE)
+public @interface Service {
+}
+</code></pre>
+<pre><code class="language-java">@Service
+public class TicketService { … } // application-scoped and transactional
+</code></pre>
+<ul>
+<li>Ein Stereotyp darf Scope, Interceptor-Bindings, <code>@Named</code> (ohne Wert), <code>@Alternative</code>,
+<code>@Priority</code> und ab
+CDI 5.0 auch <code>@Reserve</code>, <code>@AutoClose</code> und <code>@Eager</code> tragen – <strong>keine Qualifier</strong>.</li>
+<li>Eingebaut: <code>@Model</code> = <code>@Named</code> + <code>@RequestScoped</code>.</li>
+</ul>
+</div>
+<div class="cu-panel" data-cu-id="instance">
+<p class="cu-schritt"><code>Instance&lt;T&gt;</code> – zur Laufzeit wählen</p>
+<pre><code class="language-java">@Inject
+@Any
+Instance&lt;TicketNotifier&gt; notifiers;
+
+void notifyAll(Ticket ticket) {
+  notifiers.forEach(n -&gt; n.send(ticket)); // every TicketNotifier, whatever its qualifier
+}
+
+TicketNotifier mail() {
+  return notifiers.select(new AnnotationLiteral&lt;Mail&gt;() {}).get();
+}
+</code></pre>
+<ul>
+<li>Prüft <strong>nicht</strong> beim Deployment: <code>isUnsatisfied()</code>, <code>isAmbiguous()</code> und <code>isResolvable()</code>
+fragen vor dem <code>get()</code>.</li>
+<li>Mit <code>@Any</code> passen alle Beans des Typs, nicht nur die mit <code>@Default</code>.</li>
+<li>Instanzen mit <code>@Dependent</code>, die Du per <code>get()</code> holst, gibst Du mit <code>destroy(…)</code> wieder frei.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="skr-callout skr-callout--info">
+<p><strong>Woher CDI kommt:</strong> Viele CDI-Annotationen ersetzen, was früher EJB vorbehalten war –
+Transaktionen, Interceptors, Asynchronität. Den Weg zeigt
+<a class="skr-doclink skr-doclink--visualization" href="../../shared/ejb-zu-cdi/ejb-zu-cdi.html">Von EJB zu CDI</a>.</p>
+</div>
+<blockquote>
+<p><strong>Merksatz:</strong> Das <strong>Paket</strong> sagt, woher eine Annotation kommt; der <strong>Scope</strong>, wie lange
+eine Bean lebt; <strong>Typ und Qualifier</strong>, wohin sie passt. Alles Übrige – Producer,
+Alternativen, Reserven – sind Wege, CDI bei genau diesen drei Fragen eine andere Antwort zu
+geben.</p>
+</blockquote>
+
+  </main>
+  
+
+  <div class="skr-print-contact" aria-hidden="true">
+  <span>Kontakt: https://atvantage-academy.github.io/academy-online/</span>
+  <span>academy@atvantage.com</span>
+</div>
+
+</body>
+</html>

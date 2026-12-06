@@ -43,7 +43,7 @@
 <script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=585e3d6a" defer></script>
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=d04fdfac" defer></script>
 <link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
@@ -93,7 +93,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=585e3d6a"
+     data-index="../../skriptorium/search/de.json?v=d04fdfac"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -325,6 +325,8 @@ Server:</p>
 </div>
 <h3 id="die-persistence-unit-anlegen">Die Persistence Unit anlegen</h3>
 <p>Lege die Datei <code>src/main/resources/META-INF/persistence.xml</code> an:</p>
+<details class="skr-reveal">
+<summary>persistence.xml</summary>
 <pre><code class="language-xml">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
 &lt;persistence xmlns=&quot;https://jakarta.ee/xml/ns/persistence&quot;
              xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot;
@@ -343,6 +345,7 @@ Server:</p>
   &lt;/persistence-unit&gt;
 &lt;/persistence&gt;
 </code></pre>
+</details>
 <blockquote>
 <p><strong>Hinweis:</strong> Die Unit heißt <code>ticketsUnit</code>, nicht <code>tickets</code>. WildFly meldet eine
 Persistence Unit als CDI-Bean ihres Namens an – <code>tickets</code> würde in der JSP das
@@ -357,33 +360,35 @@ Service.</p>
 <h3 id="das-ticket-zur-entity-machen">Das Ticket zur Entity machen</h3>
 <p>Mach die Klasse <code>Ticket</code> zu einer Entity, die in der Tabelle <code>TICKET</code> gespeichert wird:</p>
 <ul>
-<li>Die <code>id</code> ist der Primärschlüssel; die Datenbank vergibt sie.</li>
+<li>Die <code>id</code> ist der Primärschlüssel; beim Speichern erzeugt JPA eine UUID dafür.</li>
 <li><code>status</code> und <code>priority</code> stehen als Text in der Tabelle (<code>OPEN</code>, <code>HIGH</code>), nicht als Zahl.</li>
 </ul>
 <blockquote>
-<p><strong>Hinweis:</strong> Die Annotationen stehen in <code>jakarta.persistence</code>. Gib <code>@GeneratedValue</code>
-<strong>keine</strong> Strategie mit. Mit <code>GenerationType.IDENTITY</code> erzeugt EclipseLink, die
-JPA-Implementierung von Liberty, eine Syntax, die H2 ab Version 2 nicht mehr annimmt.
-Hibernate, die Implementierung von WildFly, kommt mit beidem zurecht.</p>
+<p><strong>Hinweis:</strong> Die Annotationen stehen in <code>jakarta.persistence</code>. Eine UUID erzeugt
+<code>@GeneratedValue(strategy = GenerationType.UUID)</code>, seit Jakarta Persistence 3.1. In der
+Tabelle legt EclipseLink, die JPA-Implementierung von Liberty, die Spalte als <code>BINARY(16)</code>
+an, Hibernate, die von WildFly, als <code>UUID</code> – für die Anwendung macht das keinen
+Unterschied.</p>
 </blockquote>
 <h3 id="den-ticketservice-auf-den-entitymanager-umstellen">Den TicketService auf den EntityManager umstellen</h3>
 <p>Lass Dir im <code>TicketService</code> einen <code>EntityManager</code> der Unit <code>ticketsUnit</code> geben, mit
-<code>@PersistenceContext(unitName = &quot;ticketsUnit&quot;)</code>. Ersetze dann Liste und Zähler:</p>
+<code>@PersistenceContext(unitName = &quot;ticketsUnit&quot;)</code>. Ersetze dann die Map:</p>
 <ul>
-<li><code>findAll()</code> liest alle Tickets mit einer JPQL-Abfrage, nach ID sortiert.</li>
-<li><code>findByStatus(TicketStatus)</code> liest mit einer JPQL-Abfrage und einem benannten Parameter
+<li><code>findAll()</code> liest alle Tickets mit einer JPQL-Abfrage, nach <code>createdAt</code> sortiert.</li>
+<li><code>findByStatus(Ticket.Status)</code> liest mit einer JPQL-Abfrage und einem benannten Parameter
 <code>:status</code>.</li>
-<li><code>findById(long)</code> nutzt <code>find</code> und gibt ein <code>Optional</code> zurück.</li>
+<li><code>findById(UUID)</code> nutzt <code>find</code> und gibt ein <code>Optional</code> zurück.</li>
 <li><code>count()</code> ist neu: die Zahl aller Tickets, mit <code>SELECT COUNT(t) FROM Ticket t</code>.</li>
-<li><code>create(Ticket)</code> setzt <code>createdAt</code> und speichert mit <code>persist</code>. Die ID setzt die
-Datenbank. Die Annotationen der Validierung am Parameter bleiben.</li>
+<li><code>create(Ticket)</code> setzt <code>createdAt</code> und speichert mit <code>persist</code>. Die ID erzeugt jetzt
+JPA, nicht mehr der Service. Die Annotationen der Validierung am Parameter bleiben.</li>
 </ul>
 <p>Entferne die <code>@PostConstruct</code>-Methode mit den Beispieldaten – sie zieht im nächsten Schritt
 um.</p>
 <blockquote>
 <p><strong>Hinweis:</strong> JPQL fragt Entities und ihre Felder ab, nicht Tabellen und Spalten:
-<code>SELECT t FROM Ticket t WHERE t.status = :status ORDER BY t.id</code>. Übergib
-<code>Ticket.class</code> an <code>createQuery</code>, dann bekommst Du eine typisierte Liste.</p>
+<code>SELECT t FROM Ticket t WHERE t.status = :status ORDER BY t.createdAt</code>. Übergib
+<code>Ticket.class</code> an <code>createQuery</code>, dann bekommst Du eine typisierte Liste. Die Methoden des
+Service geben weiter Streams heraus – <code>getResultList().stream()</code>.</p>
 </blockquote>
 <blockquote>
 <p><strong>Hinweis:</strong> <code>persist</code> braucht eine laufende Transaktion. Markiere <code>create</code> mit

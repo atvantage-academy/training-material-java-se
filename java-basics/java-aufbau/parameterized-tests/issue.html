@@ -43,7 +43,7 @@
 <script src="../../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../../" data-index="../../../skriptorium/search/de.json?v=585e3d6a" defer></script>
+        data-base="../../../" data-index="../../../skriptorium/search/de.json?v=d04fdfac" defer></script>
 <link rel="stylesheet" href="../../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../../themes/atvantage/assets/icon-180.png">
@@ -93,7 +93,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../../skriptorium/search/de.json?v=585e3d6a"
+     data-index="../../../skriptorium/search/de.json?v=d04fdfac"
      data-base="../../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -195,6 +195,8 @@ mit dem <code>Room</code> aus <em>JUnit</em>.</p>
 <h3 id="leg-die-testklasse-an">Leg die Testklasse an</h3>
 <p>Leg im Package <code>aufbau.junit</code> unter <code>src/test/java</code> die Datei <code>RoomParameterizedTest.java</code> an. Die
 Fälle stehen als Text-Block – eine Zeile je Durchlauf:</p>
+<details class="skr-reveal">
+<summary>RoomParameterizedTest</summary>
 <pre><code class="language-java">package aufbau.junit;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -216,6 +218,7 @@ class RoomParameterizedTest {
     }
 }
 </code></pre>
+</details>
 <p>Starte den Test in Deiner IDE und sieh Dir an, wie die vier Durchläufe heißen.</p>
 <h3 id="prüf-mehrere-werte-mit-einem-test">Prüf mehrere Werte mit einem Test</h3>
 <p>Ein Raum mit Kapazität <code>0</code> oder <code>-1</code> lässt sich nicht anlegen. Statt zwei fast gleicher

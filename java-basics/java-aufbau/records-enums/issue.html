@@ -43,7 +43,7 @@
 <script src="../../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../../" data-index="../../../skriptorium/search/de.json?v=585e3d6a" defer></script>
+        data-base="../../../" data-index="../../../skriptorium/search/de.json?v=d04fdfac" defer></script>
 <link rel="stylesheet" href="../../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../../themes/atvantage/assets/icon-180.png">
@@ -93,7 +93,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../../skriptorium/search/de.json?v=585e3d6a"
+     data-index="../../../skriptorium/search/de.json?v=d04fdfac"
      data-base="../../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -199,6 +199,8 @@ Raumarten als Enum.</p>
 <p>Im Ordner <code>src/main/java</code> und im Ordner <code>src/test/java</code> Deines Projekts <code>java-aufbau</code> lege
 je das Package <code>aufbau.records</code> an. Speichere die Klasse als <code>Room.java</code> im Package
 <code>aufbau.records</code> unter <code>src/main/java</code>:</p>
+<details class="skr-reveal">
+<summary>Room</summary>
 <pre><code class="language-java">package aufbau.records;
 
 import java.util.Objects;
@@ -272,7 +274,10 @@ public class Room {
     }
 }
 </code></pre>
+</details>
 <p>Speichere die Tests als <code>RoomTest.java</code> im Package <code>aufbau.records</code> unter <code>src/test/java</code>:</p>
+<details class="skr-reveal">
+<summary>RoomTest</summary>
 <pre><code class="language-java">package aufbau.records;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -326,6 +331,7 @@ class RoomTest {
     }
 }
 </code></pre>
+</details>
 <p>Starte die Tests in der IDE – sie müssen grün sein, bevor Du etwas umbaust.</p>
 <h3 id="die-klasse-als-record-umbauen">Die Klasse als Record umbauen</h3>
 <p><strong>Bevor Du umbaust:</strong> Notiere, welche der fünf Tests nach dem Umbau Deiner Meinung

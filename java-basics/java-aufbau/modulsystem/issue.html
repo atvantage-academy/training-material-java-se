@@ -43,7 +43,7 @@
 <script src="../../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../../" data-index="../../../skriptorium/search/de.json?v=585e3d6a" defer></script>
+        data-base="../../../" data-index="../../../skriptorium/search/de.json?v=d04fdfac" defer></script>
 <link rel="stylesheet" href="../../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../../themes/atvantage/assets/icon-180.png">
@@ -93,7 +93,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../../skriptorium/search/de.json?v=585e3d6a"
+     data-index="../../../skriptorium/search/de.json?v=d04fdfac"
      data-base="../../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -237,12 +237,17 @@ diese Struktur – unter <code>src</code> je Modul ein Ordner mit dem Namen des 
 }
 </code></pre>
 <p><code>src/booking.api/booking/api/Room.java</code>:</p>
+<details class="skr-reveal">
+<summary>Room</summary>
 <pre><code class="language-java">package booking.api;
 
 public record Room(String id, int capacity) {
 }
 </code></pre>
+</details>
 <p><code>src/booking.api/booking/api/NotificationChannel.java</code>:</p>
+<details class="skr-reveal">
+<summary>NotificationChannel</summary>
 <pre><code class="language-java">package booking.api;
 
 public interface NotificationChannel {
@@ -252,6 +257,7 @@ public interface NotificationChannel {
     void send(String message);
 }
 </code></pre>
+</details>
 <p><strong>Modul <code>booking.core</code></strong> – braucht die API, exportiert nur <code>booking.core</code>, lädt
 Kanäle und bietet selbst einen an. <code>src/booking.core/module-info.java</code>:</p>
 <pre><code class="language-java">module booking.core {
@@ -262,6 +268,8 @@ Kanäle und bietet selbst einen an. <code>src/booking.core/module-info.java</cod
 }
 </code></pre>
 <p><code>src/booking.core/booking/core/BookingService.java</code>:</p>
+<details class="skr-reveal">
+<summary>BookingService</summary>
 <pre><code class="language-java">package booking.core;
 
 import booking.api.NotificationChannel;
@@ -292,7 +300,10 @@ public class BookingService {
     }
 }
 </code></pre>
+</details>
 <p><code>src/booking.core/booking/core/internal/EmailChannel.java</code>:</p>
+<details class="skr-reveal">
+<summary>EmailChannel</summary>
 <pre><code class="language-java">package booking.core.internal;
 
 import booking.api.NotificationChannel;
@@ -311,12 +322,15 @@ public class EmailChannel implements NotificationChannel {
     }
 }
 </code></pre>
+</details>
 <p><strong>Modul <code>booking.app</code></strong> – braucht nur den Kern. <code>src/booking.app/module-info.java</code>:</p>
 <pre><code class="language-java">module booking.app {
     requires booking.core;
 }
 </code></pre>
 <p><code>src/booking.app/booking/app/BookingApp.java</code>:</p>
+<details class="skr-reveal">
+<summary>BookingApp</summary>
 <pre><code class="language-java">package booking.app;
 
 import booking.api.Room;
@@ -331,6 +345,7 @@ public class BookingApp {
     }
 }
 </code></pre>
+</details>
 <p><code>src/booking.app/booking/app/ChannelInspector.java</code> – sie liest per Reflection ein
 privates Feld des Service:</p>
 <pre><code class="language-java">package booking.app;

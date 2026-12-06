@@ -43,7 +43,7 @@
 <script src="../../../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../../../" data-index="../../../../skriptorium/search/de.json?v=585e3d6a" defer></script>
+        data-base="../../../../" data-index="../../../../skriptorium/search/de.json?v=d04fdfac" defer></script>
 <link rel="stylesheet" href="../../../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../../../themes/atvantage/assets/icon-180.png">
@@ -93,7 +93,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../../../skriptorium/search/de.json?v=585e3d6a"
+     data-index="../../../../skriptorium/search/de.json?v=d04fdfac"
      data-base="../../../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -269,6 +269,8 @@ import java.util.List;
 import java.util.Optional;
 </code></pre>
 <p>Ersetze <strong>Zeilen 11 bis 22</strong>, die ganze Klasse:</p>
+<details class="skr-reveal">
+<summary>Warteschlange</summary>
 <pre><code class="language-java">public class Warteschlange&lt;E&gt; implements Iterable&lt;E&gt; {
 
     private final List&lt;E&gt; aufträge = new ArrayList&lt;E&gt;();
@@ -299,6 +301,7 @@ import java.util.Optional;
     }
 }
 </code></pre>
+</details>
 <p><code>getFirst()</code> und <code>getLast()</code> mit <code>Optional</code> bleiben, wie die Aufrufer sie kennen – die
 Warteschlange ist keine <code>List</code> mehr und erbt deshalb nichts, was dem widerspricht. Die
 Alternative, die eigenen Methoden umzubenennen, ändert alle Aufrufer. Einen

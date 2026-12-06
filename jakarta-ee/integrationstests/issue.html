@@ -43,7 +43,7 @@
 <script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=585e3d6a" defer></script>
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=d04fdfac" defer></script>
 <link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
@@ -93,7 +93,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=585e3d6a"
+     data-index="../../skriptorium/search/de.json?v=d04fdfac"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -197,7 +197,7 @@
 </div>
 </details>
 </div>
-<p>Bisher prüfst Du nach jeder Änderung im Browser und mit <code>curl</code>, ob noch alles geht. Bald
+<p>Bisher prüfst Du nach jeder Änderung im Browser, ob noch alles geht. Bald
 baust Du die App um, ohne dass sich von außen etwas ändern darf. Dafür brauchst Du ein
 Sicherheitsnetz: Tests, die die App so benutzen wie der Browser – über HTTP gegen den
 laufenden Server. Wo dabei Test, Anwendung und Datenbank laufen, zeigt Reiter A der
@@ -335,6 +335,8 @@ Adresse der App als System-Property mit:</p>
 <p>Lege unter <code>src/test/java</code> im Paket <code>de.schulung.tickets</code> die Klasse <code>TicketServletsIT</code> an.
 Das Gerüst setzt die Basis-URL und liefert eindeutige Titel; der erste Test prüft die Liste.
 Die Importe für die weiteren Tests stehen schon darin:</p>
+<details class="skr-reveal">
+<summary>TicketServletsIT</summary>
 <pre><code class="language-java">package de.schulung.tickets;
 
 import io.restassured.RestAssured;
@@ -375,6 +377,7 @@ class TicketServletsIT {
   }
 }
 </code></pre>
+</details>
 <h3 id="die-tests-mit-maven-ausführen">Die Tests mit Maven ausführen</h3>
 <p>Beende den Dev-Modus, falls er läuft – der Server kann nicht zweimal auf Port 9080 starten.</p>
 <div class="skr-tabs" data-skr-tabs-group="server">
@@ -406,7 +409,7 @@ wieder stoppt. Am Ende steht <code>BUILD SUCCESS</code>.</p>
 	<tbody>
 			<tr>
 					<td><code>unknownIdIsNotFound</code></td>
-					<td><code>GET /tickets?id=999999</code></td>
+					<td><code>GET /tickets?id=</code> mit einer zufälligen UUID</td>
 					<td>Status 404</td>
 			</tr>
 			<tr>

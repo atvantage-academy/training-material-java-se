@@ -43,7 +43,7 @@
 <script src="../../../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../../../" data-index="../../../../skriptorium/search/de.json?v=585e3d6a" defer></script>
+        data-base="../../../../" data-index="../../../../skriptorium/search/de.json?v=d04fdfac" defer></script>
 <link rel="stylesheet" href="../../../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../../../themes/atvantage/assets/icon-180.png">
@@ -93,7 +93,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../../../skriptorium/search/de.json?v=585e3d6a"
+     data-index="../../../../skriptorium/search/de.json?v=d04fdfac"
      data-base="../../../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -295,6 +295,8 @@ den Schalter.</p>
 kennzeichne sie dort als Notlösung.</p>
 <p>Damit die Option nicht jeder von Hand mitgeben muss, gehört sie in den Build. Ergänze
 in <code>inkompatibilitaeten/laufzeit/reflection/pom.xml</code> nach <strong>Zeile 19</strong> (<code>&lt;/properties&gt;</code>):</p>
+<details class="skr-reveal">
+<summary>pom.xml</summary>
 <pre><code class="language-xml">  &lt;!--
     EINE NOTLÖSUNG, KEINE BEHEBUNG: Der Monitor liest ein privates Feld von ArrayList.
     Die Option muss überall stehen, wo der Code läuft – im Test, im Startskript, im
@@ -324,6 +326,7 @@ in <code>inkompatibilitaeten/laufzeit/reflection/pom.xml</code> nach <strong>Zei
     &lt;/plugins&gt;
   &lt;/build&gt;
 </code></pre>
+</details>
 <p>Das <code>maven-surefire-plugin</code> gibt die Option an die Tests weiter, der Manifest-Eintrag
 an ein ausführbares JAR. Fehlt sie an einer Stelle, an der der Code läuft, bricht es
 dort.</p>

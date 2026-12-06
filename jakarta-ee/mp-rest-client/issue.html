@@ -43,7 +43,7 @@
 <script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=585e3d6a" defer></script>
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=d04fdfac" defer></script>
 <link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
@@ -93,7 +93,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=585e3d6a"
+     data-index="../../skriptorium/search/de.json?v=d04fdfac"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -212,6 +212,8 @@ Der <code>users-service</code> kommt als zweites Projekt daneben.</p>
 fünf Dateien, die Du nur kopierst – unter WildFly entfällt die <code>server.xml</code>.
 Wie die Ticket-App kennt seine <code>pom.xml</code> die Profile <code>liberty</code> und <code>wildfly</code>.</p>
 <p><code>users-service/pom.xml</code>:</p>
+<details class="skr-reveal">
+<summary>pom.xml</summary>
 <pre><code class="language-xml">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
 &lt;project xmlns=&quot;http://maven.apache.org/POM/4.0.0&quot;
          xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot;
@@ -436,10 +438,13 @@ Wie die Ticket-App kennt seine <code>pom.xml</code> die Profile <code>liberty</c
   &lt;/profiles&gt;
 &lt;/project&gt;
 </code></pre>
+</details>
 <div class="skr-tabs" data-skr-tabs-group="server">
 <details class="skr-tabs__panel" name="users-service-konfigurieren" open>
 <summary>Open Liberty</summary>
 <p><code>users-service/src/main/config/liberty/server.xml</code>:</p>
+<details class="skr-reveal">
+<summary>server.xml</summary>
 <pre><code class="language-xml">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
 &lt;server description=&quot;Users-Service&quot;&gt;
 
@@ -457,6 +462,7 @@ Wie die Ticket-App kennt seine <code>pom.xml</code> die Profile <code>liberty</c
 &lt;/server&gt;
 </code></pre>
 </details>
+</details>
 <details class="skr-tabs__panel" name="users-service-konfigurieren">
 <summary>WildFly</summary>
 <p>Eine eigene Datei brauchst Du nicht: Die Layer <code>jaxrs</code>, <code>jsonb</code> und <code>cdi</code> im Profil
@@ -466,12 +472,17 @@ Verwaltung.</p>
 </details>
 </div>
 <p><code>users-service/src/main/java/de/schulung/users/User.java</code>:</p>
+<details class="skr-reveal">
+<summary>User</summary>
 <pre><code class="language-java">package de.schulung.users;
 
 public record User(String login, String name) {
 }
 </code></pre>
+</details>
 <p><code>users-service/src/main/java/de/schulung/users/UsersApplication.java</code>:</p>
+<details class="skr-reveal">
+<summary>UsersApplication</summary>
 <pre><code class="language-java">package de.schulung.users;
 
 import jakarta.ws.rs.ApplicationPath;
@@ -481,7 +492,10 @@ import jakarta.ws.rs.core.Application;
 public class UsersApplication extends Application {
 }
 </code></pre>
+</details>
 <p><code>users-service/src/main/java/de/schulung/users/UsersResource.java</code>:</p>
+<details class="skr-reveal">
+<summary>UsersResource</summary>
 <pre><code class="language-java">package de.schulung.users;
 
 import jakarta.enterprise.context.ApplicationScoped;
@@ -517,6 +531,7 @@ public class UsersResource {
   }
 }
 </code></pre>
+</details>
 <div class="skr-tabs" data-skr-tabs-group="server">
 <details class="skr-tabs__panel" name="users-service-starten" open>
 <summary>Open Liberty</summary>
@@ -684,6 +699,8 @@ vorbereitete Antworten gibt – ohne zweiten Server, ohne Container.</p>
 &lt;/dependency&gt;
 </code></pre>
 <p>Leg <code>src/test/java/de/schulung/tickets/AssigneeIT.java</code> mit diesem Gerüst an:</p>
+<details class="skr-reveal">
+<summary>AssigneeIT</summary>
 <pre><code class="language-java">package de.schulung.tickets;
 
 import com.github.tomakehurst.wiremock.WireMockServer;
@@ -752,6 +769,7 @@ class AssigneeIT {
   // TODO ticketForUnknownAssigneeIsRejected
 }
 </code></pre>
+</details>
 <p>Schreib die beiden Tests:</p>
 <ul>
 <li><code>ticketForKnownAssigneeIsCreated</code>: Ein Ticket mit eindeutigem Titel für <code>alice</code> anlegen;

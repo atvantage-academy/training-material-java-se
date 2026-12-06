@@ -43,7 +43,7 @@
 <script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=585e3d6a" defer></script>
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=d04fdfac" defer></script>
 <link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
@@ -93,7 +93,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=585e3d6a"
+     data-index="../../skriptorium/search/de.json?v=d04fdfac"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -179,7 +179,7 @@
 <div class="skr-guide-done">
 <h3 id="repository">Repository</h3>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Im Paket de.schulung.tickets.persistence liegt das Interface TicketRepository; es erweitert CrudRepository&lt;TicketEntity, Long&gt; und hat keine Implementierung im Projekt." disabled="disabled"> Im Paket <code>de.schulung.tickets.persistence</code> liegt das Interface <code>TicketRepository</code>; es erweitert <code>CrudRepository&lt;TicketEntity, Long&gt;</code> und hat keine Implementierung im Projekt.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Im Paket de.schulung.tickets.persistence liegt das Interface TicketRepository; es erweitert CrudRepository&lt;TicketEntity, UUID&gt; und hat keine Implementierung im Projekt." disabled="disabled"> Im Paket <code>de.schulung.tickets.persistence</code> liegt das Interface <code>TicketRepository</code>; es erweitert <code>CrudRepository&lt;TicketEntity, UUID&gt;</code> und hat keine Implementierung im Projekt.</li>
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="TicketRepository enthält eine Abfrage nach Status (per Methodenname, unter WildFly mit @Find und @By), eine mit @Find ohne Parameter und eine mit @Query." disabled="disabled"> <code>TicketRepository</code> enthält eine Abfrage nach Status (per Methodenname, unter WildFly mit <code>@Find</code> und <code>@By</code>), eine mit <code>@Find</code> ohne Parameter und eine mit <code>@Query</code>.</li>
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="In der server.xml steht das Feature data-1.0 bzw. im Profil wildfly der Layer jakarta-data samt Annotationsprozessor." disabled="disabled"> In der <code>server.xml</code> steht das Feature <code>data-1.0</code> bzw. im Profil <code>wildfly</code> der Layer <code>jakarta-data</code> samt Annotationsprozessor.</li>
 </ul>
@@ -288,7 +288,7 @@ weitere Abhängigkeit zum Übersetzen brauchst Du nicht.</p>
 </div>
 <h3 id="das-repository-deklarieren">Das Repository deklarieren</h3>
 <p>Lege im Paket <code>de.schulung.tickets.persistence</code> das Interface <code>TicketRepository</code> an. Es
-erweitert <code>CrudRepository&lt;TicketEntity, Long&gt;</code> und trägt <code>@Repository</code>. Deklariere darin die
+erweitert <code>CrudRepository&lt;TicketEntity, UUID&gt;</code> und trägt <code>@Repository</code>. Deklariere darin die
 Abfragen, die der <code>JpaTicketSink</code> heute von Hand schreibt:</p>
 <ul>
 <li>alle Tickets mit einem Status, nach ID sortiert – <strong>per Methodenname</strong> (unter WildFly
@@ -298,7 +298,7 @@ anders, siehe nächster Schritt),</li>
 </ul>
 <blockquote>
 <p><strong>Hinweis:</strong> Bei einer Abfrage per Methodenname ergibt sich die Bedingung aus dem Namen:
-<code>findBy</code> + Attribut der Entity. Die Sortierung legt <code>@OrderBy(&quot;id&quot;)</code> fest. Eine Methode mit
+<code>findBy</code> + Attribut der Entity. Die Sortierung legt <code>@OrderBy(&quot;createdAt&quot;)</code> fest. Eine Methode mit
 <code>@Find</code> und ohne Parameter liefert alle Entities; ihr Name ist frei. In JDQL steht <code>THIS</code>
 für die Entity selbst: <code>SELECT COUNT(THIS) FROM TicketEntity</code>. <code>findById</code> und <code>insert</code>
 musst Du nicht deklarieren – sie kommen aus <code>CrudRepository</code>.</p>
@@ -326,8 +326,8 @@ und den <code>@PersistenceUnit</code> am Sink brauchst Du nicht.</p>
 <p>Eine Abfrage per Methodenname kann Hibernate nicht umsetzen – sie ist in Jakarta Data 1.0
 optional. Schreib <code>findByStatus</code> deshalb mit <code>@Find</code> und nenne das Attribut mit <code>@By</code>:</p>
 <pre><code class="language-java">@Find
-@OrderBy(&quot;id&quot;)
-List&lt;TicketEntity&gt; findByStatus(@By(&quot;status&quot;) TicketStatus status);
+@OrderBy(&quot;createdAt&quot;)
+List&lt;TicketEntity&gt; findByStatus(@By(&quot;status&quot;) Ticket.Status status);
 </code></pre>
 <blockquote>
 <p><strong>Hinweis:</strong> Die Musterlösung läuft auf beiden Servern und nennt die WildFly-Fassung

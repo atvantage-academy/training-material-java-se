@@ -43,7 +43,7 @@
 <script src="../../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../../" data-index="../../../skriptorium/search/de.json?v=585e3d6a" defer></script>
+        data-base="../../../" data-index="../../../skriptorium/search/de.json?v=d04fdfac" defer></script>
 <link rel="stylesheet" href="../../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../../themes/atvantage/assets/icon-180.png">
@@ -93,7 +93,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../../skriptorium/search/de.json?v=585e3d6a"
+     data-index="../../../skriptorium/search/de.json?v=d04fdfac"
      data-base="../../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -194,8 +194,9 @@ tragen je eine naheliegende Erwartung.</p>
 suchen</em> und mit <code>Room</code> aus <em>Den Raum mit JUnit testen</em> (Package <code>aufbau.junit</code>).</p>
 <h2 id="arbeitsschritte">Arbeitsschritte</h2>
 <h3 id="kopiere-die-tests">Kopiere die Tests</h3>
-<p>Kopiere beide Klassen ins Package <code>aufbau.lambdas</code> unter <code>src/test/java</code>.</p>
-<p><code>BoxingInLambdasTest.java</code>:</p>
+<p>Kopiere beide Klassen ins Package <code>aufbau.lambdas</code> unter <code>src/test/java</code>:</p>
+<details class="skr-reveal">
+<summary>BoxingInLambdasTest</summary>
 <pre><code class="language-java">package aufbau.lambdas;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -229,7 +230,9 @@ class BoxingInLambdasTest {
     }
 }
 </code></pre>
-<p><code>LambdaPitfallsTest.java</code>:</p>
+</details>
+<details class="skr-reveal">
+<summary>LambdaPitfallsTest</summary>
 <pre><code class="language-java">package aufbau.lambdas;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
@@ -376,6 +379,7 @@ class LambdaPitfallsTest {
     }
 }
 </code></pre>
+</details>
 <h3 id="sag-die-kosten-des-autoboxings-vorher">Sag die Kosten des Autoboxings vorher</h3>
 <p>Schätz, wie lange <code>sumWithFunctionOfLong</code> läuft, und notier die Zahl. Entferne
 <code>@Disabled</code> und starte die Testklasse in der IDE.</p>

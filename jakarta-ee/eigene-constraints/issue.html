@@ -43,7 +43,7 @@
 <script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=585e3d6a" defer></script>
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=d04fdfac" defer></script>
 <link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
@@ -93,7 +93,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=585e3d6a"
+     data-index="../../skriptorium/search/de.json?v=d04fdfac"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -279,6 +279,8 @@ Implementierung von Bean Validation mit, im Unit-Test niemand. Ergänze in der <
 <p>Leg unter <code>src/test/java</code> im Package <code>de.schulung.tickets.domain.validation</code> die Klasse
 <code>TicketConstraintsTest</code> an. Sie prüft die Constraints an einem kleinen eigenen Record, damit der
 Test nicht von den übrigen Regeln des <code>Ticket</code> abhängt:</p>
+<details class="skr-reveal">
+<summary>TicketConstraintsTest</summary>
 <pre><code class="language-java">package de.schulung.tickets.domain.validation;
 
 import jakarta.validation.ConstraintViolation;
@@ -329,6 +331,7 @@ class TicketConstraintsTest {
   // TODO: due date missing, exactly one year ahead, one year and one day ahead
 }
 </code></pre>
+</details>
 <p>Schreib die Tests für die <code>TODO</code>s und starte die Unit-Tests ohne Server:</p>
 <pre><code class="language-bash">mvn test
 </code></pre>

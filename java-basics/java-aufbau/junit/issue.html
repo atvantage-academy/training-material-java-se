@@ -43,7 +43,7 @@
 <script src="../../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../../" data-index="../../../skriptorium/search/de.json?v=585e3d6a" defer></script>
+        data-base="../../../" data-index="../../../skriptorium/search/de.json?v=d04fdfac" defer></script>
 <link rel="stylesheet" href="../../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../../themes/atvantage/assets/icon-180.png">
@@ -93,7 +93,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../../skriptorium/search/de.json?v=585e3d6a"
+     data-index="../../../skriptorium/search/de.json?v=d04fdfac"
      data-base="../../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -191,6 +191,8 @@ der Raumbuchung, die sich durch den Kurs zieht.</p>
 <h2 id="arbeitsschritte">Arbeitsschritte</h2>
 <h3 id="einen-raum-der-raumbuchung-übernehmen">Einen Raum der Raumbuchung übernehmen</h3>
 <p>Im Ordner <code>src/main/java</code> lege das Package <code>aufbau.junit</code> an und darin <code>Room.java</code>:</p>
+<details class="skr-reveal">
+<summary>Room</summary>
 <pre><code class="language-java">package aufbau.junit;
 
 import java.time.LocalDate;
@@ -238,10 +240,13 @@ public class Room {
     }
 }
 </code></pre>
+</details>
 <h3 id="den-raum-testen">Den Raum testen</h3>
 <p>Im Ordner <code>src/test/java</code> lege ebenfalls das Package <code>aufbau.junit</code> an und darin
 <code>RoomTest.java</code>. Sie bringt schon
 einen frischen Raum für jeden Test und einen ersten Test mit:</p>
+<details class="skr-reveal">
+<summary>RoomTest</summary>
 <pre><code class="language-java">package aufbau.junit;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -271,6 +276,7 @@ class RoomTest {
     }
 }
 </code></pre>
+</details>
 <p>Ergänze die Klasse um die folgenden zwei Tests und starte die Testklasse nach jedem Test in der IDE.</p>
 <p><strong>1. Nummer, Name und Kapazität.</strong> Ein neuer Raum behält Nummer, Name und Kapazität. Gib dem Test mit
 <code>@DisplayName</code> einen Namen, der im Bericht lesbar ist.</p>

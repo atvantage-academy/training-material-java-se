@@ -1,0 +1,261 @@
+/* Bühnenbild „Der CDI-Topf“. Anordnung, Topf und Linien – Farben aus den Tokens des
+   Skriptoriums (--skr-*) und den Tönen der Erweiterung (--skr-didaktikon-tone-*), die
+   beide eine dunkle Fassung mitbringen. */
+
+.topf-buehne {
+  container-type: inline-size;
+  min-height: 100%;
+}
+
+/* Drei Spalten: Du – Topf – Server. Die Lücken sind breit, weil dort die Linien laufen. */
+.topf {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(15rem, 1fr) minmax(12rem, 0.8fr);
+  gap: clamp(1.5rem, 0.8rem + 2.5vw, 3.5rem);
+  align-items: start;
+}
+@container (max-width: 860px) {
+  .topf { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+}
+
+.topf__spalte { display: flex; flex-direction: column; gap: var(--skr-space-4); min-width: 0; }
+.topf__szene[hidden] { display: none; }
+.topf__szene { display: flex; flex-direction: column; gap: var(--skr-space-3); min-width: 0; }
+
+/* --- Linien ---------------------------------------------------------------- */
+.topf__draehte {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 5;
+}
+.topf__draht { fill: none; stroke-width: 2.5; stroke-linecap: round; }
+.topf__draht--inject { stroke: var(--skr-color-accent); }
+.topf__draht--hinein { stroke: var(--skr-color-ink-muted); stroke-dasharray: 7 6; }
+.topf__draht--heraus { stroke: var(--skr-color-success); stroke-dasharray: 2 6; stroke-width: 3; }
+.topf__spitze--inject { fill: var(--skr-color-accent); }
+.topf__spitze--hinein { fill: var(--skr-color-ink-muted); }
+.topf__spitze--heraus { fill: var(--skr-color-success); }
+
+/* Neue Linien entstehen sichtbar: die durchgezogene wird gezogen, die gestrichelten
+   laufen in Pfeilrichtung an. */
+@media (prefers-reduced-motion: no-preference) {
+  .topf__draht--inject.topf__draht--neu { animation: topf-ziehen 650ms ease-out; }
+  .topf__draht--hinein.topf__draht--neu,
+  .topf__draht--heraus.topf__draht--neu { animation: topf-fliessen 1200ms linear 2; }
+}
+@keyframes topf-ziehen {
+  from { stroke-dasharray: 1200; stroke-dashoffset: 1200; }
+  to   { stroke-dasharray: 1200; stroke-dashoffset: 0; }
+}
+@keyframes topf-fliessen {
+  from { stroke-dashoffset: 52; }
+  to   { stroke-dashoffset: 0; }
+}
+
+/* --- Links: Deine Klassen und Dein Code ------------------------------------ */
+.topf__klassen { display: flex; flex-direction: column; gap: var(--skr-space-2); }
+.topf__klasse {
+  padding: var(--skr-space-2) var(--skr-space-3);
+  border: 2px solid var(--skr-color-border);
+  border-radius: var(--skr-radius);
+  background: var(--skr-color-bg);
+  transition: border-color var(--skr-transition, 200ms);
+}
+.topf__klasse-name {
+  margin: 0;
+  font-family: var(--skr-font-mono);
+  font-weight: var(--skr-fw-bold);
+  color: var(--skr-color-headline);
+}
+.topf__annos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--skr-space-1) var(--skr-space-2);
+  margin: var(--skr-space-1) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.topf__annos:empty { display: none; }
+.topf__anno {
+  margin: 0;
+  padding: 0 var(--skr-space-2);
+  border-radius: 999px;
+  font-family: var(--skr-font-mono);
+  font-size: 0.78em;
+  color: var(--skr-color-ink);
+  background: color-mix(in srgb, var(--skr-color-accent) 14%, var(--skr-color-bg));
+}
+.topf__anno--problem {
+  color: var(--skr-color-ink);
+  background: color-mix(in srgb, var(--skr-color-warning) 28%, var(--skr-color-bg));
+  outline: 1px dashed var(--skr-color-warning);
+}
+
+.topf__code .skr-didaktikon-simulation-code { margin: 0; font-size: 0.8em; }
+.topf__hinweis {
+  margin: 0;
+  padding: var(--skr-space-2) var(--skr-space-3);
+  border-left: 4px solid var(--skr-color-warning);
+  border-radius: var(--skr-radius);
+  background: color-mix(in srgb, var(--skr-color-warning) 14%, var(--skr-color-bg));
+  color: var(--skr-color-ink);
+}
+
+/* --- Mitte: der Topf --------------------------------------------------------- */
+.topf__spalte--topf { align-items: center; }
+.topf__titel {
+  margin: 0;
+  font-weight: var(--skr-fw-bold);
+  color: var(--skr-color-headline);
+  text-align: center;
+}
+.topf__untertitel {
+  display: block;
+  font-weight: var(--skr-fw-medium);
+  font-size: 0.8em;
+  color: var(--skr-color-ink-muted);
+}
+.topf__gefaess {
+  position: relative;
+  width: 100%;
+  max-width: 26rem;
+  aspect-ratio: 320 / 250;
+}
+.topf__bild { display: block; width: 100%; height: 100%; overflow: visible; }
+
+.topf__metall-hell   { stop-color: color-mix(in srgb, var(--skr-color-ink-muted) 22%, var(--skr-color-bg)); }
+.topf__metall-dunkel { stop-color: color-mix(in srgb, var(--skr-color-ink-muted) 55%, var(--skr-color-bg)); }
+.topf__koerper { fill: url(#topf-metall); stroke: var(--skr-color-ink); stroke-width: 2.5; stroke-linejoin: round; }
+.topf__rand    { fill: color-mix(in srgb, var(--skr-color-ink-muted) 40%, var(--skr-color-bg)); stroke: var(--skr-color-ink); stroke-width: 2.5; }
+.topf__bruehe  { fill: color-mix(in srgb, var(--skr-color-accent) 30%, var(--skr-color-bg)); }
+.topf__griff   { fill: none; stroke: var(--skr-color-ink); stroke-width: 6; stroke-linecap: round; }
+.topf__dampf path { fill: none; stroke: var(--skr-color-ink-muted); stroke-width: 3; stroke-linecap: round; opacity: 0.55; }
+.topf__flammen path { fill: var(--skr-color-warning); stroke: var(--skr-color-danger); stroke-width: 1.5; stroke-linejoin: round; }
+
+/* Die Beans liegen IM Topf: über dem Körper, unterhalb des Randes. */
+.topf__inhalt {
+  position: absolute;
+  left: 17%;
+  right: 17%;
+  top: 32%;
+  bottom: 4%;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  gap: var(--skr-space-2);
+}
+/* Ab drei Beans wird es eng im Topf: kleiner setzen, damit alle unter dem Rand bleiben. */
+.topf__inhalt:has(> .topf__bohne:nth-of-type(3)) { row-gap: 0.5rem; font-size: 0.82em; }
+.topf__inhalt:has(> .topf__bohne:nth-of-type(3)) .topf__bohne { padding: 0.05rem 0.6rem; }
+.topf__leer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 58%;
+  margin: 0;
+  text-align: center;
+  font-size: 0.85em;
+  color: var(--skr-color-ink);
+}
+
+.topf__bohne {
+  --topf-ton: var(--skr-didaktikon-tone-1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 100%;
+  padding: 0.2rem 0.75rem;
+  border: 2px solid var(--topf-ton);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--topf-ton) 22%, var(--skr-color-bg));
+  color: var(--skr-color-ink);
+  line-height: 1.2;
+  text-align: center;
+  box-shadow: var(--skr-shadow-1);
+}
+.topf__bohne--server { --topf-ton: var(--skr-didaktikon-tone-3); border-style: dashed; }
+.topf__bohne-name { font-family: var(--skr-font-mono); font-weight: var(--skr-fw-bold); font-size: 0.8em; }
+.topf__bohne-info { font-size: 0.68em; }
+.topf__bohne-etikett { font-family: var(--skr-font-mono); font-size: 0.68em; font-weight: var(--skr-fw-bold); }
+.topf__bohne-etikett[hidden] { display: none; }
+
+/* Hineinlegen: Eine eigene Bean fällt von oben hinein, eine vom Server kommt von rechts. */
+@media (prefers-reduced-motion: no-preference) {
+  .topf__bohne.is-new { animation: topf-eintauchen 700ms cubic-bezier(0.3, 0.7, 0.4, 1.2); }
+  .topf__bohne--server.is-new { animation: topf-einschwenken 700ms ease-out; }
+  .topf__chip.is-new { animation: topf-einschwenken 500ms ease-out; }
+}
+@keyframes topf-eintauchen {
+  0%   { opacity: 0; transform: translateY(-9rem) scale(0.85); }
+  60%  { opacity: 1; transform: translateY(0.3rem) scale(1.04); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes topf-einschwenken {
+  0%   { opacity: 0; transform: translateX(4rem); }
+  100% { opacity: 1; transform: none; }
+}
+
+.topf__legende {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--skr-space-1) var(--skr-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8em;
+  color: var(--skr-color-ink);
+}
+.topf__legende li { display: flex; align-items: center; gap: var(--skr-space-1); }
+.topf__legende svg { width: 2.2rem; height: 0.6rem; overflow: visible; }
+
+.topf__merksatz {
+  margin: 0;
+  padding: var(--skr-space-3) var(--skr-space-4);
+  border: 2px solid var(--skr-color-accent);
+  border-radius: var(--skr-radius);
+  background: color-mix(in srgb, var(--skr-color-accent) 10%, var(--skr-color-bg));
+  color: var(--skr-color-ink);
+  font-weight: var(--skr-fw-bold);
+  text-align: center;
+}
+.topf__merksatz[hidden] { display: none; }
+
+/* --- Rechts: der Server ------------------------------------------------------ */
+.topf__techniken { display: flex; flex-direction: column; gap: var(--skr-space-2); }
+.topf__tech {
+  padding: var(--skr-space-2) var(--skr-space-3);
+  border: 2px solid var(--skr-color-border);
+  border-radius: var(--skr-radius);
+  background: var(--skr-color-bg);
+}
+.topf__tech-name { margin: 0; font-weight: var(--skr-fw-bold); color: var(--skr-color-headline); line-height: 1.25; }
+.topf__tech-info { margin: 0; font-size: 0.78em; color: var(--skr-color-ink-muted); line-height: 1.3; }
+.topf__chips { display: flex; flex-wrap: wrap; gap: var(--skr-space-1); }
+.topf__chips:not(:empty) { margin-top: var(--skr-space-2); }
+.topf__chip {
+  padding: 0.1rem 0.35rem;
+  border: 1px solid var(--skr-color-border);
+  border-radius: var(--skr-radius);
+  background: var(--skr-color-bg-subtle);
+  color: var(--skr-color-ink);
+  font-family: var(--skr-font-mono);
+  font-size: 0.68em;
+  max-width: 100%;
+}
+
+/* Hervorgehoben ist, worum es im Schritt geht – nicht nur über die Farbe, auch über
+   den dickeren Rahmen. */
+.topf__klasse.is-active,
+.topf__tech.is-active,
+.topf__chip.is-active {
+  border-color: var(--skr-color-accent);
+  box-shadow: 0 0 0 1px var(--skr-color-accent);
+}
+.topf__bohne.is-active { box-shadow: 0 0 0 3px color-mix(in srgb, var(--skr-color-accent) 70%, transparent); }

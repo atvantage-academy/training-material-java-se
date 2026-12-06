@@ -7,11 +7,11 @@
 <meta name="skr-scope" content="training-concept-java-se">
 <script src="../../skriptorium/skr.js?v=597e5686"></script>
 <title>Servlets: Tickets mit einem zweiten Servlet anlegen · ATVANTAGE Academy</title>
-<meta name="description" content="Leg Tickets über ein Formular an: Ein zweites Servlet nimmt den POST entgegen, prüft die Felder und leitet nach Post/Redirect/Get auf die Liste weiter.">
+<meta name="description" content="Leg Tickets über ein Formular an: Ein zweites Servlet nimmt den POST entgegen, prüft die Felder und antwortet nach dem Anlegen so, wie Du es für passend hältst.">
 
 <meta property="og:site_name" content="ATVANTAGE Academy">
 <meta property="og:title" content="Servlets: Tickets mit einem zweiten Servlet anlegen">
-<meta property="og:description" content="Leg Tickets über ein Formular an: Ein zweites Servlet nimmt den POST entgegen, prüft die Felder und leitet nach Post/Redirect/Get auf die Liste weiter.">
+<meta property="og:description" content="Leg Tickets über ein Formular an: Ein zweites Servlet nimmt den POST entgegen, prüft die Felder und antwortet nach dem Anlegen so, wie Du es für passend hältst.">
 <meta property="og:type" content="article">
 <link rel="preload" href="../../themes/atvantage/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../themes/default/theme.css?v=b795c99c" data-skr-source="theme">
@@ -36,14 +36,14 @@
 
 <meta name="generator" content="Skriptorium 2.0.0-rc.32">
 <script type="application/json" id="skr-build-info">{"audience":"learner","extensions":[{"name":"didaktikon","version":"2.0.0-rc.15"},{"name":"fill-table-share","version":null},{"name":"fill-table-choices","version":null}],"internal":false,"languages":["de"],"skriptorium":"2.0.0-rc.32","theme":"didaktikon","themeOptions":["didaktikon"],"themes":[{"name":"didaktikon","version":"2.0.0-rc.15"},{"name":"atvantage","version":"2.2.0"},{"name":"default","version":"2.0.0-rc.32"}]}</script>
-<script type="application/json" id="skr-page-info">{"clientApi":"full","defaultLanguage":"de","description":"Leg Tickets über ein Formular an: Ein zweites Servlet nimmt den POST entgegen, prüft die Felder und leitet nach Post/Redirect/Get auf die Liste weiter.","duration":25,"fields":null,"language":"de","languages":["de"],"layout":"didaktikon.exercise","pageId":"jakarta-ee-servlets-anlegen-uebung","runtimeFragments":null,"siteIndex":"/skriptorium/site.json","title":"Servlets: Tickets mit einem zweiten Servlet anlegen","topics":["Jakarta Servlet","HTTP","Post/Redirect/Get","Ticket-App"],"untranslated":null,"url":"/jakarta-ee/servlets-anlegen/issue.html"}</script>
+<script type="application/json" id="skr-page-info">{"clientApi":"full","defaultLanguage":"de","description":"Leg Tickets über ein Formular an: Ein zweites Servlet nimmt den POST entgegen, prüft die Felder und antwortet nach dem Anlegen so, wie Du es für passend hältst.","duration":25,"fields":null,"language":"de","languages":["de"],"layout":"didaktikon.exercise","pageId":"jakarta-ee-servlets-anlegen-uebung","runtimeFragments":null,"siteIndex":"/skriptorium/site.json","title":"Servlets: Tickets mit einem zweiten Servlet anlegen","topics":["Jakarta Servlet","HTTP","Post/Redirect/Get","Ticket-App"],"untranslated":null,"url":"/jakarta-ee/servlets-anlegen/issue.html"}</script>
 <script type="application/json" id="skr-texts">{"didaktikon.capture":"Capture-Modus","didaktikon.captureExit":"beenden","didaktikon.captureText":"Text einblenden","didaktikon.crosswordAcross":"Waagerecht","didaktikon.crosswordCellAcross":"{number} waagerecht, Buchstabe {position}","didaktikon.crosswordCellDown":"{number} senkrecht, Buchstabe {position}","didaktikon.crosswordDown":"Senkrecht","didaktikon.crosswordHintLetter":"Tipp: Buchstabe","didaktikon.crosswordHintWord":"Tipp: Wort","didaktikon.crosswordRestart":"Neu beginnen","didaktikon.crosswordRestartText":"Deine Eingaben in diesem Rätsel werden gelöscht.","didaktikon.crosswordRestartTitle":"Kreuzworträtsel neu beginnen?","didaktikon.crosswordReveal":"Auflösen","didaktikon.crosswordRevealText":"Alle Felder werden ausgefüllt.","didaktikon.crosswordRevealTitle":"Kreuzworträtsel auflösen?","didaktikon.crosswordSolution":"Lösungswort","didaktikon.crosswordSolutionCell":"Lösungswort, Buchstabe {position}","didaktikon.crosswordSolved":"Gelöst – alle Begriffe stimmen.","didaktikon.doclinkCrossword":"Kreuzworträtsel","didaktikon.doclinkExercise":"Übung","didaktikon.doclinkQuiz":"Wissens-Check","didaktikon.doclinkSimulation":"Simulation","didaktikon.doclinkVisualization":"Visualisierung","didaktikon.exerciseObjectives":"Lernziele","didaktikon.exerciseQuestionsDone":"Du hast die Kontrollfragen beantwortet","didaktikon.exerciseReflectiveQuestions":"Reflexionsfragen","didaktikon.exerciseUserStory":"User Story","didaktikon.fillTableCell":"{row}, {column}","didaktikon.fillTableClear":"Eingaben löschen","didaktikon.fillTableNoStorage":"Dein Browser speichert hier nichts – die Eingaben bleiben nur, solange die Seite offen ist.","didaktikon.moduleBlock":"Grobthema: {block}","didaktikon.moduleDuration":"{minutes} Minuten","didaktikon.moduleMaterial":"Material","didaktikon.moduleMaterialOver":"Das Material dauert zusammen {material}′ – länger als das Modul mit {module}′.","didaktikon.puzzleCancel":"Abbrechen","didaktikon.puzzleClear":"Alle Begriffe löschen","didaktikon.puzzleClearText":"Begriffe, Hinweise und Dein Stand im Rätsel werden gelöscht.","didaktikon.puzzleClearTitle":"Alle Begriffe löschen?","didaktikon.puzzleClue":"Hinweis","didaktikon.puzzleClueAria":"Hinweis zu Begriff {number}","didaktikon.puzzleCopied":"Kopiert!","didaktikon.puzzleDiscard":"Änderungen verwerfen","didaktikon.puzzleDiscardConfirm":"Verwerfen","didaktikon.puzzleDiscardText":"Was Du seit dem Öffnen des Editors an Begriffen und Hinweisen geändert hast, geht verloren.","didaktikon.puzzleDiscardTitle":"Änderungen verwerfen?","didaktikon.puzzleDuplicate":"„{term}“ steht doppelt.","didaktikon.puzzleExport":"Exportieren","didaktikon.puzzleExportLabel":"Code des Rätsels","didaktikon.puzzleExportManual":"Die Zwischenablage ist gesperrt – kopier den Code von Hand.","didaktikon.puzzleHelp":"Hilfe","didaktikon.puzzleImport":"Code importieren","didaktikon.puzzleImportContinue":"Weiter","didaktikon.puzzleImportLabel":"Code einfügen","didaktikon.puzzleImportLoad":"Laden","didaktikon.puzzleImportText":"Die aktuellen Fragen verfallen – das Rätsel aus dem Code ersetzt sie.","didaktikon.puzzleImportTitle":"Rätsel ersetzen?","didaktikon.puzzleImported":"Importiert: {count} Begriffe.","didaktikon.puzzleInvalid":"Dieser Code enthält kein Kreuzworträtsel mit mindestens zwei Begriffen.","didaktikon.puzzleModeEdit":"Bearbeiten","didaktikon.puzzleNoClue":"„{term}“ hat noch keinen Hinweis.","didaktikon.puzzleNoScript":"Das Kreuzworträtsel zum Selbstbauen braucht JavaScript.","didaktikon.puzzleNoSolution":"Das Lösungswort lässt sich nicht im Gitter legen – ein Buchstabe fehlt oder ist zu selten.","didaktikon.puzzlePanel":"Hinweise und Werkzeuge","didaktikon.puzzleRemoveAria":"Begriff {number} entfernen","didaktikon.puzzleSave":"Speichern","didaktikon.puzzleShort":"„{term}“ hat weniger als zwei Buchstaben.","didaktikon.puzzleSolution":"Lösungswort (optional)","didaktikon.puzzleSplitter":"Breite der Spalte","didaktikon.puzzleStartEdit":"Begriffe eingeben","didaktikon.puzzleStartText":"Denk Dir selbst Begriffe und Hinweise aus – oder lade das Rätsel von jemand anderem über einen Code.","didaktikon.puzzleStartTitle":"Noch kein Rätsel","didaktikon.puzzleTerm":"Begriff","didaktikon.puzzleTermAria":"Begriff {number}","didaktikon.puzzleTerms":"Begriffe und Hinweise","didaktikon.puzzleZoom":"Zoom","didaktikon.puzzleZoomFit":"Einpassen","didaktikon.puzzleZoomIn":"Vergrößern","didaktikon.puzzleZoomOut":"Verkleinern","didaktikon.quizAgain":"Noch einmal","didaktikon.quizCorrect":"Richtig.","didaktikon.quizCorrectCount":"{count} richtig","didaktikon.quizCorrectWouldBe":"Richtig wäre gewesen:","didaktikon.quizDone":"Fertig","didaktikon.quizEvaluate":"Auswertung","didaktikon.quizJump":"Zu Frage springen","didaktikon.quizNext":"Weiter","didaktikon.quizOverview":"Alle Fragen","didaktikon.quizOverviewClose":"Zurück zum Check","didaktikon.quizOverviewCorrect":"(richtig)","didaktikon.quizOverviewGoTo":"Zu dieser Frage","didaktikon.quizProgress":"Fortschritt","didaktikon.quizQuestionOf":"Frage {current} von {total}","didaktikon.quizRestart":"Neu beginnen","didaktikon.quizRestartText":"Deine Antworten in diesem Wissens-Check werden gelöscht.","didaktikon.quizRestartTitle":"Wissens-Check neu beginnen?","didaktikon.quizResult":"{correct} von {total} richtig","didaktikon.quizResultLong":"{correct} von {total} Fragen richtig","didaktikon.quizTrainerOnly":"Nur für Trainer:innen","didaktikon.quizWrong":"Nicht ganz.","didaktikon.scenarios":"Szenarien","didaktikon.simAllScenarios":"Alle Szenarien (Taste 0)","didaktikon.simNext":"Schritt vor (→)","didaktikon.simNextAria":"Schritt vor","didaktikon.simOverview":"Übersicht","didaktikon.simPause":"Pause (Leertaste)","didaktikon.simPauseAria":"Pause","didaktikon.simPlay":"Abspielen (Leertaste)","didaktikon.simPlayAria":"Abspielen","didaktikon.simPrev":"Schritt zurück (←)","didaktikon.simPrevAria":"Schritt zurück","didaktikon.simPrintHint":"Diese Simulation lebt von der Bewegung. Auf Papier steht nur der gerade sichtbare Schritt – der QR-Code oben führt zurück zur laufenden Fassung.","didaktikon.simReset":"Zurück auf Anfang (Taste R)","didaktikon.simResetAria":"Zurück auf Anfang","didaktikon.simResize":"Breite der Erklärspalte (Pfeiltasten)","didaktikon.simScenarioCount":"{count} Szenarien","didaktikon.simScenarioKey":"{title} (Taste {number})","didaktikon.simScenarioTitle":"Szenario {number}","didaktikon.simSpeed":"Tempo wählen (Taste T)","didaktikon.simSpeedAria":"Tempo wählen","didaktikon.simSpeedMenu":"Tempo","didaktikon.simStepCount":"{count} Schritte","didaktikon.simStepCountOne":"{count} Schritt","didaktikon.simStepCounter":"Schritt {current} / {total}","didaktikon.speedFast":"zügig","didaktikon.speedNormal":"normal","didaktikon.speedSlow":"langsam","didaktikon.speedTurbo":"im Zeitraffer","didaktikon.speedValue":"{speed}×","didaktikon.stepNote":"Erklärung zum aktuellen Schritt","didaktikon.trainerNoteClose":"Schließen","didaktikon.trainerNoteOpen":"Hinweis für Trainer:innen anzeigen","didaktikon.trainerNoteTitle":"Hinweis für Trainer:innen","didaktikon.trainingCatalogEmpty":"Hier gibt es noch keine Schulung.","didaktikon.trainingCatalogTrainings":"Schulungen","didaktikon.trainingDays":"{days} Tage","didaktikon.trainingDaysOne":"{days} Tag","didaktikon.trainingHomeInfo":"Kursbeschreibung","didaktikon.trainingHomeManifest":"Didaktisches Manifest","didaktikon.trainingHomeSales":"Sales-Asset","didaktikon.trainingInfoAudience":"Zielgruppe","didaktikon.trainingInfoContents":"Inhalte","didaktikon.trainingInfoObjectives":"Lernziele","didaktikon.trainingInfoObjectivesLead":"Die Lernenden …","didaktikon.trainingInfoOverview":"Überblick","didaktikon.trainingInfoPrerequisites":"Voraussetzungen","didaktikon.trainingMaterials":"Kursmaterial","didaktikon.trainingMaterialsExercises":"Übungen","didaktikon.trainingMaterialsLead":"Links stehen die **Übungen**, an denen Du selbst arbeitest, rechts das **Material zum Nachschlagen**.","didaktikon.trainingMaterialsMore":"Weitere Themen","didaktikon.trainingMaterialsOther":"Sonstige Unterlagen","didaktikon.trainingMaterialsReference":"Zum Nachschlagen","didaktikon.trainingModules":"Module","didaktikon.trainingModulesBlock":"Grobthema","didaktikon.trainingModulesDuration":"Dauer","didaktikon.trainingModulesMaterial":"Material","didaktikon.trainingModulesModule":"Modul","didaktikon.trainingModulesOver":"länger als das Modul","didaktikon.trainingSalesBuyers":"Käufer","didaktikon.trainingSalesPitch":"Pitch","didaktikon.trainingSalesPricing":"Preisrahmen","didaktikon.trainingSalesUsp":"Unterscheidungsmerkmale","didaktikon.trainingSalesValueProposition":"Nutzenversprechen","didaktikon.wheel":"Glücksrad","didaktikon.wheelAllDrawn":"Alle gezogen","didaktikon.wheelClear":"Leeren","didaktikon.wheelClearText":"Die Liste wird geleert, auch die Markierungen der Gezogenen.","didaktikon.wheelClearTitle":"Alle Einträge löschen?","didaktikon.wheelDecide":"Aus dem Rad nehmen?","didaktikon.wheelDrawnMark":"gezogen","didaktikon.wheelEmpty":"Noch keine Einträge","didaktikon.wheelEntries":"Einträge","didaktikon.wheelEntriesHint":"Ein Eintrag je Zeile – Namen, Themen, Gruppen.","didaktikon.wheelKeep":"Behalten","didaktikon.wheelKept":"{entry} bleibt im Rad.","didaktikon.wheelLabel":"Glücksrad mit {count} Einträgen","didaktikon.wheelPanel":"Einträge und Werkzeuge","didaktikon.wheelRemove":"Entfernen","didaktikon.wheelRemoved":"{entry} ist aus dem Rad.","didaktikon.wheelRestart":"Neu beginnen","didaktikon.wheelResult":"Gezogen: {entry}","didaktikon.wheelShuffle":"Mischen","didaktikon.wheelSound":"Ton","didaktikon.wheelSoundOff":"Ton aus","didaktikon.wheelSoundOn":"Ton an","didaktikon.wheelSpin":"Drehen","didaktikon.wheelSpinHint":"Drehen (Leertaste)","didaktikon.wheelVolume":"Lautstärke","fill-table-choices.armed":"„{term}“ gewählt – klicke ein Feld der Spalte „{column}“ an oder drücke darin Enter. Escape bricht ab.","fill-table-choices.cancelled":"Auswahl aufgehoben.","fill-table-choices.placed":"„{term}“ steht in der Zeile „{row}“.","fill-table-choices.removed":"Begriff in der Zeile „{row}“ entfernt.","fill-table-choices.solve":"Auflösen","fill-table-choices.solveTitle":"Trägt die Lösung in die Tabelle ein (nur für Trainer:innen).","fill-table-choices.solved":"Lösung eingetragen.","fill-table-choices.targetHint":"Nimmt nur Begriffe von oben an. Entf entfernt den Begriff.","fill-table-choices.terms":"Begriffe zum Zuordnen","fill-table-choices.termsHint":"Ziehe einen Begriff in ein Feld der Spalte „{column}“ – oder klicke ihn an und dann das Feld. Entf entfernt ihn wieder.","fill-table-choices.used":"{term} (vergeben)","fill-table-share.clear":"Eingaben löschen","fill-table-share.copied":"Als Markdown kopiert.","fill-table-share.copy":"Als Markdown kopieren","fill-table-share.copyManual":"Die Zwischenablage ist hier nicht erreichbar – kopiere den markierten Text von Hand.","fill-table-share.export":"Die Tabelle als Markdown","fill-table-share.pasted":"Übernommen: {count} Zeilen."}</script>
 
 <script src="../../skriptorium/client.js?v=0722cc91" defer></script>
 <script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=585e3d6a" defer></script>
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=d04fdfac" defer></script>
 <link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
@@ -93,7 +93,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=585e3d6a"
+     data-index="../../skriptorium/search/de.json?v=d04fdfac"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -170,8 +170,8 @@
 <ul>
 <li>Du schreibst ein Servlet, das Formulardaten per POST entgegennimmt und Umlaute richtig liest.</li>
 <li>Du prüfst die Felder von Hand und antwortest bei ungültigen Werten mit 400.</li>
-<li>Du leitest nach dem Anlegen mit Post/Redirect/Get auf die Liste weiter.</li>
-<li>Du prüfst Weiterleitung und Fehlerfälle von Hand im Browser und mit <code>curl -i</code>.</li>
+<li>Du wählst die Antwort nach dem Anlegen und begründest Deine Wahl.</li>
+<li>Du prüfst Anlegen und Fehlerfälle von Hand im Browser.</li>
 </ul>
 </div>
 </details>
@@ -181,9 +181,8 @@
 <ul class="task-list">
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Die Startseite zeigt ein Formular mit Titel, Beschreibung, Priorität und Fälligkeitsdatum." disabled="disabled"> Die Startseite zeigt ein Formular mit Titel, Beschreibung, Priorität und Fälligkeitsdatum.</li>
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Ein über das Formular angelegtes Ticket erscheint danach in der Liste unter /tickets, Umlaute im Titel eingeschlossen." disabled="disabled"> Ein über das Formular angelegtes Ticket erscheint danach in der Liste unter <code>/tickets</code>, Umlaute im Titel eingeschlossen.</li>
-<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Ein Neuladen der Liste nach dem Anlegen legt kein zweites Ticket an." disabled="disabled"> Ein Neuladen der Liste nach dem Anlegen legt kein zweites Ticket an.</li>
-<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="curl -i zeigt für einen gültigen POST auf /create-ticket den Status 302 mit Location auf die Liste." disabled="disabled"> <code>curl -i</code> zeigt für einen gültigen POST auf <code>/create-ticket</code> den Status 302 mit <code>Location</code> auf die Liste.</li>
-<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Ohne Titel, mit unbekannter Priorität oder mit ungültigem Datum antwortet /create-ticket mit 400." disabled="disabled"> Ohne Titel, mit unbekannter Priorität oder mit ungültigem Datum antwortet <code>/create-ticket</code> mit 400.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Nach dem Anlegen bekommt der Browser die Antwort, die Du gewählt hast." disabled="disabled"> Nach dem Anlegen bekommt der Browser die Antwort, die Du gewählt hast.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Ein Titel, der nur aus Leerzeichen besteht, ergibt 400; ebenso eine unbekannte Priorität oder ein ungültiges Datum." disabled="disabled"> Ein Titel, der nur aus Leerzeichen besteht, ergibt 400; ebenso eine unbekannte Priorität oder ein ungültiges Datum.</li>
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Du hast die Kontrollfragen beantwortet" disabled="disabled"> Du hast die Kontrollfragen beantwortet</li>
 </ul>
 </div>
@@ -196,6 +195,8 @@ anlegt.</p>
 <h2 id="arbeitsschritte">Arbeitsschritte</h2>
 <h3 id="das-formular-auf-die-startseite-setzen">Das Formular auf die Startseite setzen</h3>
 <p>Ergänze Deine <code>index.html</code> unter den Links um dieses Formular:</p>
+<details class="skr-reveal">
+<summary>Formular für die index.html</summary>
 <pre><code class="language-xml">&lt;h2&gt;Neues Ticket&lt;/h2&gt;
 &lt;form action=&quot;create-ticket&quot; method=&quot;post&quot;&gt;
   &lt;p&gt;
@@ -223,10 +224,12 @@ anlegt.</p>
   &lt;/p&gt;
 &lt;/form&gt;
 </code></pre>
+</details>
 <h3 id="das-servlet-zum-anlegen-schreiben">Das Servlet zum Anlegen schreiben</h3>
 <p>Schreib im Paket <code>de.schulung.tickets</code> die Klasse <code>CreateTicketServlet</code>. Sie nimmt
 <code>POST /create-ticket</code> entgegen, baut aus den Feldern ein <code>Ticket</code> mit dem Status <code>OPEN</code> und
-legt es mit <code>TicketStore.add(…)</code> an.</p>
+legt es mit <code>create(…)</code> im <code>TicketService</code> an – den holst Du Dir wie in der vorigen Übung mit
+<code>TicketService.getInstance()</code>.</p>
 <p>Dabei gilt:</p>
 <ul>
 <li>Der <strong>Titel</strong> ist Pflicht. Fehlt er oder besteht er nur aus Leerzeichen: <strong>400</strong>.</li>
@@ -245,42 +248,37 @@ Parameter in der Adresse. Damit Umlaute ankommen, rufe <strong>vorher</strong>
 <code>LocalDate.parse(…)</code> liest genau dieses Format und wirft sonst eine
 <code>DateTimeParseException</code>.</p>
 </blockquote>
-<h3 id="auf-die-liste-weiterleiten">Auf die Liste weiterleiten</h3>
-<p>Nach dem Anlegen gibt das Servlet keine Seite aus, sondern leitet auf die Liste weiter.</p>
+<h3 id="nach-dem-anlegen-antworten">Nach dem Anlegen antworten</h3>
+<p>Entscheide, was das Servlet antwortet, wenn das Ticket angelegt ist. <code>HttpServletResponse</code>
+bietet dafür unter anderem:</p>
+<ul>
+<li><code>getWriter()</code> – eine eigene Seite ausgeben, etwa eine Bestätigung oder die Liste.</li>
+<li><code>setStatus(…)</code> – nur einen Statuscode setzen, etwa <code>201</code> (Created), auf Wunsch mit
+<code>setHeader(&quot;Location&quot;, …)</code>.</li>
+<li><code>sendRedirect(…)</code> – mit <code>302</code> und dem Header <code>Location</code> antworten; der Browser ruft diese
+Adresse danach selbst per GET auf.</li>
+<li><code>sendError(…)</code> – einen Fehlercode samt Fehlerseite schicken; das brauchst Du für die 400.</li>
+</ul>
 <blockquote>
-<p><strong>Hinweis:</strong> <code>response.sendRedirect(…)</code> antwortet mit <code>302</code> und dem Header <code>Location</code>; der
-Browser ruft diese Adresse danach selbst per GET auf. Mit
-<code>request.getContextPath() + &quot;/tickets&quot;</code> stimmt die Adresse auch dann, wenn die App einmal
-nicht unter <code>/</code> läuft.</p>
+<p><strong>Hinweis:</strong> Mit <code>request.getContextPath() + &quot;/tickets&quot;</code> stimmt eine Adresse auch dann,
+wenn die App einmal nicht unter <code>/</code> läuft.</p>
 </blockquote>
 <h3 id="im-browser-prüfen">Im Browser prüfen</h3>
 <p>Lege über das Formular ein Ticket mit Umlauten im Titel an. Prüfe, dass es in der Liste
-erscheint. Lade die Liste danach neu und prüfe, dass kein zweites Ticket entstanden ist.</p>
-<h3 id="mit-curl-prüfen">Mit curl prüfen</h3>
-<p>Die Option <code>--data-urlencode</code> macht die Anfrage zum POST und kodiert den Wert wie ein
-Formular; ein <code>-X POST</code> brauchst Du nicht.</p>
-<p>Lege ein Ticket an und sieh Dir die Weiterleitung an:</p>
-<pre><code class="language-bash">curl -i --data-urlencode &quot;title=Drucker druckt nur leere Seiten&quot; --data-urlencode &quot;priority=HIGH&quot; http://localhost:9080/create-ticket
-</code></pre>
-<p>Schicke eine Anfrage ohne Titel:</p>
-<pre><code class="language-bash">curl -i --data-urlencode &quot;priority=HIGH&quot; http://localhost:9080/create-ticket
-</code></pre>
-<p>Schicke eine unbekannte Priorität:</p>
-<pre><code class="language-bash">curl -i --data-urlencode &quot;title=Test&quot; --data-urlencode &quot;priority=URGENT&quot; http://localhost:9080/create-ticket
-</code></pre>
-<p>Schicke ein ungültiges Datum:</p>
-<pre><code class="language-bash">curl -i --data-urlencode &quot;title=Test&quot; --data-urlencode &quot;dueDate=morgen&quot; http://localhost:9080/create-ticket
-</code></pre>
-<p>Vergleiche die Statuszeilen mit dem, was Du erwartet hast, und prüfe in der Liste, welche
-Tickets angelegt wurden.</p>
+erscheint, und lade die Seite danach neu: Was passiert?</p>
+<p>Lege ein Ticket an, dessen Titel nur aus Leerzeichen besteht – <code>required</code> lässt das durch,
+Dein Servlet nicht.</p>
+<blockquote>
+<p><strong>Hinweis:</strong> Statuscode und Header einer Antwort siehst Du in den Entwicklerwerkzeugen des
+Browsers (F12, Reiter „Netzwerk“).</p>
+</blockquote>
 <div class="skr-didaktikon-guide-review" data-skr-slot="guide.review">
 <h2 id="reflexionsfragen">Reflexionsfragen</h2>
 <div class="skr-didaktikon-reflective-questions" data-skr-field="didaktikon.reflective_questions">
 <ul>
-<li>Was passiert, wenn das Servlet nach dem Anlegen die Liste direkt ausgibt statt weiterzuleiten – und jemand die Seite neu lädt?</li>
+<li>Welche Art von Antwort hast Du nach dem Anlegen gewählt? Warum hast Du Dich so entschieden?</li>
 <li>Das Formular markiert den Titel mit <code>required</code>. Warum prüft das Servlet ihn trotzdem?</li>
-<li>Warum ist ein eigenes Servlet zum Anlegen besser, als <code>doPost</code> im <code>ReadTicketsServlet</code> zu ergänzen?</li>
-<li>Wie viele Zeilen Deines Servlets prüfen Eingaben, wie viele legen das Ticket an?</li>
+<li>Hätten wir für diese Aufgabe die Servlet-Klasse der ersten Aufgabe erweitern können, statt eine neue Klasse zu erstellen?</li>
 </ul>
 </div>
 </div>
@@ -289,23 +287,22 @@ Tickets angelegt wurden.</p>
   <details class="skr-guide-side skr-guide-side--toc skr-fold" data-skr-toc-box
            data-skr-toc-limit="12" open>
     <summary class="skr-guide-side__label">Auf dieser Seite</summary>
-    <nav class="skr-toc skr-fold__body" data-skr-toc aria-label="Inhaltsverzeichnis"><a href="#user-story">User Story</a><a href="#lernziele">Lernziele</a><a href="#definition-of-done">Definition of Done</a><a href="#arbeitsschritte">Arbeitsschritte</a><a href="#das-formular-auf-die-startseite-setzen" class="skr-toc--h3">Das Formular auf die Startseite setzen</a><a href="#das-servlet-zum-anlegen-schreiben" class="skr-toc--h3">Das Servlet zum Anlegen schreiben</a><a href="#auf-die-liste-weiterleiten" class="skr-toc--h3">Auf die Liste weiterleiten</a><a href="#im-browser-prüfen" class="skr-toc--h3">Im Browser prüfen</a><a href="#mit-curl-prüfen" class="skr-toc--h3">Mit curl prüfen</a><a href="#reflexionsfragen">Reflexionsfragen</a></nav>
+    <nav class="skr-toc skr-fold__body" data-skr-toc aria-label="Inhaltsverzeichnis"><a href="#user-story">User Story</a><a href="#lernziele">Lernziele</a><a href="#definition-of-done">Definition of Done</a><a href="#arbeitsschritte">Arbeitsschritte</a><a href="#das-formular-auf-die-startseite-setzen" class="skr-toc--h3">Das Formular auf die Startseite setzen</a><a href="#das-servlet-zum-anlegen-schreiben" class="skr-toc--h3">Das Servlet zum Anlegen schreiben</a><a href="#nach-dem-anlegen-antworten" class="skr-toc--h3">Nach dem Anlegen antworten</a><a href="#im-browser-prüfen" class="skr-toc--h3">Im Browser prüfen</a><a href="#reflexionsfragen">Reflexionsfragen</a></nav>
   </details>
   <section class="skr-guide-side skr-guide-side--bordered skr-guide-progress" data-skr-card="skriptorium.progress"
            aria-labelledby="skr-card-skriptorium-progress" data-skr-progress-text="{done} / {total} erledigt">
     <div class="skr-guide-side__label" id="skr-card-skriptorium-progress">Fortschritt</div>
     <div class="skr-guide-side__body">
       <div class="skr-guide-progress__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="skr-card-skriptorium-progress"><div class="skr-guide-progress__fill"></div></div>
-      <div class="skr-guide-progress__text" aria-live="polite">0 / 6 erledigt</div>
+      <div class="skr-guide-progress__text" aria-live="polite">0 / 5 erledigt</div>
     </div>
   </section>
   <template data-skr-sidebar-cards></template>
   <div class="skr-guide-side skr-guide-side--bordered">
     <div class="skr-guide-side__label">Weiterführende Informationen</div>
     <div class="skr-guide-side__links">
-      <a href="https://jakarta.ee/specifications/servlet/6.1/apidocs/" target="_blank" rel="noopener"><span>Jakarta Servlet 6.1: API-Dokumentation (HttpServletResponse.sendRedirect)</span></a>
+      <a href="https://jakarta.ee/specifications/servlet/6.1/apidocs/" target="_blank" rel="noopener"><span>Jakarta Servlet 6.1: API-Dokumentation (HttpServletResponse)</span></a>
       <a href="https://jakarta.ee/specifications/servlet/6.1/" target="_blank" rel="noopener"><span>Jakarta Servlet 6.1: Spezifikation</span></a>
-      <a href="https://curl.se/docs/manpage.html#--data-urlencode" target="_blank" rel="noopener"><span>curl: Handbuch (--data-urlencode)</span></a>
     </div>
   </div>
 </aside>

@@ -270,7 +270,7 @@
     faces: { sinn: "Ein Webframework mit Komponenten: Seiten bestehen aus Bausteinen wie Formularen und Tabellen, die ihren Zustand auf dem Server halten und Ereignisse an Beans melden. Stark bei formularlastigen Fachanwendungen; für REST-Backends mit eigenem Frontend nicht nötig." },
     websocket: { sinn: "Für alles, was der Server von sich aus schicken soll – Chat, Live-Anzeigen, Benachrichtigungen. Statt dass der Browser immer wieder fragt, bleibt eine Verbindung offen, über die beide Seiten Nachrichten senden." },
     rest: { sinn: "Die Standard-API für REST-Schnittstellen: Eine Klasse mit `@Path` wird zur Ressource, Methoden mit `@GET` oder `@POST` beantworten Anfragen, JSON entsteht über JSON Binding. Dazu gehört eine Client-API, um andere Dienste aufzurufen. Gehört zum Core Profile – das Herz eines Microservice.",
-      bsp: '@Path("tickets")\npublic class TicketsResource {\n  @GET\n  @Path("{id}")\n  @Produces(MediaType.APPLICATION_JSON)\n  public TicketDto find(@PathParam("id") long id) { … }\n}' },
+      bsp: '@Path("tickets")\npublic class TicketsResource {\n  @GET\n  @Path("{id}")\n  @Produces(MediaType.APPLICATION_JSON)\n  public TicketDto find(@PathParam("id") UUID id) { … }\n}' },
     jsonp: { sinn: "JSON von Hand lesen und schreiben, ohne eigene Klassen: als Baum (`JsonObject`) oder als schneller Strom von Ereignissen für große Dokumente. JSON Binding baut darauf auf." },
     jsonb: { sinn: "Bildet Java-Objekte auf JSON ab und zurück – per Konvention, angepasst mit Annotationen wie `@JsonbProperty`. Damit wird aus einem Record in einer REST-Ressource ohne weiteren Code JSON.",
       bsp: 'Jsonb jsonb = JsonbBuilder.create();\nString json = jsonb.toJson(new TicketDto(42, "Login geht nicht"));' },
@@ -286,9 +286,9 @@
     persistence: { sinn: "Bildet Objekte auf Tabellen ab (ORM): Eine Klasse mit `@Entity` wird zur Tabelle, der `EntityManager` speichert, lädt und sucht – mit JPQL oder der Criteria API. Die Anwendung arbeitet mit Objekten statt mit SQL; Transaktionen kommen von Transactions.",
       bsp: '@Entity\npublic class TicketEntity {\n  @Id @GeneratedValue\n  private Long id;\n  private String title;\n}' },
     transactions: { sinn: "Sorgt dafür, dass zusammengehörige Änderungen ganz oder gar nicht passieren – auch über mehrere Ressourcen wie Datenbank und Messaging hinweg. In CDI-Beans reicht dafür `@Transactional` an der Methode.",
-      bsp: '@Transactional\npublic void close(long id) {\n  em.find(TicketEntity.class, id).setStatus(DONE);\n}' },
+      bsp: '@Transactional\npublic void close(UUID id) {\n  em.find(TicketEntity.class, id).setStatus(DONE);\n}' },
     data: { sinn: "Repositories nur als Interface: Aus Methodennamen, `@Find` und Abfragen in JDQL erzeugt die Laufzeit die Implementierung. Das spart den immer gleichen Code eines DAO – in der Onion Architecture gehört das Repository in die Persistenz.",
-      bsp: '@Repository\npublic interface TicketRepository extends CrudRepository<TicketEntity, Long> {\n  List<TicketEntity> findByStatus(TicketStatus status);\n}' },
+      bsp: '@Repository\npublic interface TicketRepository extends CrudRepository<TicketEntity, UUID> {\n  List<TicketEntity> findByStatus(TicketStatus status);\n}' },
     ejb: { sinn: "Das klassische Komponentenmodell von Java EE: Der Container kümmert sich um Transaktionen, Sicherheit, Timer, Pooling und entfernte Aufrufe. Vieles davon übernehmen heute CDI, Interceptors, Transactions und Concurrency; EJB lebt vor allem in bestehenden Anwendungen weiter. Im Web Profile steht nur die Teilmenge Enterprise Beans Lite." },
     concurrency: { sinn: "Eigene Threads sind im Server tabu – der Container verwaltet sie. Concurrency stellt verwaltete Executor, geplante Aufgaben und asynchrone Methoden bereit, die den Kontext (Sicherheit, Transaktionen, CDI) mitnehmen. Seit 3.0 ersetzt es mit `@Asynchronous` und Scheduling Aufgaben, für die man früher EJB brauchte." },
     messaging: { sinn: "Dienste lose koppeln: Statt einander direkt aufzurufen, legen sie Nachrichten in Queues (eine Empfängerin) oder Topics (viele). Sender und Empfänger müssen nicht gleichzeitig laufen; der Broker hält die Nachricht." },
@@ -321,7 +321,7 @@
     "cdi@4.0": 'void onStart(@Observes Startup event) {\n  // läuft einmal beim Start der Anwendung\n}',
     "persistence@3.1": '@Id\n@GeneratedValue(strategy = GenerationType.UUID)\nprivate UUID id;',
     "persistence@3.2": '@Embeddable\npublic record Address(String street, String city) {\n}',
-    "data@1.0": '@Repository\npublic interface TicketRepository extends CrudRepository<TicketEntity, Long> {\n  List<TicketEntity> findByStatus(TicketStatus status);\n}',
+    "data@1.0": '@Repository\npublic interface TicketRepository extends CrudRepository<TicketEntity, UUID> {\n  List<TicketEntity> findByStatus(TicketStatus status);\n}',
     "concurrency@3.0": '@Asynchronous\npublic CompletableFuture<Report> build() {\n  return Asynchronous.Result.complete(createReport());\n}',
     "concurrency@3.1": '@ManagedExecutorDefinition(name = "java:app/concurrent/virtual", virtual = true)',
     "validation@3.1": 'public record NewTicketDto(@NotBlank String title) {\n}',
@@ -366,7 +366,7 @@
   // Schon final, obwohl die Ausgabe noch in Arbeit ist.
   const bereitsFinal = { "cdi@5.0": "September 2026" };   // durable-ok
   const beispieleEE12 = {
-    "data@1.1": '@Repository\npublic interface Tickets extends DataRepository<TicketEntity, Long> {\n  @Persist void add(TicketEntity ticket);   // stateful: verwaltete Entity\n  @Find @First @OrderBy("createdAt")\n  Optional<TicketEntity> oldest(TicketStatus status);\n}',
+    "data@1.1": '@Repository\npublic interface Tickets extends DataRepository<TicketEntity, UUID> {\n  @Persist void add(TicketEntity ticket);   // stateful: verwaltete Entity\n  @Find @First @OrderBy("createdAt")\n  Optional<TicketEntity> oldest(TicketStatus status);\n}',
     "cdi@5.0": '@Reserve @ApplicationScoped\nclass DefaultPricing implements Pricing { }   // nur, wenn keine andere da ist\n\n@Eager @AutoClose @ApplicationScoped\nclass Connector implements AutoCloseable {\n  public void close() { }\n}',
     "concurrency@3.2": '@ApplicationScoped\nclass Reports {\n  @Schedule(daysOfWeek = DayOfWeek.MONDAY, hours = 8)\n  public void weekly() { }\n\n  @Lock(type = Lock.Type.READ)\n  public Report current() { … }\n}',
     "persistence@4.0": '@PersistenceAgent(unitName = "tickets")\nEntityAgent agent;\n\nagent.insert(ticket);   // ohne Persistenzkontext',

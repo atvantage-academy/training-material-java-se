@@ -43,7 +43,7 @@
 <script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=585e3d6a" defer></script>
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=d04fdfac" defer></script>
 <link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
@@ -93,7 +93,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=585e3d6a"
+     data-index="../../skriptorium/search/de.json?v=d04fdfac"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -213,7 +213,7 @@ Ort an, an dem es fünf Tage bleiben kann.</p>
 <p>Was Maven mit Scopes und Plugins macht, kannst Du in der Visualisierung
 <a class="skr-doclink skr-doclink--visualization" href="../../shared/maven/maven.html">Maven</a> nachschlagen.</p>
 <h2 id="arbeitsschritte">Arbeitsschritte</h2>
-<h3 id="den-projektordner-anlegen">Den Projektordner anlegen</h3>
+<h3 id="das-projekt-anlegen">Das Projekt anlegen</h3>
 <p>Lege einen Ordner <code>ticket-app</code> an, darin diese Verzeichnisse:</p>
 <pre><code class="language-text">ticket-app/
 ├── pom.xml
@@ -226,9 +226,9 @@ Ort an, an dem es fünf Tage bleiben kann.</p>
         └── webapp/
             └── index.html
 </code></pre>
-<p>Öffne den Ordner danach in Deiner IDE als Maven-Projekt.</p>
-<h3 id="die-pom-übernehmen">Die POM übernehmen</h3>
 <p>Kopiere diese <code>pom.xml</code> in den Ordner <code>ticket-app</code>:</p>
+<details class="skr-reveal">
+<summary>pom.xml</summary>
 <pre><code class="language-xml">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
 &lt;project xmlns=&quot;http://maven.apache.org/POM/4.0.0&quot;
          xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot;
@@ -382,13 +382,17 @@ Ort an, an dem es fünf Tage bleiben kann.</p>
   &lt;/profiles&gt;
 &lt;/project&gt;
 </code></pre>
+</details>
 <p>Sieh Dir dabei an, wo welche Version steht, und welchen Scope die API hat. Die beiden
 Profile wählen den Server: Ohne <code>-P</code> gilt <code>liberty</code>, mit <code>-Pwildfly</code> das Profil <code>wildfly</code>.</p>
+<p>Öffne den Ordner danach in Deiner IDE als Maven-Projekt.</p>
 <h3 id="den-server-konfigurieren">Den Server konfigurieren</h3>
 <div class="skr-tabs" data-skr-tabs-group="server">
 <details class="skr-tabs__panel" name="server-konfigurieren" open>
 <summary>Open Liberty</summary>
 <p>Kopiere diese <code>server.xml</code> nach <code>src/main/config/liberty/</code>:</p>
+<details class="skr-reveal">
+<summary>server.xml</summary>
 <pre><code class="language-xml">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
 &lt;server description=&quot;Ticket-App&quot;&gt;
 
@@ -404,6 +408,7 @@ Profile wählen den Server: Ohne <code>-P</code> gilt <code>liberty</code>, mit 
 
 &lt;/server&gt;
 </code></pre>
+</details>
 <blockquote>
 <p><strong>Hinweis:</strong> Das Feature <code>servlet-6.1</code> kennst Du aus Deiner Stückliste. Weitere Zeilen
 dieser Liste kommen in den nächsten Einheiten dazu – immer erst dann, wenn die Anwendung
@@ -524,9 +529,9 @@ Server weiter.</p>
 
     </main><aside class="skr-guide-sidebar">
   <details class="skr-guide-side skr-guide-side--toc skr-fold" data-skr-toc-box
-           data-skr-toc-limit="12">
+           data-skr-toc-limit="12" open>
     <summary class="skr-guide-side__label">Auf dieser Seite</summary>
-    <nav class="skr-toc skr-fold__body" data-skr-toc aria-label="Inhaltsverzeichnis"><a href="#user-story">User Story</a><a href="#lernziele">Lernziele</a><a href="#definition-of-done">Definition of Done</a><a href="#arbeitsschritte">Arbeitsschritte</a><a href="#den-projektordner-anlegen" class="skr-toc--h3">Den Projektordner anlegen</a><a href="#die-pom-übernehmen" class="skr-toc--h3">Die POM übernehmen</a><a href="#den-server-konfigurieren" class="skr-toc--h3">Den Server konfigurieren</a><a href="#eine-startseite-anlegen" class="skr-toc--h3">Eine Startseite anlegen</a><a href="#den-server-im-dev-modus-starten" class="skr-toc--h3">Den Server im Dev-Modus starten</a><a href="#eine-änderung-im-laufenden-betrieb-sehen" class="skr-toc--h3">Eine Änderung im laufenden Betrieb sehen</a><a href="#das-war-untersuchen" class="skr-toc--h3">Das WAR untersuchen</a><a href="#server-und-anwendung-als-ein-jar-starten" class="skr-toc--h3">Server und Anwendung als ein JAR starten</a><a href="#reflexionsfragen">Reflexionsfragen</a></nav>
+    <nav class="skr-toc skr-fold__body" data-skr-toc aria-label="Inhaltsverzeichnis"><a href="#user-story">User Story</a><a href="#lernziele">Lernziele</a><a href="#definition-of-done">Definition of Done</a><a href="#arbeitsschritte">Arbeitsschritte</a><a href="#das-projekt-anlegen" class="skr-toc--h3">Das Projekt anlegen</a><a href="#den-server-konfigurieren" class="skr-toc--h3">Den Server konfigurieren</a><a href="#eine-startseite-anlegen" class="skr-toc--h3">Eine Startseite anlegen</a><a href="#den-server-im-dev-modus-starten" class="skr-toc--h3">Den Server im Dev-Modus starten</a><a href="#eine-änderung-im-laufenden-betrieb-sehen" class="skr-toc--h3">Eine Änderung im laufenden Betrieb sehen</a><a href="#das-war-untersuchen" class="skr-toc--h3">Das WAR untersuchen</a><a href="#server-und-anwendung-als-ein-jar-starten" class="skr-toc--h3">Server und Anwendung als ein JAR starten</a><a href="#reflexionsfragen">Reflexionsfragen</a></nav>
   </details>
   <section class="skr-guide-side skr-guide-side--bordered skr-guide-progress" data-skr-card="skriptorium.progress"
            aria-labelledby="skr-card-skriptorium-progress" data-skr-progress-text="{done} / {total} erledigt">
