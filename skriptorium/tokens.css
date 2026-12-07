@@ -340,4 +340,30 @@
       oklch(from var(--skr-color-accent) clamp(0, (l - 0.58) * -1e5, 1) 0 h);
   }
 }
+
+/* -----------------------------------------------------------------------------
+   Bearbeiten in der Vorschau (skriptorium#684)
+   -----------------------------------------------------------------------------
+   Alles, was `skr serve` zum Bearbeiten über die Seite legt – Leiste, Karten der Editoren, Chat,
+   Knöpfe an den Blöcken, „+“, Linien, Rahmen, Menüs –, liest diese Token, nie die Farben der
+   Unterlage: So hebt es sich von jedem Theme ab. Die Grundwerte setzt das Standard-Theme
+   (`--edit-*`); ein Theme kann sie oder diese Token überschreiben, muss es aber nicht. Hell und
+   dunkel je über `light-dark()`.
+   ----------------------------------------------------------------------------- */
+:root {
+  --skr-edit-accent:      light-dark(var(--edit-accent-light, #c026d3), var(--edit-accent-dark, #f472d0));
+  --skr-edit-accent-2:    light-dark(var(--edit-accent-2-light, #6d28d9), var(--edit-accent-2-dark, #a78bfa));
+  --skr-edit-on-accent:   light-dark(#ffffff, #1b0620);
+  --skr-edit-gradient:    linear-gradient(135deg, var(--skr-edit-accent), var(--skr-edit-accent-2));
+  --skr-edit-surface:     light-dark(color-mix(in srgb, var(--skr-edit-accent) 3%, #ffffff), color-mix(in srgb, var(--skr-edit-accent) 7%, #15111a));
+  --skr-edit-ink:         light-dark(#24182a, #f5edf7);
+  --skr-edit-muted:       light-dark(#6e5c75, #c2b3c8);
+  --skr-edit-soft:        color-mix(in srgb, var(--skr-edit-accent) 13%, transparent);
+  --skr-edit-line:        color-mix(in srgb, var(--skr-edit-accent) 42%, transparent);
+  --skr-edit-line-strong: var(--skr-edit-accent);
+  --skr-edit-glow:        0 0 0 1px color-mix(in srgb, var(--skr-edit-accent) 70%, transparent), 0 0 18px color-mix(in srgb, var(--skr-edit-accent) 42%, transparent), 0 10px 36px color-mix(in srgb, var(--skr-edit-accent-2) 30%, transparent);
+  --skr-edit-glow-soft:   0 0 12px color-mix(in srgb, var(--skr-edit-accent) 35%, transparent);
+  --skr-edit-font:        var(--edit-font, var(--skr-font-sans, system-ui, sans-serif));
+  --skr-edit-radius:      var(--edit-radius, 12px);
+}
 }

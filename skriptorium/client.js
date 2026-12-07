@@ -344,7 +344,10 @@
       openable: function (o) {
         if (!o || !o.id) { return; }
         o.defaultOpen = !!o.isOpen();
-        disclosures.push(o);
+        /* Dieselbe Kennung eines Bausteins des Kerns, der nicht mehr im Dokument steht – ein
+           ausgetauschter –, ersetzt die alte Anmeldung an ihrer Stelle; sonst wie immer. */
+        var same = disclosures.findIndex(function (d) { return d.id === o.id && d.el && !d.el.isConnected; });
+        if (same !== -1) { disclosures[same] = o; } else { disclosures.push(o); }
         noted();
         if (parts.indexOf(openPart) === -1) {
           openPart.standard = "";
@@ -501,6 +504,16 @@
       if (target) { target.scrollIntoView(); }
     }
 
+    /* INTERN, NACH EINEM AUSTAUSCH: Anmeldungen des Kerns, deren Element (`el`) nicht mehr im
+       Dokument steht, fallen weg; der Ausgangszustand gilt danach ohne sie. */
+    Object.defineProperty(api, "_prune", {
+      enumerable: false,
+      value: function () {
+        disclosures = disclosures.filter(function (o) { return !o.el || o.el.isConnected; });
+        openPart.standard = encode(openDefault());
+      }
+    });
+
     /* INTERN, FÜR DEN SPRACHWECHSEL (`switchLanguage`, Umschalter) – nicht aufzählbar. */
     Object.defineProperty(api, "_carry", { enumerable: false, value: carry });
     Object.defineProperty(api, "_arrive", { enumerable: false, value: arrive });
@@ -574,13 +587,56 @@
       .replace(/ä/g, "ae").replace(/ö/g, "oe")
       .replace(/ü/g, "ue").replace(/ß/g, "ss")
       .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
-    el.id = (wish && !document.getElementById(wish)) ? wish : (prefix + index);
+    if (wish && !document.getElementById(wish)) { el.id = wish; return el.id; }
+    /* Der Ersatzname zählt hoch, bis er frei ist – ein eingefügter Baustein bekäme sonst die
+       Kennung eines vorhandenen. */
+    var n = index;
+    while (document.getElementById(prefix + n)) { n += 1; }
+    el.id = prefix + n;
     return el.id;
   }
 
   function withoutState(el) {
     var carrier = el.closest && el.closest("[data-skr-state]");
     return !!(carrier && carrier.getAttribute("data-skr-state") === "off");
+  }
+
+  /* AUSGETAUSCHTER INHALT (`skr-content-replaced`, skr.js): Die Einrichtung eines Bausteins
+     läuft beim Laden über das ganze Dokument (`root` fehlt) und danach für jedes Element, das
+     die Vorschau austauscht, nur darin. Gezählt wird immer über das ganze Dokument – so bekommt
+     ein Baustein dieselbe Kennung wie beim Laden –, und jedes Element wird nur einmal
+     eingerichtet. `skip` nimmt Elemente schon vor dem Zählen heraus. */
+  var setUpOnce = {};
+  function each(selector, root, kind, fn, skip) {
+    var seen = setUpOnce[kind] || (setUpOnce[kind] = new WeakSet());
+    Array.prototype.filter.call(document.querySelectorAll(selector), function (el) {
+      return !skip || !skip(el);
+    }).forEach(function (el, index) {
+      if (seen.has(el) || (root && root !== el && !root.contains(el))) return;
+      seen.add(el);
+      fn(el, index);
+    });
+  }
+  /* Ein Hörer an Dokument oder Fenster für einen Baustein: Er fällt weg, sobald der Baustein
+     nicht mehr im Dokument steht – ausgetauscht, nicht mehr bedient –, spätestens nach dem
+     Austausch (`dropDetached`), sonst beim nächsten Ereignis. */
+  var connectedListeners = [];
+  function whileConnected(target, type, el, fn) {
+    var entry = { target: target, type: type, el: el };
+    entry.handler = function (e) {
+      if (!el.isConnected) { drop(entry); return; }
+      fn(e);
+    };
+    connectedListeners.push(entry);
+    target.addEventListener(type, entry.handler);
+  }
+  function drop(entry) {
+    entry.target.removeEventListener(entry.type, entry.handler);
+    var i = connectedListeners.indexOf(entry);
+    if (i !== -1) connectedListeners.splice(i, 1);
+  }
+  function dropDetached() {
+    connectedListeners.filter(function (entry) { return !entry.el.isConnected; }).forEach(drop);
   }
 
   /* --- Farbschema-Umschaltung ---------------------------------------------- */
@@ -654,35 +710,37 @@
      null heisst Systemeinstellung. Gesetzt von `initSchemeToggle`. */
   var ColorScheme = { choose: null };
 
-  function initSchemeToggle() {
+  /* Einmal je Seite das Schema und sein Weg (`ColorScheme.choose`), je Knopf – auch einem
+     ausgetauschten (`scope`) – der Klick. */
+  var schemeSystem = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  function currentScheme() {
+    var chosen = document.documentElement.getAttribute("data-skr-scheme");
+    if (chosen === "dark" || chosen === "light") return chosen;
+    return schemeSystem && schemeSystem.matches ? "dark" : "light";
+  }
+  function syncScheme() {
+    var dark = currentScheme() === "dark" ? "true" : "false";
+    document.querySelectorAll("[data-skr-scheme-toggle]").forEach(function (btn) { btn.setAttribute("aria-pressed", dark); });
+  }
+  function initSchemeToggle(scope) {
     var root = document.documentElement;
-    var system = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
-    function current() {
-      var chosen = root.getAttribute("data-skr-scheme");
-      if (chosen === "dark" || chosen === "light") return chosen;
-      return system && system.matches ? "dark" : "light";
+    if (!scope) {
+      var saved = window.skr.storage.get("skr-scheme");
+      if (saved === "dark" || saved === "light") root.setAttribute("data-skr-scheme", saved);
+      ColorScheme.choose = function (choice) {
+        if (choice) root.setAttribute("data-skr-scheme", choice);
+        else root.removeAttribute("data-skr-scheme");
+        window.skr.storage.set("skr-scheme", choice || null);
+        syncScheme();
+      };
+      if (schemeSystem && schemeSystem.addEventListener) schemeSystem.addEventListener("change", syncScheme);
     }
-    var buttons = document.querySelectorAll("[data-skr-scheme-toggle]");
-    function sync() {
-      var dark = current() === "dark" ? "true" : "false";
-      buttons.forEach(function (btn) { btn.setAttribute("aria-pressed", dark); });
-    }
-    var saved = window.skr.storage.get("skr-scheme");
-    if (saved === "dark" || saved === "light") root.setAttribute("data-skr-scheme", saved);
-    function choose(choice) {
-      if (choice) root.setAttribute("data-skr-scheme", choice);
-      else root.removeAttribute("data-skr-scheme");
-      window.skr.storage.set("skr-scheme", choice || null);
-      sync();
-    }
-    ColorScheme.choose = choose;
-    buttons.forEach(function (btn) {
+    each("[data-skr-scheme-toggle]", scope, "scheme", function (btn) {
       btn.addEventListener("click", function () {
-        choose(current() === "dark" ? "light" : "dark");
+        ColorScheme.choose(currentScheme() === "dark" ? "light" : "dark");
       });
     });
-    if (system && system.addEventListener) system.addEventListener("change", sync);
-    sync();
+    syncScheme();
   }
 
   /* --- Themes zur Wahl -----------------------------------------------------
@@ -736,11 +794,10 @@
     }
   }
 
-  function initThemeChoice() {
+  function initThemeChoice(scope) {
     var names = themeNames();
     if (names.length < 2) return;
     var root = document.documentElement;
-    var menus = document.querySelectorAll("[data-skr-themes]");
     function sync() {
       var current = currentTheme();
       document.querySelectorAll("[data-skr-theme-choice]").forEach(function (item) {
@@ -754,7 +811,7 @@
       sync();
       window.dispatchEvent(new CustomEvent("skr-themechange"));
     };
-    menus.forEach(function (menu) {
+    each("[data-skr-themes]", scope, "themes", function (menu) {
       var button = menu.querySelector(".skr-tool--themes");
       var list = menu.querySelector(".skr-themes__list");
       var items = Array.prototype.slice.call(list.querySelectorAll("[data-skr-theme-choice]"));
@@ -788,7 +845,7 @@
         else if (e.key === "End") { e.preventDefault(); items[items.length - 1].focus(); }
         else if (e.key === "Tab") close(false);
       });
-      document.addEventListener("click", function (e) { if (!menu.contains(e.target)) close(false); });
+      whileConnected(document, "click", menu, function (e) { if (!menu.contains(e.target)) close(false); });
     });
     sync();
   }
@@ -990,7 +1047,10 @@
   }
 
   function initZoom(root) {
-    (root && root.querySelectorAll ? root : document).querySelectorAll("#skr-content img, #skr-deck img").forEach(function (img) {
+    var scope = root && root.querySelectorAll ? root : document;
+    var images = Array.prototype.slice.call(scope.querySelectorAll("#skr-content img, #skr-deck img"));
+    if (scope !== document && scope.matches && scope.matches("#skr-content img, #skr-deck img")) images.unshift(scope);
+    images.forEach(function (img) {
       /* Das Icon einer Karte (`skr-linkicon`) ist mit Absicht klein – kein Bild zum Vergrößern.
          Ein Bild in einem Bedienelement (`summary`, `label`, `button`) gehört dessen Klick;
          ein Knopf darin wäre ein Knopf im Knopf. */
@@ -1321,87 +1381,104 @@
     window.addEventListener("hashchange", function () { reveal(plain()); });
 
     if (toc) {
-      // Nur Überschriften auf oberster Ebene (nicht in Karten/Zitaten verschachtelte) –
-      // dazu die der Definition of Done, deren Block zur Gliederung gehört; die angeordneten
-      // Panels auf der Ebene von h2 samt den Überschriften auf ihrer obersten Ebene, außer die
-      // Karte stellt `data-skr-toc-panels="false"` (sidebar.mjs).
-      var panels = !tocCard || tocCard.getAttribute("data-skr-toc-panels") !== "false";
-      var heads = main.querySelectorAll(":scope > h2, :scope > h3, :scope > .skr-guide-done > h2, :scope > .skr-guide-done > h3, :scope > [data-skr-slot] > h2, :scope > [data-skr-slot] > h3" +
-        (panels ? ", :scope > [data-skr-arrangement] > details, :scope > [data-skr-arrangement] > details > h2, :scope > [data-skr-arrangement] > details > h3" : ""));
-      // Der Titel eines Eintrags: bei einem Panel sein <summary>.
-      var label = function (h) {
-        var summary = h.tagName === "DETAILS" && h.querySelector(":scope > summary");
-        return ((summary || h).textContent || "").replace(/\s+/g, " ").trim();
-      };
-      /* GEBAUT: Der Bau legt das Verzeichnis schon ins HTML (adapter/sidebar.mjs), samt
-         Anfangszustand – dann bleibt hier nur, was erst der Browser weiß: schmal zuklappen
-         und den Abschnitt markieren, der gerade zu sehen ist. */
-      var built = !!toc.querySelector("a");
-      if (built && heads.length >= 2) {
-        if (tocCard && window.matchMedia && window.matchMedia("(max-width: 960px)").matches) tocCard.open = false;
-      } else if (heads.length >= 2) {
-        // Inhaltsverzeichnis erst ab mindestens ZWEI Überschriften anzeigen.
-        heads.forEach(function (h) {
-          if (!h.id) {
-            h.id = label(h).toLowerCase().trim()
-              .replace(/[^\w\s-]/g, "").replace(/\s+/g, "-");
-          }
-          var a = document.createElement("a");
-          a.href = "#" + h.id;
-          a.textContent = label(h);
-          if (h.tagName === "H3") a.className = "skr-toc--h3";
-          toc.appendChild(a);
-        });
-        if (tocCard) {
-          tocCard.hidden = false;
-          /* ZUGEKLAPPT STARTEN, wenn das Verzeichnis lang ist – aber nur, wenn darunter
-             ueberhaupt noch eine Karte sichtbar ist (weiterfuehrende Links). Ist das
-             Verzeichnis das letzte Element der Sidebar, verdeckt es nichts; dann es
-             zuzuklappen wuerde dem Leser nur einen Klick abverlangen, ohne dass er
-             etwas gewinnt. Karten, die Extensions spaeter anlegen
-             (`ctx.sidebarCard`), zaehlen hier nicht mit.
-             Hat die Seite den Zustand selbst gesetzt, gilt sie und beides bleibt aussen vor. */
-          /* SCHMAL IMMER ZUGEKLAPPT - und zwar vor allem anderen. Das Verzeichnis
-             steht dort ueber dem Text; offen schoebe es den Anfang der Seite unter
-             den Bildschirmrand. Die Angaben aus `_config.yml` und Front Matter
-             beschreiben eine SEITENSPALTE; auf einem Telefon gibt es keine. */
-          var narrow = window.matchMedia && window.matchMedia("(max-width: 960px)").matches;
-          var preset = tocCard.getAttribute("data-skr-toc-open");
-          if (narrow) {
-            tocCard.open = false;
-          } else if (preset !== null) {
-            tocCard.open = preset !== "false";
-          } else {
-            var below = false;
-            for (var g = tocCard.nextElementSibling; g; g = g.nextElementSibling) {
-              if (!g.hidden && g.tagName !== "TEMPLATE") { below = true; break; }
-            }
-            var limit = parseInt(tocCard.getAttribute("data-skr-toc-limit"), 10);
-            if (below && !isNaN(limit) && limit > 0 && heads.length > limit) tocCard.open = false;
-          }
-        }
-      } else if (tocCard) {
-        tocCard.hidden = true;
-      }
       toc.addEventListener("click", function (e) {
         var a = e.target.closest && e.target.closest("a[href^='#']");
         if (a) reveal(a.getAttribute("href").slice(1));
       });
-      if (heads.length >= 2 && "IntersectionObserver" in window) {
-        var links = toc.querySelectorAll("a");
-        var byId = {};
-        links.forEach(function (a) { byId[a.getAttribute("href").slice(1)] = a; });
-        var observer = new IntersectionObserver(function (entries) {
-          entries.forEach(function (en) {
-            var a = byId[en.target.id];
-            if (a && en.isIntersecting) {
-              links.forEach(function (x) { x.removeAttribute("aria-current"); });
-              a.setAttribute("aria-current", "true");
-            }
-          });
-        }, { rootMargin: "0px 0px -75% 0px" });
-        heads.forEach(function (h) { observer.observe(h); });
+      buildToc(true);
+    }
+  }
+
+  /* DAS VERZEICHNIS SELBST – beim Laden (`first`) und nach einem Austausch im Inhalt
+     (`skr-content-replaced`) neu: Ein gebautes Verzeichnis bleibt, wie der Bau es gelegt hat –
+     ändert der Bau es, lädt die Vorschau ganz neu –, eines aus dem Browser entsteht neu; in
+     beiden Fällen beobachtet es danach die Überschriften, die jetzt dastehen. */
+  var tocBuilt = false, tocObserver = null;
+  function buildToc(first) {
+    var toc = document.querySelector("[data-skr-toc]");
+    var main = document.querySelector(".skr-guide-main");
+    var tocCard = toc && toc.closest(".skr-guide-side, [data-skr-toc-box]");
+    if (!toc || !main) return;
+    // Nur Überschriften auf oberster Ebene (nicht in Karten/Zitaten verschachtelte) –
+    // dazu die der Definition of Done, deren Block zur Gliederung gehört; die angeordneten
+    // Panels auf der Ebene von h2 samt den Überschriften auf ihrer obersten Ebene, außer die
+    // Karte stellt `data-skr-toc-panels="false"` (sidebar.mjs).
+    var panels = !tocCard || tocCard.getAttribute("data-skr-toc-panels") !== "false";
+    var heads = main.querySelectorAll(":scope > h2, :scope > h3, :scope > .skr-guide-done > h2, :scope > .skr-guide-done > h3, :scope > [data-skr-slot] > h2, :scope > [data-skr-slot] > h3" +
+      (panels ? ", :scope > [data-skr-arrangement] > details, :scope > [data-skr-arrangement] > details > h2, :scope > [data-skr-arrangement] > details > h3" : ""));
+    // Der Titel eines Eintrags: bei einem Panel sein <summary>.
+    var label = function (h) {
+      var summary = h.tagName === "DETAILS" && h.querySelector(":scope > summary");
+      return ((summary || h).textContent || "").replace(/\s+/g, " ").trim();
+    };
+    /* GEBAUT: Der Bau legt das Verzeichnis schon ins HTML (adapter/sidebar.mjs), samt
+       Anfangszustand – dann bleibt hier nur, was erst der Browser weiß: schmal zuklappen
+       und den Abschnitt markieren, der gerade zu sehen ist. */
+    if (first) tocBuilt = !!toc.querySelector("a");
+    var built = tocBuilt;
+    if (!first && !built) toc.querySelectorAll("a").forEach(function (a) { a.remove(); });
+    if (built && heads.length >= 2) {
+      if (first && tocCard && window.matchMedia && window.matchMedia("(max-width: 960px)").matches) tocCard.open = false;
+    } else if (heads.length >= 2) {
+      // Inhaltsverzeichnis erst ab mindestens ZWEI Überschriften anzeigen.
+      heads.forEach(function (h) {
+        if (!h.id) {
+          h.id = label(h).toLowerCase().trim()
+            .replace(/[^\w\s-]/g, "").replace(/\s+/g, "-");
+        }
+        var a = document.createElement("a");
+        a.href = "#" + h.id;
+        a.textContent = label(h);
+        if (h.tagName === "H3") a.className = "skr-toc--h3";
+        toc.appendChild(a);
+      });
+      if (tocCard) {
+        tocCard.hidden = false;
+        /* ZUGEKLAPPT STARTEN, wenn das Verzeichnis lang ist – aber nur, wenn darunter
+           überhaupt noch eine Karte sichtbar ist (weiterführende Links). Ist das
+           Verzeichnis das letzte Element der Sidebar, verdeckt es nichts; dann es
+           zuzuklappen würde dem Leser nur einen Klick abverlangen, ohne dass er
+           etwas gewinnt. Karten, die Extensions später anlegen
+           (`ctx.sidebarCard`), zählen hier nicht mit.
+           Hat die Seite den Zustand selbst gesetzt, gilt sie und beides bleibt außen vor. */
+        /* SCHMAL IMMER ZUGEKLAPPT – und zwar vor allem anderen. Das Verzeichnis
+           steht dort über dem Text; offen schöbe es den Anfang der Seite unter
+           den Bildschirmrand. Die Angaben aus `_config.yml` und Front Matter
+           beschreiben eine SEITENSPALTE; auf einem Telefon gibt es keine. */
+        var narrow = window.matchMedia && window.matchMedia("(max-width: 960px)").matches;
+        var preset = tocCard.getAttribute("data-skr-toc-open");
+        /* Nach einem Austausch (`first` falsch) bleibt der Zustand, den der Leser gewählt hat. */
+        if (first && narrow) {
+          tocCard.open = false;
+        } else if (first && preset !== null) {
+          tocCard.open = preset !== "false";
+        } else if (first) {
+          var below = false;
+          for (var g = tocCard.nextElementSibling; g; g = g.nextElementSibling) {
+            if (!g.hidden && g.tagName !== "TEMPLATE") { below = true; break; }
+          }
+          var limit = parseInt(tocCard.getAttribute("data-skr-toc-limit"), 10);
+          if (below && !isNaN(limit) && limit > 0 && heads.length > limit) tocCard.open = false;
+        }
       }
+    } else if (tocCard) {
+      tocCard.hidden = true;
+    }
+    if (tocObserver) { tocObserver.disconnect(); tocObserver = null; }
+    if (heads.length >= 2 && "IntersectionObserver" in window) {
+      var links = toc.querySelectorAll("a");
+      var byId = {};
+      links.forEach(function (a) { byId[a.getAttribute("href").slice(1)] = a; });
+      var observer = tocObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          var a = byId[en.target.id];
+          if (a && en.isIntersecting) {
+            links.forEach(function (x) { x.removeAttribute("aria-current"); });
+            a.setAttribute("aria-current", "true");
+          }
+        });
+      }, { rootMargin: "0px 0px -75% 0px" });
+      heads.forEach(function (h) { observer.observe(h); });
     }
   }
 
@@ -1422,8 +1499,9 @@
      nicht ein. */
   function task(c) { return !c.closest('[data-skr-tasklist="off"]'); }
 
-  function initTaskLists() {
+  function initTaskLists(root) {
     Array.prototype.filter.call(document.querySelectorAll('li > input[type="checkbox"]'), task).forEach(function (c, i) {
+      if (root && !root.contains(c)) return;
       c.disabled = false;
       if (c.getAttribute("aria-label") || (c.labels && c.labels.length)) return;
       var li = c.closest("li");
@@ -2203,8 +2281,8 @@
      hat keine Kopfzeile und keine Sidebar, in der ein Weg zum Ausdruck stecken
      könnte. Ohne JavaScript bleibt der Knopf wirkungslos – wie die
      Kopier-Buttons, deren Funktion ebenfalls am Skript hängt. */
-  function initPrintButtons() {
-    document.querySelectorAll("[data-skr-print]").forEach(function (btn) {
+  function initPrintButtons(root) {
+    each("[data-skr-print]", root, "print", function (btn) {
       btn.addEventListener("click", function () { window.print(); });
     });
   }
@@ -2291,9 +2369,11 @@
      Gesetzt von `initPageQr`, gelesen auch von der Client-API. */
   var QrPopup = { open: null, close: null };
 
-  function initPageQr() {
-    var hosts = document.querySelectorAll("[data-skr-qr]");
-    if (!hosts.length) return;
+  /* Die Bibliothek lädt einmal; danach bekommt jeder Platzhalter – auch einer in
+     ausgetauschtem Inhalt (`root`) – seinen Code und seinen Klick. */
+  var qrLoaded = null;
+  function initPageQr(root) {
+    if (!document.querySelector("[data-skr-qr]")) return;
     /* Nur echte Web-Adressen. Ein QR-Code auf `file:///…` (lokal geöffnete
        Datei) oder `about:` führt auf dem Smartphone ins Leere; dort bleibt der
        Platzhalter besser verborgen als ein Code, der nicht funktioniert. */
@@ -2304,7 +2384,7 @@
       libUrl = new URL("qrcode/qrcode.mjs", scriptUrl || document.baseURI).href;
     } catch (e) { return; }
 
-    import(libUrl).then(function (mod) {
+    if (!qrLoaded) qrLoaded = import(libUrl).then(function (mod) {
       var factory = mod.default;
       /* Zuletzt kodierte Adresse – schützt davor, bei jedem Ereignis dieselbe
          Matrix neu zu rechnen. */
@@ -2361,7 +2441,7 @@
       }
 
       function open(host) {
-        host = host || hosts[0];
+        host = host || document.querySelector("[data-skr-qr]");
         if (!host || host.hidden) return false;
         if (!dialog) buildDialog(host.getAttribute("aria-label") || "");
         fillDialog();
@@ -2384,14 +2464,15 @@
         var address = short ? short.replace(/#.*$/, "") + location.hash : location.href;
         if (address === shown) return;
         shown = address;
-        hosts.forEach(function (host) {
-          var box = document.createElement("span");
-          box.className = "skr-qr__box";
-          box.appendChild(buildQrSvg(factory, shown));
-          host.replaceChildren(box);
-          host.hidden = false;
-        });
+        document.querySelectorAll("[data-skr-qr]").forEach(fill);
         fillDialog();
+      }
+      function fill(host) {
+        var box = document.createElement("span");
+        box.className = "skr-qr__box";
+        box.appendChild(buildQrSvg(factory, shown));
+        host.replaceChildren(box);
+        host.hidden = false;
       }
 
       render();
@@ -2407,12 +2488,17 @@
       window.addEventListener("hashchange", render);
       window.addEventListener("skr-urlchange", render);
 
-      /* Ein Klick oeffnet das Popup – auf jedem Geraet gleich. */
-      hosts.forEach(function (host) {
-        host.setAttribute("aria-haspopup", "dialog");
-        host.addEventListener("click", function () { open(host); });
-      });
-    }).catch(function () {
+      /* Ein Klick öffnet das Popup – auf jedem Gerät gleich. Ein neuer Platzhalter zeigt
+         den Code der Adresse, die schon gilt. */
+      return function (scope) {
+        each("[data-skr-qr]", scope, "qr", function (host) {
+          if (!host.querySelector(".skr-qr__box")) fill(host);
+          host.setAttribute("aria-haspopup", "dialog");
+          host.addEventListener("click", function () { open(host); });
+        });
+      };
+    });
+    qrLoaded.then(function (setUp) { setUp(root); }, function () {
       /* Bibliothek nicht ladbar → Platzhalter bleibt [hidden]. */
     });
   }
@@ -2427,11 +2513,9 @@
      etwa beim Öffnen in einem frischen Tab. `history.length` ist dafür der
      einzige Anhaltspunkt, den eine Seite hat; er zählt auch Einträge fremder
      Herkunft, taugt aber, um den Knopf bei einem leeren Verlauf wegzulassen. */
-  function initBackButtons() {
-    var buttons = document.querySelectorAll("[data-skr-back]");
-    if (!buttons.length) return;
+  function initBackButtons(root) {
     var hasHistory = window.history.length > 1;
-    Array.prototype.forEach.call(buttons, function (button) {
+    each("[data-skr-back]", root, "back", function (button) {
       if (!hasHistory) return;
       button.removeAttribute("hidden");
       button.addEventListener("click", function () { window.history.back(); });
@@ -2449,9 +2533,10 @@
      Ohne dieses Skript bleibt der Baustein ein gewöhnlicher Aufklapper – der
      Inhalt ist dann erreichbar, nur nicht mittig. Kein Schulungsinhalt hängt
      also am JavaScript. */
-  function initReveals() {
-    var lifted = [];
-    document.querySelectorAll("details.skr-reveal").forEach(function (details, index) {
+  var revealsLifted = [], revealsPrinting = false, revealsGlobal = false;
+  function initReveals(root) {
+    revealsLifted = revealsLifted.filter(function (sync) { return sync.details.isConnected; });
+    each("details.skr-reveal", root, "reveal", function (details, index) {
       if (inPresentation(details)) { return; }
       var summary = details.querySelector(":scope > summary");
       if (!summary) return;
@@ -2464,6 +2549,7 @@
         assignId(details, summary.textContent, "skr-reveal-", index);
         State.openable({
           id: details.id,
+          el: details,
           isOpen: function () { return details.open; },
           set: function (opened) { details.open = opened; }
         });
@@ -2481,22 +2567,35 @@
         details.appendChild(body);
       }
 
-      if (!body.querySelector(".skr-reveal__title")) {
-        var title = document.createElement("p");
-        title.className = "skr-reveal__title";
-        title.textContent = summary.textContent.trim();
-        body.insertBefore(title, body.firstChild);
+      /* KOPFZEILE: Titel und Kreuz in einer Zeile (`__head`), damit das Kreuz
+         an der Titelzeile ausgerichtet steht und beim Scrollen des Panels mit
+         ihr oben stehen bleibt (components.css). */
+      var head = body.querySelector(":scope > .skr-reveal__head");
+      if (!head) {
+        head = document.createElement("div");
+        head.className = "skr-reveal__head";
+        body.insertBefore(head, body.firstChild);
       }
 
-      if (!body.querySelector(".skr-reveal__close")) {
-        var button = document.createElement("button");
+      // Ein schon vorhandener Titel oder ein Kreuz im Rahmen zieht in die Kopfzeile um.
+      var title = body.querySelector(":scope > .skr-reveal__title, :scope > .skr-reveal__head > .skr-reveal__title");
+      if (!title) {
+        title = document.createElement("p");
+        title.className = "skr-reveal__title";
+        title.textContent = summary.textContent.trim();
+      }
+      if (title.parentNode !== head) head.insertBefore(title, head.firstChild);
+
+      var button = body.querySelector(":scope > .skr-reveal__close, :scope > .skr-reveal__head > .skr-reveal__close");
+      if (!button) {
+        button = document.createElement("button");
         button.type = "button";
         button.className = "skr-reveal__close";
         button.setAttribute("aria-label", T.close);
         button.innerHTML = "&times;";
         button.addEventListener("click", function () { details.open = false; });
-        body.appendChild(button);
       }
+      if (button.parentNode !== head) head.appendChild(button);
 
       /* IN DER PRÄSENTATION IN DIE OBERSTE EBENE (#406). Die Schiene der Folien
          trägt `transform` und wird damit zum Bezugsrahmen alles Fixierten darin:
@@ -2514,13 +2613,14 @@
         layer.appendChild(body);
         details.classList.add("skr-reveal--lifted");
         var sync = function () {
-          var show = details.open && !inPrint;
+          var show = details.open && !revealsPrinting;
           if (show !== layer.matches(":popover-open")) {
             if (show) { layer.showPopover(); } else { layer.hidePopover(); }
           }
         };
         details.addEventListener("toggle", sync);
-        lifted.push(sync);
+        sync.details = details;
+        revealsLifted.push(sync);
         sync();
       }
 
@@ -2534,6 +2634,10 @@
         details.open = false;
       });
     });
+
+    /* Was folgt, gilt für alle Panels der Seite und entsteht nur einmal. */
+    if (revealsGlobal) return;
+    revealsGlobal = true;
 
     /* ESC schließt das oberste offene Panel. `<details>` kennt das nicht. */
     document.addEventListener("keydown", function (event) {
@@ -2586,10 +2690,9 @@
 
        Ein Flag statt zweier Waechter: Der Druckzustand ist EINER, und beide
        Merklisten haengen daran. */
-    var inPrint = false;
     function beforePrint() {
-      if (inPrint) { return; }
-      inPrint = true;
+      if (revealsPrinting) { return; }
+      revealsPrinting = true;
       nameOff();
       openedForPrint = [];
       document.querySelectorAll(
@@ -2601,14 +2704,14 @@
         d.open = true;
         openedForPrint.push(d);
       });
-      lifted.forEach(function (sync) { sync(); });
+      revealsLifted.forEach(function (sync) { sync(); });
     }
     function afterPrint() {
-      if (!inPrint) { return; }
-      inPrint = false;
+      if (!revealsPrinting) { return; }
+      revealsPrinting = false;
       openedForPrint.forEach(function (d) { d.open = false; });
       openedForPrint = [];
-      lifted.forEach(function (sync) { sync(); });
+      revealsLifted.forEach(function (sync) { sync(); });
       /* Erst schließen, dann die Namen zurueck: Andersherum schloesse der
          Browser beim Setzen des Namens selbst Geschwister und der Zustand von
          vor dem Druck waere nicht wiederhergestellt, sondern geraten. */
@@ -2631,13 +2734,14 @@
      `<details>`, und das bleibt er auch ohne dieses Skript. Hier kommt allein der
      ZUSTAND IN DER ADRESSE dazu - sonst ist ein aufgeklappter Abschnitt nach dem
      Neuladen wieder zu, und ein Verweis kann nicht auf ihn zeigen. */
-  function initFolds() {
-    document.querySelectorAll("details.skr-fold").forEach(function (details, index) {
+  function initFolds(root) {
+    each("details.skr-fold", root, "fold", function (details, index) {
       if (inPresentation(details) || withoutState(details)) { return; }
       var summary = details.querySelector(":scope > summary");
       assignId(details, summary ? summary.textContent : "", "skr-fold-", index);
       State.openable({
         id: details.id,
+        el: details,
         isOpen: function () { return details.open; },
         set: function (opened) { details.open = opened; }
       });
@@ -2677,8 +2781,8 @@
     return "skr-tabs:" + root + ":" + group;
   }
 
-  function initTabs() {
-    document.querySelectorAll(".skr-tabs").forEach(function (box, index) {
+  function initTabs(root) {
+    each(".skr-tabs", root, "tabs", function (box, index) {
       if (inPresentation(box)) { return; }
       var panels = Array.prototype.slice.call(
         box.querySelectorAll(":scope > details.skr-tabs__panel")
@@ -2727,7 +2831,7 @@
         return !!matches;
       }
       if (group) {
-        document.addEventListener("skr-tabs-group", function (e) {
+        whileConnected(document, "skr-tabs-group", box, function (e) {
           if (e.detail.group !== group || e.detail.source === box) return;
           if (followGroup(e.detail.tab)) { State.update(); }
         });
@@ -2928,7 +3032,7 @@
             requestAnimationFrame(function () { scheduled = false; measure(); });
           }).observe(box);
         } else {
-          window.addEventListener("resize", measure);
+          whileConnected(window, "resize", box, measure);
         }
       }
 
@@ -2991,7 +3095,7 @@
           watch.observe(frame);
           buttons.forEach(function (button) { watch.observe(button); });
         } else {
-          window.addEventListener("resize", reveal);
+          whileConnected(window, "resize", box, reveal);
         }
       }
 
@@ -3012,6 +3116,7 @@
       panels.forEach(function (panel) {
         State.openable({
           id: panel.id,
+          el: panel,
           exclusive: true,
           isOpen: function () { return panel.open; },
           set: function (opened) { if (opened) { panel.open = true; } }
@@ -3032,6 +3137,8 @@
       panel.open = true;
       target.scrollIntoView();
     }
+    /* Einmal je Seite, beim Laden – nicht nach einem Austausch. */
+    if (root) return;
     window.addEventListener("hashchange", fromHashValue);
     fromHashValue();
   }
@@ -3059,12 +3166,8 @@
      zugeklappt ist. Bei Reitern ist das anders, und deshalb stehen beide
      Bausteine nebeneinander.
      ========================================================================== */
-  function initAccordion() {
-    var boxes = Array.prototype.slice.call(
-      document.querySelectorAll(".skr-accordion")
-    ).filter(function (box) { return !inPresentation(box); });
-
-    boxes.forEach(function (box, index) {
+  function initAccordion(root) {
+    each(".skr-accordion", root, "accordion", function (box, index) {
       var children = Array.prototype.slice.call(box.children);
 
       /* DIE FLACHSTE UEBERSCHRIFT UNTER DEN DIREKTEN KINDERN macht die Bereiche.
@@ -3124,7 +3227,9 @@
         area.className = "skr-accordion__region";
         area.id = head.id + "-region";
         area.setAttribute("role", "region");
-        area.setAttribute("aria-labelledby", head.id);
+        /* DEN NAMEN GIBT DER KNOPF, nicht die Überschrift: Neben ihm steht womöglich der Anker
+           der Überschrift (`skr-heading-anchor`), dessen Name sonst in den der Region fiele. */
+        area.setAttribute("aria-labelledby", head.id + "-toggle");
 
         var body = document.createElement("div");
         body.className = "skr-accordion__body";
@@ -3139,10 +3244,20 @@
         var button = document.createElement("button");
         button.type = "button";
         button.className = "skr-accordion__toggle";
+        button.id = head.id + "-toggle";
         button.setAttribute("aria-expanded", "false");
         button.setAttribute("aria-controls", area.id);
-        while (head.firstChild) { button.appendChild(head.firstChild); }
+        /* Der Anker der Überschrift (`skr-heading-anchor`, Schalter headings.anchors) bleibt
+           neben dem Knopf: Ein Verweis im Knopf wäre ein verschachteltes Bedienelement. Der Span
+           mit dem Namen der Überschrift (`skr-label-«id»`, ihr aria-labelledby) wandert mit dem
+           Text in den Knopf – die Überschrift heißt weiter wie ihr Text. */
+        var anchor = head.querySelector(":scope > .skr-heading-anchor");
+        while (head.firstChild) {
+          if (head.firstChild === anchor) { head.removeChild(anchor); continue; }
+          button.appendChild(head.firstChild);
+        }
         head.appendChild(button);
+        if (anchor) { head.appendChild(anchor); }
 
         a.area = area;
         a.button = button;
@@ -3181,6 +3296,7 @@
            ohnehin verlinken laesst. */
         State.openable({
           id: a.head.id,
+          el: a.head,
           exclusive: true,
           isOpen: function () { return a.button.getAttribute("aria-expanded") === "true"; },
           set: function (opened) { choose(a, opened, false); }
@@ -3231,11 +3347,11 @@
         choose(matches, true, false);
         target.scrollIntoView();
       }
-      window.addEventListener("hashchange", fromHashValue);
+      whileConnected(window, "hashchange", box, fromHashValue);
 
       box.classList.add("skr-accordion--enhanced");
-      fromHashValue();
-    });
+      if (!root) fromHashValue();
+    }, inPresentation);
   }
 
   /* ==========================================================================
@@ -3275,13 +3391,14 @@
   var Carousels = [];   /* je Karussell der Seite seine Steuerung, fuer `skr.carousels()` */
   var Paused = [];      /* je Karussell mit Lauf: sein Zustand für den Schlüssel `paused` */
 
-  function initCarousel() {
+  var pausedKey = false;
+  function initCarousel(root) {
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var boxes = Array.prototype.slice.call(
-      document.querySelectorAll(".skr-carousel")
-    ).filter(function (box) { return !inPresentation(box); });
+    /* Nach einem Austausch: Karussells, die nicht mehr im Dokument stehen, fallen weg. */
+    Carousels = Carousels.filter(function (c) { return c.box.isConnected; });
+    Paused = Paused.filter(function (c) { return c.box.isConnected; });
 
-    boxes.forEach(function (box, index) {
+    each(".skr-carousel", root, "carousel", function (box, index) {
       var children = Array.prototype.slice.call(box.children);
       var level = 0;
       children.forEach(function (el) {
@@ -3418,6 +3535,7 @@
         if (withoutState(box)) { return; }
         State.openable({
           id: sections[i][0].id,
+          el: panel,
           exclusive: true,
           isOpen: function () { return active === i; },
           set: function (opened) { if (opened) { show(i); } }
@@ -3442,16 +3560,23 @@
       });
 
       /* DER LAUF. `playing` ist die Wahl (Schalter, reduzierte Bewegung), `held` die
-         Gruende, gerade nicht zu laufen (Maus, Fokus, nicht zu sehen). */
+         Gruende, gerade nicht zu laufen (Maus, Fokus, nicht zu sehen, angehaltene
+         Bewegung). `data-skr-motion-held` an der Wurzel haelt nur die Laeufe an, ohne
+         die Uebergaenge wie `freezeMotion()` - so ruht das Karussell, solange die
+         Vorschau bearbeitet (skriptorium#706): Unter dem Mauszeiger soll kein Panel
+         wechseln. */
       var playing = autoplay && !reduce;
       var hover = false, focus = false, visible = true;
       var timer = null;
       function held() {
         return hover || focus || !visible || document.hidden ||
           document.documentElement.hasAttribute("data-skr-motion-frozen") ||
+          document.documentElement.hasAttribute("data-skr-motion-held") ||
           !!(box.closest && box.closest("[aria-hidden='true']"));
       }
       function tick() {
+        /* Ausgetauscht: Der Lauf endet mit dem Karussell. */
+        if (!box.isConnected) { window.clearInterval(timer); timer = null; return; }
         if (held()) { return; }
         show(active + 1);
         /* Ohne Wiederbeginn endet der Lauf mit dem letzten Panel. */
@@ -3509,12 +3634,13 @@
         restart();
         box.scrollIntoView({ block: "nearest" });
       }
-      window.addEventListener("hashchange", fromHashValue);
-      fromHashValue();
+      whileConnected(window, "hashchange", box, fromHashValue);
+      if (!root) fromHashValue();
 
       /* Die Steuerung fuer die Client-API - derselbe Weg wie die Knoepfe. Gezaehlt
          wird ab 1, wie bei `skr.presentation`. */
       Carousels.push({
+        box: box,
         count: function () { return total; },
         current: function () { return active + 1; },
         goTo: function (n) {
@@ -3532,6 +3658,7 @@
       /* Für den Schlüssel `paused`: das Karussell heißt dort wie sein erstes Panel. */
       if (autoplay && !withoutState(box)) {
         Paused.push({
+          box: box,
           id: sections[0][0].id,
           stopped: function () { return stopped; },
           set: function (on) {
@@ -3542,11 +3669,12 @@
       }
 
       box.classList.add("skr-carousel--enhanced");
-    });
+    }, inPresentation);
 
     /* EIN SCHLÜSSEL FÜR ALLE KARUSSELLS der Seite: `paused=a,b` nennt die von Hand
-       angehaltenen. Was fehlt, läuft. */
-    if (Paused.length) {
+       angehaltenen. Was fehlt, läuft. Angemeldet einmal, sobald es ein solches gibt. */
+    if (Paused.length && !pausedKey) {
+      pausedKey = true;
       State.register({
         key: "paused",
         read: function () {
@@ -3568,18 +3696,20 @@
      (WCAG 2.1.1). Der Rahmen um die Tabelle löst das Erste, `tabindex` das
      Zweite. Gesetzt wird nur, was tatsächlich überläuft - eine schmale Tabelle
      bekommt keinen Haltepunkt in der Tabulatorreihenfolge, den niemand braucht. */
+  var scrollAreasIn = function () {};
   function initScrollAreas() {
     var main = document.querySelector(".skr-guide-main, main");
     if (!main) return;
 
-    main.querySelectorAll("table").forEach(function (tab) {
+    function wrap(tab) {
       if (tab.parentNode.classList &&
           tab.parentNode.classList.contains("skr-tablescroll")) return;
       var frame = document.createElement("div");
       frame.className = "skr-tablescroll";
       tab.parentNode.insertBefore(frame, tab);
       frame.appendChild(tab);
-    });
+    }
+    main.querySelectorAll("table").forEach(wrap);
 
     /* GESUCHT IST, WAS TATSAECHLICH SCROLLT - nicht, was danach aussieht. Beim
        Code sind es je nach Auszeichnung mal das `pre`, mal das `code` darin
@@ -3638,6 +3768,26 @@
       candidates = candidates.concat(fresh);
       add(fresh);
     });
+
+    /* AUSGETAUSCHTER INHALT (`skr-content-replaced`) bekommt die volle Behandlung wie beim
+       Laden – eine Tabelle auch ihren Rahmen –; Blöcke, die nicht mehr im Dokument stehen,
+       fallen weg. */
+    scrollAreasIn = function (root) {
+      if (!main.isConnected || !main.contains(root)) return;
+      if (root.tagName === "TABLE") wrap(root);
+      root.querySelectorAll("table").forEach(wrap);
+      candidates = candidates.filter(function (b) {
+        if (b.isConnected) return true;
+        if (observer) observer.unobserve(b);
+        return false;
+      });
+      var scope = root.parentNode && root.parentNode.classList && root.parentNode.classList.contains("skr-tablescroll") ? root.parentNode : root;
+      var fresh = Array.prototype.slice.call(scope.querySelectorAll(SELECTION));
+      if (scope.matches(SELECTION)) fresh.unshift(scope);
+      fresh = fresh.filter(function (b) { return candidates.indexOf(b) === -1; });
+      candidates = candidates.concat(fresh);
+      add(fresh);
+    };
   }
 
   /* --- Permalinks ---------------------------------------------------------
@@ -3665,11 +3815,8 @@
 
      ZUM ABLAGEFACH geht es ueber `copyText` - denselben Weg wie bei den
      Code-Bloecken. */
-  function initAddressCopy() {
-    var buttons = document.querySelectorAll("[data-skr-copy]");
-    if (!buttons.length) return;
-
-    buttons.forEach(function (button) {
+  function initAddressCopy(root) {
+    each("[data-skr-copy]", root, "address-copy", function (button) {
       button.addEventListener("click", function () {
         var own = button.getAttribute("data-skr-copy");
         var text = (own && new URL(own, location.href).href) || permalinkHref() || location.href;
@@ -3950,8 +4097,8 @@
     return go(url.href + handover.hash);
   }
 
-  function initLangSwitch() {
-    document.querySelectorAll("[data-skr-lang-choice]").forEach(function (a) {
+  function initLangSwitch(root) {
+    each("[data-skr-lang-choice]", root, "lang-choice", function (a) {
       a.addEventListener("click", function (e) {
         /* Neuer Tab, neues Fenster: der Link, wie er ist. */
         if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -4027,7 +4174,6 @@
       defaultLanguage: pageBlock().defaultLanguage || null,
       /* Die aktuelle Seite trägt dazu ihre Felder je Paket – nur die für den Browser
          freigegebenen (`x-skr-browser`), so wie der Seitenblock sie nennt. */
-      currentPage: (function () { var b = pageBlock(); return pageObject(b.pageId, b.language, b, b.languages, { fields: JSON.parse(JSON.stringify(b.fields || {})) }); })(),
       findPage: pageInfo,
       navItems: navigation,
       goToPage: g("goToPage", goTo),
@@ -4049,8 +4195,50 @@
       freezeMotion: g("freezeMotion", freezeMotion)
     };
     Object.keys(api).forEach(function (k) { Object.defineProperty(skr, k, { value: api[k], enumerable: true }); });
+    /* Die aktuelle Seite liest der Kern neu, nachdem die Vorschau Inhalt ausgetauscht hat –
+       Titel, Beschreibung, Dauer und Themen dürfen sich dabei ändern. */
+    Object.defineProperty(skr, "currentPage", { get: currentPage, enumerable: true });
     Object.defineProperty(skr.layouts, "get", { value: layouts.get, enumerable: true });
     Object.freeze(skr.layouts);
+  }
+
+  /* Die aktuelle Seite trägt dazu ihre Felder je Paket – nur die für den Browser
+     freigegebenen (`x-skr-browser`), so wie der Seitenblock sie nennt. Einmal gelesen, nach
+     einem Austausch neu. */
+  var currentPageObject = null;
+  function currentPage() {
+    if (!currentPageObject) {
+      var b = pageBlock();
+      currentPageObject = pageObject(b.pageId, b.language, b, b.languages, { fields: JSON.parse(JSON.stringify(b.fields || {})) });
+    }
+    return currentPageObject;
+  }
+
+  /* AUSGETAUSCHTER INHALT (`skr-content-replaced`, skr.js): Die Vorschau hat `root` durch seine
+     neue Fassung aus dem Bau ersetzt, nachdem auch der Kopf der Seite nachgezogen ist. Der Kern
+     richtet es ein wie beim Laden – vor den Funktionen aus `ctx.onContentReplaced` –: jeder
+     Baustein nur einmal, Anmeldungen ausgetauschter Elemente fallen weg. */
+  var tocPending = false;
+  function contentReplaced(root) {
+    currentPageObject = null;
+    /* Jede Einrichtung für sich: Ein Fehler in einer hält die übrigen nicht auf. */
+    [initCopyButtons, initZoom, initTaskLists, initTabs, initAccordion, initCarousel, initReveals,
+      initFolds, initPrintButtons, initBackButtons, initPageQr, initAddressCopy, initLangSwitch,
+      initSchemeToggle, initThemeChoice, scrollAreasIn].forEach(function (setUp) {
+      try { setUp(root); } catch (e) { if (window.console && console.error) console.error(e); }
+    });
+    State._prune();
+    dropDetached();
+    if (window.skr.highlight) {
+      window.skr.highlight.apply(root).catch(function (e) { if (window.console && console.error) console.error(e); });
+    }
+    /* Das Verzeichnis einmal je Durchlauf: Die Vorschau sendet die Ereignisse eines Austauschs
+       hintereinander, aufgebaut wird danach. */
+    if (root.closest(".skr-guide-main") && !tocPending) {
+      tocPending = true;
+      queueMicrotask(function () { tocPending = false; buildToc(false); initSidebarEmpty(); });
+    }
+    initSidebarEmpty();
   }
 
   function init() {
@@ -4084,6 +4272,7 @@
     initLangSwitch();
     initLastPage();
     takeLangHandover();
+    if (window.skr && window.skr._contentReplaced) window.skr._contentReplaced(contentReplaced);
 
     /* ZULETZT, und in dieser Reihenfolge: Erst wenn ALLE Bausteine angemeldet
        sind, steht der Ausgangszustand des Dokuments fest - und erst dann laesst

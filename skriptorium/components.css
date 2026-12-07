@@ -364,7 +364,8 @@ pre > .skr-copy.is-copied { opacity: 1; }
    DIE MARKEN STEHEN IN DER KONFIGURATION (`linkmarks`, Vorgaben in
    skriptorium.defaults.yml; Theme und Unterlage ergänzen sie). Das Stylesheet dazu
    erzeugt der Bau (/skriptorium/linkmarks.css, adapter/hugo/project.mjs): je Marke ein
-   Muster über `href` im Inhalt bei Spezifität null (`:where()`), die Klasse
+   Muster über `href` im Inhalt und an den Verweisen der Karte „Ressourcen“ der
+   Seitenleiste bei Spezifität null (`:where()`), die Klasse
    `skr-linkmark--«name»`, die sie erzwingt, die Rückfallmarke für jeden übrigen Verweis
    nach draußen und das Icon als Maske in der Farbe des Verweises (`currentColor`; ein
    über `url()` geladenes SVG kennt die Farbe der Seite nicht).
@@ -377,6 +378,48 @@ pre > .skr-copy.is-copied { opacity: 1; }
    nimmt das erzeugte Stylesheet mit weg.                                      */
 .skr-linkmark--none a::before,
 a.skr-linkmark--none::before { content: none; }
+
+/* --- Anker an Überschriften (`skr-heading-anchor`) ---------------------------
+   EIN VERWEIS AUF DEN ABSCHNITT, NEBEN DER ÜBERSCHRIFT. Der Bau setzt ihn als letztes
+   Kind in jede Überschrift h2 bis h4 mit Kennung (Schalter `headings.anchors`,
+   content.html): `<a href="#«id»">` mit Namen in `aria-label`, darin das Symbol
+   (`__icon`, aria-hidden). Der Klick ist ein gewöhnlicher Sprung – der Anker steht in der
+   Adresse, die Seite lädt nicht neu, `scroll-padding-top` (base.css) hält die
+   Überschrift unter der Kopfzeile.
+
+   UNSICHTBAR, BIS MAN IHN BRAUCHT: beim Überfahren der Überschrift und mit dem Fokus der
+   Tastatur – den Rahmen setzt `:focus-visible` in base.css. Ohne Zeiger, der überfahren
+   kann (Touch), steht er immer da. Das Symbol ist eine Maske in der Farbe des Verweises
+   (sekundärer Text, beim Überfahren der Akzent); kein `::before`, das nähme
+   `skr-linkmark--none` an einem Vorfahren mit weg. Mindestens 24 px groß (Zielgröße). */
+.skr-heading-anchor {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  min-width: 24px;
+  min-height: 24px;
+  margin-inline-start: var(--skr-space-2, 8px);
+  border-radius: var(--skr-radius, 4px);
+  color: var(--skr-color-ink-muted);
+  text-decoration: none;
+  opacity: 0;
+}
+:is(h2, h3, h4):hover > .skr-heading-anchor,
+.skr-heading-anchor:focus-visible { opacity: 1; }
+.skr-heading-anchor:hover { color: var(--skr-color-accent-text); }
+@media (hover: none) { .skr-heading-anchor { opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) { .skr-heading-anchor { transition: opacity .15s ease; } }
+.skr-heading-anchor__icon {
+  display: block;
+  width: .8em;
+  height: .8em;
+  min-width: 14px;
+  min-height: 14px;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71'/%3E%3Cpath d='M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71'/%3E%3Cpath d='M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71'/%3E%3C/svg%3E") center / contain no-repeat;
+}
 
 /* --- Callouts / Hinweisboxen (Ergänzung des Kerns; das Theme setzt keine) -- */
 .skr-callout {
@@ -520,6 +563,20 @@ code + .skr-reveal--info { vertical-align: baseline; }
   border: 1px solid var(--skr-color-border);
   border-radius: var(--radius-dark, 6px);
   box-shadow: 0 24px 70px rgba(0, 0, 0, .35);
+  /* Das Scrollen bleibt im Panel: An seinem Ende reicht der Browser es nicht
+     an die Seite dahinter weiter. */
+  overscroll-behavior: contain;
+}
+/* Solange ein Panel offen ist, steht die Seite dahinter still – auch über der
+   Abdunkelung und bei einem Panel ohne eigenen Scrollbereich. `overflow:
+   hidden` behält die Scroll-Position; `scrollbar-gutter` hält den Platz der
+   Leiste frei, damit die Seite beim Öffnen nicht zur Seite springt. Nur am
+   Bildschirm: Zum Drucken öffnet client.js alle Panels. */
+@media screen {
+  html:has(.skr-reveal[open] .skr-reveal__body) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+  }
 }
 /* `--lifted`: In einer Präsentation liegt das Panel in einer Ebene
    (`__layer`), die client.js als Popover in die oberste Ebene des Browsers
@@ -541,17 +598,30 @@ code + .skr-reveal--info { vertical-align: baseline; }
 .skr-reveal--wide > .skr-reveal__layer > .skr-reveal__body { width: min(96vw, 1180px); }
 .skr-reveal__body > :first-child { margin-top: 0; }
 .skr-reveal__body > :last-child { margin-bottom: 0; }
+/* Kopfzeile des Panels (client.js): Titel links, Kreuz rechts in derselben
+   Zeile, vertikal aneinander ausgerichtet. Sie bleibt oben stehen, während der
+   Inhalt darunter scrollt – mit dem Hintergrund des Panels, damit nichts
+   durchscheint. Den oberen Innenabstand trägt sie selbst, sonst liefe der
+   Inhalt darüber noch durchs Bild. */
+.skr-reveal__body:has(> .skr-reveal__head) { padding-top: 0; }
+.skr-reveal__head {
+  position: sticky; top: 0; z-index: 1;
+  display: flex; align-items: center; gap: var(--skr-space-3);
+  margin: 0 0 var(--skr-space-4);
+  padding: var(--skr-space-6) 0 var(--skr-space-2);
+  background: var(--skr-color-bg);
+  border-bottom: 1px solid var(--skr-color-border);
+}
 /* Der Titel wird im Panel wiederholt, damit sichtbar bleibt, was man geöffnet
    hat – gesetzt von client.js aus dem `summary`. */
 .skr-reveal__title {
-  margin: 0 0 var(--skr-space-4);
+  flex: 1; min-width: 0;
+  margin: 0;
   font-size: 1.05rem;
-  padding-bottom: var(--skr-space-2);
-  border-bottom: 1px solid var(--skr-color-border);
 }
-/* Schließen-Kreuz oben rechts im Panel (client.js). */
+/* Schließen-Kreuz rechts in der Kopfzeile (client.js). */
 .skr-reveal__close {
-  position: absolute; top: var(--skr-space-3); right: var(--skr-space-3);
+  flex: none;
   border: 0; background: transparent; color: inherit;
   font-size: 1.5rem; line-height: 1; cursor: pointer; padding: 0 .2rem;
   /* Mindestens 24x24 - darunter verlangt WCAG 2.5.8 freien Abstand ringsum, den
@@ -1980,6 +2050,11 @@ a.skr-header__badge:focus-visible { outline: 2px solid currentColor; outline-off
   margin: 0;
   border-top: 1px solid var(--skr-color-border);
 }
+/* Mit dem Anker der Überschrift (`skr-heading-anchor`) stehen Knopf und Anker in einer Zeile:
+   Der Knopf nimmt, was der Anker übrig lässt. */
+.skr-accordion--enhanced > :is(h2, h3, h4):has(> .skr-heading-anchor) { display: flex; align-items: center; }
+.skr-accordion--enhanced > :is(h2, h3, h4) > .skr-accordion__toggle { flex: 1 1 auto; min-width: 0; }
+.skr-accordion--enhanced > :is(h2, h3, h4) > .skr-heading-anchor { flex: none; }
 .skr-accordion--enhanced > :is(h2, h3, h4, h5, h6):last-child,
 .skr-accordion--enhanced > .skr-accordion__region:last-child {
   border-bottom: 1px solid var(--skr-color-border);
@@ -2208,4 +2283,21 @@ a.skr-header__badge:focus-visible { outline: 2px solid currentColor; outline-off
   transition: none !important;
   scroll-behavior: auto !important;
 }
+
+/* --- Spalten einer Tabelle, die nicht umbrechen (`skr-table--nowrap-«n»`, skriptorium#684) ---
+   An der Tabelle, je Spalte ab 1: Ihre Zellen brechen nicht um, auch nicht mitten im Wort; die
+   übrigen Spalten teilen sich den Rest. Reicht der Platz nicht, scrollt die Tabelle in ihrem
+   eigenen Bereich (`skr-tablescroll`). */
+.skr-table--nowrap-1 :is(th, td):nth-child(1) { white-space: nowrap; overflow-wrap: normal; }
+.skr-table--nowrap-2 :is(th, td):nth-child(2) { white-space: nowrap; overflow-wrap: normal; }
+.skr-table--nowrap-3 :is(th, td):nth-child(3) { white-space: nowrap; overflow-wrap: normal; }
+.skr-table--nowrap-4 :is(th, td):nth-child(4) { white-space: nowrap; overflow-wrap: normal; }
+.skr-table--nowrap-5 :is(th, td):nth-child(5) { white-space: nowrap; overflow-wrap: normal; }
+.skr-table--nowrap-6 :is(th, td):nth-child(6) { white-space: nowrap; overflow-wrap: normal; }
+.skr-table--nowrap-7 :is(th, td):nth-child(7) { white-space: nowrap; overflow-wrap: normal; }
+.skr-table--nowrap-8 :is(th, td):nth-child(8) { white-space: nowrap; overflow-wrap: normal; }
+.skr-table--nowrap-9 :is(th, td):nth-child(9) { white-space: nowrap; overflow-wrap: normal; }
+.skr-table--nowrap-10 :is(th, td):nth-child(10) { white-space: nowrap; overflow-wrap: normal; }
+.skr-table--nowrap-11 :is(th, td):nth-child(11) { white-space: nowrap; overflow-wrap: normal; }
+.skr-table--nowrap-12 :is(th, td):nth-child(12) { white-space: nowrap; overflow-wrap: normal; }
 }

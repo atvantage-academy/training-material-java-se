@@ -20,7 +20,8 @@
    – eine Karte in der Seitenleiste der Seite (siehe unten) –, `text(key, values)`
    – ein Text des Pakets in der Sprache der Seite – und `page.fields` – die Felder, die
    die Extension für das Layout der Seite erklärt und für den Browser freigibt, mit ihren
-   Werten; `page.field(name)` – der Wert eines davon.
+   Werten; `page.field(name)` – der Wert eines davon –, `onContentReplaced(fn)` – richtet
+   ausgetauschten Inhalt der Vorschau ein und sagt das zu (siehe unten).
 
    REIHENFOLGE: Skripte mit `defer` laufen nach dem Lesen des Dokuments, in der Reihenfolge
    ihrer Einbindung – der Kern (client.js), dann Layout, Bausteine und Extensions –, und
@@ -319,6 +320,29 @@
     });
   }
 
+  /* AUSGETAUSCHTER INHALT (`skr-content-replaced`): Die Vorschau ersetzt ein Element durch seine
+     neue Fassung aus dem Bau und sendet das Ereignis an ihm. Ein Hörer am Dokument richtet es
+     ein – zuerst der Kern (client.js, über `_contentReplaced`), dann jede Funktion aus
+     `ctx.onContentReplaced` in der Reihenfolge der Anmeldung. Ein Fehler in einer Funktion hält
+     die übrigen nicht auf. Wer `ctx.onContentReplaced` aufruft, sagt zu, dass die Extension
+     ausgetauschten Inhalt selbst einrichtet (`promised`, abgefragt über `_replaceable`). */
+  var coreReplaced = [], extensionReplaced = [], promised = {};
+  document.addEventListener("skr-content-replaced", function (e) {
+    var el = e.target;
+    if (!el || el.nodeType !== 1) return;
+    delete blocks["skr-page-info"];
+    coreReplaced.concat(extensionReplaced).forEach(function (fn) { run(function () { fn(el); }); });
+  });
+  /* Darf die Vorschau Elemente austauschen, statt neu zu laden? Nicht auf der Bühne und in der
+     Präsentation – sie bauen die Seite als Ganzes um –, und nicht, wenn eine der genannten
+     Extensions (Namen aus extension.yml) nicht zugesagt hat. */
+  var WHOLE = ["skriptorium.stage", "skriptorium.presentation"];
+  function replaceable(names) {
+    var chain = ((document.body && document.body.getAttribute("data-skr-layouts")) || "").split(/\s+/);
+    if (WHOLE.some(function (n) { return chain.indexOf(n) >= 0; })) return false;
+    return [].concat(names || []).every(function (n) { return promised[n] === true; });
+  }
+
   var ext = {};
   /* Eine Extension meldet ihre Teile an. Mehrere Anmeldungen unter einem Namen werden
      zusammengeführt; derselbe Eintrag zweimal ist ein Fehler.
@@ -342,6 +366,14 @@
         sidebarCard: function (id, o) { return card(extensionName + "." + id, o || {}); },
         text: function (key, values) { return text(extensionName, key, values); },
         conditions: conditions(extensionName),
+        /* Ausgetauschten Inhalt einrichten: `fn(element)` läuft für jedes Element, das die
+           Vorschau austauscht, nachdem der Kern es eingerichtet hat. Immer erlaubt, auch bei
+           `client_api: off`; der Aufruf ist zugleich die Zusage der Extension. */
+        onContentReplaced: function (fn) {
+          if (typeof fn !== "function") throw new TypeError("ctx.onContentReplaced(function (element) { … }) expected");
+          promised[extensionName] = true;
+          extensionReplaced.push(fn);
+        },
         /* Die Einstellungen der ganzen Extension (`with` am Eintrag, Vorgaben aus ihrem Schema,
            skriptorium#490), eingefroren; ohne Einstellungen ein leeres Objekt. */
         get with() { return freeze(JSON.parse(JSON.stringify(block("skr-extension-with")[extensionName] || {}))); },
@@ -510,6 +542,10 @@
   Object.defineProperty(skr, "_root", { value: root });
   Object.defineProperty(skr, "_deprecated", { value: deprecatedNames });
   Object.defineProperty(skr, "_ready", { value: function (fn) { ready(fn, true); } });
+  /* Ausgetauschter Inhalt: die Einrichtung des Kerns anmelden (client.js) und fragen, ob die
+     Vorschau austauschen darf (Vorschau, replace.js). */
+  Object.defineProperty(skr, "_contentReplaced", { value: function (fn) { coreReplaced.push(fn); } });
+  Object.defineProperty(skr, "_replaceable", { value: replaceable });
   /* Die angemeldeten Methoden je Layout – und ab jetzt keine weiteren (client.js). */
   Object.defineProperty(skr, "_layouts", { value: function () { layoutsSealed = true; return layoutDefs; } });
 

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="skr-root" content="../../../">
 <meta name="skr-scope" content="training-concept-java-se">
-<script src="../../../skriptorium/skr.js?v=597e5686"></script>
+<script src="../../../skriptorium/skr.js?v=bedd27fa"></script>
 <title>Valhalla heute schon vorbereiten · ATVANTAGE Academy</title>
 <meta name="description" content="Finde im Code die Stellen, die auf die Identität von Integer, LocalDate und Co. setzen – mit den Warnungen des Compilers und der Diagnose der JVM –, probiere mit einem Early-Access-Build von JDK 28 aus, was Valhalla daraus macht, und bewerte, was Ihr heute schon tun könnt.">
 
@@ -14,7 +14,7 @@
 <meta property="og:description" content="Finde im Code die Stellen, die auf die Identität von Integer, LocalDate und Co. setzen – mit den Warnungen des Compilers und der Diagnose der JVM –, probiere mit einem Early-Access-Build von JDK 28 aus, was Valhalla daraus macht, und bewerte, was Ihr heute schon tun könnt.">
 <meta property="og:type" content="article">
 <link rel="preload" href="../../../themes/atvantage/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../../themes/default/theme.css?v=b795c99c" data-skr-source="theme">
+<link rel="stylesheet" href="../../../themes/default/theme.css?v=33a749bd" data-skr-source="theme">
 <link rel="stylesheet" href="../../../themes/atvantage/fonts.css?v=0f189d71" data-skr-source="theme">
 <link rel="stylesheet" href="../../../themes/atvantage/tokens/colors.css?v=8ed47a94" data-skr-source="theme">
 <link rel="stylesheet" href="../../../themes/atvantage/tokens/typography.css?v=6445d4d3" data-skr-source="theme">
@@ -23,23 +23,23 @@
 <link rel="stylesheet" href="../../../themes/atvantage/tokens/base.css?v=b47b1e2d" data-skr-source="theme">
 <link rel="stylesheet" href="../../../themes/atvantage/theme.css?v=e7026433" data-skr-source="theme">
 <link rel="stylesheet" href="../../../themes/didaktikon/theme.css?v=4a593b58" data-skr-source="theme">
-<link rel="stylesheet" href="../../../skriptorium/tokens.css?v=28abf864">
+<link rel="stylesheet" href="../../../skriptorium/tokens.css?v=b0e4475e">
 <link rel="stylesheet" href="../../../extensions/didaktikon/tokens.css?v=5966d76a">
 <link rel="stylesheet" href="../../../skriptorium/base.css?v=86e37c43">
-<link rel="stylesheet" href="../../../skriptorium/components.css?v=84326c7a">
+<link rel="stylesheet" href="../../../skriptorium/components.css?v=f4b2c82c">
 <link rel="stylesheet" href="../../../skriptorium/doclinks.css?v=2ef23515">
-<link rel="stylesheet" href="../../../skriptorium/linkmarks.css?v=a6e38666">
+<link rel="stylesheet" href="../../../skriptorium/linkmarks.css?v=2fce153f">
 <link rel="stylesheet" href="../../../skriptorium/site.css?v=825d2514">
 <link rel="stylesheet" href="../../../skriptorium/logo.css?v=43a7fbaf">
 <link rel="stylesheet" href="../../../skriptorium/guide.css?v=b1acb596">
-<link rel="stylesheet" media="print" href="../../../skriptorium/print.css?v=f344e618">
+<link rel="stylesheet" media="print" href="../../../skriptorium/print.css?v=b0a486f3">
 
-<meta name="generator" content="Skriptorium 2.0.0-rc.32">
-<script type="application/json" id="skr-build-info">{"audience":"learner","extensions":[{"name":"didaktikon","version":"2.0.0-rc.15"},{"name":"fill-table-share","version":null},{"name":"fill-table-choices","version":null}],"internal":false,"languages":["de"],"skriptorium":"2.0.0-rc.32","theme":"didaktikon","themeOptions":["didaktikon"],"themes":[{"name":"didaktikon","version":"2.0.0-rc.15"},{"name":"atvantage","version":"2.2.0"},{"name":"default","version":"2.0.0-rc.32"}]}</script>
+<meta name="generator" content="Skriptorium 2.0.0-rc.35">
+<script type="application/json" id="skr-build-info">{"audience":"learner","extensions":[{"name":"didaktikon","version":"2.0.0-rc.15"},{"name":"fill-table-share","version":null},{"name":"fill-table-choices","version":null}],"internal":false,"languages":["de"],"skriptorium":"2.0.0-rc.35","theme":"didaktikon","themeOptions":["didaktikon"],"themes":[{"name":"didaktikon","version":"2.0.0-rc.15"},{"name":"atvantage","version":"2.2.0"},{"name":"default","version":"2.0.0-rc.35"}]}</script>
 <script type="application/json" id="skr-page-info">{"clientApi":"full","defaultLanguage":"de","description":"Finde im Code die Stellen, die auf die Identität von Integer, LocalDate und Co. setzen – mit den Warnungen des Compilers und der Diagnose der JVM –, probiere mit einem Early-Access-Build von JDK 28 aus, was Valhalla daraus macht, und bewerte, was Ihr heute schon tun könnt.","duration":40,"fields":null,"language":"de","languages":["de"],"layout":"didaktikon.exercise","pageId":"java-update-valhalla-uebung","runtimeFragments":null,"siteIndex":"/skriptorium/site.json","title":"Valhalla heute schon vorbereiten","topics":["Project Valhalla","Wertbasierte Klassen","JEP 401","JEP 390"],"untranslated":null,"url":"/java-update/schwerpunkte/valhalla/issue.html"}</script>
 <script type="application/json" id="skr-texts">{"didaktikon.capture":"Capture-Modus","didaktikon.captureExit":"beenden","didaktikon.captureText":"Text einblenden","didaktikon.crosswordAcross":"Waagerecht","didaktikon.crosswordCellAcross":"{number} waagerecht, Buchstabe {position}","didaktikon.crosswordCellDown":"{number} senkrecht, Buchstabe {position}","didaktikon.crosswordDown":"Senkrecht","didaktikon.crosswordHintLetter":"Tipp: Buchstabe","didaktikon.crosswordHintWord":"Tipp: Wort","didaktikon.crosswordRestart":"Neu beginnen","didaktikon.crosswordRestartText":"Deine Eingaben in diesem Rätsel werden gelöscht.","didaktikon.crosswordRestartTitle":"Kreuzworträtsel neu beginnen?","didaktikon.crosswordReveal":"Auflösen","didaktikon.crosswordRevealText":"Alle Felder werden ausgefüllt.","didaktikon.crosswordRevealTitle":"Kreuzworträtsel auflösen?","didaktikon.crosswordSolution":"Lösungswort","didaktikon.crosswordSolutionCell":"Lösungswort, Buchstabe {position}","didaktikon.crosswordSolved":"Gelöst – alle Begriffe stimmen.","didaktikon.doclinkCrossword":"Kreuzworträtsel","didaktikon.doclinkExercise":"Übung","didaktikon.doclinkQuiz":"Wissens-Check","didaktikon.doclinkSimulation":"Simulation","didaktikon.doclinkVisualization":"Visualisierung","didaktikon.exerciseObjectives":"Lernziele","didaktikon.exerciseQuestionsDone":"Du hast die Kontrollfragen beantwortet","didaktikon.exerciseReflectiveQuestions":"Reflexionsfragen","didaktikon.exerciseUserStory":"User Story","didaktikon.fillTableCell":"{row}, {column}","didaktikon.fillTableClear":"Eingaben löschen","didaktikon.fillTableNoStorage":"Dein Browser speichert hier nichts – die Eingaben bleiben nur, solange die Seite offen ist.","didaktikon.moduleBlock":"Grobthema: {block}","didaktikon.moduleDuration":"{minutes} Minuten","didaktikon.moduleMaterial":"Material","didaktikon.moduleMaterialOver":"Das Material dauert zusammen {material}′ – länger als das Modul mit {module}′.","didaktikon.puzzleCancel":"Abbrechen","didaktikon.puzzleClear":"Alle Begriffe löschen","didaktikon.puzzleClearText":"Begriffe, Hinweise und Dein Stand im Rätsel werden gelöscht.","didaktikon.puzzleClearTitle":"Alle Begriffe löschen?","didaktikon.puzzleClue":"Hinweis","didaktikon.puzzleClueAria":"Hinweis zu Begriff {number}","didaktikon.puzzleCopied":"Kopiert!","didaktikon.puzzleDiscard":"Änderungen verwerfen","didaktikon.puzzleDiscardConfirm":"Verwerfen","didaktikon.puzzleDiscardText":"Was Du seit dem Öffnen des Editors an Begriffen und Hinweisen geändert hast, geht verloren.","didaktikon.puzzleDiscardTitle":"Änderungen verwerfen?","didaktikon.puzzleDuplicate":"„{term}“ steht doppelt.","didaktikon.puzzleExport":"Exportieren","didaktikon.puzzleExportLabel":"Code des Rätsels","didaktikon.puzzleExportManual":"Die Zwischenablage ist gesperrt – kopier den Code von Hand.","didaktikon.puzzleHelp":"Hilfe","didaktikon.puzzleImport":"Code importieren","didaktikon.puzzleImportContinue":"Weiter","didaktikon.puzzleImportLabel":"Code einfügen","didaktikon.puzzleImportLoad":"Laden","didaktikon.puzzleImportText":"Die aktuellen Fragen verfallen – das Rätsel aus dem Code ersetzt sie.","didaktikon.puzzleImportTitle":"Rätsel ersetzen?","didaktikon.puzzleImported":"Importiert: {count} Begriffe.","didaktikon.puzzleInvalid":"Dieser Code enthält kein Kreuzworträtsel mit mindestens zwei Begriffen.","didaktikon.puzzleModeEdit":"Bearbeiten","didaktikon.puzzleNoClue":"„{term}“ hat noch keinen Hinweis.","didaktikon.puzzleNoScript":"Das Kreuzworträtsel zum Selbstbauen braucht JavaScript.","didaktikon.puzzleNoSolution":"Das Lösungswort lässt sich nicht im Gitter legen – ein Buchstabe fehlt oder ist zu selten.","didaktikon.puzzlePanel":"Hinweise und Werkzeuge","didaktikon.puzzleRemoveAria":"Begriff {number} entfernen","didaktikon.puzzleSave":"Speichern","didaktikon.puzzleShort":"„{term}“ hat weniger als zwei Buchstaben.","didaktikon.puzzleSolution":"Lösungswort (optional)","didaktikon.puzzleSplitter":"Breite der Spalte","didaktikon.puzzleStartEdit":"Begriffe eingeben","didaktikon.puzzleStartText":"Denk Dir selbst Begriffe und Hinweise aus – oder lade das Rätsel von jemand anderem über einen Code.","didaktikon.puzzleStartTitle":"Noch kein Rätsel","didaktikon.puzzleTerm":"Begriff","didaktikon.puzzleTermAria":"Begriff {number}","didaktikon.puzzleTerms":"Begriffe und Hinweise","didaktikon.puzzleZoom":"Zoom","didaktikon.puzzleZoomFit":"Einpassen","didaktikon.puzzleZoomIn":"Vergrößern","didaktikon.puzzleZoomOut":"Verkleinern","didaktikon.quizAgain":"Noch einmal","didaktikon.quizCorrect":"Richtig.","didaktikon.quizCorrectCount":"{count} richtig","didaktikon.quizCorrectWouldBe":"Richtig wäre gewesen:","didaktikon.quizDone":"Fertig","didaktikon.quizEvaluate":"Auswertung","didaktikon.quizJump":"Zu Frage springen","didaktikon.quizNext":"Weiter","didaktikon.quizOverview":"Alle Fragen","didaktikon.quizOverviewClose":"Zurück zum Check","didaktikon.quizOverviewCorrect":"(richtig)","didaktikon.quizOverviewGoTo":"Zu dieser Frage","didaktikon.quizProgress":"Fortschritt","didaktikon.quizQuestionOf":"Frage {current} von {total}","didaktikon.quizRestart":"Neu beginnen","didaktikon.quizRestartText":"Deine Antworten in diesem Wissens-Check werden gelöscht.","didaktikon.quizRestartTitle":"Wissens-Check neu beginnen?","didaktikon.quizResult":"{correct} von {total} richtig","didaktikon.quizResultLong":"{correct} von {total} Fragen richtig","didaktikon.quizTrainerOnly":"Nur für Trainer:innen","didaktikon.quizWrong":"Nicht ganz.","didaktikon.scenarios":"Szenarien","didaktikon.simAllScenarios":"Alle Szenarien (Taste 0)","didaktikon.simNext":"Schritt vor (→)","didaktikon.simNextAria":"Schritt vor","didaktikon.simOverview":"Übersicht","didaktikon.simPause":"Pause (Leertaste)","didaktikon.simPauseAria":"Pause","didaktikon.simPlay":"Abspielen (Leertaste)","didaktikon.simPlayAria":"Abspielen","didaktikon.simPrev":"Schritt zurück (←)","didaktikon.simPrevAria":"Schritt zurück","didaktikon.simPrintHint":"Diese Simulation lebt von der Bewegung. Auf Papier steht nur der gerade sichtbare Schritt – der QR-Code oben führt zurück zur laufenden Fassung.","didaktikon.simReset":"Zurück auf Anfang (Taste R)","didaktikon.simResetAria":"Zurück auf Anfang","didaktikon.simResize":"Breite der Erklärspalte (Pfeiltasten)","didaktikon.simScenarioCount":"{count} Szenarien","didaktikon.simScenarioKey":"{title} (Taste {number})","didaktikon.simScenarioTitle":"Szenario {number}","didaktikon.simSpeed":"Tempo wählen (Taste T)","didaktikon.simSpeedAria":"Tempo wählen","didaktikon.simSpeedMenu":"Tempo","didaktikon.simStepCount":"{count} Schritte","didaktikon.simStepCountOne":"{count} Schritt","didaktikon.simStepCounter":"Schritt {current} / {total}","didaktikon.speedFast":"zügig","didaktikon.speedNormal":"normal","didaktikon.speedSlow":"langsam","didaktikon.speedTurbo":"im Zeitraffer","didaktikon.speedValue":"{speed}×","didaktikon.stepNote":"Erklärung zum aktuellen Schritt","didaktikon.trainerNoteClose":"Schließen","didaktikon.trainerNoteOpen":"Hinweis für Trainer:innen anzeigen","didaktikon.trainerNoteTitle":"Hinweis für Trainer:innen","didaktikon.trainingCatalogEmpty":"Hier gibt es noch keine Schulung.","didaktikon.trainingCatalogTrainings":"Schulungen","didaktikon.trainingDays":"{days} Tage","didaktikon.trainingDaysOne":"{days} Tag","didaktikon.trainingHomeInfo":"Kursbeschreibung","didaktikon.trainingHomeManifest":"Didaktisches Manifest","didaktikon.trainingHomeSales":"Sales-Asset","didaktikon.trainingInfoAudience":"Zielgruppe","didaktikon.trainingInfoContents":"Inhalte","didaktikon.trainingInfoObjectives":"Lernziele","didaktikon.trainingInfoObjectivesLead":"Die Lernenden …","didaktikon.trainingInfoOverview":"Überblick","didaktikon.trainingInfoPrerequisites":"Voraussetzungen","didaktikon.trainingMaterials":"Kursmaterial","didaktikon.trainingMaterialsExercises":"Übungen","didaktikon.trainingMaterialsLead":"Links stehen die **Übungen**, an denen Du selbst arbeitest, rechts das **Material zum Nachschlagen**.","didaktikon.trainingMaterialsMore":"Weitere Themen","didaktikon.trainingMaterialsOther":"Sonstige Unterlagen","didaktikon.trainingMaterialsReference":"Zum Nachschlagen","didaktikon.trainingModules":"Module","didaktikon.trainingModulesBlock":"Grobthema","didaktikon.trainingModulesDuration":"Dauer","didaktikon.trainingModulesMaterial":"Material","didaktikon.trainingModulesModule":"Modul","didaktikon.trainingModulesOver":"länger als das Modul","didaktikon.trainingSalesBuyers":"Käufer","didaktikon.trainingSalesPitch":"Pitch","didaktikon.trainingSalesPricing":"Preisrahmen","didaktikon.trainingSalesUsp":"Unterscheidungsmerkmale","didaktikon.trainingSalesValueProposition":"Nutzenversprechen","didaktikon.wheel":"Glücksrad","didaktikon.wheelAllDrawn":"Alle gezogen","didaktikon.wheelClear":"Leeren","didaktikon.wheelClearText":"Die Liste wird geleert, auch die Markierungen der Gezogenen.","didaktikon.wheelClearTitle":"Alle Einträge löschen?","didaktikon.wheelDecide":"Aus dem Rad nehmen?","didaktikon.wheelDrawnMark":"gezogen","didaktikon.wheelEmpty":"Noch keine Einträge","didaktikon.wheelEntries":"Einträge","didaktikon.wheelEntriesHint":"Ein Eintrag je Zeile – Namen, Themen, Gruppen.","didaktikon.wheelKeep":"Behalten","didaktikon.wheelKept":"{entry} bleibt im Rad.","didaktikon.wheelLabel":"Glücksrad mit {count} Einträgen","didaktikon.wheelPanel":"Einträge und Werkzeuge","didaktikon.wheelRemove":"Entfernen","didaktikon.wheelRemoved":"{entry} ist aus dem Rad.","didaktikon.wheelRestart":"Neu beginnen","didaktikon.wheelResult":"Gezogen: {entry}","didaktikon.wheelShuffle":"Mischen","didaktikon.wheelSound":"Ton","didaktikon.wheelSoundOff":"Ton aus","didaktikon.wheelSoundOn":"Ton an","didaktikon.wheelSpin":"Drehen","didaktikon.wheelSpinHint":"Drehen (Leertaste)","didaktikon.wheelVolume":"Lautstärke","fill-table-choices.armed":"„{term}“ gewählt – klicke ein Feld der Spalte „{column}“ an oder drücke darin Enter. Escape bricht ab.","fill-table-choices.cancelled":"Auswahl aufgehoben.","fill-table-choices.placed":"„{term}“ steht in der Zeile „{row}“.","fill-table-choices.removed":"Begriff in der Zeile „{row}“ entfernt.","fill-table-choices.solve":"Auflösen","fill-table-choices.solveTitle":"Trägt die Lösung in die Tabelle ein (nur für Trainer:innen).","fill-table-choices.solved":"Lösung eingetragen.","fill-table-choices.targetHint":"Nimmt nur Begriffe von oben an. Entf entfernt den Begriff.","fill-table-choices.terms":"Begriffe zum Zuordnen","fill-table-choices.termsHint":"Ziehe einen Begriff in ein Feld der Spalte „{column}“ – oder klicke ihn an und dann das Feld. Entf entfernt ihn wieder.","fill-table-choices.used":"{term} (vergeben)","fill-table-share.clear":"Eingaben löschen","fill-table-share.copied":"Als Markdown kopiert.","fill-table-share.copy":"Als Markdown kopieren","fill-table-share.copyManual":"Die Zwischenablage ist hier nicht erreichbar – kopiere den markierten Text von Hand.","fill-table-share.export":"Die Tabelle als Markdown","fill-table-share.pasted":"Übernommen: {count} Zeilen."}</script>
 
-<script src="../../../skriptorium/client.js?v=0722cc91" defer></script>
+<script src="../../../skriptorium/client.js?v=0a97e768" defer></script>
 <script src="../../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
@@ -54,7 +54,10 @@
   <link rel="stylesheet" href="../../../skriptorium/page-transitions.css?v=716872f0">
 <link rel="stylesheet" href="../../../skriptorium/guide-layout.css?v=ca7e6344">
 <link rel="stylesheet" href="../../../extensions/didaktikon/exercise.css?v=485b7c1d">
-<script src="../../../skriptorium/guide-layout.js?v=00fd0360" defer></script>
+<script src="../../../skriptorium/guide-layout.js?v=c42b0f29" defer></script>
+
+
+
 
 
 </head><body class="skr-guide" data-skr-layout="didaktikon.exercise" data-skr-layouts="didaktikon.exercise skriptorium.guide skriptorium.page" data-skr-lang="de" data-skr-audience="learner">
@@ -179,16 +182,16 @@
 <details id="definition-of-done" class="skr-fold">
 <summary>Definition of Done</summary>
 <div class="skr-guide-done">
-<h3 id="den-bestand-prfen">Den Bestand prüfen</h3>
+<h3 id="den-bestand-prfen" aria-labelledby="skr-label-den-bestand-prfen"><span id="skr-label-den-bestand-prfen">Den Bestand prüfen</span><a class="skr-heading-anchor" href="#den-bestand-prfen" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <ul class="task-list">
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Du kannst für jede der vier Stellen in Wertbasiert sagen, warum sie auf Identität setzt und was ihre Ausgabe heute zeigt." disabled="disabled"> Du kannst für jede der vier Stellen in <code>Wertbasiert</code> sagen, warum sie auf Identität setzt und was ihre Ausgabe heute zeigt.</li>
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Du hast die Stellen behoben, und Wertbasiert.java übersetzt beim Start ohne Warnung." disabled="disabled"> Du hast die Stellen behoben, und <code>Wertbasiert.java</code> übersetzt beim Start ohne Warnung.</li>
 </ul>
-<h3 id="bewertung">Bewertung</h3>
+<h3 id="bewertung" aria-labelledby="skr-label-bewertung"><span id="skr-label-bewertung">Bewertung</span><a class="skr-heading-anchor" href="#bewertung" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <ul class="task-list">
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Du hast Voraussetzungen, Vorteile, Herausforderungen und den Nutzen je Anwendungsart notiert." disabled="disabled"> Du hast Voraussetzungen, Vorteile, Herausforderungen und den Nutzen je Anwendungsart notiert.</li>
 </ul>
-<h3 id="fr-die-ganze-seite">Für die ganze Seite</h3>
+<h3 id="fr-die-ganze-seite" aria-labelledby="skr-label-fr-die-ganze-seite"><span id="skr-label-fr-die-ganze-seite">Für die ganze Seite</span><a class="skr-heading-anchor" href="#fr-die-ganze-seite" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <ul class="task-list">
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Du hast die Kontrollfragen beantwortet" disabled="disabled"> Du hast die Kontrollfragen beantwortet</li>
 </ul>
@@ -208,8 +211,8 @@ diesem Ordner. Zu den Befehlen der Pflicht gibt es Run Configurations (in VS Cod
 Tasks); sie rufen über Maven genau diesen Befehl auf, mit dem JDK, mit dem Deine IDE
 Maven startet – in VS Code mit dem, das <code>mvn -v</code> im Terminal nennt.</p>
 </blockquote>
-<h2 id="arbeitsschritte">Arbeitsschritte</h2>
-<h3 id="worum-es-geht">Worum es geht</h3>
+<h2 id="arbeitsschritte" aria-labelledby="skr-label-arbeitsschritte"><span id="skr-label-arbeitsschritte">Arbeitsschritte</span><a class="skr-heading-anchor" href="#arbeitsschritte" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h2>
+<h3 id="worum-es-geht" aria-labelledby="skr-label-worum-es-geht"><span id="skr-label-worum-es-geht">Worum es geht</span><a class="skr-heading-anchor" href="#worum-es-geht" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <p>Ein Objekt mit <strong>Identität</strong> ist mehr als sein Inhalt: Zwei Objekte mit gleichen Feldern
 sind trotzdem zwei, man kann auf jedem sperren, und es braucht einen Header im Speicher.
 Ein <strong>Wertobjekt</strong> ist nur sein Inhalt (JEP 401, <strong>Preview in Java 28</strong>). Vorbereitet ist
@@ -217,7 +220,7 @@ das seit <strong>Java 16</strong> (JEP 390, LTS-Marke <strong>17</strong>): <cod
 weitere sind als <em>wertbasiert</em> markiert, und der Compiler warnt, wo Code auf ihre
 Identität setzt. Was das bedeutet und was davon abhängt, zeigt die
 Visualisierung <a class="skr-doclink skr-doclink--visualization" href="../../../java-update/schwerpunkte/valhalla/valhalla.html">Project Valhalla: Objekte ohne Identität</a>.</p>
-<h3 id="den-bestand-prüfen-1">Den Bestand prüfen</h3>
+<h3 id="den-bestand-prüfen-1" aria-labelledby="skr-label-den-bestand-prüfen-1"><span id="skr-label-den-bestand-prüfen-1">Den Bestand prüfen</span><a class="skr-heading-anchor" href="#den-bestand-prüfen-1" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <p><code>Wertbasiert.java</code> enthält vier Stellen aus einem Bestellsystem, wie sie in echtem Code
 vorkommen: ein Lager, das auf seinem Zähler sperrt, einen Cache für Tageskurse, einen
 Vergleich zweier Mengen und einen Zähler je Artikelnummer. Es startet direkt aus dem
@@ -250,7 +253,7 @@ Starte das Programm mehrmals – bleibt der Bestand gleich?</p>
 <p><strong>Hinweis:</strong> JDK 21 meldet die Kategorie <code>synchronization</code>, JDK 25 <code>identity</code> und
 warnt dort bei mehr Stellen.</p>
 </blockquote>
-<h3 id="zur-laufzeit-nachsehen">Zur Laufzeit nachsehen</h3>
+<h3 id="zur-laufzeit-nachsehen" aria-labelledby="skr-label-zur-laufzeit-nachsehen"><span id="skr-label-zur-laufzeit-nachsehen">Zur Laufzeit nachsehen</span><a class="skr-heading-anchor" href="#zur-laufzeit-nachsehen" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <p>Der Compiler sieht nur Typen. Wo auf einer Variablen vom Typ <code>Object</code> gesperrt wird, die
 zur Laufzeit ein <code>Integer</code> hält, schweigt er. Die JVM meldet jede solche Sperre, und der
 Flight Recorder zeichnet sie auf. Starte das Programm mit Diagnose und Aufzeichnung und
@@ -282,7 +285,7 @@ lies die Aufzeichnung danach als Tabelle:</p>
 <p>Die Konsole läuft dabei voll – je Sperre ein Eintrag; die Tabelle steht am Ende.</p>
 <p>In welcher Methode wird gesperrt, und auf welcher Klasse? Wie würdet Ihr so etwas in
 Eurem Bestand finden, etwa in einem Lasttest?</p>
-<h3 id="die-stellen-beheben">Die Stellen beheben</h3>
+<h3 id="die-stellen-beheben" aria-labelledby="skr-label-die-stellen-beheben"><span id="skr-label-die-stellen-beheben">Die Stellen beheben</span><a class="skr-heading-anchor" href="#die-stellen-beheben" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <p>Behebe alle vier Stellen in <code>Wertbasiert.java</code> so, dass sie heute richtig arbeiten und
 mit Valhalla nicht brechen. Starte danach wieder:</p>
 <div class="skr-tabs">
@@ -430,7 +433,7 @@ Artikelnummer, nicht je Objekt.</li>
 3 · Mengen: 100 == 100: true, 1000 == 1000: true
 4 · Aufrufe: 3 Aufrufe für Artikel 4711, Einträge: 1
 </code></pre>
-<h3 id="kür-valhalla-ausprobieren-jdk-28-early-access">Kür: Valhalla ausprobieren (JDK 28 Early Access)</h3>
+<h3 id="kür-valhalla-ausprobieren-jdk-28-early-access" aria-labelledby="skr-label-kür-valhalla-ausprobieren-jdk-28-early-access"><span id="skr-label-kür-valhalla-ausprobieren-jdk-28-early-access">Kür: Valhalla ausprobieren (JDK 28 Early Access)</span><a class="skr-heading-anchor" href="#kür-valhalla-ausprobieren-jdk-28-early-access" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <p>Lade einen Early-Access-Build von JDK 28 von <a href="https://jdk.java.net/28/">jdk.java.net/28</a>,
 entpacke ihn in einen eigenen Ordner und rufe dessen <code>bin/java</code> mit dem vollen Pfad auf
 – er ersetzt Dein JDK nicht. Mit Docker geht es ohne Installation, im Ordner
@@ -443,7 +446,7 @@ Task nähme das JDK, mit dem Deine IDE Maven startet, nicht den Early-Access-Bui
 Deine behobene Fassung, jeweils mit <code>--enable-preview</code>. Was geschieht mit den vier
 Stellen? Welche bricht beim Übersetzen, welche zur Laufzeit, und welche liefert plötzlich
 ein anderes Ergebnis?</p>
-<h3 id="kür-werte-im-speicher-jdk-28-early-access">Kür: Werte im Speicher (JDK 28 Early Access)</h3>
+<h3 id="kür-werte-im-speicher-jdk-28-early-access" aria-labelledby="skr-label-kür-werte-im-speicher-jdk-28-early-access"><span id="skr-label-kür-werte-im-speicher-jdk-28-early-access">Kür: Werte im Speicher (JDK 28 Early Access)</span><a class="skr-heading-anchor" href="#kür-werte-im-speicher-jdk-28-early-access" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <p><code>Wertklassen.java</code> legt fünf Millionen Lagerplätze an – als gewöhnlichen
 Record und als Wert-Record – und misst Speicher und Durchlaufzeit. Starte es mit dem
 Early-Access-Build:</p>
@@ -454,7 +457,7 @@ Early-Access-Build:</p>
 </code></pre>
 <p>Wie viel Speicher und Zeit spart der Wert-Record? Warum ist <code>GroßerWertPlatz</code> mit zwei
 <code>int</code> nicht kleiner, sondern größer? Die Visualisierung gibt die Antwort.</p>
-<h3 id="bewerten">Bewerten</h3>
+<h3 id="bewerten" aria-labelledby="skr-label-bewerten"><span id="skr-label-bewerten">Bewerten</span><a class="skr-heading-anchor" href="#bewerten" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <p>Halte in Stichworten fest:</p>
 <ul>
 <li><strong>Voraussetzungen:</strong> Was braucht es, bis Ihr Value Objects nutzen könnt – JDK, Ende
@@ -467,7 +470,7 @@ Identität?</li>
 ein Batch-Programm, eine Server-Anwendung. Und was davon tut Ihr schon heute?</li>
 </ul>
 <div class="skr-didaktikon-guide-review" data-skr-slot="guide.review">
-<h2 id="reflexionsfragen">Reflexionsfragen</h2>
+<h2 id="reflexionsfragen" aria-labelledby="skr-label-reflexionsfragen"><span id="skr-label-reflexionsfragen">Reflexionsfragen</span><a class="skr-heading-anchor" href="#reflexionsfragen" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h2>
 <div class="skr-didaktikon-reflective-questions" data-skr-field="didaktikon.reflective_questions">
 <ul>
 <li>Euer Code vergleicht an einer Stelle zwei <code>Integer</code> mit <code>==</code>, und alle Tests sind grün. Warum ist das trotzdem ein Fehler – heute und mit Valhalla?</li>

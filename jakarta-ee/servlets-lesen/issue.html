@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="skr-root" content="../../">
 <meta name="skr-scope" content="training-concept-java-se">
-<script src="../../skriptorium/skr.js?v=597e5686"></script>
+<script src="../../skriptorium/skr.js?v=bedd27fa"></script>
 <title>Servlets: Tickets mit einem Servlet ausgeben · ATVANTAGE Academy</title>
 <meta name="description" content="Schreib ein Servlet, das alle Tickets, ein einzelnes oder die eines Status als HTML ausgibt – mit 404 und 400 an den richtigen Stellen – und prüfe es im Browser.">
 
@@ -14,7 +14,7 @@
 <meta property="og:description" content="Schreib ein Servlet, das alle Tickets, ein einzelnes oder die eines Status als HTML ausgibt – mit 404 und 400 an den richtigen Stellen – und prüfe es im Browser.">
 <meta property="og:type" content="article">
 <link rel="preload" href="../../themes/atvantage/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../themes/default/theme.css?v=b795c99c" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/default/theme.css?v=33a749bd" data-skr-source="theme">
 <link rel="stylesheet" href="../../themes/atvantage/fonts.css?v=0f189d71" data-skr-source="theme">
 <link rel="stylesheet" href="../../themes/atvantage/tokens/colors.css?v=8ed47a94" data-skr-source="theme">
 <link rel="stylesheet" href="../../themes/atvantage/tokens/typography.css?v=6445d4d3" data-skr-source="theme">
@@ -23,23 +23,23 @@
 <link rel="stylesheet" href="../../themes/atvantage/tokens/base.css?v=b47b1e2d" data-skr-source="theme">
 <link rel="stylesheet" href="../../themes/atvantage/theme.css?v=e7026433" data-skr-source="theme">
 <link rel="stylesheet" href="../../themes/didaktikon/theme.css?v=4a593b58" data-skr-source="theme">
-<link rel="stylesheet" href="../../skriptorium/tokens.css?v=28abf864">
+<link rel="stylesheet" href="../../skriptorium/tokens.css?v=b0e4475e">
 <link rel="stylesheet" href="../../extensions/didaktikon/tokens.css?v=5966d76a">
 <link rel="stylesheet" href="../../skriptorium/base.css?v=86e37c43">
-<link rel="stylesheet" href="../../skriptorium/components.css?v=84326c7a">
+<link rel="stylesheet" href="../../skriptorium/components.css?v=f4b2c82c">
 <link rel="stylesheet" href="../../skriptorium/doclinks.css?v=2ef23515">
-<link rel="stylesheet" href="../../skriptorium/linkmarks.css?v=a6e38666">
+<link rel="stylesheet" href="../../skriptorium/linkmarks.css?v=2fce153f">
 <link rel="stylesheet" href="../../skriptorium/site.css?v=825d2514">
 <link rel="stylesheet" href="../../skriptorium/logo.css?v=43a7fbaf">
 <link rel="stylesheet" href="../../skriptorium/guide.css?v=b1acb596">
-<link rel="stylesheet" media="print" href="../../skriptorium/print.css?v=f344e618">
+<link rel="stylesheet" media="print" href="../../skriptorium/print.css?v=b0a486f3">
 
-<meta name="generator" content="Skriptorium 2.0.0-rc.32">
-<script type="application/json" id="skr-build-info">{"audience":"learner","extensions":[{"name":"didaktikon","version":"2.0.0-rc.15"},{"name":"fill-table-share","version":null},{"name":"fill-table-choices","version":null}],"internal":false,"languages":["de"],"skriptorium":"2.0.0-rc.32","theme":"didaktikon","themeOptions":["didaktikon"],"themes":[{"name":"didaktikon","version":"2.0.0-rc.15"},{"name":"atvantage","version":"2.2.0"},{"name":"default","version":"2.0.0-rc.32"}]}</script>
+<meta name="generator" content="Skriptorium 2.0.0-rc.35">
+<script type="application/json" id="skr-build-info">{"audience":"learner","extensions":[{"name":"didaktikon","version":"2.0.0-rc.15"},{"name":"fill-table-share","version":null},{"name":"fill-table-choices","version":null}],"internal":false,"languages":["de"],"skriptorium":"2.0.0-rc.35","theme":"didaktikon","themeOptions":["didaktikon"],"themes":[{"name":"didaktikon","version":"2.0.0-rc.15"},{"name":"atvantage","version":"2.2.0"},{"name":"default","version":"2.0.0-rc.35"}]}</script>
 <script type="application/json" id="skr-page-info">{"clientApi":"full","defaultLanguage":"de","description":"Schreib ein Servlet, das alle Tickets, ein einzelnes oder die eines Status als HTML ausgibt – mit 404 und 400 an den richtigen Stellen – und prüfe es im Browser.","duration":35,"fields":null,"language":"de","languages":["de"],"layout":"didaktikon.exercise","pageId":"jakarta-ee-servlets-lesen-uebung","runtimeFragments":null,"siteIndex":"/skriptorium/site.json","title":"Servlets: Tickets mit einem Servlet ausgeben","topics":["Jakarta Servlet","HTTP","Ticket-App"],"untranslated":null,"url":"/jakarta-ee/servlets-lesen/issue.html"}</script>
 <script type="application/json" id="skr-texts">{"didaktikon.capture":"Capture-Modus","didaktikon.captureExit":"beenden","didaktikon.captureText":"Text einblenden","didaktikon.crosswordAcross":"Waagerecht","didaktikon.crosswordCellAcross":"{number} waagerecht, Buchstabe {position}","didaktikon.crosswordCellDown":"{number} senkrecht, Buchstabe {position}","didaktikon.crosswordDown":"Senkrecht","didaktikon.crosswordHintLetter":"Tipp: Buchstabe","didaktikon.crosswordHintWord":"Tipp: Wort","didaktikon.crosswordRestart":"Neu beginnen","didaktikon.crosswordRestartText":"Deine Eingaben in diesem Rätsel werden gelöscht.","didaktikon.crosswordRestartTitle":"Kreuzworträtsel neu beginnen?","didaktikon.crosswordReveal":"Auflösen","didaktikon.crosswordRevealText":"Alle Felder werden ausgefüllt.","didaktikon.crosswordRevealTitle":"Kreuzworträtsel auflösen?","didaktikon.crosswordSolution":"Lösungswort","didaktikon.crosswordSolutionCell":"Lösungswort, Buchstabe {position}","didaktikon.crosswordSolved":"Gelöst – alle Begriffe stimmen.","didaktikon.doclinkCrossword":"Kreuzworträtsel","didaktikon.doclinkExercise":"Übung","didaktikon.doclinkQuiz":"Wissens-Check","didaktikon.doclinkSimulation":"Simulation","didaktikon.doclinkVisualization":"Visualisierung","didaktikon.exerciseObjectives":"Lernziele","didaktikon.exerciseQuestionsDone":"Du hast die Kontrollfragen beantwortet","didaktikon.exerciseReflectiveQuestions":"Reflexionsfragen","didaktikon.exerciseUserStory":"User Story","didaktikon.fillTableCell":"{row}, {column}","didaktikon.fillTableClear":"Eingaben löschen","didaktikon.fillTableNoStorage":"Dein Browser speichert hier nichts – die Eingaben bleiben nur, solange die Seite offen ist.","didaktikon.moduleBlock":"Grobthema: {block}","didaktikon.moduleDuration":"{minutes} Minuten","didaktikon.moduleMaterial":"Material","didaktikon.moduleMaterialOver":"Das Material dauert zusammen {material}′ – länger als das Modul mit {module}′.","didaktikon.puzzleCancel":"Abbrechen","didaktikon.puzzleClear":"Alle Begriffe löschen","didaktikon.puzzleClearText":"Begriffe, Hinweise und Dein Stand im Rätsel werden gelöscht.","didaktikon.puzzleClearTitle":"Alle Begriffe löschen?","didaktikon.puzzleClue":"Hinweis","didaktikon.puzzleClueAria":"Hinweis zu Begriff {number}","didaktikon.puzzleCopied":"Kopiert!","didaktikon.puzzleDiscard":"Änderungen verwerfen","didaktikon.puzzleDiscardConfirm":"Verwerfen","didaktikon.puzzleDiscardText":"Was Du seit dem Öffnen des Editors an Begriffen und Hinweisen geändert hast, geht verloren.","didaktikon.puzzleDiscardTitle":"Änderungen verwerfen?","didaktikon.puzzleDuplicate":"„{term}“ steht doppelt.","didaktikon.puzzleExport":"Exportieren","didaktikon.puzzleExportLabel":"Code des Rätsels","didaktikon.puzzleExportManual":"Die Zwischenablage ist gesperrt – kopier den Code von Hand.","didaktikon.puzzleHelp":"Hilfe","didaktikon.puzzleImport":"Code importieren","didaktikon.puzzleImportContinue":"Weiter","didaktikon.puzzleImportLabel":"Code einfügen","didaktikon.puzzleImportLoad":"Laden","didaktikon.puzzleImportText":"Die aktuellen Fragen verfallen – das Rätsel aus dem Code ersetzt sie.","didaktikon.puzzleImportTitle":"Rätsel ersetzen?","didaktikon.puzzleImported":"Importiert: {count} Begriffe.","didaktikon.puzzleInvalid":"Dieser Code enthält kein Kreuzworträtsel mit mindestens zwei Begriffen.","didaktikon.puzzleModeEdit":"Bearbeiten","didaktikon.puzzleNoClue":"„{term}“ hat noch keinen Hinweis.","didaktikon.puzzleNoScript":"Das Kreuzworträtsel zum Selbstbauen braucht JavaScript.","didaktikon.puzzleNoSolution":"Das Lösungswort lässt sich nicht im Gitter legen – ein Buchstabe fehlt oder ist zu selten.","didaktikon.puzzlePanel":"Hinweise und Werkzeuge","didaktikon.puzzleRemoveAria":"Begriff {number} entfernen","didaktikon.puzzleSave":"Speichern","didaktikon.puzzleShort":"„{term}“ hat weniger als zwei Buchstaben.","didaktikon.puzzleSolution":"Lösungswort (optional)","didaktikon.puzzleSplitter":"Breite der Spalte","didaktikon.puzzleStartEdit":"Begriffe eingeben","didaktikon.puzzleStartText":"Denk Dir selbst Begriffe und Hinweise aus – oder lade das Rätsel von jemand anderem über einen Code.","didaktikon.puzzleStartTitle":"Noch kein Rätsel","didaktikon.puzzleTerm":"Begriff","didaktikon.puzzleTermAria":"Begriff {number}","didaktikon.puzzleTerms":"Begriffe und Hinweise","didaktikon.puzzleZoom":"Zoom","didaktikon.puzzleZoomFit":"Einpassen","didaktikon.puzzleZoomIn":"Vergrößern","didaktikon.puzzleZoomOut":"Verkleinern","didaktikon.quizAgain":"Noch einmal","didaktikon.quizCorrect":"Richtig.","didaktikon.quizCorrectCount":"{count} richtig","didaktikon.quizCorrectWouldBe":"Richtig wäre gewesen:","didaktikon.quizDone":"Fertig","didaktikon.quizEvaluate":"Auswertung","didaktikon.quizJump":"Zu Frage springen","didaktikon.quizNext":"Weiter","didaktikon.quizOverview":"Alle Fragen","didaktikon.quizOverviewClose":"Zurück zum Check","didaktikon.quizOverviewCorrect":"(richtig)","didaktikon.quizOverviewGoTo":"Zu dieser Frage","didaktikon.quizProgress":"Fortschritt","didaktikon.quizQuestionOf":"Frage {current} von {total}","didaktikon.quizRestart":"Neu beginnen","didaktikon.quizRestartText":"Deine Antworten in diesem Wissens-Check werden gelöscht.","didaktikon.quizRestartTitle":"Wissens-Check neu beginnen?","didaktikon.quizResult":"{correct} von {total} richtig","didaktikon.quizResultLong":"{correct} von {total} Fragen richtig","didaktikon.quizTrainerOnly":"Nur für Trainer:innen","didaktikon.quizWrong":"Nicht ganz.","didaktikon.scenarios":"Szenarien","didaktikon.simAllScenarios":"Alle Szenarien (Taste 0)","didaktikon.simNext":"Schritt vor (→)","didaktikon.simNextAria":"Schritt vor","didaktikon.simOverview":"Übersicht","didaktikon.simPause":"Pause (Leertaste)","didaktikon.simPauseAria":"Pause","didaktikon.simPlay":"Abspielen (Leertaste)","didaktikon.simPlayAria":"Abspielen","didaktikon.simPrev":"Schritt zurück (←)","didaktikon.simPrevAria":"Schritt zurück","didaktikon.simPrintHint":"Diese Simulation lebt von der Bewegung. Auf Papier steht nur der gerade sichtbare Schritt – der QR-Code oben führt zurück zur laufenden Fassung.","didaktikon.simReset":"Zurück auf Anfang (Taste R)","didaktikon.simResetAria":"Zurück auf Anfang","didaktikon.simResize":"Breite der Erklärspalte (Pfeiltasten)","didaktikon.simScenarioCount":"{count} Szenarien","didaktikon.simScenarioKey":"{title} (Taste {number})","didaktikon.simScenarioTitle":"Szenario {number}","didaktikon.simSpeed":"Tempo wählen (Taste T)","didaktikon.simSpeedAria":"Tempo wählen","didaktikon.simSpeedMenu":"Tempo","didaktikon.simStepCount":"{count} Schritte","didaktikon.simStepCountOne":"{count} Schritt","didaktikon.simStepCounter":"Schritt {current} / {total}","didaktikon.speedFast":"zügig","didaktikon.speedNormal":"normal","didaktikon.speedSlow":"langsam","didaktikon.speedTurbo":"im Zeitraffer","didaktikon.speedValue":"{speed}×","didaktikon.stepNote":"Erklärung zum aktuellen Schritt","didaktikon.trainerNoteClose":"Schließen","didaktikon.trainerNoteOpen":"Hinweis für Trainer:innen anzeigen","didaktikon.trainerNoteTitle":"Hinweis für Trainer:innen","didaktikon.trainingCatalogEmpty":"Hier gibt es noch keine Schulung.","didaktikon.trainingCatalogTrainings":"Schulungen","didaktikon.trainingDays":"{days} Tage","didaktikon.trainingDaysOne":"{days} Tag","didaktikon.trainingHomeInfo":"Kursbeschreibung","didaktikon.trainingHomeManifest":"Didaktisches Manifest","didaktikon.trainingHomeSales":"Sales-Asset","didaktikon.trainingInfoAudience":"Zielgruppe","didaktikon.trainingInfoContents":"Inhalte","didaktikon.trainingInfoObjectives":"Lernziele","didaktikon.trainingInfoObjectivesLead":"Die Lernenden …","didaktikon.trainingInfoOverview":"Überblick","didaktikon.trainingInfoPrerequisites":"Voraussetzungen","didaktikon.trainingMaterials":"Kursmaterial","didaktikon.trainingMaterialsExercises":"Übungen","didaktikon.trainingMaterialsLead":"Links stehen die **Übungen**, an denen Du selbst arbeitest, rechts das **Material zum Nachschlagen**.","didaktikon.trainingMaterialsMore":"Weitere Themen","didaktikon.trainingMaterialsOther":"Sonstige Unterlagen","didaktikon.trainingMaterialsReference":"Zum Nachschlagen","didaktikon.trainingModules":"Module","didaktikon.trainingModulesBlock":"Grobthema","didaktikon.trainingModulesDuration":"Dauer","didaktikon.trainingModulesMaterial":"Material","didaktikon.trainingModulesModule":"Modul","didaktikon.trainingModulesOver":"länger als das Modul","didaktikon.trainingSalesBuyers":"Käufer","didaktikon.trainingSalesPitch":"Pitch","didaktikon.trainingSalesPricing":"Preisrahmen","didaktikon.trainingSalesUsp":"Unterscheidungsmerkmale","didaktikon.trainingSalesValueProposition":"Nutzenversprechen","didaktikon.wheel":"Glücksrad","didaktikon.wheelAllDrawn":"Alle gezogen","didaktikon.wheelClear":"Leeren","didaktikon.wheelClearText":"Die Liste wird geleert, auch die Markierungen der Gezogenen.","didaktikon.wheelClearTitle":"Alle Einträge löschen?","didaktikon.wheelDecide":"Aus dem Rad nehmen?","didaktikon.wheelDrawnMark":"gezogen","didaktikon.wheelEmpty":"Noch keine Einträge","didaktikon.wheelEntries":"Einträge","didaktikon.wheelEntriesHint":"Ein Eintrag je Zeile – Namen, Themen, Gruppen.","didaktikon.wheelKeep":"Behalten","didaktikon.wheelKept":"{entry} bleibt im Rad.","didaktikon.wheelLabel":"Glücksrad mit {count} Einträgen","didaktikon.wheelPanel":"Einträge und Werkzeuge","didaktikon.wheelRemove":"Entfernen","didaktikon.wheelRemoved":"{entry} ist aus dem Rad.","didaktikon.wheelRestart":"Neu beginnen","didaktikon.wheelResult":"Gezogen: {entry}","didaktikon.wheelShuffle":"Mischen","didaktikon.wheelSound":"Ton","didaktikon.wheelSoundOff":"Ton aus","didaktikon.wheelSoundOn":"Ton an","didaktikon.wheelSpin":"Drehen","didaktikon.wheelSpinHint":"Drehen (Leertaste)","didaktikon.wheelVolume":"Lautstärke","fill-table-choices.armed":"„{term}“ gewählt – klicke ein Feld der Spalte „{column}“ an oder drücke darin Enter. Escape bricht ab.","fill-table-choices.cancelled":"Auswahl aufgehoben.","fill-table-choices.placed":"„{term}“ steht in der Zeile „{row}“.","fill-table-choices.removed":"Begriff in der Zeile „{row}“ entfernt.","fill-table-choices.solve":"Auflösen","fill-table-choices.solveTitle":"Trägt die Lösung in die Tabelle ein (nur für Trainer:innen).","fill-table-choices.solved":"Lösung eingetragen.","fill-table-choices.targetHint":"Nimmt nur Begriffe von oben an. Entf entfernt den Begriff.","fill-table-choices.terms":"Begriffe zum Zuordnen","fill-table-choices.termsHint":"Ziehe einen Begriff in ein Feld der Spalte „{column}“ – oder klicke ihn an und dann das Feld. Entf entfernt ihn wieder.","fill-table-choices.used":"{term} (vergeben)","fill-table-share.clear":"Eingaben löschen","fill-table-share.copied":"Als Markdown kopiert.","fill-table-share.copy":"Als Markdown kopieren","fill-table-share.copyManual":"Die Zwischenablage ist hier nicht erreichbar – kopiere den markierten Text von Hand.","fill-table-share.export":"Die Tabelle als Markdown","fill-table-share.pasted":"Übernommen: {count} Zeilen."}</script>
 
-<script src="../../skriptorium/client.js?v=0722cc91" defer></script>
+<script src="../../skriptorium/client.js?v=0a97e768" defer></script>
 <script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
@@ -54,7 +54,9 @@
   <link rel="stylesheet" href="../../skriptorium/page-transitions.css?v=716872f0">
 <link rel="stylesheet" href="../../skriptorium/guide-layout.css?v=ca7e6344">
 <link rel="stylesheet" href="../../extensions/didaktikon/exercise.css?v=485b7c1d">
-<script src="../../skriptorium/guide-layout.js?v=00fd0360" defer></script>
+<script src="../../skriptorium/guide-layout.js?v=c42b0f29" defer></script>
+
+
 
 
 </head><body class="skr-guide" data-skr-layout="didaktikon.exercise" data-skr-layouts="didaktikon.exercise skriptorium.guide skriptorium.page" data-skr-lang="de" data-skr-audience="learner">
@@ -178,22 +180,22 @@
 <details id="definition-of-done" class="skr-fold">
 <summary>Definition of Done</summary>
 <div class="skr-guide-done">
-<h3 id="fachmodell">Fachmodell</h3>
+<h3 id="fachmodell" aria-labelledby="skr-label-fachmodell"><span id="skr-label-fachmodell">Fachmodell</span><a class="skr-heading-anchor" href="#fachmodell" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <ul class="task-list">
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Ticket und TicketService liegen im Paket de.schulung.tickets." disabled="disabled"> <code>Ticket</code> und <code>TicketService</code> liegen im Paket <code>de.schulung.tickets</code>.</li>
 </ul>
-<h3 id="servlet">Servlet</h3>
+<h3 id="servlet" aria-labelledby="skr-label-servlet"><span id="skr-label-servlet">Servlet</span><a class="skr-heading-anchor" href="#servlet" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <ul class="task-list">
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="GET /tickets antwortet mit 200 und einer HTML-Liste aller Tickets mit ID, Titel, Status und Priorität." disabled="disabled"> <code>GET /tickets</code> antwortet mit 200 und einer HTML-Liste aller Tickets mit ID, Titel, Status und Priorität.</li>
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="GET /tickets?id=… mit der ID eines Tickets zeigt nur dieses; eine ID, die es nicht gibt, ergibt 404, ein Wert, der keine UUID ist, 400." disabled="disabled"> <code>GET /tickets?id=…</code> mit der ID eines Tickets zeigt nur dieses; eine ID, die es nicht gibt, ergibt 404, ein Wert, der keine UUID ist, 400.</li>
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="GET /tickets?status=OPEN zeigt nur offene Tickets; ein unbekannter Status ergibt 400." disabled="disabled"> <code>GET /tickets?status=OPEN</code> zeigt nur offene Tickets; ein unbekannter Status ergibt 400.</li>
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Umlaute in Titeln erscheinen im Browser richtig." disabled="disabled"> Umlaute in Titeln erscheinen im Browser richtig.</li>
 </ul>
-<h3 id="startseite">Startseite</h3>
+<h3 id="startseite" aria-labelledby="skr-label-startseite"><span id="skr-label-startseite">Startseite</span><a class="skr-heading-anchor" href="#startseite" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <ul class="task-list">
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Die Startseite verlinkt auf alle Tickets und auf die offenen." disabled="disabled"> Die Startseite verlinkt auf alle Tickets und auf die offenen.</li>
 </ul>
-<h3 id="fr-die-ganze-seite">Für die ganze Seite</h3>
+<h3 id="fr-die-ganze-seite" aria-labelledby="skr-label-fr-die-ganze-seite"><span id="skr-label-fr-die-ganze-seite">Für die ganze Seite</span><a class="skr-heading-anchor" href="#fr-die-ganze-seite" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <ul class="task-list">
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Du hast die Kontrollfragen beantwortet" disabled="disabled"> Du hast die Kontrollfragen beantwortet</li>
 </ul>
@@ -207,8 +209,8 @@ bestimmten? Welche haben einen bestimmten Status?</p>
 Instanz gibt. Das ist pragmatisch und bleibt nicht so.</p>
 <p>Lass den Dev-Modus (<code>mvn liberty:dev</code> bzw. <code>mvn -Pwildfly wildfly:dev</code>) während der ganzen
 Übung laufen: Jede gespeicherte Änderung ist nach wenigen Sekunden im Server.</p>
-<h2 id="arbeitsschritte">Arbeitsschritte</h2>
-<h3 id="das-fachmodell-und-den-ticketservice-übernehmen">Das Fachmodell und den TicketService übernehmen</h3>
+<h2 id="arbeitsschritte" aria-labelledby="skr-label-arbeitsschritte"><span id="skr-label-arbeitsschritte">Arbeitsschritte</span><a class="skr-heading-anchor" href="#arbeitsschritte" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h2>
+<h3 id="das-fachmodell-und-den-ticketservice-übernehmen" aria-labelledby="skr-label-das-fachmodell-und-den-ticketservice-übernehmen"><span id="skr-label-das-fachmodell-und-den-ticketservice-übernehmen">Das Fachmodell und den TicketService übernehmen</span><a class="skr-heading-anchor" href="#das-fachmodell-und-den-ticketservice-übernehmen" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <p>Lege unter <code>src/main/java</code> das Paket <code>de.schulung.tickets</code> an. Erstelle darin diese beiden
 Klassen und kopiere ihren Quellcode hinein:</p>
 <details class="skr-reveal">
@@ -384,7 +386,7 @@ public class TicketService {
 ID ist eine UUID. Jeder Setter gibt das Ticket selbst zurück, so lassen sich Aufrufe
 verketten. Den einen <code>TicketService</code> mit drei Beispieltickets bekommst Du über
 <code>TicketService.getInstance()</code>; seine Methoden geben Streams heraus.</p>
-<h3 id="alle-tickets-ausgeben">Alle Tickets ausgeben</h3>
+<h3 id="alle-tickets-ausgeben" aria-labelledby="skr-label-alle-tickets-ausgeben"><span id="skr-label-alle-tickets-ausgeben">Alle Tickets ausgeben</span><a class="skr-heading-anchor" href="#alle-tickets-ausgeben" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <p>Schreib im selben Paket die Klasse <code>ReadTicketsServlet</code>. Sie antwortet auf
 <code>GET /tickets</code> mit einer HTML-Seite, die alle Tickets als Liste zeigt – je Ticket ID,
 Titel, Status und Priorität. Einfaches HTML genügt.</p>
@@ -395,7 +397,7 @@ Titel, Status und Priorität. Einfaches HTML genügt.</p>
 <strong>bevor</strong> Du mit <code>response.getWriter()</code> zu schreiben beginnst.</p>
 </blockquote>
 <p>Öffne <code>http://localhost:9080/tickets</code> im Browser.</p>
-<h3 id="ein-einzelnes-ticket-ausgeben">Ein einzelnes Ticket ausgeben</h3>
+<h3 id="ein-einzelnes-ticket-ausgeben" aria-labelledby="skr-label-ein-einzelnes-ticket-ausgeben"><span id="skr-label-ein-einzelnes-ticket-ausgeben">Ein einzelnes Ticket ausgeben</span><a class="skr-heading-anchor" href="#ein-einzelnes-ticket-ausgeben" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <p>Erweitere das Servlet: Mit dem Parameter <code>id</code> – der ID eines Tickets aus der Liste – zeigt es
 nur dieses eine Ticket. Gibt es das Ticket nicht, antwortet es mit <strong>404</strong>; ist <code>id</code> keine
 UUID, mit <strong>400</strong>.</p>
@@ -406,7 +408,7 @@ eine <code>IllegalArgumentException</code>. Einen Fehler meldest Du mit
 <code>response.sendError(HttpServletResponse.SC_NOT_FOUND, &quot;…&quot;)</code>; danach muss die Methode
 enden, sonst schreibt sie in eine Antwort, die schon abgeschlossen ist.</p>
 </blockquote>
-<h3 id="nach-status-filtern">Nach Status filtern</h3>
+<h3 id="nach-status-filtern" aria-labelledby="skr-label-nach-status-filtern"><span id="skr-label-nach-status-filtern">Nach Status filtern</span><a class="skr-heading-anchor" href="#nach-status-filtern" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <p>Erweitere das Servlet ein letztes Mal: Mit dem Parameter <code>status</code> (<code>/tickets?status=OPEN</code>)
 zeigt es nur die Tickets dieses Status. Ein Wert, den <code>Ticket.Status</code> nicht kennt, ergibt
 <strong>400</strong>.</p>
@@ -414,10 +416,10 @@ zeigt es nur die Tickets dieses Status. Ein Wert, den <code>Ticket.Status</code>
 <p><strong>Hinweis:</strong> <code>Ticket.Status.valueOf(…)</code> wirft bei einem unbekannten Namen eine
 <code>IllegalArgumentException</code>.</p>
 </blockquote>
-<h3 id="die-startseite-verlinken">Die Startseite verlinken</h3>
+<h3 id="die-startseite-verlinken" aria-labelledby="skr-label-die-startseite-verlinken"><span id="skr-label-die-startseite-verlinken">Die Startseite verlinken</span><a class="skr-heading-anchor" href="#die-startseite-verlinken" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <p>Ergänze Deine <code>index.html</code> um zwei Links: zu allen Tickets (<code>tickets</code>) und zu den offenen
 (<code>tickets?status=OPEN</code>).</p>
-<h3 id="die-antworten-von-hand-prüfen">Die Antworten von Hand prüfen</h3>
+<h3 id="die-antworten-von-hand-prüfen" aria-labelledby="skr-label-die-antworten-von-hand-prüfen"><span id="skr-label-die-antworten-von-hand-prüfen">Die Antworten von Hand prüfen</span><a class="skr-heading-anchor" href="#die-antworten-von-hand-prüfen" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <p>Klicke die Fälle im Browser durch: alle Tickets, ein Ticket, das es gibt, eine ID, die es
 nicht gibt (<code>00000000-0000-0000-0000-000000000000</code>), eine ID, die keine UUID ist (<code>abc</code>), die
 offenen Tickets und einen Status, den es nicht gibt (<code>CLOSED</code>). Vergleiche Statuscode und
@@ -427,7 +429,7 @@ offenen Tickets und einen Status, den es nicht gibt (<code>CLOSED</code>). Vergl
 Browsers (F12, Reiter „Netzwerk“).</p>
 </blockquote>
 <div class="skr-didaktikon-guide-review" data-skr-slot="guide.review">
-<h2 id="reflexionsfragen">Reflexionsfragen</h2>
+<h2 id="reflexionsfragen" aria-labelledby="skr-label-reflexionsfragen"><span id="skr-label-reflexionsfragen">Reflexionsfragen</span><a class="skr-heading-anchor" href="#reflexionsfragen" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h2>
 <div class="skr-didaktikon-reflective-questions" data-skr-field="didaktikon.reflective_questions">
 <ul>
 <li>Für <code>?id=abc</code> und für eine UUID, die zu keinem Ticket gehört, meldest Du verschiedene Statuscodes. Warum?</li>
