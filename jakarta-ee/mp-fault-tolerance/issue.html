@@ -43,7 +43,7 @@
 <script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=3ce15720" defer></script>
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=885057d2" defer></script>
 <link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
@@ -96,7 +96,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=3ce15720"
+     data-index="../../skriptorium/search/de.json?v=885057d2"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -571,24 +571,9 @@ public class UnknownAssigneeException extends RuntimeException {
 @Size(max = 50)
 private String assignee;
 </code></pre>
-<p>Ändere im <code>TicketService</code> den Konstruktor und <code>create</code>:</p>
-<pre><code class="language-java">private final TicketSink sink;
-private final UserDirectory userDirectory;
-private final Ticket.Priority defaultPriority;
-
-@Inject
-public TicketService(TicketSink sink,
-                     UserDirectory userDirectory,
-                     @ConfigProperty(name = &quot;tickets.default-priority&quot;, defaultValue = &quot;MEDIUM&quot;)
-                     Ticket.Priority defaultPriority) {
-  this.sink = sink;
-  this.userDirectory = userDirectory;
-  this.defaultPriority = defaultPriority;
-}
-
-protected TicketService() {
-  this(null, null, null);
-}
+<p>Ergänze im <code>TicketService</code> das Feld und ändere <code>create</code>:</p>
+<pre><code class="language-java">@Inject
+UserDirectory userDirectory;
 
 public Ticket create(@Valid @NotNull Ticket ticket) {
   if (ticket.getAssignee() != null &amp;&amp; !userDirectory.exists(ticket.getAssignee())) {
@@ -601,11 +586,14 @@ public Ticket create(@Valid @NotNull Ticket ticket) {
   return sink.save(ticket);
 }
 </code></pre>
-<p>Im <code>TicketServiceTest</code> bekommt der Konstruktor einen Mock mehr:</p>
+<p>Der <code>TicketServiceTest</code> bekommt einen Mock mehr:</p>
 <pre><code class="language-java">@Mock
 UserDirectory userDirectory;
 </code></pre>
-<pre><code class="language-java">service = new TicketService(sink, userDirectory, Ticket.Priority.LOW);
+<p>Der <code>TicketServiceWeldTest</code> braucht ihn zusätzlich als Bean, sonst startet der Container nicht:</p>
+<pre><code class="language-java">@Produces
+@Mock
+UserDirectory userDirectory;
 </code></pre>
 <p>Leg im neuen Paket <code>de.schulung.tickets.integration</code> drei Typen an:</p>
 <details class="skr-reveal">

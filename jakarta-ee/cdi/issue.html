@@ -43,7 +43,7 @@
 <script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=3ce15720" defer></script>
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=885057d2" defer></script>
 <link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
@@ -95,7 +95,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=3ce15720"
+     data-index="../../skriptorium/search/de.json?v=885057d2"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -182,9 +182,10 @@
 <div class="skr-guide-done">
 <ul class="task-list">
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Die server.xml aktiviert das Feature cdi-4.1; das Profil wildfly der pom.xml nennt den Layer cdi." disabled="disabled"> Die <code>server.xml</code> aktiviert das Feature <code>cdi-4.1</code>; das Profil <code>wildfly</code> der <code>pom.xml</code> nennt den Layer <code>cdi</code>.</li>
-<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="TicketService trägt @ApplicationScoped und hat weder ein Feld INSTANCE noch einen privaten Konstruktor noch eine Methode getInstance(); createSampleData() trägt @PostConstruct." disabled="disabled"> <code>TicketService</code> trägt <code>@ApplicationScoped</code> und hat weder ein Feld <code>INSTANCE</code> noch einen privaten Konstruktor noch eine Methode <code>getInstance()</code>; <code>createSampleData()</code> trägt <code>@PostConstruct</code>.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="TicketService trägt @ApplicationScoped und hat weder ein Feld INSTANCE noch einen privaten Konstruktor noch eine Methode getInstance(); createSampleData() trägt @PostConstruct (oder ist im optionalen Teil ausgelagert)." disabled="disabled"> <code>TicketService</code> trägt <code>@ApplicationScoped</code> und hat weder ein Feld <code>INSTANCE</code> noch einen privaten Konstruktor noch eine Methode <code>getInstance()</code>; <code>createSampleData()</code> trägt <code>@PostConstruct</code> (oder ist im optionalen Teil ausgelagert).</li>
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="ReadTicketsServlet und CreateTicketServlet bekommen den TicketService per @Inject." disabled="disabled"> <code>ReadTicketsServlet</code> und <code>CreateTicketServlet</code> bekommen den <code>TicketService</code> per <code>@Inject</code>.</li>
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Nach dem Start zeigt http://localhost:9080/tickets die drei Beispieltickets; ein neu angelegtes Ticket steht danach in der Liste." disabled="disabled"> Nach dem Start zeigt <code>http://localhost:9080/tickets</code> die drei Beispieltickets; ein neu angelegtes Ticket steht danach in der Liste.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Optional: Eine eigene Bean legt die Beispieldaten beim Start der Anwendung im TicketService an; der TicketService selbst kennt keine Beispieldaten mehr." disabled="disabled"> Optional: Eine eigene Bean legt die Beispieldaten beim Start der Anwendung im <code>TicketService</code> an; der <code>TicketService</code> selbst kennt keine Beispieldaten mehr.</li>
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Du hast die Kontrollfragen beantwortet" disabled="disabled"> Du hast die Kontrollfragen beantwortet</li>
 </ul>
 </div>
@@ -233,6 +234,10 @@ eine Instanz für die ganze Anwendung gibt, und markiere die Methode für die Be
 <p>Öffne <code>http://localhost:9080/tickets</code> im Browser. Die drei Beispieltickets müssen erscheinen,
 die Filter nach Status müssen weiter funktionieren. Leg über das Formular ein Ticket an und
 prüfe, dass es in der Liste steht.</p>
+<h3 id="optional-die-beispieldaten-auslagern" aria-labelledby="skr-label-optional-die-beispieldaten-auslagern"><span id="skr-label-optional-die-beispieldaten-auslagern">Optional: Die Beispieldaten auslagern</span><a class="skr-heading-anchor" href="#optional-die-beispieldaten-auslagern" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
+<p>Beispieldaten anzulegen ist nicht die Aufgabe des <code>TicketService</code> – er verwaltet Tickets. Lagere
+das Anlegen in eine eigene Bean aus, die beim Start der Anwendung die Beispieldaten im
+<code>TicketService</code> hinterlegt.</p>
 <div class="skr-didaktikon-guide-review" data-skr-slot="guide.review">
 <h2 id="reflexionsfragen" aria-labelledby="skr-label-reflexionsfragen"><span id="skr-label-reflexionsfragen">Reflexionsfragen</span><a class="skr-heading-anchor" href="#reflexionsfragen" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h2>
 <div class="skr-didaktikon-reflective-questions" data-skr-field="didaktikon.reflective_questions">
@@ -248,14 +253,14 @@ prüfe, dass es in der Liste steht.</p>
   <details class="skr-guide-side skr-guide-side--toc skr-fold" data-skr-toc-box
            data-skr-toc-limit="12" open>
     <summary class="skr-guide-side__label">Auf dieser Seite</summary>
-    <nav class="skr-toc skr-fold__body" data-skr-toc aria-label="Inhaltsverzeichnis"><a href="#user-story">User Story</a><a href="#lernziele">Lernziele</a><a href="#definition-of-done">Definition of Done</a><a href="#arbeitsschritte">Arbeitsschritte</a><a href="#das-feature-für-cdi-aktivieren" class="skr-toc--h3">Das Feature für CDI aktivieren</a><a href="#den-ticketservice-zur-bean-machen" class="skr-toc--h3">Den TicketService zur Bean machen</a><a href="#den-service-in-die-servlets-injizieren" class="skr-toc--h3">Den Service in die Servlets injizieren</a><a href="#die-app-im-browser-prüfen" class="skr-toc--h3">Die App im Browser prüfen</a><a href="#reflexionsfragen">Reflexionsfragen</a></nav>
+    <nav class="skr-toc skr-fold__body" data-skr-toc aria-label="Inhaltsverzeichnis"><a href="#user-story">User Story</a><a href="#lernziele">Lernziele</a><a href="#definition-of-done">Definition of Done</a><a href="#arbeitsschritte">Arbeitsschritte</a><a href="#das-feature-für-cdi-aktivieren" class="skr-toc--h3">Das Feature für CDI aktivieren</a><a href="#den-ticketservice-zur-bean-machen" class="skr-toc--h3">Den TicketService zur Bean machen</a><a href="#den-service-in-die-servlets-injizieren" class="skr-toc--h3">Den Service in die Servlets injizieren</a><a href="#die-app-im-browser-prüfen" class="skr-toc--h3">Die App im Browser prüfen</a><a href="#optional-die-beispieldaten-auslagern" class="skr-toc--h3">Optional: Die Beispieldaten auslagern</a><a href="#reflexionsfragen">Reflexionsfragen</a></nav>
   </details>
   <section class="skr-guide-side skr-guide-side--bordered skr-guide-progress" data-skr-card="skriptorium.progress"
            aria-labelledby="skr-card-skriptorium-progress" data-skr-progress-text="{done} / {total} erledigt">
     <div class="skr-guide-side__label" id="skr-card-skriptorium-progress">Fortschritt</div>
     <div class="skr-guide-side__body">
       <div class="skr-guide-progress__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="skr-card-skriptorium-progress"><div class="skr-guide-progress__fill"></div></div>
-      <div class="skr-guide-progress__text" aria-live="polite">0 / 5 erledigt</div>
+      <div class="skr-guide-progress__text" aria-live="polite">0 / 6 erledigt</div>
     </div>
   </section>
   <template data-skr-sidebar-cards></template>

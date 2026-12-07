@@ -43,7 +43,7 @@
 <script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=3ce15720" defer></script>
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=885057d2" defer></script>
 <link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
@@ -96,7 +96,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=3ce15720"
+     data-index="../../skriptorium/search/de.json?v=885057d2"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -170,7 +170,7 @@
 <summary>Lernziele</summary>
 <div class="skr-didaktikon-objectives" data-skr-field="didaktikon.objectives">
 <ul>
-<li>Du bindest MicroProfile Config ein und injizierst einen Konfigurationswert mit <code>@ConfigProperty</code> in den Konstruktor einer Bean.</li>
+<li>Du bindest MicroProfile Config ein und injizierst einen Konfigurationswert mit <code>@ConfigProperty</code> in das Feld einer Bean.</li>
 <li>Du legst einen Vorgabewert in <code>META-INF/microprofile-config.properties</code> ab und überschreibst ihn von außen mit einer Umgebungsvariablen.</li>
 <li>Du verlegst eine Regel, die für alle Boundaries gilt, aus den Boundaries in die Domäne.</li>
 </ul>
@@ -183,7 +183,7 @@
 <ul class="task-list">
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="In der server.xml steht das Feature mpConfig-3.1 bzw. im Profil wildfly der Layer microprofile-config, in der pom.xml die Abhängigkeit microprofile-config-api mit Version als Property." disabled="disabled"> In der <code>server.xml</code> steht das Feature <code>mpConfig-3.1</code> bzw. im Profil <code>wildfly</code> der Layer <code>microprofile-config</code>, in der <code>pom.xml</code> die Abhängigkeit <code>microprofile-config-api</code> mit Version als Property.</li>
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="src/main/resources/META-INF/microprofile-config.properties enthält tickets.default-priority=MEDIUM." disabled="disabled"> <code>src/main/resources/META-INF/microprofile-config.properties</code> enthält <code>tickets.default-priority=MEDIUM</code>.</li>
-<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Der TicketService bekommt die Standardpriorität über @ConfigProperty im Konstruktor und setzt sie in create, wenn ein Ticket keine Priorität hat." disabled="disabled"> Der <code>TicketService</code> bekommt die Standardpriorität über <code>@ConfigProperty</code> im Konstruktor und setzt sie in <code>create</code>, wenn ein Ticket keine Priorität hat.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Der TicketService bekommt die Standardpriorität über @ConfigProperty in ein Feld und setzt sie in create, wenn ein Ticket keine Priorität hat." disabled="disabled"> Der <code>TicketService</code> bekommt die Standardpriorität über <code>@ConfigProperty</code> in ein Feld und setzt sie in <code>create</code>, wenn ein Ticket keine Priorität hat.</li>
 </ul>
 <h3 id="boundaries" aria-labelledby="skr-label-boundaries"><span id="skr-label-boundaries">Boundaries</span><a class="skr-heading-anchor" href="#boundaries" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <ul class="task-list">
@@ -250,17 +250,13 @@ tickets.default-priority=MEDIUM
 </details>
 <h3 id="die-standardpriorität-im-ticketservice-setzen" aria-labelledby="skr-label-die-standardpriorität-im-ticketservice-setzen"><span id="skr-label-die-standardpriorität-im-ticketservice-setzen">Die Standardpriorität im TicketService setzen</span><a class="skr-heading-anchor" href="#die-standardpriorität-im-ticketservice-setzen" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <p>Gib dem <code>TicketService</code> ein Feld <code>defaultPriority</code> vom Typ <code>Ticket.Priority</code>. Er bekommt den
-Wert als zweiten Parameter seines <code>@Inject</code>-Konstruktors aus der Konfiguration. In <code>create</code>
-setzt er ihn, wenn das Ticket keine Priorität hat.</p>
+Wert per <code>@Inject</code> aus der Konfiguration. In <code>create</code> setzt er ihn, wenn das Ticket keine
+Priorität hat.</p>
 <blockquote>
-<p><strong>Hinweis:</strong> Der Parameter trägt <code>@ConfigProperty</code> aus
+<p><strong>Hinweis:</strong> Das Feld trägt <code>@ConfigProperty</code> aus
 <code>org.eclipse.microprofile.config.inject</code> mit dem Schlüssel <code>tickets.default-priority</code>.
 Mit <code>defaultValue = &quot;MEDIUM&quot;</code> läuft die App auch ohne Datei. Den Text wandelt MicroProfile
 Config selbst in das Enum um.</p>
-</blockquote>
-<blockquote>
-<p><strong>Hinweis:</strong> Der parameterlose Konstruktor für den Stellvertreter muss den neuen Konstruktor
-mit zwei Argumenten aufrufen: <code>this(null, null)</code>.</p>
 </blockquote>
 <p>Entferne im Domänenmodell <code>Ticket</code> das <code>@NotNull</code> an <code>priority</code> und ersetze es durch einen
 Kommentar, der sagt, wer die Lücke füllt.</p>
@@ -279,9 +275,12 @@ auch wenn sie <code>null</code> ist.</li>
 <p>Ergänze im Formular der <code>tickets.jsp</code> in der Auswahl der Priorität eine erste Option mit
 leerem Wert und der Beschriftung „Standard“ und wähle sie vor.</p>
 <h3 id="den-unit-test-anpassen-und-ergänzen" aria-labelledby="skr-label-den-unit-test-anpassen-und-ergänzen"><span id="skr-label-den-unit-test-anpassen-und-ergänzen">Den Unit-Test anpassen und ergänzen</span><a class="skr-heading-anchor" href="#den-unit-test-anpassen-und-ergänzen" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
-<p>Der <code>TicketServiceTest</code> kompiliert nicht mehr – der Konstruktor hat einen Parameter mehr.
-Reich im Test eine feste Priorität hinein, etwa <code>Ticket.Priority.LOW</code>.</p>
-<p>Ergänze zwei Tests: Ein Ticket ohne Priorität bekommt die hineingereichte Vorgabe; ein Ticket
+<p>Lass die Unit-Tests laufen. Der <code>TicketServiceWeldTest</code> startet nicht mehr: Der Container
+findet keinen Wert für das Feld mit <code>@ConfigProperty</code>. Gib ihm im Test ein Producer-Feld mit
+demselben Qualifier und einer festen Priorität, etwa <code>Ticket.Priority.LOW</code>. Im
+<code>TicketServiceTest</code> bleibt das Feld dagegen still <code>null</code> – setz es dort selbst in einer Methode
+mit <code>@BeforeEach</code>, auf denselben Wert.</p>
+<p>Ergänze im <code>TicketServiceTest</code> zwei Tests: Ein Ticket ohne Priorität bekommt die hineingereichte Vorgabe; ein Ticket
 mit Priorität behält seine.</p>
 <p>Benenne im Integrationstest der REST-API den Test, der ein Ticket ohne Priorität anlegt, so
 um, dass er von der konfigurierten Vorgabe spricht statt von <code>MEDIUM</code>.</p>
@@ -343,7 +342,7 @@ beende den Dev-Modus mit <strong>Strg+C</strong> und lass alle Tests laufen:</p>
 <li>Warum steht die Standardpriorität jetzt im <code>TicketService</code> und nicht mehr in den Boundaries?</li>
 <li>Der Wert steht in <code>microprofile-config.properties</code> <strong>und</strong> in <code>defaultValue</code> der Annotation. Brauchst Du beides?</li>
 <li>Setzt Du die Vorgabe für die Priorität in der Umgebung des Servers auf <code>HIGH</code>, wird <code>mvn verify</code> rot. Warum – und was sagt Dir das über Tests und Umgebungen?</li>
-<li>Wie hilft Dir die Konstruktor-Injection aus <em>Onion Architecture 2/3</em> beim Testen der neuen Regel?</li>
+<li>Im <code>TicketServiceWeldTest</code> gibt es kein MicroProfile Config. Wie kommt die Priorität trotzdem in den Service?</li>
 </ul>
 </div>
 </div>

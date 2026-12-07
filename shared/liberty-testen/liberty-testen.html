@@ -42,7 +42,7 @@
 <script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=3ce15720" defer></script>
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=885057d2" defer></script>
 <link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
@@ -66,7 +66,7 @@
   <div class="skr-stage__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=3ce15720"
+     data-index="../../skriptorium/search/de.json?v=885057d2"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -379,10 +379,10 @@ sich nur herstellen, wenn sie über Konfiguration erreichbar sind.</p>
 <details class="skr-tabs__panel" name="variante" id="variante-b">
 <summary>B · Ohne Liberty</summary>
 <h3 id="b">B: Ohne Liberty – Mockito und Weld</h3>
-<p><strong>Die Idee:</strong> Die Fachlogik braucht keinen Server. Ein Unit-Test erzeugt den <code>TicketService</code>
-selbst und gibt ihm einen Mock für <code>TicketSink</code>. Wo CDI selbst getestet werden soll – ein
-Interceptor, ein Producer, die Methodenvalidierung –, startet <strong>weld-junit5</strong> einen kleinen
-CDI-Container im Test, ohne Liberty.</p>
+<p><strong>Die Idee:</strong> Die Fachlogik braucht keinen Server. Ein Unit-Test lässt Mockito den
+<code>TicketService</code> erzeugen und gibt ihm einen Mock für <code>TicketSink</code>. Soll CDI mitspielen – beim
+Injizieren selbst, bei einem Interceptor, einem Producer, der Methodenvalidierung –, startet
+<strong>weld-junit5</strong> einen kleinen CDI-Container im Test, ohne Liberty.</p>
 <figure class="lt-skizze">
 <div class="lt-zone lt-zone--test"><span class="lt-zone__titel">Test-JVM (Surefire)</span><div class="lt-kasten">JUnit 5 + Mockito</div><div class="lt-kasten"><code>TicketService</code> (echt)</div><div class="lt-kasten lt-kasten--mock"><code>TicketSink</code> (Mock)</div><div class="lt-kasten lt-kasten--klein">bei Bedarf: Weld SE als CDI-Container</div></div>
 <div class="lt-pfeil lt-pfeil--leer">kein Server</div>
@@ -390,25 +390,22 @@ CDI-Container im Test, ohne Liberty.</p>
 <figcaption>Alles läuft in einem Prozess. Die Datenbank ersetzt der Mock hinter dem Interface <code>TicketSink</code>.</figcaption>
 </figure>
 <p>Das geht erst <strong>nach der Dependency Inversion:</strong> Solange der <code>TicketService</code> den
-<code>EntityManager</code> selbst benutzt, gibt es nichts, was ein Mock ersetzen könnte. Bekommt er
-<code>TicketSink</code> über den Konstruktor, reicht der Test einen Stellvertreter hinein:</p>
+<code>EntityManager</code> selbst benutzt, gibt es nichts, was ein Mock sinnvoll ersetzen könnte. Hängt er
+nur noch am Interface <code>TicketSink</code>, setzt Mockito einen Stellvertreter in dessen Feld:</p>
 <pre><code class="language-java">@ExtendWith(MockitoExtension.class)
 class TicketServiceTest {
 
   @Mock
   TicketSink sink;
 
+  @InjectMocks
   TicketService service;
-
-  @BeforeEach
-  void setUp() {
-    service = new TicketService(sink);
-  }
 
   @Test
   void createSetsCreationTimeAndSaves() {
     Ticket ticket = new Ticket();
-    when(sink.save(any())).thenAnswer(invocation -&gt; invocation.getArgument(0));
+    when(sink.save(any()))
+        .thenAnswer(invocation -&gt; invocation.getArgument(0));
 
     Ticket created = service.create(ticket);
 
@@ -439,8 +436,25 @@ JAR als Property bereit, Surefire übergibt ihn:</p>
   &lt;/configuration&gt;
 &lt;/plugin&gt;
 </code></pre>
-<p>Für CDI-Features startet weld-junit5 nur die Klassen, die der Test nennt. Der Test für den
-Interceptor <code>@LogPerformance</code> bringt seine eigene kleine Bean mit, damit er nicht von der App
+<p>Derselbe Test geht auch in einem CDI-Container. weld-junit5 startet nur die Klassen, die der
+Test nennt; den Mock bietet ein Feld mit <code>@Produces</code> als Bean an. Anders als <code>@InjectMocks</code>
+prüft der Container dabei jeden Injektionspunkt – fehlt eine Bean, scheitert der Test sofort:</p>
+<pre><code class="language-java">@EnableAutoWeld
+@AddBeanClasses(TicketService.class)
+@ExtendWith(MockitoExtension.class)
+class TicketServiceWeldTest {
+
+  @Produces
+  @Mock
+  TicketSink sink;
+
+  @Inject
+  TicketService service;
+
+  // the same tests as in TicketServiceTest
+}
+</code></pre>
+<p>Für CDI-Features gilt dasselbe. Der Test für den Interceptor <code>@LogPerformance</code> bringt seine eigene kleine Bean mit, damit er nicht von der App
 abhängt:</p>
 <pre><code class="language-java">@EnableAutoWeld
 @AddBeanClasses(LogPerformanceInterceptorTest.SampleBean.class)
@@ -481,7 +495,7 @@ heißt das Artefakt <code>weld-junit-jupiter</code> und zielt auf CDI 5 (EE 12).
 <li>Für Bean Validation im Unit-Test <code>org.hibernate.validator:hibernate-validator</code> und
 <code>org.glassfish.expressly:expressly</code> auf dem Testpfad – im Server liefert Liberty das, im
 Test niemand. Für Methodenvalidierung über CDI käme <code>hibernate-validator-cdi</code> dazu.</li>
-<li>Eine Architektur mit Interfaces und Konstruktorinjektion.</li>
+<li>Eine Architektur mit Interfaces, hinter denen sich die Abhängigkeiten ersetzen lassen.</li>
 </ul>
 <p><strong>Chancen:</strong> Die schnellste Schleife – Millisekunden, kein Server, kein Port. Jeder Sonderfall
 lässt sich herstellen, weil der Mock alles liefern kann. Fehler zeigen genau auf die Klasse.</p>

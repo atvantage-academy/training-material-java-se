@@ -7,11 +7,11 @@
 <meta name="skr-scope" content="training-concept-java-se">
 <script src="../../skriptorium/skr.js?v=bedd27fa"></script>
 <title>Die Abhängigkeit zur Persistenz umdrehen und die Domäne mit Mockito testen · ATVANTAGE Academy</title>
-<meta name="description" content="Führe das Interface TicketSink in der Domäne ein, setze es in der Persistenz mit JPA um, gib es dem TicketService über den Konstruktor – und teste die Fachlogik zum ersten Mal ohne Server.">
+<meta name="description" content="Führe das Interface TicketSink in der Domäne ein, setze es in der Persistenz mit JPA um, lass es dem TicketService injizieren – und teste die Fachlogik zum ersten Mal ohne Server.">
 
 <meta property="og:site_name" content="ATVANTAGE Academy">
 <meta property="og:title" content="Die Abhängigkeit zur Persistenz umdrehen und die Domäne mit Mockito testen">
-<meta property="og:description" content="Führe das Interface TicketSink in der Domäne ein, setze es in der Persistenz mit JPA um, gib es dem TicketService über den Konstruktor – und teste die Fachlogik zum ersten Mal ohne Server.">
+<meta property="og:description" content="Führe das Interface TicketSink in der Domäne ein, setze es in der Persistenz mit JPA um, lass es dem TicketService injizieren – und teste die Fachlogik zum ersten Mal ohne Server.">
 <meta property="og:type" content="article">
 <link rel="preload" href="../../themes/atvantage/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../themes/default/theme.css?v=33a749bd" data-skr-source="theme">
@@ -36,14 +36,14 @@
 
 <meta name="generator" content="Skriptorium 2.0.0-rc.35">
 <script type="application/json" id="skr-build-info">{"audience":"learner","extensions":[{"name":"didaktikon","version":"2.0.0-rc.15"},{"name":"fill-table-share","version":null},{"name":"fill-table-choices","version":null}],"internal":false,"languages":["de"],"skriptorium":"2.0.0-rc.35","theme":"didaktikon","themeOptions":["didaktikon"],"themes":[{"name":"didaktikon","version":"2.0.0-rc.15"},{"name":"atvantage","version":"2.2.0"},{"name":"default","version":"2.0.0-rc.35"}]}</script>
-<script type="application/json" id="skr-page-info">{"clientApi":"full","defaultLanguage":"de","description":"Führe das Interface TicketSink in der Domäne ein, setze es in der Persistenz mit JPA um, gib es dem TicketService über den Konstruktor – und teste die Fachlogik zum ersten Mal ohne Server.","duration":45,"fields":null,"language":"de","languages":["de"],"layout":"didaktikon.exercise","pageId":"jakarta-ee-onion-dependency-inversion-uebung","runtimeFragments":null,"siteIndex":"/skriptorium/site.json","title":"Die Abhängigkeit zur Persistenz umdrehen und die Domäne mit Mockito testen","topics":["Onion Architecture","Dependency Inversion","CDI","Mockito","Ticket-App"],"untranslated":null,"url":"/jakarta-ee/onion-dependency-inversion/issue.html"}</script>
+<script type="application/json" id="skr-page-info">{"clientApi":"full","defaultLanguage":"de","description":"Führe das Interface TicketSink in der Domäne ein, setze es in der Persistenz mit JPA um, lass es dem TicketService injizieren – und teste die Fachlogik zum ersten Mal ohne Server.","duration":45,"fields":null,"language":"de","languages":["de"],"layout":"didaktikon.exercise","pageId":"jakarta-ee-onion-dependency-inversion-uebung","runtimeFragments":null,"siteIndex":"/skriptorium/site.json","title":"Die Abhängigkeit zur Persistenz umdrehen und die Domäne mit Mockito testen","topics":["Onion Architecture","Dependency Inversion","CDI","Mockito","weld-junit5","Ticket-App"],"untranslated":null,"url":"/jakarta-ee/onion-dependency-inversion/issue.html"}</script>
 <script type="application/json" id="skr-texts">{"didaktikon.capture":"Capture-Modus","didaktikon.captureExit":"beenden","didaktikon.captureText":"Text einblenden","didaktikon.crosswordAcross":"Waagerecht","didaktikon.crosswordCellAcross":"{number} waagerecht, Buchstabe {position}","didaktikon.crosswordCellDown":"{number} senkrecht, Buchstabe {position}","didaktikon.crosswordDown":"Senkrecht","didaktikon.crosswordHintLetter":"Tipp: Buchstabe","didaktikon.crosswordHintWord":"Tipp: Wort","didaktikon.crosswordRestart":"Neu beginnen","didaktikon.crosswordRestartText":"Deine Eingaben in diesem Rätsel werden gelöscht.","didaktikon.crosswordRestartTitle":"Kreuzworträtsel neu beginnen?","didaktikon.crosswordReveal":"Auflösen","didaktikon.crosswordRevealText":"Alle Felder werden ausgefüllt.","didaktikon.crosswordRevealTitle":"Kreuzworträtsel auflösen?","didaktikon.crosswordSolution":"Lösungswort","didaktikon.crosswordSolutionCell":"Lösungswort, Buchstabe {position}","didaktikon.crosswordSolved":"Gelöst – alle Begriffe stimmen.","didaktikon.doclinkCrossword":"Kreuzworträtsel","didaktikon.doclinkExercise":"Übung","didaktikon.doclinkQuiz":"Wissens-Check","didaktikon.doclinkSimulation":"Simulation","didaktikon.doclinkVisualization":"Visualisierung","didaktikon.exerciseObjectives":"Lernziele","didaktikon.exerciseQuestionsDone":"Du hast die Kontrollfragen beantwortet","didaktikon.exerciseReflectiveQuestions":"Reflexionsfragen","didaktikon.exerciseUserStory":"User Story","didaktikon.fillTableCell":"{row}, {column}","didaktikon.fillTableClear":"Eingaben löschen","didaktikon.fillTableNoStorage":"Dein Browser speichert hier nichts – die Eingaben bleiben nur, solange die Seite offen ist.","didaktikon.moduleBlock":"Grobthema: {block}","didaktikon.moduleDuration":"{minutes} Minuten","didaktikon.moduleMaterial":"Material","didaktikon.moduleMaterialOver":"Das Material dauert zusammen {material}′ – länger als das Modul mit {module}′.","didaktikon.puzzleCancel":"Abbrechen","didaktikon.puzzleClear":"Alle Begriffe löschen","didaktikon.puzzleClearText":"Begriffe, Hinweise und Dein Stand im Rätsel werden gelöscht.","didaktikon.puzzleClearTitle":"Alle Begriffe löschen?","didaktikon.puzzleClue":"Hinweis","didaktikon.puzzleClueAria":"Hinweis zu Begriff {number}","didaktikon.puzzleCopied":"Kopiert!","didaktikon.puzzleDiscard":"Änderungen verwerfen","didaktikon.puzzleDiscardConfirm":"Verwerfen","didaktikon.puzzleDiscardText":"Was Du seit dem Öffnen des Editors an Begriffen und Hinweisen geändert hast, geht verloren.","didaktikon.puzzleDiscardTitle":"Änderungen verwerfen?","didaktikon.puzzleDuplicate":"„{term}“ steht doppelt.","didaktikon.puzzleExport":"Exportieren","didaktikon.puzzleExportLabel":"Code des Rätsels","didaktikon.puzzleExportManual":"Die Zwischenablage ist gesperrt – kopier den Code von Hand.","didaktikon.puzzleHelp":"Hilfe","didaktikon.puzzleImport":"Code importieren","didaktikon.puzzleImportContinue":"Weiter","didaktikon.puzzleImportLabel":"Code einfügen","didaktikon.puzzleImportLoad":"Laden","didaktikon.puzzleImportText":"Die aktuellen Fragen verfallen – das Rätsel aus dem Code ersetzt sie.","didaktikon.puzzleImportTitle":"Rätsel ersetzen?","didaktikon.puzzleImported":"Importiert: {count} Begriffe.","didaktikon.puzzleInvalid":"Dieser Code enthält kein Kreuzworträtsel mit mindestens zwei Begriffen.","didaktikon.puzzleModeEdit":"Bearbeiten","didaktikon.puzzleNoClue":"„{term}“ hat noch keinen Hinweis.","didaktikon.puzzleNoScript":"Das Kreuzworträtsel zum Selbstbauen braucht JavaScript.","didaktikon.puzzleNoSolution":"Das Lösungswort lässt sich nicht im Gitter legen – ein Buchstabe fehlt oder ist zu selten.","didaktikon.puzzlePanel":"Hinweise und Werkzeuge","didaktikon.puzzleRemoveAria":"Begriff {number} entfernen","didaktikon.puzzleSave":"Speichern","didaktikon.puzzleShort":"„{term}“ hat weniger als zwei Buchstaben.","didaktikon.puzzleSolution":"Lösungswort (optional)","didaktikon.puzzleSplitter":"Breite der Spalte","didaktikon.puzzleStartEdit":"Begriffe eingeben","didaktikon.puzzleStartText":"Denk Dir selbst Begriffe und Hinweise aus – oder lade das Rätsel von jemand anderem über einen Code.","didaktikon.puzzleStartTitle":"Noch kein Rätsel","didaktikon.puzzleTerm":"Begriff","didaktikon.puzzleTermAria":"Begriff {number}","didaktikon.puzzleTerms":"Begriffe und Hinweise","didaktikon.puzzleZoom":"Zoom","didaktikon.puzzleZoomFit":"Einpassen","didaktikon.puzzleZoomIn":"Vergrößern","didaktikon.puzzleZoomOut":"Verkleinern","didaktikon.quizAgain":"Noch einmal","didaktikon.quizCorrect":"Richtig.","didaktikon.quizCorrectCount":"{count} richtig","didaktikon.quizCorrectWouldBe":"Richtig wäre gewesen:","didaktikon.quizDone":"Fertig","didaktikon.quizEvaluate":"Auswertung","didaktikon.quizJump":"Zu Frage springen","didaktikon.quizNext":"Weiter","didaktikon.quizOverview":"Alle Fragen","didaktikon.quizOverviewClose":"Zurück zum Check","didaktikon.quizOverviewCorrect":"(richtig)","didaktikon.quizOverviewGoTo":"Zu dieser Frage","didaktikon.quizProgress":"Fortschritt","didaktikon.quizQuestionOf":"Frage {current} von {total}","didaktikon.quizRestart":"Neu beginnen","didaktikon.quizRestartText":"Deine Antworten in diesem Wissens-Check werden gelöscht.","didaktikon.quizRestartTitle":"Wissens-Check neu beginnen?","didaktikon.quizResult":"{correct} von {total} richtig","didaktikon.quizResultLong":"{correct} von {total} Fragen richtig","didaktikon.quizTrainerOnly":"Nur für Trainer:innen","didaktikon.quizWrong":"Nicht ganz.","didaktikon.scenarios":"Szenarien","didaktikon.simAllScenarios":"Alle Szenarien (Taste 0)","didaktikon.simNext":"Schritt vor (→)","didaktikon.simNextAria":"Schritt vor","didaktikon.simOverview":"Übersicht","didaktikon.simPause":"Pause (Leertaste)","didaktikon.simPauseAria":"Pause","didaktikon.simPlay":"Abspielen (Leertaste)","didaktikon.simPlayAria":"Abspielen","didaktikon.simPrev":"Schritt zurück (←)","didaktikon.simPrevAria":"Schritt zurück","didaktikon.simPrintHint":"Diese Simulation lebt von der Bewegung. Auf Papier steht nur der gerade sichtbare Schritt – der QR-Code oben führt zurück zur laufenden Fassung.","didaktikon.simReset":"Zurück auf Anfang (Taste R)","didaktikon.simResetAria":"Zurück auf Anfang","didaktikon.simResize":"Breite der Erklärspalte (Pfeiltasten)","didaktikon.simScenarioCount":"{count} Szenarien","didaktikon.simScenarioKey":"{title} (Taste {number})","didaktikon.simScenarioTitle":"Szenario {number}","didaktikon.simSpeed":"Tempo wählen (Taste T)","didaktikon.simSpeedAria":"Tempo wählen","didaktikon.simSpeedMenu":"Tempo","didaktikon.simStepCount":"{count} Schritte","didaktikon.simStepCountOne":"{count} Schritt","didaktikon.simStepCounter":"Schritt {current} / {total}","didaktikon.speedFast":"zügig","didaktikon.speedNormal":"normal","didaktikon.speedSlow":"langsam","didaktikon.speedTurbo":"im Zeitraffer","didaktikon.speedValue":"{speed}×","didaktikon.stepNote":"Erklärung zum aktuellen Schritt","didaktikon.trainerNoteClose":"Schließen","didaktikon.trainerNoteOpen":"Hinweis für Trainer:innen anzeigen","didaktikon.trainerNoteTitle":"Hinweis für Trainer:innen","didaktikon.trainingCatalogEmpty":"Hier gibt es noch keine Schulung.","didaktikon.trainingCatalogTrainings":"Schulungen","didaktikon.trainingDays":"{days} Tage","didaktikon.trainingDaysOne":"{days} Tag","didaktikon.trainingHomeInfo":"Kursbeschreibung","didaktikon.trainingHomeManifest":"Didaktisches Manifest","didaktikon.trainingHomeSales":"Sales-Asset","didaktikon.trainingInfoAudience":"Zielgruppe","didaktikon.trainingInfoContents":"Inhalte","didaktikon.trainingInfoObjectives":"Lernziele","didaktikon.trainingInfoObjectivesLead":"Die Lernenden …","didaktikon.trainingInfoOverview":"Überblick","didaktikon.trainingInfoPrerequisites":"Voraussetzungen","didaktikon.trainingMaterials":"Kursmaterial","didaktikon.trainingMaterialsExercises":"Übungen","didaktikon.trainingMaterialsLead":"Links stehen die **Übungen**, an denen Du selbst arbeitest, rechts das **Material zum Nachschlagen**.","didaktikon.trainingMaterialsMore":"Weitere Themen","didaktikon.trainingMaterialsOther":"Sonstige Unterlagen","didaktikon.trainingMaterialsReference":"Zum Nachschlagen","didaktikon.trainingModules":"Module","didaktikon.trainingModulesBlock":"Grobthema","didaktikon.trainingModulesDuration":"Dauer","didaktikon.trainingModulesMaterial":"Material","didaktikon.trainingModulesModule":"Modul","didaktikon.trainingModulesOver":"länger als das Modul","didaktikon.trainingSalesBuyers":"Käufer","didaktikon.trainingSalesPitch":"Pitch","didaktikon.trainingSalesPricing":"Preisrahmen","didaktikon.trainingSalesUsp":"Unterscheidungsmerkmale","didaktikon.trainingSalesValueProposition":"Nutzenversprechen","didaktikon.wheel":"Glücksrad","didaktikon.wheelAllDrawn":"Alle gezogen","didaktikon.wheelClear":"Leeren","didaktikon.wheelClearText":"Die Liste wird geleert, auch die Markierungen der Gezogenen.","didaktikon.wheelClearTitle":"Alle Einträge löschen?","didaktikon.wheelDecide":"Aus dem Rad nehmen?","didaktikon.wheelDrawnMark":"gezogen","didaktikon.wheelEmpty":"Noch keine Einträge","didaktikon.wheelEntries":"Einträge","didaktikon.wheelEntriesHint":"Ein Eintrag je Zeile – Namen, Themen, Gruppen.","didaktikon.wheelKeep":"Behalten","didaktikon.wheelKept":"{entry} bleibt im Rad.","didaktikon.wheelLabel":"Glücksrad mit {count} Einträgen","didaktikon.wheelPanel":"Einträge und Werkzeuge","didaktikon.wheelRemove":"Entfernen","didaktikon.wheelRemoved":"{entry} ist aus dem Rad.","didaktikon.wheelRestart":"Neu beginnen","didaktikon.wheelResult":"Gezogen: {entry}","didaktikon.wheelShuffle":"Mischen","didaktikon.wheelSound":"Ton","didaktikon.wheelSoundOff":"Ton aus","didaktikon.wheelSoundOn":"Ton an","didaktikon.wheelSpin":"Drehen","didaktikon.wheelSpinHint":"Drehen (Leertaste)","didaktikon.wheelVolume":"Lautstärke","fill-table-choices.armed":"„{term}“ gewählt – klicke ein Feld der Spalte „{column}“ an oder drücke darin Enter. Escape bricht ab.","fill-table-choices.cancelled":"Auswahl aufgehoben.","fill-table-choices.placed":"„{term}“ steht in der Zeile „{row}“.","fill-table-choices.removed":"Begriff in der Zeile „{row}“ entfernt.","fill-table-choices.solve":"Auflösen","fill-table-choices.solveTitle":"Trägt die Lösung in die Tabelle ein (nur für Trainer:innen).","fill-table-choices.solved":"Lösung eingetragen.","fill-table-choices.targetHint":"Nimmt nur Begriffe von oben an. Entf entfernt den Begriff.","fill-table-choices.terms":"Begriffe zum Zuordnen","fill-table-choices.termsHint":"Ziehe einen Begriff in ein Feld der Spalte „{column}“ – oder klicke ihn an und dann das Feld. Entf entfernt ihn wieder.","fill-table-choices.used":"{term} (vergeben)","fill-table-share.clear":"Eingaben löschen","fill-table-share.copied":"Als Markdown kopiert.","fill-table-share.copy":"Als Markdown kopieren","fill-table-share.copyManual":"Die Zwischenablage ist hier nicht erreichbar – kopiere den markierten Text von Hand.","fill-table-share.export":"Die Tabelle als Markdown","fill-table-share.pasted":"Übernommen: {count} Zeilen."}</script>
 
 <script src="../../skriptorium/client.js?v=0a97e768" defer></script>
 <script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=3ce15720" defer></script>
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=885057d2" defer></script>
 <link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
@@ -96,7 +96,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=3ce15720"
+     data-index="../../skriptorium/search/de.json?v=885057d2"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -151,7 +151,7 @@
 <section class="skr-guide-hero"
          aria-labelledby="skr-page-title"><nav class="skr-guide-hero__crumbs" aria-label="Brotkrumen"><a href="../../jakarta-ee/">Jakarta EE und MicroProfile</a><span>/</span><span aria-current="page">Die Abhängigkeit zur Persistenz umdrehen und die Domäne mit Mockito testen</span></nav>
   <div class="skr-guide-hero__meta">
-    <div class="skr-guide-hero__tags"><span class="skr-tag skr-tag--time">ca. 45 Minuten</span><span class="skr-tag">Onion Architecture</span><span class="skr-tag">Dependency Inversion</span><span class="skr-tag">CDI</span><span class="skr-tag">Mockito</span><span class="skr-tag">Ticket-App</span>
+    <div class="skr-guide-hero__tags"><span class="skr-tag skr-tag--time">ca. 45 Minuten</span><span class="skr-tag">Onion Architecture</span><span class="skr-tag">Dependency Inversion</span><span class="skr-tag">CDI</span><span class="skr-tag">Mockito</span><span class="skr-tag">weld-junit5</span><span class="skr-tag">Ticket-App</span>
     </div>
     <div class="skr-guide-hero__actions">
     </div>
@@ -173,9 +173,10 @@
 <ul>
 <li>Du beschreibst mit einem Interface in der Domäne, was die Fachlogik von einer Ablage braucht.</li>
 <li>Du setzt dieses Interface in der Persistenz mit Jakarta Persistence um und verschiebst dorthin alles, was den <code>EntityManager</code> kennt.</li>
-<li>Du gibst dem <code>TicketService</code> seine Abhängigkeit über den Konstruktor und erklärst, wozu der zusätzliche parameterlose Konstruktor da ist.</li>
+<li>Du lässt dem <code>TicketService</code> statt des <code>EntityManager</code> das Interface injizieren.</li>
 <li>Du bindest Mockito als Java-Agent in die Unit-Tests ein.</li>
 <li>Du schreibst einen Unit-Test für den <code>TicketService</code>, der die Ablage durch einen Mock ersetzt.</li>
+<li>Du lässt denselben Test in einem CDI-Container laufen und vergleichst beide Wege.</li>
 </ul>
 </div>
 </details>
@@ -186,7 +187,7 @@
 <ul class="task-list">
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Das Interface TicketSink liegt in domain und hat die Methoden findAll, findByStatus, findById, count und save." disabled="disabled"> Das Interface <code>TicketSink</code> liegt in <code>domain</code> und hat die Methoden <code>findAll</code>, <code>findByStatus</code>, <code>findById</code>, <code>count</code> und <code>save</code>.</li>
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="JpaTicketSink in persistence setzt TicketSink mit dem EntityManager um; save trägt @Transactional." disabled="disabled"> <code>JpaTicketSink</code> in <code>persistence</code> setzt <code>TicketSink</code> mit dem <code>EntityManager</code> um; <code>save</code> trägt <code>@Transactional</code>.</li>
-<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Der TicketService bekommt TicketSink über einen Konstruktor mit @Inject; in der Domäne steht kein Import aus jakarta.persistence oder jakarta.transaction mehr." disabled="disabled"> Der <code>TicketService</code> bekommt <code>TicketSink</code> über einen Konstruktor mit <code>@Inject</code>; in der Domäne steht kein Import aus <code>jakarta.persistence</code> oder <code>jakarta.transaction</code> mehr.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Der TicketService bekommt TicketSink per @Inject in ein Feld; in der Domäne steht kein Import aus jakarta.persistence oder jakarta.transaction mehr." disabled="disabled"> Der <code>TicketService</code> bekommt <code>TicketSink</code> per <code>@Inject</code> in ein Feld; in der Domäne steht kein Import aus <code>jakarta.persistence</code> oder <code>jakarta.transaction</code> mehr.</li>
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Die package-info.java der Persistenz beschreibt das nächste offene Problem." disabled="disabled"> Die <code>package-info.java</code> der Persistenz beschreibt das nächste offene Problem.</li>
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Die Integrationstests laufen unverändert grün." disabled="disabled"> Die Integrationstests laufen unverändert grün.</li>
 </ul>
@@ -194,6 +195,7 @@
 <ul class="task-list">
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Die POM bindet mockito-junit-jupiter über die mockito-bom ein und setzt Mockito als Java-Agent in die argLine von Surefire." disabled="disabled"> Die POM bindet <code>mockito-junit-jupiter</code> über die <code>mockito-bom</code> ein und setzt Mockito als Java-Agent in die <code>argLine</code> von Surefire.</li>
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="TicketServiceTest prüft mindestens, dass create den Zeitpunkt der Anlage setzt und das Ticket an save übergibt." disabled="disabled"> <code>TicketServiceTest</code> prüft mindestens, dass <code>create</code> den Zeitpunkt der Anlage setzt und das Ticket an <code>save</code> übergibt.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="TicketServiceWeldTest läuft daneben in einem CDI-Container (weld-junit5), mit dem Mock als Producer." disabled="disabled"> <code>TicketServiceWeldTest</code> läuft daneben in einem CDI-Container (weld-junit5), mit dem Mock als Producer.</li>
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="mvn test läuft grün, ohne dass ein Server läuft, und gibt keine Warnung zum dynamisch geladenen Agenten aus." disabled="disabled"> <code>mvn test</code> läuft grün, ohne dass ein Server läuft, und gibt keine Warnung zum dynamisch geladenen Agenten aus.</li>
 </ul>
 <h3 id="fr-die-ganze-seite" aria-labelledby="skr-label-fr-die-ganze-seite"><span id="skr-label-fr-die-ganze-seite">Für die ganze Seite</span><a class="skr-heading-anchor" href="#fr-die-ganze-seite" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
@@ -208,8 +210,7 @@ festgehalten: Der <code>TicketService</code> in der Domäne benutzt selbst den <
 zeigt von innen nach außen. Solange das so ist, lässt sich die Fachlogik nur mit dem ganzen
 Server testen.</p>
 <p>In dieser Übung drehst Du den Pfeil um. Die Domäne beschreibt mit einem Interface, was sie
-braucht, die Persistenz setzt es um, und der <code>TicketService</code> bekommt die Umsetzung über seinen
-Konstruktor. Wie eine Abhängigkeit von außen in eine Klasse kommt und was ein Mock ist, zeigt
+braucht, die Persistenz setzt es um, und der <code>TicketService</code> bekommt die Umsetzung injiziert. Wie eine Abhängigkeit von außen in eine Klasse kommt und was ein Mock ist, zeigt
 die Visualisierung
 <a class="skr-doclink skr-doclink--visualization" href="../../shared/dependency-injection/dependency-injection.html">Dependency Injection und Mocks</a>.</p>
 <h2 id="arbeitsschritte" aria-labelledby="skr-label-arbeitsschritte"><span id="skr-label-arbeitsschritte">Arbeitsschritte</span><a class="skr-heading-anchor" href="#arbeitsschritte" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h2>
@@ -237,17 +238,10 @@ das Feld mit <code>@PersistenceContext</code>, die JPQL-Abfragen und das <code>p
 der Container findet keine Umsetzung von <code>TicketSink</code>. <code>@Transactional</code> gehört jetzt an
 <code>save</code> – dort, wo geschrieben wird.</p>
 </blockquote>
-<h3 id="dem-service-die-ablage-über-den-konstruktor-geben" aria-labelledby="skr-label-dem-service-die-ablage-über-den-konstruktor-geben"><span id="skr-label-dem-service-die-ablage-über-den-konstruktor-geben">Dem Service die Ablage über den Konstruktor geben</span><a class="skr-heading-anchor" href="#dem-service-die-ablage-über-den-konstruktor-geben" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
-<p>Bau den <code>TicketService</code> um: Er hat ein Feld <code>private final TicketSink sink</code> und bekommt es über
-einen Konstruktor mit <code>@Inject</code>. Jede Methode fragt nur noch <code>sink</code>. <code>create</code> setzt weiter den
-Zeitpunkt der Anlage und übergibt das Ticket dann an <code>save</code>.</p>
-<p>Ergänze danach diesen Konstruktor, wörtlich:</p>
-<pre><code class="language-java">// Only for the CDI container: for an @ApplicationScoped bean it creates a stand-in (proxy),
-// and that needs a constructor without parameters. More on proxies with interceptors.
-protected TicketService() {
-  this(null);
-}
-</code></pre>
+<h3 id="dem-service-die-ablage-injizieren" aria-labelledby="skr-label-dem-service-die-ablage-injizieren"><span id="skr-label-dem-service-die-ablage-injizieren">Dem Service die Ablage injizieren</span><a class="skr-heading-anchor" href="#dem-service-die-ablage-injizieren" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
+<p>Bau den <code>TicketService</code> um: Statt des <code>EntityManager</code> bekommt er ein Feld <code>TicketSink sink</code>
+mit <code>@Inject</code>. Jede Methode fragt nur noch <code>sink</code>. <code>create</code> setzt weiter den Zeitpunkt der
+Anlage und übergibt das Ticket dann an <code>save</code>.</p>
 <p>Prüf zum Schluss die Imports des <code>TicketService</code>: Aus <code>jakarta.persistence</code> und
 <code>jakarta.transaction</code> darf keiner mehr übrig sein.</p>
 <h3 id="den-umbau-mit-den-integrationstests-absichern" aria-labelledby="skr-label-den-umbau-mit-den-integrationstests-absichern"><span id="skr-label-den-umbau-mit-den-integrationstests-absichern">Den Umbau mit den Integrationstests absichern</span><a class="skr-heading-anchor" href="#den-umbau-mit-den-integrationstests-absichern" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
@@ -335,13 +329,14 @@ Pfad zu ihrer JAR, die <code>argLine</code> von Surefire nutzt sie:</p>
 <summary>TicketServiceTest</summary>
 <pre><code class="language-java">package de.schulung.tickets.domain;
 
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.Optional;
+import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.mockito.Mockito.when;
@@ -355,19 +350,17 @@ class TicketServiceTest {
   @Mock
   TicketSink sink;
 
+  @InjectMocks
   TicketService service;
-
-  @BeforeEach
-  void setUp() {
-    service = new TicketService(sink);
-  }
 
   @Test
   void findByIdAsksTheSink() {
+    UUID id = UUID.randomUUID();
     Ticket ticket = new Ticket();
-    when(sink.findById(42L)).thenReturn(Optional.of(ticket));
+    when(sink.findById(id))
+        .thenReturn(Optional.of(ticket));
 
-    assertSame(ticket, service.findById(42L).orElseThrow());
+    assertSame(ticket, service.findById(id).orElseThrow());
   }
 
   // TODO: create sets the creation time and passes the ticket to the sink.
@@ -382,6 +375,83 @@ zurückgibt, nimm <code>when(sink.save(any())).thenAnswer(invocation -&gt; invoc
 Ob <code>save</code> aufgerufen wurde, prüfst Du mit <code>verify(sink).save(ticket)</code>.</p>
 </blockquote>
 <p>Schreib, wenn Zeit bleibt, einen weiteren Test für <code>findByStatus</code>.</p>
+<h3 id="denselben-test-im-cdi-container-laufen-lassen" aria-labelledby="skr-label-denselben-test-im-cdi-container-laufen-lassen"><span id="skr-label-denselben-test-im-cdi-container-laufen-lassen">Denselben Test im CDI-Container laufen lassen</span><a class="skr-heading-anchor" href="#denselben-test-im-cdi-container-laufen-lassen" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
+<p>Im <code>TicketServiceTest</code> ist CDI gar nicht beteiligt: Mockito erzeugt den Service und setzt den
+Mock selbst ins Feld. Zum Vergleich läuft derselbe Test jetzt in einem CDI-Container im
+Test-JVM, wieder ohne Server. Ergänze in der <code>pom.xml</code> die Version als Property:</p>
+<pre><code class="language-xml">&lt;weld-junit5.version&gt;5.0.3.Final&lt;/weld-junit5.version&gt;
+</code></pre>
+<p>Ergänze die Abhängigkeit in <code>dependencies</code>:</p>
+<pre><code class="language-xml">&lt;!-- Ein CDI-Container (Weld) für Tests ohne Liberty --&gt;
+&lt;dependency&gt;
+  &lt;groupId&gt;org.jboss.weld&lt;/groupId&gt;
+  &lt;artifactId&gt;weld-junit5&lt;/artifactId&gt;
+  &lt;version&gt;${weld-junit5.version}&lt;/version&gt;
+  &lt;scope&gt;test&lt;/scope&gt;
+&lt;/dependency&gt;
+</code></pre>
+<blockquote>
+<p><strong>Hinweis:</strong> Die Linie 5.0.x passt zu CDI 4.1 (Jakarta EE 11). Ab 6.0 heißt das Artefakt
+<code>weld-junit-jupiter</code> und zielt auf CDI 5.</p>
+</blockquote>
+<p>Leg neben dem <code>TicketServiceTest</code> die Klasse <code>TicketServiceWeldTest</code> an. Der Container kennt
+nur die Klassen, die der Test nennt: den <code>TicketService</code> – und statt des <code>JpaTicketSink</code> den
+Mock, den <code>@Produces</code> ihm als Bean anbietet.</p>
+<details class="skr-reveal">
+<summary>TicketServiceWeldTest</summary>
+<pre><code class="language-java">package de.schulung.tickets.domain;
+
+import jakarta.enterprise.inject.Produces;
+import jakarta.inject.Inject;
+import org.jboss.weld.junit5.auto.AddBeanClasses;
+import org.jboss.weld.junit5.auto.EnableAutoWeld;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import java.util.Optional;
+import java.util.UUID;
+
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.mockito.Mockito.when;
+
+/**
+ * The same kind of test as TicketServiceTest, but in a CDI container (Weld) in the test JVM -
+ * still without server and database.
+ */
+@EnableAutoWeld
+@AddBeanClasses(TicketService.class)
+@ExtendWith(MockitoExtension.class)
+class TicketServiceWeldTest {
+
+  // Mockito creates the mock, @Produces hands it to the container as a bean.
+  @Produces
+  @Mock
+  TicketSink sink;
+
+  @Inject
+  TicketService service;
+
+  @Test
+  void findByIdAsksTheSink() {
+    UUID id = UUID.randomUUID();
+    Ticket ticket = new Ticket();
+    when(sink.findById(id))
+        .thenReturn(Optional.of(ticket));
+
+    assertSame(ticket, service.findById(id).orElseThrow());
+  }
+}
+</code></pre>
+</details>
+<p>Übernimm Deinen Test <code>createSetsCreationTimeAndSaves</code> in diese Klasse. Probier dann aus, was
+passiert, wenn Du vorübergehend im <code>TicketServiceTest</code> die Annotation <code>@Mock</code> und im
+<code>TicketServiceWeldTest</code> die Annotation <code>@Produces</code> auskommentierst.</p>
+<blockquote>
+<p><strong>Hinweis:</strong> Eine <code>@Alternative</code> brauchst Du hier nicht. Sie überstimmt eine vorhandene
+Bean – der Container des Tests kennt den <code>JpaTicketSink</code> aber gar nicht.</p>
+</blockquote>
 <h3 id="die-unit-tests-ohne-server-starten" aria-labelledby="skr-label-die-unit-tests-ohne-server-starten"><span id="skr-label-die-unit-tests-ohne-server-starten">Die Unit-Tests ohne Server starten</span><a class="skr-heading-anchor" href="#die-unit-tests-ohne-server-starten" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <p>Beende den Dev-Modus – mit <code>q</code> bzw. unter WildFly mit <strong>Strg+C</strong> – und starte nur die
 Unit-Tests:</p>
@@ -396,8 +466,9 @@ ohne Liberty mit Mocks –, zeigt der Reiter B der Visualisierung
 <div class="skr-didaktikon-reflective-questions" data-skr-field="didaktikon.reflective_questions">
 <ul>
 <li>Warum liegt das Interface <code>TicketSink</code> in <code>domain</code> und nicht in <code>persistence</code>, wo seine Umsetzung liegt?</li>
-<li>Wozu hat der <code>TicketService</code> zusätzlich einen parameterlosen Konstruktor – und warum darf Dein Test ihn nicht benutzen?</li>
+<li>Den <code>EntityManager</code> hätte Mockito auch schon vor dem Umbau ins Feld des <code>TicketService</code> injizieren können. Warum wird der Unit-Test trotzdem erst jetzt sinnvoll?</li>
 <li>Was prüft Dein Unit-Test, was die Integrationstests nicht prüfen – und umgekehrt?</li>
+<li>Beide Tests prüfen dasselbe. Was unterscheidet <code>TicketServiceWeldTest</code> von <code>TicketServiceTest</code>?</li>
 <li>Den <code>findById</code>-Test schreibst Du mit <code>when</code>, den <code>create</code>-Test mit <code>verify</code>. Wann nimmst Du was?</li>
 <li>Welche Klasse müsstest Du austauschen, um die Tickets künftig anders zu speichern – und welche Klassen merken davon nichts?</li>
 </ul>
@@ -406,16 +477,16 @@ ohne Liberty mit Mocks –, zeigt der Reiter B der Visualisierung
 
     </main><aside class="skr-guide-sidebar">
   <details class="skr-guide-side skr-guide-side--toc skr-fold" data-skr-toc-box
-           data-skr-toc-limit="12" open>
+           data-skr-toc-limit="12">
     <summary class="skr-guide-side__label">Auf dieser Seite</summary>
-    <nav class="skr-toc skr-fold__body" data-skr-toc aria-label="Inhaltsverzeichnis"><a href="#user-story">User Story</a><a href="#lernziele">Lernziele</a><a href="#definition-of-done">Definition of Done</a><a href="#arbeitsschritte">Arbeitsschritte</a><a href="#beschreiben-was-die-domäne-von-einer-ablage-braucht" class="skr-toc--h3">Beschreiben, was die Domäne von einer Ablage braucht</a><a href="#das-interface-in-der-persistenz-umsetzen" class="skr-toc--h3">Das Interface in der Persistenz umsetzen</a><a href="#dem-service-die-ablage-über-den-konstruktor-geben" class="skr-toc--h3">Dem Service die Ablage über den Konstruktor geben</a><a href="#den-umbau-mit-den-integrationstests-absichern" class="skr-toc--h3">Den Umbau mit den Integrationstests absichern</a><a href="#mockito-einbinden" class="skr-toc--h3">Mockito einbinden</a><a href="#den-ersten-unit-test-für-die-domäne-schreiben" class="skr-toc--h3">Den ersten Unit-Test für die Domäne schreiben</a><a href="#die-unit-tests-ohne-server-starten" class="skr-toc--h3">Die Unit-Tests ohne Server starten</a><a href="#reflexionsfragen">Reflexionsfragen</a></nav>
+    <nav class="skr-toc skr-fold__body" data-skr-toc aria-label="Inhaltsverzeichnis"><a href="#user-story">User Story</a><a href="#lernziele">Lernziele</a><a href="#definition-of-done">Definition of Done</a><a href="#arbeitsschritte">Arbeitsschritte</a><a href="#beschreiben-was-die-domäne-von-einer-ablage-braucht" class="skr-toc--h3">Beschreiben, was die Domäne von einer Ablage braucht</a><a href="#das-interface-in-der-persistenz-umsetzen" class="skr-toc--h3">Das Interface in der Persistenz umsetzen</a><a href="#dem-service-die-ablage-injizieren" class="skr-toc--h3">Dem Service die Ablage injizieren</a><a href="#den-umbau-mit-den-integrationstests-absichern" class="skr-toc--h3">Den Umbau mit den Integrationstests absichern</a><a href="#mockito-einbinden" class="skr-toc--h3">Mockito einbinden</a><a href="#den-ersten-unit-test-für-die-domäne-schreiben" class="skr-toc--h3">Den ersten Unit-Test für die Domäne schreiben</a><a href="#denselben-test-im-cdi-container-laufen-lassen" class="skr-toc--h3">Denselben Test im CDI-Container laufen lassen</a><a href="#die-unit-tests-ohne-server-starten" class="skr-toc--h3">Die Unit-Tests ohne Server starten</a><a href="#reflexionsfragen">Reflexionsfragen</a></nav>
   </details>
   <section class="skr-guide-side skr-guide-side--bordered skr-guide-progress" data-skr-card="skriptorium.progress"
            aria-labelledby="skr-card-skriptorium-progress" data-skr-progress-text="{done} / {total} erledigt">
     <div class="skr-guide-side__label" id="skr-card-skriptorium-progress">Fortschritt</div>
     <div class="skr-guide-side__body">
       <div class="skr-guide-progress__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="skr-card-skriptorium-progress"><div class="skr-guide-progress__fill"></div></div>
-      <div class="skr-guide-progress__text" aria-live="polite">0 / 9 erledigt</div>
+      <div class="skr-guide-progress__text" aria-live="polite">0 / 10 erledigt</div>
     </div>
   </section>
   <template data-skr-sidebar-cards></template>
@@ -425,6 +496,7 @@ ohne Liberty mit Mocks –, zeigt der Reiter B der Visualisierung
       <a href="https://jakarta.ee/specifications/cdi/4.1/" target="_blank" rel="noopener"><span>Jakarta Contexts and Dependency Injection 4.1 (Spezifikation)</span></a>
       <a href="https://openliberty.io/guides/cdi-intro.html" target="_blank" rel="noopener"><span>Open Liberty: Injecting dependencies into microservices (CDI)</span></a>
       <a href="https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html" target="_blank" rel="noopener"><span>Mockito: Dokumentation (Javadoc der Klasse Mockito)</span></a>
+      <a href="https://github.com/weld/weld-testing" target="_blank" rel="noopener"><span>Weld Testing: weld-junit5</span></a>
     </div>
   </div>
 </aside>

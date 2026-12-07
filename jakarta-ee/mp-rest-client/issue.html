@@ -43,7 +43,7 @@
 <script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=3ce15720" defer></script>
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=885057d2" defer></script>
 <link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
@@ -96,7 +96,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=3ce15720"
+     data-index="../../skriptorium/search/de.json?v=885057d2"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -605,14 +605,9 @@ kennt und in der Meldung nennt.</li>
 </ul>
 <p>Gib dem Domänenmodell <code>Ticket</code> das optionale Feld <code>assignee</code> (das Login, höchstens 50
 Zeichen) samt Getter und Setter.</p>
-<p>Der <code>TicketService</code> bekommt ein <code>UserDirectory</code> als zusätzlichen Parameter seines
-<code>@Inject</code>-Konstruktors. In <code>create</code> wirft er die <code>UnknownAssigneeException</code>, wenn ein
+<p>Der <code>TicketService</code> bekommt ein <code>UserDirectory</code> per <code>@Inject</code> in ein Feld. In <code>create</code> wirft er die <code>UnknownAssigneeException</code>, wenn ein
 Ticket eine zuständige Person hat, die das Verzeichnis nicht kennt – <strong>bevor</strong> er etwas
 setzt oder speichert.</p>
-<blockquote>
-<p><strong>Hinweis:</strong> Der parameterlose Konstruktor für den Stellvertreter ruft jetzt
-<code>this(null, null, null)</code>.</p>
-</blockquote>
 <h3 id="den-users-service-im-ring-integration-anbinden" aria-labelledby="skr-label-den-users-service-im-ring-integration-anbinden"><span id="skr-label-den-users-service-im-ring-integration-anbinden">Den users-service im Ring integration anbinden</span><a class="skr-heading-anchor" href="#den-users-service-im-ring-integration-anbinden" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <p>Leg das neue Paket <code>de.schulung.tickets.integration</code> an – ein äußerer Ring wie
 <code>persistence</code>. Darin:</p>
@@ -678,9 +673,10 @@ Dev-Modus startest:</p>
 <p>Die Antwort ist 201. Versuch es mit <code>nobody</code> – die Antwort ist 400 mit der Verletzung an
 <code>assignee</code>.</p>
 <h3 id="die-regel-ohne-server-testen" aria-labelledby="skr-label-die-regel-ohne-server-testen"><span id="skr-label-die-regel-ohne-server-testen">Die Regel ohne Server testen</span><a class="skr-heading-anchor" href="#die-regel-ohne-server-testen" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
-<p>Der <code>TicketServiceTest</code> kompiliert nicht mehr – der Konstruktor hat einen Parameter mehr.
-Gib dem Test einen <code>@Mock</code> für <code>UserDirectory</code> und reich ihn hinein.</p>
-<p>Ergänze zwei Tests:</p>
+<p>Der <code>TicketServiceWeldTest</code> startet nicht mehr: Der Container findet kein <code>UserDirectory</code>. Gib
+beiden Tests einen Mock dafür – im <code>TicketServiceTest</code> ein Feld mit <code>@Mock</code>, im
+<code>TicketServiceWeldTest</code> zusätzlich mit <code>@Produces</code>.</p>
+<p>Ergänze im <code>TicketServiceTest</code> zwei Tests:</p>
 <ul>
 <li><code>createWithKnownAssigneeSaves</code>: Das Verzeichnis kennt <code>alice</code>; das gespeicherte Ticket hat
 sie als zuständige Person.</li>

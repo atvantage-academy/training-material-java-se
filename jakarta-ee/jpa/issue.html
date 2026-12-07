@@ -43,7 +43,7 @@
 <script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=3ce15720" defer></script>
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=885057d2" defer></script>
 <link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
@@ -96,7 +96,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=3ce15720"
+     data-index="../../skriptorium/search/de.json?v=885057d2"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -385,8 +385,8 @@ Unterschied.</p>
 <li><code>create(Ticket)</code> setzt <code>createdAt</code> und speichert mit <code>persist</code>. Die ID erzeugt jetzt
 JPA, nicht mehr der Service. Die Annotationen der Validierung am Parameter bleiben.</li>
 </ul>
-<p>Entferne die <code>@PostConstruct</code>-Methode mit den Beispieldaten – sie zieht im nächsten Schritt
-um.</p>
+<p>Entferne die <code>@PostConstruct</code>-Methode mit den Beispieldaten, falls es sie noch gibt – sie zieht
+im nächsten Schritt um.</p>
 <blockquote>
 <p><strong>Hinweis:</strong> JPQL fragt Entities und ihre Felder ab, nicht Tabellen und Spalten:
 <code>SELECT t FROM Ticket t WHERE t.status = :status ORDER BY t.createdAt</code>. Übergib
@@ -398,8 +398,10 @@ Service geben weiter Streams heraus – <code>getResultList().stream()</code>.</
 <code>@Transactional</code> aus <code>jakarta.transaction</code> – nicht aus einem anderen Paket.</p>
 </blockquote>
 <h3 id="die-beispieldaten-beim-start-anlegen" aria-labelledby="skr-label-die-beispieldaten-beim-start-anlegen"><span id="skr-label-die-beispieldaten-beim-start-anlegen">Die Beispieldaten beim Start anlegen</span><a class="skr-heading-anchor" href="#die-beispieldaten-beim-start-anlegen" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
-<p>Lege die Klasse <code>SampleDataInitializer</code> an, eine Bean mit <code>@ApplicationScoped</code>, die sich den
-<code>TicketService</code> injizieren lässt. Gib ihr eine Methode, die der Container beim Start der
+<p>Hast Du die Beispieldaten in <em>CDI</em> schon in eine eigene Bean ausgelagert, ergänze dort nur
+die Prüfung, ob die Datenbank leer ist, und gib dem zweiten Ticket den Status <code>IN_PROGRESS</code>.</p>
+<p>Sonst lege die Klasse <code>SampleDataInitializer</code> an, eine Bean mit <code>@ApplicationScoped</code>, die sich
+den <code>TicketService</code> injizieren lässt. Gib ihr eine Methode, die der Container beim Start der
 Anwendung aufruft:</p>
 <pre><code class="language-java">void createSampleData(@Observes Startup event) {
   // TODO: only into an empty database: create the three sample tickets via the TicketService

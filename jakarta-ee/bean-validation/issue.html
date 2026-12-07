@@ -7,11 +7,11 @@
 <meta name="skr-scope" content="training-concept-java-se">
 <script src="../../skriptorium/skr.js?v=bedd27fa"></script>
 <title>Tickets mit Bean Validation prüfen · ATVANTAGE Academy</title>
-<meta name="description" content="Lege die Regeln für ein gültiges Ticket als Annotationen fest, prüfe das Formular im Servlet mit dem Validator, sichere den Service mit @Valid ab und zeige die Fehler in der JSP.">
+<meta name="description" content="Lege die Regeln für ein gültiges Ticket als Annotationen fest, ersetze die Prüfung von Hand im Servlet durch den Validator und sichere den Service mit @Valid ab.">
 
 <meta property="og:site_name" content="ATVANTAGE Academy">
 <meta property="og:title" content="Tickets mit Bean Validation prüfen">
-<meta property="og:description" content="Lege die Regeln für ein gültiges Ticket als Annotationen fest, prüfe das Formular im Servlet mit dem Validator, sichere den Service mit @Valid ab und zeige die Fehler in der JSP.">
+<meta property="og:description" content="Lege die Regeln für ein gültiges Ticket als Annotationen fest, ersetze die Prüfung von Hand im Servlet durch den Validator und sichere den Service mit @Valid ab.">
 <meta property="og:type" content="article">
 <link rel="preload" href="../../themes/atvantage/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../themes/default/theme.css?v=33a749bd" data-skr-source="theme">
@@ -36,14 +36,14 @@
 
 <meta name="generator" content="Skriptorium 2.0.0-rc.35">
 <script type="application/json" id="skr-build-info">{"audience":"learner","extensions":[{"name":"didaktikon","version":"2.0.0-rc.15"},{"name":"fill-table-share","version":null},{"name":"fill-table-choices","version":null}],"internal":false,"languages":["de"],"skriptorium":"2.0.0-rc.35","theme":"didaktikon","themeOptions":["didaktikon"],"themes":[{"name":"didaktikon","version":"2.0.0-rc.15"},{"name":"atvantage","version":"2.2.0"},{"name":"default","version":"2.0.0-rc.35"}]}</script>
-<script type="application/json" id="skr-page-info">{"clientApi":"full","defaultLanguage":"de","description":"Lege die Regeln für ein gültiges Ticket als Annotationen fest, prüfe das Formular im Servlet mit dem Validator, sichere den Service mit @Valid ab und zeige die Fehler in der JSP.","duration":25,"fields":null,"language":"de","languages":["de"],"layout":"didaktikon.exercise","pageId":"jakarta-ee-bean-validation-uebung","runtimeFragments":null,"siteIndex":"/skriptorium/site.json","title":"Tickets mit Bean Validation prüfen","topics":["Bean Validation","CDI","Servlets","Jakarta Pages","Ticket-App"],"untranslated":null,"url":"/jakarta-ee/bean-validation/issue.html"}</script>
+<script type="application/json" id="skr-page-info">{"clientApi":"full","defaultLanguage":"de","description":"Lege die Regeln für ein gültiges Ticket als Annotationen fest, ersetze die Prüfung von Hand im Servlet durch den Validator und sichere den Service mit @Valid ab.","duration":25,"fields":null,"language":"de","languages":["de"],"layout":"didaktikon.exercise","pageId":"jakarta-ee-bean-validation-uebung","runtimeFragments":null,"siteIndex":"/skriptorium/site.json","title":"Tickets mit Bean Validation prüfen","topics":["Bean Validation","CDI","Servlets","Ticket-App"],"untranslated":null,"url":"/jakarta-ee/bean-validation/issue.html"}</script>
 <script type="application/json" id="skr-texts">{"didaktikon.capture":"Capture-Modus","didaktikon.captureExit":"beenden","didaktikon.captureText":"Text einblenden","didaktikon.crosswordAcross":"Waagerecht","didaktikon.crosswordCellAcross":"{number} waagerecht, Buchstabe {position}","didaktikon.crosswordCellDown":"{number} senkrecht, Buchstabe {position}","didaktikon.crosswordDown":"Senkrecht","didaktikon.crosswordHintLetter":"Tipp: Buchstabe","didaktikon.crosswordHintWord":"Tipp: Wort","didaktikon.crosswordRestart":"Neu beginnen","didaktikon.crosswordRestartText":"Deine Eingaben in diesem Rätsel werden gelöscht.","didaktikon.crosswordRestartTitle":"Kreuzworträtsel neu beginnen?","didaktikon.crosswordReveal":"Auflösen","didaktikon.crosswordRevealText":"Alle Felder werden ausgefüllt.","didaktikon.crosswordRevealTitle":"Kreuzworträtsel auflösen?","didaktikon.crosswordSolution":"Lösungswort","didaktikon.crosswordSolutionCell":"Lösungswort, Buchstabe {position}","didaktikon.crosswordSolved":"Gelöst – alle Begriffe stimmen.","didaktikon.doclinkCrossword":"Kreuzworträtsel","didaktikon.doclinkExercise":"Übung","didaktikon.doclinkQuiz":"Wissens-Check","didaktikon.doclinkSimulation":"Simulation","didaktikon.doclinkVisualization":"Visualisierung","didaktikon.exerciseObjectives":"Lernziele","didaktikon.exerciseQuestionsDone":"Du hast die Kontrollfragen beantwortet","didaktikon.exerciseReflectiveQuestions":"Reflexionsfragen","didaktikon.exerciseUserStory":"User Story","didaktikon.fillTableCell":"{row}, {column}","didaktikon.fillTableClear":"Eingaben löschen","didaktikon.fillTableNoStorage":"Dein Browser speichert hier nichts – die Eingaben bleiben nur, solange die Seite offen ist.","didaktikon.moduleBlock":"Grobthema: {block}","didaktikon.moduleDuration":"{minutes} Minuten","didaktikon.moduleMaterial":"Material","didaktikon.moduleMaterialOver":"Das Material dauert zusammen {material}′ – länger als das Modul mit {module}′.","didaktikon.puzzleCancel":"Abbrechen","didaktikon.puzzleClear":"Alle Begriffe löschen","didaktikon.puzzleClearText":"Begriffe, Hinweise und Dein Stand im Rätsel werden gelöscht.","didaktikon.puzzleClearTitle":"Alle Begriffe löschen?","didaktikon.puzzleClue":"Hinweis","didaktikon.puzzleClueAria":"Hinweis zu Begriff {number}","didaktikon.puzzleCopied":"Kopiert!","didaktikon.puzzleDiscard":"Änderungen verwerfen","didaktikon.puzzleDiscardConfirm":"Verwerfen","didaktikon.puzzleDiscardText":"Was Du seit dem Öffnen des Editors an Begriffen und Hinweisen geändert hast, geht verloren.","didaktikon.puzzleDiscardTitle":"Änderungen verwerfen?","didaktikon.puzzleDuplicate":"„{term}“ steht doppelt.","didaktikon.puzzleExport":"Exportieren","didaktikon.puzzleExportLabel":"Code des Rätsels","didaktikon.puzzleExportManual":"Die Zwischenablage ist gesperrt – kopier den Code von Hand.","didaktikon.puzzleHelp":"Hilfe","didaktikon.puzzleImport":"Code importieren","didaktikon.puzzleImportContinue":"Weiter","didaktikon.puzzleImportLabel":"Code einfügen","didaktikon.puzzleImportLoad":"Laden","didaktikon.puzzleImportText":"Die aktuellen Fragen verfallen – das Rätsel aus dem Code ersetzt sie.","didaktikon.puzzleImportTitle":"Rätsel ersetzen?","didaktikon.puzzleImported":"Importiert: {count} Begriffe.","didaktikon.puzzleInvalid":"Dieser Code enthält kein Kreuzworträtsel mit mindestens zwei Begriffen.","didaktikon.puzzleModeEdit":"Bearbeiten","didaktikon.puzzleNoClue":"„{term}“ hat noch keinen Hinweis.","didaktikon.puzzleNoScript":"Das Kreuzworträtsel zum Selbstbauen braucht JavaScript.","didaktikon.puzzleNoSolution":"Das Lösungswort lässt sich nicht im Gitter legen – ein Buchstabe fehlt oder ist zu selten.","didaktikon.puzzlePanel":"Hinweise und Werkzeuge","didaktikon.puzzleRemoveAria":"Begriff {number} entfernen","didaktikon.puzzleSave":"Speichern","didaktikon.puzzleShort":"„{term}“ hat weniger als zwei Buchstaben.","didaktikon.puzzleSolution":"Lösungswort (optional)","didaktikon.puzzleSplitter":"Breite der Spalte","didaktikon.puzzleStartEdit":"Begriffe eingeben","didaktikon.puzzleStartText":"Denk Dir selbst Begriffe und Hinweise aus – oder lade das Rätsel von jemand anderem über einen Code.","didaktikon.puzzleStartTitle":"Noch kein Rätsel","didaktikon.puzzleTerm":"Begriff","didaktikon.puzzleTermAria":"Begriff {number}","didaktikon.puzzleTerms":"Begriffe und Hinweise","didaktikon.puzzleZoom":"Zoom","didaktikon.puzzleZoomFit":"Einpassen","didaktikon.puzzleZoomIn":"Vergrößern","didaktikon.puzzleZoomOut":"Verkleinern","didaktikon.quizAgain":"Noch einmal","didaktikon.quizCorrect":"Richtig.","didaktikon.quizCorrectCount":"{count} richtig","didaktikon.quizCorrectWouldBe":"Richtig wäre gewesen:","didaktikon.quizDone":"Fertig","didaktikon.quizEvaluate":"Auswertung","didaktikon.quizJump":"Zu Frage springen","didaktikon.quizNext":"Weiter","didaktikon.quizOverview":"Alle Fragen","didaktikon.quizOverviewClose":"Zurück zum Check","didaktikon.quizOverviewCorrect":"(richtig)","didaktikon.quizOverviewGoTo":"Zu dieser Frage","didaktikon.quizProgress":"Fortschritt","didaktikon.quizQuestionOf":"Frage {current} von {total}","didaktikon.quizRestart":"Neu beginnen","didaktikon.quizRestartText":"Deine Antworten in diesem Wissens-Check werden gelöscht.","didaktikon.quizRestartTitle":"Wissens-Check neu beginnen?","didaktikon.quizResult":"{correct} von {total} richtig","didaktikon.quizResultLong":"{correct} von {total} Fragen richtig","didaktikon.quizTrainerOnly":"Nur für Trainer:innen","didaktikon.quizWrong":"Nicht ganz.","didaktikon.scenarios":"Szenarien","didaktikon.simAllScenarios":"Alle Szenarien (Taste 0)","didaktikon.simNext":"Schritt vor (→)","didaktikon.simNextAria":"Schritt vor","didaktikon.simOverview":"Übersicht","didaktikon.simPause":"Pause (Leertaste)","didaktikon.simPauseAria":"Pause","didaktikon.simPlay":"Abspielen (Leertaste)","didaktikon.simPlayAria":"Abspielen","didaktikon.simPrev":"Schritt zurück (←)","didaktikon.simPrevAria":"Schritt zurück","didaktikon.simPrintHint":"Diese Simulation lebt von der Bewegung. Auf Papier steht nur der gerade sichtbare Schritt – der QR-Code oben führt zurück zur laufenden Fassung.","didaktikon.simReset":"Zurück auf Anfang (Taste R)","didaktikon.simResetAria":"Zurück auf Anfang","didaktikon.simResize":"Breite der Erklärspalte (Pfeiltasten)","didaktikon.simScenarioCount":"{count} Szenarien","didaktikon.simScenarioKey":"{title} (Taste {number})","didaktikon.simScenarioTitle":"Szenario {number}","didaktikon.simSpeed":"Tempo wählen (Taste T)","didaktikon.simSpeedAria":"Tempo wählen","didaktikon.simSpeedMenu":"Tempo","didaktikon.simStepCount":"{count} Schritte","didaktikon.simStepCountOne":"{count} Schritt","didaktikon.simStepCounter":"Schritt {current} / {total}","didaktikon.speedFast":"zügig","didaktikon.speedNormal":"normal","didaktikon.speedSlow":"langsam","didaktikon.speedTurbo":"im Zeitraffer","didaktikon.speedValue":"{speed}×","didaktikon.stepNote":"Erklärung zum aktuellen Schritt","didaktikon.trainerNoteClose":"Schließen","didaktikon.trainerNoteOpen":"Hinweis für Trainer:innen anzeigen","didaktikon.trainerNoteTitle":"Hinweis für Trainer:innen","didaktikon.trainingCatalogEmpty":"Hier gibt es noch keine Schulung.","didaktikon.trainingCatalogTrainings":"Schulungen","didaktikon.trainingDays":"{days} Tage","didaktikon.trainingDaysOne":"{days} Tag","didaktikon.trainingHomeInfo":"Kursbeschreibung","didaktikon.trainingHomeManifest":"Didaktisches Manifest","didaktikon.trainingHomeSales":"Sales-Asset","didaktikon.trainingInfoAudience":"Zielgruppe","didaktikon.trainingInfoContents":"Inhalte","didaktikon.trainingInfoObjectives":"Lernziele","didaktikon.trainingInfoObjectivesLead":"Die Lernenden …","didaktikon.trainingInfoOverview":"Überblick","didaktikon.trainingInfoPrerequisites":"Voraussetzungen","didaktikon.trainingMaterials":"Kursmaterial","didaktikon.trainingMaterialsExercises":"Übungen","didaktikon.trainingMaterialsLead":"Links stehen die **Übungen**, an denen Du selbst arbeitest, rechts das **Material zum Nachschlagen**.","didaktikon.trainingMaterialsMore":"Weitere Themen","didaktikon.trainingMaterialsOther":"Sonstige Unterlagen","didaktikon.trainingMaterialsReference":"Zum Nachschlagen","didaktikon.trainingModules":"Module","didaktikon.trainingModulesBlock":"Grobthema","didaktikon.trainingModulesDuration":"Dauer","didaktikon.trainingModulesMaterial":"Material","didaktikon.trainingModulesModule":"Modul","didaktikon.trainingModulesOver":"länger als das Modul","didaktikon.trainingSalesBuyers":"Käufer","didaktikon.trainingSalesPitch":"Pitch","didaktikon.trainingSalesPricing":"Preisrahmen","didaktikon.trainingSalesUsp":"Unterscheidungsmerkmale","didaktikon.trainingSalesValueProposition":"Nutzenversprechen","didaktikon.wheel":"Glücksrad","didaktikon.wheelAllDrawn":"Alle gezogen","didaktikon.wheelClear":"Leeren","didaktikon.wheelClearText":"Die Liste wird geleert, auch die Markierungen der Gezogenen.","didaktikon.wheelClearTitle":"Alle Einträge löschen?","didaktikon.wheelDecide":"Aus dem Rad nehmen?","didaktikon.wheelDrawnMark":"gezogen","didaktikon.wheelEmpty":"Noch keine Einträge","didaktikon.wheelEntries":"Einträge","didaktikon.wheelEntriesHint":"Ein Eintrag je Zeile – Namen, Themen, Gruppen.","didaktikon.wheelKeep":"Behalten","didaktikon.wheelKept":"{entry} bleibt im Rad.","didaktikon.wheelLabel":"Glücksrad mit {count} Einträgen","didaktikon.wheelPanel":"Einträge und Werkzeuge","didaktikon.wheelRemove":"Entfernen","didaktikon.wheelRemoved":"{entry} ist aus dem Rad.","didaktikon.wheelRestart":"Neu beginnen","didaktikon.wheelResult":"Gezogen: {entry}","didaktikon.wheelShuffle":"Mischen","didaktikon.wheelSound":"Ton","didaktikon.wheelSoundOff":"Ton aus","didaktikon.wheelSoundOn":"Ton an","didaktikon.wheelSpin":"Drehen","didaktikon.wheelSpinHint":"Drehen (Leertaste)","didaktikon.wheelVolume":"Lautstärke","fill-table-choices.armed":"„{term}“ gewählt – klicke ein Feld der Spalte „{column}“ an oder drücke darin Enter. Escape bricht ab.","fill-table-choices.cancelled":"Auswahl aufgehoben.","fill-table-choices.placed":"„{term}“ steht in der Zeile „{row}“.","fill-table-choices.removed":"Begriff in der Zeile „{row}“ entfernt.","fill-table-choices.solve":"Auflösen","fill-table-choices.solveTitle":"Trägt die Lösung in die Tabelle ein (nur für Trainer:innen).","fill-table-choices.solved":"Lösung eingetragen.","fill-table-choices.targetHint":"Nimmt nur Begriffe von oben an. Entf entfernt den Begriff.","fill-table-choices.terms":"Begriffe zum Zuordnen","fill-table-choices.termsHint":"Ziehe einen Begriff in ein Feld der Spalte „{column}“ – oder klicke ihn an und dann das Feld. Entf entfernt ihn wieder.","fill-table-choices.used":"{term} (vergeben)","fill-table-share.clear":"Eingaben löschen","fill-table-share.copied":"Als Markdown kopiert.","fill-table-share.copy":"Als Markdown kopieren","fill-table-share.copyManual":"Die Zwischenablage ist hier nicht erreichbar – kopiere den markierten Text von Hand.","fill-table-share.export":"Die Tabelle als Markdown","fill-table-share.pasted":"Übernommen: {count} Zeilen."}</script>
 
 <script src="../../skriptorium/client.js?v=0a97e768" defer></script>
 <script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=3ce15720" defer></script>
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=885057d2" defer></script>
 <link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
@@ -55,6 +55,7 @@
 <link rel="stylesheet" href="../../skriptorium/guide-layout.css?v=ca7e6344">
 <link rel="stylesheet" href="../../extensions/didaktikon/exercise.css?v=485b7c1d">
 <script src="../../skriptorium/guide-layout.js?v=c42b0f29" defer></script>
+
 
 
 
@@ -95,7 +96,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=3ce15720"
+     data-index="../../skriptorium/search/de.json?v=885057d2"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -150,7 +151,7 @@
 <section class="skr-guide-hero"
          aria-labelledby="skr-page-title"><nav class="skr-guide-hero__crumbs" aria-label="Brotkrumen"><a href="../../jakarta-ee/">Jakarta EE und MicroProfile</a><span>/</span><span aria-current="page">Tickets mit Bean Validation prüfen</span></nav>
   <div class="skr-guide-hero__meta">
-    <div class="skr-guide-hero__tags"><span class="skr-tag skr-tag--time">ca. 25 Minuten</span><span class="skr-tag">Bean Validation</span><span class="skr-tag">CDI</span><span class="skr-tag">Servlets</span><span class="skr-tag">Jakarta Pages</span><span class="skr-tag">Ticket-App</span>
+    <div class="skr-guide-hero__tags"><span class="skr-tag skr-tag--time">ca. 25 Minuten</span><span class="skr-tag">Bean Validation</span><span class="skr-tag">CDI</span><span class="skr-tag">Servlets</span><span class="skr-tag">Ticket-App</span>
     </div>
     <div class="skr-guide-hero__actions">
     </div>
@@ -163,7 +164,7 @@
 <details id="user-story" class="skr-fold skr-didaktikon-guide-about" data-skr-slot="guide.about">
 <summary>User Story</summary>
 <div class="skr-didaktikon-user-story" data-skr-field="didaktikon.user_story">
-<p>Als Mitglied des Teams möchte ich beim Anlegen eines Tickets sehen, was an meiner Eingabe falsch ist, damit keine unvollständigen oder unsinnigen Tickets in der Liste landen.</p>
+<p>Als Mitglied des Teams möchte ich beim Anlegen eines Tickets erfahren, was an meiner Eingabe falsch ist, damit keine unvollständigen oder unsinnigen Tickets in der Liste landen.</p>
 </div>
 </details>
 <details id="lernziele" class="skr-fold skr-didaktikon-guide-about" data-skr-slot="guide.about">
@@ -171,8 +172,7 @@
 <div class="skr-didaktikon-objectives" data-skr-field="didaktikon.objectives">
 <ul>
 <li>Du legst die Regeln für ein Ticket mit den eingebauten Constraints am Modell fest.</li>
-<li>Du prüfst ein Objekt im Servlet mit dem injizierten <code>Validator</code> und wertest die Verletzungen aus.</li>
-<li>Du zeigst Fehler und die eingegebenen Werte in der JSP an und antwortest dabei mit Status 400.</li>
+<li>Du ersetzt die Prüfung von Hand im Servlet durch den injizierten <code>Validator</code> und antwortest bei Verletzungen mit Status 400 und einer Meldung.</li>
 <li>Du lässt den Container den Parameter einer CDI-Methode mit <code>@Valid</code> prüfen und beobachtest, was bei einer Verletzung passiert.</li>
 </ul>
 </div>
@@ -183,7 +183,7 @@
 <ul class="task-list">
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Die server.xml aktiviert das Feature validation-3.1; das Profil wildfly der pom.xml nennt den Layer bean-validation." disabled="disabled"> Die <code>server.xml</code> aktiviert das Feature <code>validation-3.1</code>; das Profil <code>wildfly</code> der <code>pom.xml</code> nennt den Layer <code>bean-validation</code>.</li>
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Das Ticket trägt die Regeln aus der Tabelle als Annotationen; im CreateTicketServlet steht keine eigene Prüfung des Titels mehr." disabled="disabled"> Das <code>Ticket</code> trägt die Regeln aus der Tabelle als Annotationen; im <code>CreateTicketServlet</code> steht keine eigene Prüfung des Titels mehr.</li>
-<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Ein Formular ohne Titel ergibt Status 400 und zeigt die Liste, die Fehlermeldung und die übrigen eingegebenen Werte." disabled="disabled"> Ein Formular ohne Titel ergibt Status 400 und zeigt die Liste, die Fehlermeldung und die übrigen eingegebenen Werte.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Ein Titel aus Leerzeichen, ein Titel aus zwei Zeichen und eine Fälligkeit in der Vergangenheit ergeben Status 400; die Antwort nennt die verletzte Regel." disabled="disabled"> Ein Titel aus Leerzeichen, ein Titel aus zwei Zeichen und eine Fälligkeit in der Vergangenheit ergeben Status 400; die Antwort nennt die verletzte Regel.</li>
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Ein gültiges Ticket wird weiter angelegt und per Redirect in der Liste angezeigt." disabled="disabled"> Ein gültiges Ticket wird weiter angelegt und per Redirect in der Liste angezeigt.</li>
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="TicketService.create trägt @Valid @NotNull am Parameter." disabled="disabled"> <code>TicketService.create</code> trägt <code>@Valid @NotNull</code> am Parameter.</li>
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Du hast die Kontrollfragen beantwortet" disabled="disabled"> Du hast die Kontrollfragen beantwortet</li>
@@ -191,10 +191,10 @@
 </div>
 </details>
 </div>
-<p>Bisher prüft das <code>CreateTicketServlet</code> nur, ob der Titel leer ist. Du legst die Regeln für
-ein gültiges Ticket ans Modell und lässt sie an zwei Stellen prüfen: im Servlet, um das
-Formular mit Fehlermeldungen zu zeigen, und im Service, als Netz für jeden anderen
-Aufrufer.</p>
+<p>Bisher prüft das <code>CreateTicketServlet</code> die Felder von Hand: Ein <code>if</code> lehnt einen leeren Titel
+mit 400 ab. Alle anderen Regeln fehlen. Du legst die Regeln für ein gültiges Ticket ans Modell,
+ersetzt die Prüfung im Servlet durch den <code>Validator</code> und lässt sie zusätzlich im Service
+prüfen, als Netz für jeden anderen Aufrufer.</p>
 <p>Du arbeitest in Deinem Projekt <code>ticket-app</code> weiter, mit dem Stand nach <em>CDI</em>. Der Dev-Modus
 läuft.</p>
 <h2 id="arbeitsschritte" aria-labelledby="skr-label-arbeitsschritte"><span id="skr-label-arbeitsschritte">Arbeitsschritte</span><a class="skr-heading-anchor" href="#arbeitsschritte" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h2>
@@ -252,80 +252,65 @@ läuft.</p>
 Ein Constraint hält <code>null</code> fast immer für gültig – ein Pflichtfeld braucht deshalb eine
 eigene Annotation dafür.</p>
 </blockquote>
-<h3 id="das-formular-im-servlet-prüfen" aria-labelledby="skr-label-das-formular-im-servlet-prüfen"><span id="skr-label-das-formular-im-servlet-prüfen">Das Formular im Servlet prüfen</span><a class="skr-heading-anchor" href="#das-formular-im-servlet-prüfen" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
+<h3 id="die-prüfung-im-servlet-ersetzen" aria-labelledby="skr-label-die-prüfung-im-servlet-ersetzen"><span id="skr-label-die-prüfung-im-servlet-ersetzen">Die Prüfung im Servlet ersetzen</span><a class="skr-heading-anchor" href="#die-prüfung-im-servlet-ersetzen" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <p>Lass Dir im <code>CreateTicketServlet</code> einen <code>jakarta.validation.Validator</code> per <code>@Inject</code> geben.
 Entferne die eigene Prüfung des Titels; setze den Titel einfach aus dem Parameter.</p>
 <p>Prüfe das fertig befüllte Ticket mit <code>validator.validate(ticket)</code>, bevor Du es anlegst. Gibt
-es Verletzungen:</p>
-<ul>
-<li>Baue daraus eine sortierte Liste von Texten der Form „Feld: Meldung“
-(<code>getPropertyPath()</code> und <code>getMessage()</code> der <code>ConstraintViolation</code>).</li>
-<li>Setze den Status der Antwort auf 400.</li>
-<li>Lege die Liste als Attribut <code>errors</code>, das ungültige Ticket als Attribut <code>form</code> und alle
-Tickets als Attribut <code>tickets</code> in den Request.</li>
-<li>Leite an <code>/WEB-INF/views/tickets.jsp</code> weiter, wie es das <code>ReadTicketsServlet</code> tut, und
-brich dann ab.</li>
-</ul>
-<p>Nur ein gültiges Ticket geht wie bisher an <code>ticketService.create(…)</code> mit Redirect auf die
-Liste.</p>
+es Verletzungen, antworte wie bisher mit <code>sendError(…)</code> und Status 400 – mit einer Meldung,
+die die verletzten Regeln nennt (<code>getPropertyPath()</code> und <code>getMessage()</code> der
+<code>ConstraintViolation</code>). Nur ein gültiges Ticket geht an <code>ticketService.create(…)</code>.</p>
 <blockquote>
-<p><strong>Hinweis:</strong> <code>forward(…)</code> kann eine <code>ServletException</code> werfen; nimm sie in die
-<code>throws</code>-Klausel von <code>doPost</code> auf.</p>
+<p><strong>Hinweis:</strong> Die Umwandlung von Priorität und Datum bleibt, wie sie ist. Bean Validation
+prüft ein fertiges Objekt – ein Text, der kein Datum ist, schafft es gar nicht erst ins
+Ticket.</p>
 </blockquote>
-<h3 id="die-fehler-in-der-jsp-anzeigen" aria-labelledby="skr-label-die-fehler-in-der-jsp-anzeigen"><span id="skr-label-die-fehler-in-der-jsp-anzeigen">Die Fehler in der JSP anzeigen</span><a class="skr-heading-anchor" href="#die-fehler-in-der-jsp-anzeigen" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
-<p>Ersetze in <code>tickets.jsp</code> den Anfang des Formulars bis einschließlich des Feldes
-„Beschreibung“ durch diesen Ausschnitt. Er zeigt die Fehler über dem Formular und füllt Titel
-und Beschreibung mit den eingegebenen Werten. Das Attribut <code>required</code> am Titel fällt weg –
-sonst ließe Dich der Browser die Prüfung des Servers gar nicht sehen:</p>
-<pre><code class="language-html">&lt;c:if test=&quot;${not empty errors}&quot;&gt;
-  &lt;ul class=&quot;errors&quot;&gt;
-    &lt;c:forEach var=&quot;error&quot; items=&quot;${errors}&quot;&gt;
-      &lt;li&gt;&lt;c:out value=&quot;${error}&quot;/&gt;&lt;/li&gt;
-    &lt;/c:forEach&gt;
-  &lt;/ul&gt;
-&lt;/c:if&gt;
-&lt;form action=&quot;create-ticket&quot; method=&quot;post&quot;&gt;
-  &lt;p&gt;
-    &lt;label for=&quot;title&quot;&gt;Titel&lt;/label&gt;&lt;br&gt;
-    &lt;input id=&quot;title&quot; name=&quot;title&quot; value=&quot;&lt;c:out value=&quot;${form.title}&quot;/&gt;&quot;&gt;
-  &lt;/p&gt;
-  &lt;p&gt;
-    &lt;label for=&quot;description&quot;&gt;Beschreibung&lt;/label&gt;&lt;br&gt;
-    &lt;textarea id=&quot;description&quot; name=&quot;description&quot; rows=&quot;4&quot; cols=&quot;50&quot;&gt;&lt;c:out value=&quot;${form.description}&quot;/&gt;&lt;/textarea&gt;
-  &lt;/p&gt;
+<details class="skr-reveal">
+<summary>Lösung zum Vergleichen</summary>
+<pre><code class="language-java">@Inject
+Validator validator;
+
+// in doPost, once the ticket is filled:
+Set&lt;ConstraintViolation&lt;Ticket&gt;&gt; violations = validator.validate(ticket);
+if (!violations.isEmpty()) {
+  String message = violations.stream()
+      .map(violation -&gt; violation.getPropertyPath() + &quot;: &quot; + violation.getMessage())
+      .sorted()
+      .collect(Collectors.joining(&quot;, &quot;));
+  response.sendError(HttpServletResponse.SC_BAD_REQUEST, message);
+  return;
+}
 </code></pre>
-<p>Gib außerdem dem Feld „Fällig am“ den eingegebenen Wert mit, als Attribut
-<code>value=&quot;${form.dueDate}&quot;</code>. Wer mag, färbt die Fehler in <code>styles.css</code> über die Klasse
-<code>errors</code> ein.</p>
+</details>
 <h3 id="das-formular-von-hand-prüfen" aria-labelledby="skr-label-das-formular-von-hand-prüfen"><span id="skr-label-das-formular-von-hand-prüfen">Das Formular von Hand prüfen</span><a class="skr-heading-anchor" href="#das-formular-von-hand-prüfen" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
-<p>Schick im Browser ein Formular ohne Titel ab, dann eines mit einem Titel aus zwei Zeichen,
-dann eines mit einem Fälligkeitsdatum in der Vergangenheit. Jedes Mal muss das Formular mit
-Meldung und den übrigen Werten wieder erscheinen.
-Prüfe in den Entwicklerwerkzeugen des Browsers (F12, Reiter „Netzwerk“), dass die Antwort
+<p>Schick im Browser ein Formular ab, dessen Titel nur aus Leerzeichen besteht, dann eines mit
+einem Titel aus zwei Zeichen, dann eines mit einem Fälligkeitsdatum in der Vergangenheit.
+Jedes Mal muss die Fehlerseite die verletzte Regel nennen. Ein ganz leeres Feld lässt der
+Browser wegen <code>required</code> gar nicht erst los.</p>
+<p>Prüfe in den Entwicklerwerkzeugen des Browsers (F12, Reiter „Netzwerk“), dass die Antwort
 auf ein ungültiges Formular den Status <code>400</code> meldet.</p>
 <h3 id="die-methode-im-service-absichern" aria-labelledby="skr-label-die-methode-im-service-absichern"><span id="skr-label-die-methode-im-service-absichern">Die Methode im Service absichern</span><a class="skr-heading-anchor" href="#die-methode-im-service-absichern" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <p>Setze in <code>TicketService.create</code> an den Parameter <code>@Valid</code> (aus <code>jakarta.validation</code>) und
 <code>@NotNull</code>. Damit prüft der Container jedes Ticket, bevor die Methode läuft – egal, wer sie
-aufruft.
-Probiere es aus: Kommentiere im Servlet die Prüfung mit dem <code>Validator</code> vorübergehend aus und
-schick das leere Formular noch einmal ab. Was kommt im Browser an, was steht in der Konsole
-des Dev-Modus? Nimm den Kommentar danach wieder heraus.</p>
+aufruft.</p>
+<p>Probiere es aus: Kommentiere im Servlet die Prüfung mit dem <code>Validator</code> vorübergehend aus und
+schick das Formular mit dem Titel aus Leerzeichen noch einmal ab. Was kommt im Browser an,
+was steht in der Konsole des Dev-Modus? Nimm den Kommentar danach wieder heraus.</p>
 <div class="skr-didaktikon-guide-review" data-skr-slot="guide.review">
 <h2 id="reflexionsfragen" aria-labelledby="skr-label-reflexionsfragen"><span id="skr-label-reflexionsfragen">Reflexionsfragen</span><a class="skr-heading-anchor" href="#reflexionsfragen" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h2>
 <div class="skr-didaktikon-reflective-questions" data-skr-field="didaktikon.reflective_questions">
 <ul>
-<li>Der Service prüft mit <code>@Valid</code> selbst. Warum prüft das Servlet trotzdem vorher von Hand?</li>
-<li>Wozu ist <code>@Valid</code> am Service dann überhaupt gut?</li>
-<li>Warum steht an <code>dueDate</code> kein <code>@NotNull</code>, an <code>status</code> aber schon?</li>
-<li>Warum antwortet die Fehlerseite mit 400 statt 200, obwohl sie eine normale HTML-Seite ist?</li>
+<li>Warum ist es sinnvoll, im Service zu validieren, auch wenn das Servlet vorher schon validiert hat?</li>
+<li>Müssen wir im HTML-Formular validieren, wenn das Servlet bereits validiert?</li>
+<li>Kann beim Servlet auch mit <code>@Valid</code> am Methodenparameter gearbeitet werden?</li>
 </ul>
 </div>
 </div>
+
     </main><aside class="skr-guide-sidebar">
   <details class="skr-guide-side skr-guide-side--toc skr-fold" data-skr-toc-box
            data-skr-toc-limit="12" open>
     <summary class="skr-guide-side__label">Auf dieser Seite</summary>
-    <nav class="skr-toc skr-fold__body" data-skr-toc aria-label="Inhaltsverzeichnis"><a href="#user-story">User Story</a><a href="#lernziele">Lernziele</a><a href="#definition-of-done">Definition of Done</a><a href="#arbeitsschritte">Arbeitsschritte</a><a href="#das-feature-für-bean-validation-aktivieren" class="skr-toc--h3">Das Feature für Bean Validation aktivieren</a><a href="#die-regeln-am-ticket-festlegen" class="skr-toc--h3">Die Regeln am Ticket festlegen</a><a href="#das-formular-im-servlet-prüfen" class="skr-toc--h3">Das Formular im Servlet prüfen</a><a href="#die-fehler-in-der-jsp-anzeigen" class="skr-toc--h3">Die Fehler in der JSP anzeigen</a><a href="#das-formular-von-hand-prüfen" class="skr-toc--h3">Das Formular von Hand prüfen</a><a href="#die-methode-im-service-absichern" class="skr-toc--h3">Die Methode im Service absichern</a><a href="#reflexionsfragen">Reflexionsfragen</a></nav>
+    <nav class="skr-toc skr-fold__body" data-skr-toc aria-label="Inhaltsverzeichnis"><a href="#user-story">User Story</a><a href="#lernziele">Lernziele</a><a href="#definition-of-done">Definition of Done</a><a href="#arbeitsschritte">Arbeitsschritte</a><a href="#das-feature-für-bean-validation-aktivieren" class="skr-toc--h3">Das Feature für Bean Validation aktivieren</a><a href="#die-regeln-am-ticket-festlegen" class="skr-toc--h3">Die Regeln am Ticket festlegen</a><a href="#die-prüfung-im-servlet-ersetzen" class="skr-toc--h3">Die Prüfung im Servlet ersetzen</a><a href="#das-formular-von-hand-prüfen" class="skr-toc--h3">Das Formular von Hand prüfen</a><a href="#die-methode-im-service-absichern" class="skr-toc--h3">Die Methode im Service absichern</a><a href="#reflexionsfragen">Reflexionsfragen</a></nav>
   </details>
   <section class="skr-guide-side skr-guide-side--bordered skr-guide-progress" data-skr-card="skriptorium.progress"
            aria-labelledby="skr-card-skriptorium-progress" data-skr-progress-text="{done} / {total} erledigt">

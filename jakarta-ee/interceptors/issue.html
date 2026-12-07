@@ -43,7 +43,7 @@
 <script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=3ce15720" defer></script>
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=885057d2" defer></script>
 <link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
@@ -96,7 +96,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=3ce15720"
+     data-index="../../skriptorium/search/de.json?v=885057d2"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -261,28 +261,9 @@ im <code>messages.log</code>. Steht dort nichts, prüfe, ob der Interceptor <cod
 </blockquote>
 </details>
 </div>
-<p>Lies den Kommentar am parameterlosen Konstruktor des <code>TicketService</code> noch einmal, den Du
-in <em>Onion Architecture 2/3</em> übernommen hast. Ergänze ihn so, dass er sagt, wofür der
-Stellvertreter noch gebraucht wird.</p>
-<h3 id="weld-junit5-einbinden" aria-labelledby="skr-label-weld-junit5-einbinden"><span id="skr-label-weld-junit5-einbinden">weld-junit5 einbinden</span><a class="skr-heading-anchor" href="#weld-junit5-einbinden" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
-<p>Ergänze in der <code>pom.xml</code> die Version als Property:</p>
-<pre><code class="language-xml">&lt;weld-junit5.version&gt;5.0.3.Final&lt;/weld-junit5.version&gt;
-</code></pre>
-<p>Ergänze die Abhängigkeit in <code>dependencies</code>:</p>
-<pre><code class="language-xml">&lt;!-- Ein CDI-Container (Weld) für Tests ohne Liberty --&gt;
-&lt;dependency&gt;
-  &lt;groupId&gt;org.jboss.weld&lt;/groupId&gt;
-  &lt;artifactId&gt;weld-junit5&lt;/artifactId&gt;
-  &lt;version&gt;${weld-junit5.version}&lt;/version&gt;
-  &lt;scope&gt;test&lt;/scope&gt;
-&lt;/dependency&gt;
-</code></pre>
-<blockquote>
-<p><strong>Hinweis:</strong> Die Linie 5.0.x passt zu CDI 4.1 (Jakarta EE 11). Ab 6.0 heißt das Artefakt
-<code>weld-junit-jupiter</code> und zielt auf CDI 5.</p>
-</blockquote>
 <h3 id="den-interceptor-testen" aria-labelledby="skr-label-den-interceptor-testen"><span id="skr-label-den-interceptor-testen">Den Interceptor testen</span><a class="skr-heading-anchor" href="#den-interceptor-testen" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
-<p>Lege unter <code>src/test/java</code> im Paket <code>de.schulung.tickets.shared.interceptors</code> den Test
+<p>weld-junit5 hast Du seit <em>Onion Architecture 2/3</em> im Projekt, vom <code>TicketServiceWeldTest</code>.
+Lege unter <code>src/test/java</code> im Paket <code>de.schulung.tickets.shared.interceptors</code> den Test
 <code>LogPerformanceInterceptorTest</code> an. Das Gerüst startet einen CDI-Container mit einer kleinen
 Bean, die nur für den Test da ist, und fängt die Log-Einträge ab:</p>
 <details class="skr-reveal">
@@ -389,8 +370,8 @@ eigenen WildFly:</p>
 <div class="skr-didaktikon-reflective-questions" data-skr-field="didaktikon.reflective_questions">
 <ul>
 <li>Im <code>TicketService</code> hat sich nur eine Zeile geändert. Wer sorgt dafür, dass Dein Interceptor trotzdem bei jedem Aufruf läuft?</li>
-<li>Wozu braucht der <code>TicketService</code> seit <em>Onion Architecture 2/3</em> den parameterlosen Konstruktor?</li>
-<li>Im <code>TicketServiceTest</code> erzeugst Du den Service mit <code>new</code>. Läuft dort der Interceptor mit – und ist das ein Problem?</li>
+<li>Was verlangt der Stellvertreter von der Klasse <code>TicketService</code>?</li>
+<li>Läuft Dein Interceptor im <code>TicketServiceTest</code> mit? Und im <code>TicketServiceWeldTest</code>, wo doch ein CDI-Container läuft?</li>
 <li>Warum liegt der Interceptor nicht im Paket <code>domain</code>, obwohl die Annotation am <code>TicketService</code> steht?</li>
 <li>Welche Annotation aus den Modulen davor arbeitet nach demselben Prinzip wie <code>@LogPerformance</code>?</li>
 </ul>
@@ -401,7 +382,7 @@ eigenen WildFly:</p>
   <details class="skr-guide-side skr-guide-side--toc skr-fold" data-skr-toc-box
            data-skr-toc-limit="12" open>
     <summary class="skr-guide-side__label">Auf dieser Seite</summary>
-    <nav class="skr-toc skr-fold__body" data-skr-toc aria-label="Inhaltsverzeichnis"><a href="#user-story">User Story</a><a href="#lernziele">Lernziele</a><a href="#definition-of-done">Definition of Done</a><a href="#arbeitsschritte">Arbeitsschritte</a><a href="#das-interceptor-binding-anlegen" class="skr-toc--h3">Das Interceptor-Binding anlegen</a><a href="#den-interceptor-schreiben" class="skr-toc--h3">Den Interceptor schreiben</a><a href="#den-ticketservice-messen-lassen" class="skr-toc--h3">Den TicketService messen lassen</a><a href="#weld-junit5-einbinden" class="skr-toc--h3">weld-junit5 einbinden</a><a href="#den-interceptor-testen" class="skr-toc--h3">Den Interceptor testen</a><a href="#reflexionsfragen">Reflexionsfragen</a></nav>
+    <nav class="skr-toc skr-fold__body" data-skr-toc aria-label="Inhaltsverzeichnis"><a href="#user-story">User Story</a><a href="#lernziele">Lernziele</a><a href="#definition-of-done">Definition of Done</a><a href="#arbeitsschritte">Arbeitsschritte</a><a href="#das-interceptor-binding-anlegen" class="skr-toc--h3">Das Interceptor-Binding anlegen</a><a href="#den-interceptor-schreiben" class="skr-toc--h3">Den Interceptor schreiben</a><a href="#den-ticketservice-messen-lassen" class="skr-toc--h3">Den TicketService messen lassen</a><a href="#den-interceptor-testen" class="skr-toc--h3">Den Interceptor testen</a><a href="#reflexionsfragen">Reflexionsfragen</a></nav>
   </details>
   <section class="skr-guide-side skr-guide-side--bordered skr-guide-progress" data-skr-card="skriptorium.progress"
            aria-labelledby="skr-card-skriptorium-progress" data-skr-progress-text="{done} / {total} erledigt">
