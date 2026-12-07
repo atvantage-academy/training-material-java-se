@@ -10,4 +10,138 @@ div.skr-didaktikon-guide-review > :is(h1, h2, h3, h4, h5, h6) + * { margin-top: 
   font-size: 1.125rem;
   color: var(--skr-color-headline);
 }
+
+
+/* Mehrere Reflexionsfragen sind eine geordnete Liste: Die Nummer steht als Ziffer im Kreis mit
+   Umriss – rund und hohl, anders als das gefüllte Kästchen eines Arbeitsschritts, damit „Frage 2“
+   nicht als zweiter Schritt gelesen wird. Eine einzelne Frage setzt der Bau als Absatz, ohne
+   Nummer. Ein Trainerhinweis steht im Listenpunkt seiner Frage und unterbricht die Zählung nicht. */
+.skr-didaktikon-reflective-questions > ol {
+  list-style: none;
+  counter-reset: skr-didaktikon-question;
+  padding-left: 0;
+}
+.skr-didaktikon-reflective-questions > ol > li {
+  counter-increment: skr-didaktikon-question;
+  position: relative;
+  padding-left: 2.5rem;
+  min-height: 1.75rem;
+}
+.skr-didaktikon-reflective-questions > ol > li + li { margin-top: var(--skr-space-2); }
+.skr-didaktikon-reflective-questions > ol > li::before {
+  content: counter(skr-didaktikon-question);
+  position: absolute;
+  left: 0;
+  top: 0;
+  box-sizing: border-box;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 2px solid var(--skr-color-primary);
+  border-radius: 50%;
+  color: var(--skr-color-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* --- Als erledigt speichern (#579, exercise.js) ------------------------------------
+   Am Ende des Inhalts, nach den Reflexionsfragen: offen ein Knopf des Themes
+   (`skr-btn--primary`), erledigt ein grüner Hinweis und „Wieder als offen markieren“
+   (`skr-btn--ghost`). Die Farben kommen aus den Tokens des Themes. */
+.skr-didaktikon-done {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--skr-space-3);
+  margin-top: var(--skr-space-8);
+  padding-top: var(--skr-space-6);
+  border-top: 1px solid var(--skr-color-border);
+}
+.skr-didaktikon-done [hidden] { display: none; }
+/* `:not([hidden])`: Sonst ginge `display` dem Ausblenden vor, und beide Knöpfe stünden da. */
+.skr-didaktikon-done .skr-btn:not([hidden]) { display: inline-flex; align-items: center; gap: var(--skr-space-2); }
+.skr-didaktikon-done__icon,
+.skr-didaktikon-done-tag__icon {
+  width: 1em;
+  height: 1em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.skr-didaktikon-done__note {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--skr-space-2);
+  flex-basis: 100%;
+  margin: 0;
+  font-weight: 600;
+  color: var(--skr-color-success-ink);
+}
+.skr-didaktikon-done__note .skr-didaktikon-done__icon { color: var(--skr-color-success); }
+
+/* Die Marke „Erledigt“ im Kopf, am Ende der Überschrift – eine Marke des Themes
+   (`skr-badge`) in Grün, in Schrift und Höhe des Fließtexts statt der Überschrift. Beim
+   Überfahren oder mit dem Fokus darin klappt ein Knopf „Rückgängig“ auf (Pfeil zurück); ohne
+   Zeiger, der überfahren kann, steht er immer da. */
+.skr-didaktikon-done-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--skr-space-1);
+  margin-left: var(--skr-space-3);
+  vertical-align: middle;
+  font-family: var(--skr-font-sans);
+  font-size: var(--skr-fs-sm);
+  line-height: 1.5;
+  letter-spacing: normal;
+  text-transform: none;
+  border-color: var(--skr-color-success);
+  color: var(--skr-color-success-ink);
+}
+.skr-didaktikon-done-tag[hidden] { display: none; }
+.skr-didaktikon-done-tag > .skr-didaktikon-done-tag__icon { color: var(--skr-color-success); }
+.skr-didaktikon-done-tag__undo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 0;
+  margin-left: calc(-1 * var(--skr-space-1));
+  padding: 0;
+  overflow: hidden;
+  font: inherit;
+  color: var(--skr-color-ink-muted);
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  opacity: 0;
+  transition: width .15s ease, opacity .15s ease, margin .15s ease;
+}
+.skr-didaktikon-done-tag:hover .skr-didaktikon-done-tag__undo,
+.skr-didaktikon-done-tag:focus-within .skr-didaktikon-done-tag__undo {
+  width: 1.5em;
+  height: 1.5em;
+  margin-left: 0;
+  opacity: 1;
+}
+@media (hover: none) {
+  .skr-didaktikon-done-tag__undo { width: 1.5em; height: 1.5em; margin-left: 0; opacity: 1; }
+}
+.skr-didaktikon-done-tag__undo:hover { color: var(--skr-color-ink); background: var(--skr-color-bg-subtle); }
+.skr-didaktikon-done-tag__undo:focus-visible {
+  outline: 2px solid var(--skr-color-accent);
+  outline-offset: 1px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .skr-didaktikon-done-tag__undo { transition: none; }
+}
+@media print {
+  .skr-didaktikon-done,
+  .skr-didaktikon-done-tag__undo { display: none; }
+}
 }

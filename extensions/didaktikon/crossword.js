@@ -42,8 +42,11 @@
      (crossword-puzzle.js). `optionen.key` ist der Schlüssel des Fortschritts in `skr.storage`,
      `optionen.plain` liest die Hinweise als Text statt als HTML – für Hinweise, die jemand im
      Browser eingegeben oder aus einer Datei geladen hat. Ergebnis: `{ words, solution }` – die
-     Zahl der Wörter im Gitter und ob das Lösungswort Platz fand (ohne Lösungswort `true`). */
-  window.skr.ext.register("didaktikon", function (c) { ctx = c; return { crossword: Object.freeze({ render: aufbauen }) }; });
+     Zahl der Wörter im Gitter und ob das Lösungswort Platz fand (ohne Lösungswort `true`).
+     `skr.ext.didaktikon.crossword.editor(teile)` ist der Editor der Begriffe – derselbe im
+     Layout `crossword-puzzle` und im Editor der Vorschau (editors/crossword/), siehe unten;
+     `usable(zeilen)` seine Prüfung: `{ terms, problems }`. */
+  window.skr.ext.register("didaktikon", function (c) { ctx = c; return { crossword: Object.freeze({ render: aufbauen, editor: bearbeiten, usable: brauchbar }) }; });
   function T(schluessel, werte) { return ctx.text(schluessel, werte); }
 
   /* Ein Begriff im Gitter: Großbuchstaben, ohne Leer- und Satzzeichen. `ß` wird zu `SS`. */
@@ -533,6 +536,114 @@
     pruefen();
     wurzel.classList.add("skr-didaktikon-crossword--ready");
     return { words: lage.woerter.length, solution: !loesung || loesungsFelder.length > 0 };
+  }
+
+  /* --- Der Editor der Begriffe (#590) ------------------------------------------------
+     EIN EDITOR, ZWEI ORTE: das Layout `crossword-puzzle` auf der veröffentlichten Seite und der
+     Editor des Bausteins in der Vorschau (editors/crossword/browser.js). Beide haben dieselben
+     Zeilen aus Begriff und Hinweis mit Entfernen, eine leere Zeile kommt von selbst nach, darunter
+     Lösungswort und was nicht ins Rätsel kommt – dieselbe Prüfung, dieselben Texte. Nur die
+     Elemente baut der Ort selbst, mit seinem Bausatz (`teile.kit`): die Seite mit den Klassen von
+     crossword-puzzle.css, die Vorschau mit `skr.edit.ui` in den Tokens des Bearbeitens.
+
+       teile.rows      Element für die Zeilen
+       teile.solution  Eingabefeld des Lösungsworts
+       teile.problems  Element für die Probleme
+       teile.kit       { row(zeile, i, an) → Element, problem(text) → Element } – `an.term(wert)`,
+                       `an.clue(wert)` bei jeder Eingabe, `an.remove()` entfernt die Zeile
+       teile.data      { terms: [{ term, clue, … }], solution } – weitere Schlüssel einer Zeile
+                       (etwa ihre Stelle im Quelltext) bleiben an ihr
+       teile.key       Schlüssel des Probebaus in `skr.storage`
+       teile.onChange  (daten, befund) nach jeder Änderung
+
+     Ergebnis: `{ data(), set(daten), check() }` – `data()` die Zeilen, in denen etwas steht,
+     `check()` `{ terms, problems }`: was ins Rätsel kommt und die Probleme in Worten. */
+  var MAX_TEXT = 300;
+  function zeichen(v) { return typeof v === "string" ? v.slice(0, MAX_TEXT) : ""; }
+  function leer(z) { return !z.term.trim() && !z.clue.trim(); }
+
+  /* Was ins Rätsel kommt und was zu melden ist – dieselben Regeln wie im Bau
+     (lib/material.mjs, crosswordRules): mindestens zwei Buchstaben, ein Hinweis, jeder Begriff
+     einmal. */
+  function brauchbar(zeilen) {
+    var gesehen = {}, terms = [], problems = [];
+    zeilen.forEach(function (z) {
+      var term = zeichen(z.term).trim(), clue = zeichen(z.clue).trim();
+      if (!term && !clue) { return; }
+      var wort = begriff(term);
+      if (wort.length < 2) { problems.push(T("puzzleShort", { term: term || "…" })); return; }
+      if (!clue) { problems.push(T("puzzleNoClue", { term: term })); return; }
+      if (gesehen[wort]) { problems.push(T("puzzleDuplicate", { term: term })); return; }
+      gesehen[wort] = true;
+      terms.push({ term: term, clue: clue });
+    });
+    return { terms: terms, problems: problems };
+  }
+
+  function bearbeiten(teile) {
+    var kit = teile.kit;
+    var zeilen = [];
+    function kopie(z) {
+      var k = {};
+      Object.keys(z).forEach(function (s) { k[s] = z[s]; });
+      k.term = zeichen(z.term);
+      k.clue = zeichen(z.clue);
+      return k;
+    }
+    function daten() {
+      return { terms: zeilen.filter(function (z) { return !leer(z); }).map(kopie), solution: teile.solution.value };
+    }
+    /* Die Probleme – mit einem Probebau, ob sich das Lösungswort legen lässt. Der Probebau bleibt
+       außerhalb der Seite. */
+    function pruefen() {
+      var d = daten();
+      var b = brauchbar(d.terms);
+      var problems = b.problems.slice();
+      if (b.terms.length >= 2 && d.solution.trim()) {
+        var info = aufbauen(document.createElement("div"), { terms: b.terms, solution: d.solution }, { key: teile.key, plain: true });
+        if (info && info.solution === false) { problems.push(T("puzzleNoSolution")); }
+      }
+      while (teile.problems.firstChild) { teile.problems.removeChild(teile.problems.firstChild); }
+      problems.forEach(function (text) { teile.problems.appendChild(kit.problem(text)); });
+      return { terms: b.terms, problems: problems };
+    }
+    function geaendert() {
+      var befund = pruefen();
+      if (teile.onChange) { teile.onChange(daten(), befund); }
+      return befund;
+    }
+    function zeile(z, i) {
+      return kit.row(z, i, {
+        term: function (wert) { z.term = wert; nachlegen(); geaendert(); },
+        clue: function (wert) { z.clue = wert; nachlegen(); geaendert(); },
+        remove: function () { zeilen.splice(zeilen.indexOf(z), 1); zeichnen(); geaendert(); }
+      });
+    }
+    /* Steht in der letzten Zeile etwas, kommt eine neue leere dazu – einen Knopf dafür gibt es
+       nicht. */
+    function nachlegen() {
+      var letzte = zeilen[zeilen.length - 1];
+      if (letzte && leer(letzte)) { return; }
+      var neu = { term: "", clue: "" };
+      zeilen.push(neu);
+      teile.rows.appendChild(zeile(neu, zeilen.length - 1));
+    }
+    /* Die Zeilen aus den Daten – mindestens zwei, die letzte immer leer zum Weiterschreiben. */
+    function zeichnen() {
+      while (teile.rows.firstChild) { teile.rows.removeChild(teile.rows.firstChild); }
+      while (zeilen.length < 2) { zeilen.push({ term: "", clue: "" }); }
+      zeilen.forEach(function (z, i) { teile.rows.appendChild(zeile(z, i)); });
+      nachlegen();
+    }
+    function setzen(d) {
+      zeilen = (d && Array.isArray(d.terms) ? d.terms : []).filter(function (z) { return z && typeof z === "object"; }).map(kopie);
+      teile.solution.value = zeichen(d && d.solution);
+      zeichnen();
+      return pruefen();
+    }
+    teile.solution.addEventListener("input", geaendert);
+    setzen(teile.data);
+    return { data: daten, set: setzen, check: pruefen };
   }
 
   /* --- Der Baustein: jedes Element mit dem Merkmal in der Seite ------------------- */

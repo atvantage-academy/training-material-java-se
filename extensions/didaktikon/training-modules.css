@@ -1,0 +1,97 @@
+/* Skriptorium: in der Schicht skr.extensions – extensions/didaktikon/training-modules.css. */
+@layer skr.tokens, skr.base, skr.components, skr.theme, skr.extensions;
+@layer skr.extensions {
+.skr-didaktikon-overview__head,
+.skr-didaktikon-overview__module > summary {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) 1.5rem 10rem 4.5rem 5.5rem 1rem;
+  align-items: baseline;
+  gap: var(--skr-space-3);
+}
+.skr-didaktikon-overview__head {
+  margin: 0 0 var(--skr-space-2);
+  padding: 0 var(--skr-space-3);
+  color: var(--skr-color-ink-muted);
+  font-size: .875em;
+}
+/* Die Kopfzeile hat keinen Pfeil – die letzte Spalte bleibt leer. */
+.skr-didaktikon-overview__head::after { content: ""; }
+
+.skr-didaktikon-overview__duration,
+.skr-didaktikon-overview__material,
+.skr-didaktikon-overview__nr { text-align: right; font-variant-numeric: tabular-nums; }
+
+.skr-didaktikon-overview__day {
+  margin: 0 0 var(--skr-space-3);
+  padding: var(--skr-space-2) var(--skr-space-3);
+  border-radius: 6px;
+}
+.skr-didaktikon-overview__day:nth-of-type(even) { background: var(--skr-color-bg-subtle); }
+.skr-didaktikon-overview__day--over { border-left: 4px solid var(--skr-color-warning); }
+/* Jeder Tag ist selbst ein aufklappbarer Abschnitt des Kerns: seine Zeile ist der Kopf. */
+.skr-didaktikon-overview__day-head {
+  font-weight: 600;
+  color: var(--skr-color-headline);
+}
+.skr-didaktikon-overview__day[open] > .skr-fold__body { margin-top: var(--skr-space-2); }
+
+/* DIE ABWEICHUNG EINES TAGES vom Tagesbudget als Tag: bis 10′ grün, ab mehr als 10′ gelb, ab mehr als
+   30′ rot – in beide Richtungen. Die Farben gehören der Erweiterung, nicht dem Theme: fest je hell
+   und dunkel (`light-dark()`, wie tokens.css), mit Text in ausreichendem Kontrast. */
+.skr-didaktikon-overview__delta {
+  --skr-didaktikon-delta-bg: light-dark(#dcfce7, #14532d);
+  --skr-didaktikon-delta-ink: light-dark(#14532d, #dcfce7);
+  display: inline-block;
+  margin-left: var(--skr-space-2);
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--skr-didaktikon-delta-bg);
+  color: var(--skr-didaktikon-delta-ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.skr-didaktikon-overview__delta--warn {
+  --skr-didaktikon-delta-bg: light-dark(#fef08a, #854d0e);
+  --skr-didaktikon-delta-ink: light-dark(#422006, #fef9c3);
+}
+.skr-didaktikon-overview__delta--alert {
+  --skr-didaktikon-delta-bg: light-dark(#fecaca, #991b1b);
+  --skr-didaktikon-delta-ink: light-dark(#7f1d1d, #fee2e2);
+}
+
+.skr-didaktikon-overview__module { padding: var(--skr-space-1) 0; }
+.skr-didaktikon-overview__module + .skr-didaktikon-overview__module,
+.skr-didaktikon-overview__row + .skr-didaktikon-overview__module { border-top: 1px solid var(--skr-color-border); }
+.skr-didaktikon-overview__module[open] > .skr-fold__body { margin: var(--skr-space-2) 0 var(--skr-space-2) calc(2rem + var(--skr-space-3)); }
+/* Der Verweis zur Modulseite hinter dem Titel: ein Icon der Erweiterung als Maske in Textfarbe. Er
+   steht neben dem aufklappbaren Abschnitt, nicht in seiner Zeile – ein Verweis in <summary> wären
+   verschachtelte Bedienelemente –, und liegt über der leeren Spalte nach dem Titel: rechts davon
+   genau die festen Spalten Grobthema, Dauer, Material und Pfeil samt Abständen. */
+.skr-didaktikon-overview__row { position: relative; }
+.skr-didaktikon-overview__row + .skr-didaktikon-overview__row { border-top: 1px solid var(--skr-color-border); }
+.skr-didaktikon-overview__page {
+  position: absolute;
+  top: var(--skr-space-1);
+  right: calc(10rem + 4.5rem + 5.5rem + 1rem + 4 * var(--skr-space-3));
+  /* Die Fläche zum Klicken misst 24 px (WCAG 2.2, Zielgröße), das Icon darin 16 px. */
+  width: 1.5rem;
+  height: 1.5rem;
+  background-color: currentColor;
+  color: var(--skr-color-link);
+  -webkit-mask: url("icons/open-page.svg") center / 1rem 1rem no-repeat;
+          mask: url("icons/open-page.svg") center / 1rem 1rem no-repeat;
+}
+.skr-didaktikon-overview__page:hover,
+.skr-didaktikon-overview__page:focus-visible { color: var(--skr-color-link-hover); }
+.skr-didaktikon-overview__spill { color: var(--skr-color-warning-ink); font-size: .875em; white-space: nowrap; }
+
+/* Schmal: Grobthema und Material treten zurück, Nummer, Titel und Dauer bleiben. */
+@media (max-width: 40rem) {
+  .skr-didaktikon-overview__head,
+  .skr-didaktikon-overview__module > summary { grid-template-columns: 1.5rem minmax(0, 1fr) 1.5rem 4rem 1rem; }
+  .skr-didaktikon-overview__page { right: calc(4rem + 1rem + 2 * var(--skr-space-3)); }
+  .skr-didaktikon-overview__block,
+  .skr-didaktikon-overview__material { display: none; }
+}
+}

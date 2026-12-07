@@ -6,6 +6,10 @@
    Hinweise, Lösungswort, Bedienung und Fortschritt – genau wie im Baustein. Ein vorgegebenes
    Rätsel ist der Baustein; dieses Layout hat keine Felder im Front Matter.
 
+   DER EDITOR DER BEGRIFFE kommt aus crossword.js (`crossword.editor`, #590) – derselbe wie im
+   Editor des Bausteins in der Vorschau, mit denselben Regeln und Texten. Dieses Skript gibt ihm
+   nur seinen Bausatz: Zeilen mit den Klassen von crossword-puzzle.css.
+
    ZWEI MODI: Der Stift oben rechts in der Spalte führt zum Bearbeiten, „Speichern“ in dessen
    Fußleiste zurück zum Rätsel.
    - Editiermodus: Begriffe und Hinweise in Zeilen, ein Lösungswort; das Rätsel und die Spalte
@@ -50,11 +54,6 @@
 
   function T(key, values) { return ctx ? ctx.text(key, values) : key; }
 
-  /* Ein Begriff im Gitter – wie in crossword.js: Großbuchstaben, ohne Leer- und Satzzeichen. */
-  function letters(text) {
-    return String(text).toLocaleUpperCase("de-DE").replace(/[^\p{L}\p{N}]/gu, "");
-  }
-
   function str(v) { return typeof v === "string" ? v.slice(0, MAX_TEXT) : ""; }
 
   function rowsOf(list) {
@@ -63,21 +62,8 @@
       .map(function (t) { return { term: str(t.term), clue: str(t.clue) }; });
   }
 
-  /* Was ins Rätsel kommt und was zu melden ist. */
-  function usable(rows) {
-    var seen = {}, terms = [], problems = [];
-    rows.forEach(function (r) {
-      var term = r.term.trim(), clue = r.clue.trim();
-      if (!term && !clue) { return; }
-      var word = letters(term);
-      if (word.length < 2) { problems.push(T("puzzleShort", { term: term || "…" })); return; }
-      if (!clue) { problems.push(T("puzzleNoClue", { term: term })); return; }
-      if (seen[word]) { problems.push(T("puzzleDuplicate", { term: term })); return; }
-      seen[word] = true;
-      terms.push({ term: term, clue: clue });
-    });
-    return { terms: terms, problems: problems };
-  }
+  /* Was ins Rätsel kommt und was zu melden ist – die Prüfung des Editors in crossword.js. */
+  function usable(rows) { return window.skr.ext.didaktikon.crossword.usable(rows); }
 
   /* --- Code: base64 über UTF-8 ------------------------------------------------------ */
   function toBase64(text) {
@@ -155,16 +141,6 @@
 
     function save() { store.set(KEY, { terms: data.terms, solution: data.solution, mode: mode }); }
 
-    function list(target, items) {
-      if (!target) { return; }
-      while (target.firstChild) { target.removeChild(target.firstChild); }
-      items.forEach(function (text) {
-        var li = document.createElement("li");
-        li.textContent = text;
-        target.appendChild(li);
-      });
-    }
-
     function empty(node) { while (node && node.firstChild) { node.removeChild(node.firstChild); } }
 
     /* Meldungen stehen beim Bearbeiten in der Fußleiste, sonst in der Spalte. */
@@ -185,17 +161,7 @@
     /* --- Das Rätsel ------------------------------------------------------------------ */
     /* Die Probleme der Eingabe – mit einem Probebau, ob sich das Lösungswort legen lässt. Der
        Probebau bleibt außerhalb der Seite und schreibt nichts. */
-    function check() {
-      var u = usable(data.terms);
-      var problems = u.problems.slice();
-      if (u.terms.length >= 2 && data.solution.trim()) {
-        var probe = document.createElement("div");
-        var info = render(probe, { terms: u.terms, solution: data.solution }, { key: PROGRESS, plain: true });
-        if (info && info.solution === false) { problems.push(T("puzzleNoSolution")); }
-      }
-      list(el.problems, problems);
-      return u;
-    }
+    function check() { return editor.check(); }
 
     /* Das Rätsel bauen – mit der Logik des Bausteins, die Hinweise als Text – und seine Teile
        verteilen: das Gitter in die Fläche, Lösungswort, Meldung und Bedienung darunter, die
@@ -454,17 +420,10 @@
     }
 
     /* --- Editor ------------------------------------------------------------------------ */
-    function read() {
-      spare();
-      data.terms = Array.prototype.map.call(el.rows.querySelectorAll("[data-skr-didaktikon-crossword-puzzle-row]"), function (li) {
-        return { term: li.querySelector("[data-skr-didaktikon-crossword-puzzle-term]").value, clue: li.querySelector("[data-skr-didaktikon-crossword-puzzle-clue]").value };
-      });
-      data.solution = el.solution.value;
-      save();
-      check();
-    }
-
-    function field(cls, hook, value, label, placeholder) {
+    /* Der Editor der Begriffe kommt aus crossword.js (`crossword.editor`) – derselbe wie im
+       Editor des Bausteins in der Vorschau. Hier baut nur der Bausatz die Elemente: Zeilen mit
+       den Klassen von crossword-puzzle.css und ✕ zum Entfernen. Jede Eingabe sichert. */
+    function field(cls, hook, value, label, placeholder, onInput) {
       var input = document.createElement("input");
       input.type = "text";
       input.className = "skr-didaktikon-crossword-puzzle__field " + cls;
@@ -475,50 +434,38 @@
       input.setAttribute("aria-label", label);
       input.setAttribute("placeholder", placeholder);
       input.value = value;
-      input.addEventListener("input", read);
+      input.addEventListener("input", function () { onInput(input.value); });
       return input;
     }
-
-    function row(r, i) {
-      var li = document.createElement("li");
-      li.className = "skr-didaktikon-crossword-puzzle__row";
-      li.setAttribute("data-skr-didaktikon-crossword-puzzle-row", "");
-      li.appendChild(field("skr-didaktikon-crossword-puzzle__term", "term", r.term, T("puzzleTermAria", { number: i + 1 }), T("puzzleTerm")));
-      li.appendChild(field("skr-didaktikon-crossword-puzzle__clue", "clue", r.clue, T("puzzleClueAria", { number: i + 1 }), T("puzzleClue")));
-      var drop = document.createElement("button");
-      drop.type = "button";
-      drop.className = "skr-didaktikon-crossword-puzzle__drop";
-      drop.textContent = "✕";
-      drop.setAttribute("aria-label", T("puzzleRemoveAria", { number: i + 1 }));
-      drop.setAttribute("title", T("puzzleRemoveAria", { number: i + 1 }));
-      drop.addEventListener("click", function () {
-        li.parentNode.removeChild(li);
-        read();
-        rows();
-      });
-      li.appendChild(drop);
-      return li;
-    }
-
-    /* Die Zeilen aus den Daten – mindestens zwei, die letzte immer leer zum Weiterschreiben. */
-    function rows() {
-      if (!el.rows) { return; }
-      empty(el.rows);
-      var all = data.terms.slice();
-      while (all.length < 2) { all.push({ term: "", clue: "" }); }
-      all.forEach(function (r, i) { el.rows.appendChild(row(r, i)); });
-      spare();
-      el.solution.value = data.solution;
-    }
-
-    /* Steht in der letzten Zeile etwas, kommt eine neue leere dazu – einen Knopf dafür gibt es
-       nicht. */
-    function spare() {
-      var all = el.rows.querySelectorAll("[data-skr-didaktikon-crossword-puzzle-row]");
-      var last = all[all.length - 1];
-      var filled = last && Array.prototype.some.call(last.querySelectorAll("input"), function (i) { return i.value.trim() !== ""; });
-      if (!last || filled) { el.rows.appendChild(row({ term: "", clue: "" }, all.length)); }
-    }
+    var kit = {
+      row: function (r, i, on) {
+        var li = document.createElement("li");
+        li.className = "skr-didaktikon-crossword-puzzle__row";
+        li.setAttribute("data-skr-didaktikon-crossword-puzzle-row", "");
+        li.appendChild(field("skr-didaktikon-crossword-puzzle__term", "term", r.term, T("puzzleTermAria", { number: i + 1 }), T("puzzleTerm"), on.term));
+        li.appendChild(field("skr-didaktikon-crossword-puzzle__clue", "clue", r.clue, T("puzzleClueAria", { number: i + 1 }), T("puzzleClue"), on.clue));
+        var drop = document.createElement("button");
+        drop.type = "button";
+        drop.className = "skr-didaktikon-crossword-puzzle__drop";
+        drop.textContent = "✕";
+        drop.setAttribute("aria-label", T("puzzleRemoveAria", { number: i + 1 }));
+        drop.setAttribute("title", T("puzzleRemoveAria", { number: i + 1 }));
+        drop.addEventListener("click", on.remove);
+        li.appendChild(drop);
+        return li;
+      },
+      problem: function (text) {
+        var li = document.createElement("li");
+        li.textContent = text;
+        return li;
+      }
+    };
+    var editor = ext.crossword.editor({
+      rows: el.rows, solution: el.solution, problems: el.problems, kit: kit, data: data, key: PROGRESS,
+      onChange: function (next) { data = next; save(); }
+    });
+    /* Die Zeilen aus den Daten – nach Import, Löschen und Verwerfen. */
+    function rows() { editor.set(data); }
 
     /* --- Modi -------------------------------------------------------------------------- */
     /* Der Stand beim Öffnen des Editors – „Änderungen verwerfen“ kehrt zu ihm zurück. */
@@ -616,8 +563,6 @@
     api.exportCode = exportCode;
     api.importCode = importCode;
 
-    rows();
-    el.solution.addEventListener("input", read);
     el.edit.addEventListener("click", function () { say(""); show("edit"); });
     el.toPlay.addEventListener("click", function () { say(""); show("play"); });
     el.exp.addEventListener("click", share);
