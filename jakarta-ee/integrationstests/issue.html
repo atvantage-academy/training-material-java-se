@@ -43,7 +43,7 @@
 <script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=d04fdfac" defer></script>
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=3ce15720" defer></script>
 <link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
@@ -96,7 +96,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=d04fdfac"
+     data-index="../../skriptorium/search/de.json?v=3ce15720"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -183,7 +183,7 @@
 <div class="skr-guide-done">
 <h3 id="build" aria-labelledby="skr-label-build"><span id="skr-label-build">Build</span><a class="skr-heading-anchor" href="#build" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Die POM trägt junit-jupiter (über die junit-bom) und rest-assured als Testabhängigkeiten, alle Versionen als Properties." disabled="disabled"> Die POM trägt <code>junit-jupiter</code> (über die <code>junit-bom</code>) und <code>rest-assured</code> als Testabhängigkeiten, alle Versionen als Properties.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Die POM trägt junit-jupiter (über die junit-bom) und rest-assured (über die rest-assured-bom) als Testabhängigkeiten, alle Versionen als Properties." disabled="disabled"> Die POM trägt <code>junit-jupiter</code> (über die <code>junit-bom</code>) und <code>rest-assured</code> (über die <code>rest-assured-bom</code>) als Testabhängigkeiten, alle Versionen als Properties.</li>
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="mvn verify bzw. mvn -Pwildfly verify startet den Server vor den Integrationstests und stoppt ihn danach." disabled="disabled"> <code>mvn verify</code> bzw. <code>mvn -Pwildfly verify</code> startet den Server vor den Integrationstests und stoppt ihn danach.</li>
 </ul>
 <h3 id="tests" aria-labelledby="skr-label-tests"><span id="skr-label-tests">Tests</span><a class="skr-heading-anchor" href="#tests" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
@@ -212,12 +212,13 @@ Persistence</em>.</p>
 <h3 id="die-testabhängigkeiten-eintragen" aria-labelledby="skr-label-die-testabhängigkeiten-eintragen"><span id="skr-label-die-testabhängigkeiten-eintragen">Die Testabhängigkeiten eintragen</span><a class="skr-heading-anchor" href="#die-testabhängigkeiten-eintragen" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <p>Ergänze die Versionen von
 <a href="https://central.sonatype.com/artifact/org.junit/junit-bom"><code>org.junit:junit-bom</code></a> und
-<a href="https://central.sonatype.com/artifact/io.rest-assured/rest-assured"><code>io.rest-assured:rest-assured</code></a>
+<a href="https://central.sonatype.com/artifact/io.rest-assured/rest-assured-bom"><code>io.rest-assured:rest-assured-bom</code></a>
 in den <code>properties</code> der <code>pom.xml</code> – erprobt sind die angegebenen:</p>
 <pre><code class="language-xml">&lt;junit.version&gt;6.1.3&lt;/junit.version&gt;
 &lt;rest-assured.version&gt;7.0.0&lt;/rest-assured.version&gt;
 </code></pre>
-<p>Ergänze vor den <code>dependencies</code> die BOM von JUnit:</p>
+<p>Ergänze vor den <code>dependencies</code> die BOMs von JUnit und REST Assured – sie legen die Versionen
+aller Artefakte ihres Projekts fest:</p>
 <pre><code class="language-xml">&lt;dependencyManagement&gt;
   &lt;dependencies&gt;
     &lt;dependency&gt;
@@ -227,10 +228,18 @@ in den <code>properties</code> der <code>pom.xml</code> – erprobt sind die ang
       &lt;type&gt;pom&lt;/type&gt;
       &lt;scope&gt;import&lt;/scope&gt;
     &lt;/dependency&gt;
+    &lt;dependency&gt;
+      &lt;groupId&gt;io.rest-assured&lt;/groupId&gt;
+      &lt;artifactId&gt;rest-assured-bom&lt;/artifactId&gt;
+      &lt;version&gt;${rest-assured.version}&lt;/version&gt;
+      &lt;type&gt;pom&lt;/type&gt;
+      &lt;scope&gt;import&lt;/scope&gt;
+    &lt;/dependency&gt;
   &lt;/dependencies&gt;
 &lt;/dependencyManagement&gt;
 </code></pre>
-<p>Ergänze in den <code>dependencies</code> die beiden Testabhängigkeiten:</p>
+<p>Ergänze in den <code>dependencies</code> die beiden Testabhängigkeiten – ohne Version, die kommt aus den
+BOMs:</p>
 <pre><code class="language-xml">&lt;dependency&gt;
   &lt;groupId&gt;org.junit.jupiter&lt;/groupId&gt;
   &lt;artifactId&gt;junit-jupiter&lt;/artifactId&gt;
@@ -239,7 +248,6 @@ in den <code>properties</code> der <code>pom.xml</code> – erprobt sind die ang
 &lt;dependency&gt;
   &lt;groupId&gt;io.rest-assured&lt;/groupId&gt;
   &lt;artifactId&gt;rest-assured&lt;/artifactId&gt;
-  &lt;version&gt;${rest-assured.version}&lt;/version&gt;
   &lt;scope&gt;test&lt;/scope&gt;
 &lt;/dependency&gt;
 </code></pre>

@@ -43,7 +43,7 @@
 <script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=d04fdfac" defer></script>
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=3ce15720" defer></script>
 <link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
@@ -96,7 +96,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=d04fdfac"
+     data-index="../../skriptorium/search/de.json?v=3ce15720"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -256,6 +256,13 @@ Wie die Ticket-App kennt seine <code>pom.xml</code> die Profile <code>liberty</c
         &lt;type&gt;pom&lt;/type&gt;
         &lt;scope&gt;import&lt;/scope&gt;
       &lt;/dependency&gt;
+      &lt;dependency&gt;
+        &lt;groupId&gt;io.rest-assured&lt;/groupId&gt;
+        &lt;artifactId&gt;rest-assured-bom&lt;/artifactId&gt;
+        &lt;version&gt;${rest-assured.version}&lt;/version&gt;
+        &lt;type&gt;pom&lt;/type&gt;
+        &lt;scope&gt;import&lt;/scope&gt;
+      &lt;/dependency&gt;
     &lt;/dependencies&gt;
   &lt;/dependencyManagement&gt;
 
@@ -275,13 +282,11 @@ Wie die Ticket-App kennt seine <code>pom.xml</code> die Profile <code>liberty</c
     &lt;dependency&gt;
       &lt;groupId&gt;io.rest-assured&lt;/groupId&gt;
       &lt;artifactId&gt;rest-assured&lt;/artifactId&gt;
-      &lt;version&gt;${rest-assured.version}&lt;/version&gt;
       &lt;scope&gt;test&lt;/scope&gt;
     &lt;/dependency&gt;
     &lt;dependency&gt;
       &lt;groupId&gt;io.rest-assured&lt;/groupId&gt;
       &lt;artifactId&gt;json-path&lt;/artifactId&gt;
-      &lt;version&gt;${rest-assured.version}&lt;/version&gt;
       &lt;scope&gt;test&lt;/scope&gt;
     &lt;/dependency&gt;
   &lt;/dependencies&gt;

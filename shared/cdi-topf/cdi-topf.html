@@ -42,7 +42,7 @@
 <script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=d04fdfac" defer></script>
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=3ce15720" defer></script>
 <link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
@@ -54,8 +54,8 @@
 <script src="../../skriptorium/stage.js?v=18edfff2" defer></script>
 <script src="../../extensions/didaktikon/simulation.js?v=2863d95e"></script>
 
-<link rel="stylesheet" href="../../shared/cdi-topf/cdi-topf.css?v=9ac4eff1">
-<script src="../../shared/cdi-topf/cdi-topf.js?v=f8981eb9" defer></script>
+<link rel="stylesheet" href="../../shared/cdi-topf/cdi-topf.css?v=1764dee1">
+<script src="../../shared/cdi-topf/cdi-topf.js?v=95bf84ad" defer></script>
 
 </head>
 <body class="skr-didaktikon-simulation" data-skr-layout="didaktikon.simulation" data-skr-layouts="didaktikon.simulation skriptorium.stage" data-skr-lang="de" data-skr-stage-home="../../" data-skr-audience="learner" data-skr-didaktikon-simulation data-skr-didaktikon-simulation-title="Der CDI-Topf">
@@ -67,7 +67,7 @@
   <div class="skr-stage__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=d04fdfac"
+     data-index="../../skriptorium/search/de.json?v=3ce15720"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -148,6 +148,7 @@
     <marker id="topf-spitze-hinein" markerWidth="9" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon class="topf__spitze topf__spitze--hinein" points="0 0, 9 3.5, 0 7"></polygon></marker>
     <marker id="topf-spitze-inject" markerWidth="9" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon class="topf__spitze topf__spitze--inject" points="0 0, 9 3.5, 0 7"></polygon></marker>
     <marker id="topf-spitze-heraus" markerWidth="9" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon class="topf__spitze topf__spitze--heraus" points="0 0, 9 3.5, 0 7"></polygon></marker>
+    <marker id="topf-spitze-aufruf" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><polyline class="topf__spitze topf__spitze--aufruf" points="1 1, 9 4, 1 7"></polyline></marker>
   </defs>
 </svg>
 <div class="topf__spalte topf__spalte--du">
@@ -155,30 +156,14 @@
     <h2 class="skr-didaktikon-simulation-panel__title">Du <span class="skr-didaktikon-simulation-panel__hint">Deine Klassen</span></h2>
     <div class="topf__klassen" id="topf-klassen"></div>
   </div>
-  <div class="topf__szene" data-skr-didaktikon-simulation-scene="verdrahten">
-    <div class="skr-didaktikon-simulation-panel topf__code">
-      <h2 class="skr-didaktikon-simulation-panel__title">Dein Code <span class="skr-didaktikon-simulation-panel__hint" id="verdrahten-datei"></span></h2>
-<pre class="skr-didaktikon-simulation-code" id="verdrahten-pre"><code class="language-java" id="verdrahten-code"></code></pre>
-</div>
-  </div>
-  <div class="topf__szene" data-skr-didaktikon-simulation-scene="herausnehmen">
-    <p class="topf__hinweis"><strong>Hinweis:</strong> Das nutzen wir in der Ticket-App derzeit noch nicht.</p> 
-    <div class="skr-didaktikon-simulation-panel topf__code">
-      <h2 class="skr-didaktikon-simulation-panel__title">Dein Code <span class="skr-didaktikon-simulation-panel__hint" id="herausnehmen-datei"></span></h2>
-<pre class="skr-didaktikon-simulation-code" id="herausnehmen-pre"><code class="language-java" id="herausnehmen-code"></code></pre>
-</div>
-  </div>
-  <div class="topf__szene" data-skr-didaktikon-simulation-scene="server">
-    <div class="skr-didaktikon-simulation-panel topf__code">
-      <h2 class="skr-didaktikon-simulation-panel__title">Dein Code <span class="skr-didaktikon-simulation-panel__hint" id="server-datei"></span></h2>
-<pre class="skr-didaktikon-simulation-code" id="server-pre"><code class="language-java" id="server-code"></code></pre>
-</div>
-  </div>
+  <div class="topf__szene" data-skr-didaktikon-simulation-scene="verdrahten"></div>
+  <div class="topf__szene" data-skr-didaktikon-simulation-scene="herausnehmen"></div>
+  <div class="topf__szene" data-skr-didaktikon-simulation-scene="server"></div>
 </div>
 <div class="topf__spalte topf__spalte--topf">
   <p class="topf__titel">CDI-Container <span class="topf__untertitel">der Topf</span></p>
   <div class="topf__gefaess" id="topf-gefaess">
-    <svg class="topf__bild" viewBox="0 0 320 250" role="img" aria-label="Ein Kochtopf auf der Flamme – der CDI-Container">
+    <svg class="topf__bild" viewBox="0 58 320 175" role="img" aria-label="Ein Kochtopf – der CDI-Container">
       <defs>
         <linearGradient id="topf-metall" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" class="topf__metall-dunkel"></stop>
@@ -186,72 +171,61 @@
           <stop offset="1" class="topf__metall-dunkel"></stop>
         </linearGradient>
       </defs>
-      <g class="topf__dampf">
-        <path d="M118 52 q-9 -10 0 -20 q9 -10 0 -20"></path>
-        <path d="M160 48 q-9 -10 0 -20 q9 -10 0 -20 q-9 -10 0 -18"></path>
-        <path d="M202 52 q-9 -10 0 -20 q9 -10 0 -20"></path>
-      </g>
       <path class="topf__griff" d="M42 96 h-20 a10 10 0 0 0 0 20 h21"></path>
       <path class="topf__griff" d="M278 96 h20 a10 10 0 0 1 0 20 h-21"></path>
       <path class="topf__koerper" d="M38 78 L47 206 Q49 228 76 228 L244 228 Q271 228 273 206 L282 78 Z"></path>
       <ellipse class="topf__rand" cx="160" cy="78" rx="126" ry="15"></ellipse>
       <ellipse class="topf__bruehe" cx="160" cy="79" rx="115" ry="10"></ellipse>
-      <g class="topf__flammen">
-        <path d="M110 248 q-9 -8 0 -16 q2 6 5 8 q4 -6 0 -14 q12 10 4 22 z"></path>
-        <path d="M152 248 q-9 -8 0 -16 q2 6 5 8 q4 -6 0 -14 q12 10 4 22 z"></path>
-        <path d="M194 248 q-9 -8 0 -16 q2 6 5 8 q4 -6 0 -14 q12 10 4 22 z"></path>
-      </g>
     </svg>
     <div class="topf__inhalt" id="topf-bohnen"></div>
     <p class="topf__leer" id="topf-leer">– noch leer –</p>
+  </div>
+  <div class="topf__servlet" id="topf-tech-servlet">
+    <p class="topf__titel">Servlet-Container <span class="topf__untertitel">der zweite Topf</span></p>
+    <div class="topf__gefaess topf__gefaess--klein" id="topf-servlet-gefaess">
+      <svg class="topf__bild" viewBox="0 58 320 175" role="img" aria-label="Ein zweiter Kochtopf – der Servlet-Container, in dem die Servlets liegen">
+        <path class="topf__griff" d="M42 96 h-20 a10 10 0 0 0 0 20 h21"></path>
+        <path class="topf__griff" d="M278 96 h20 a10 10 0 0 1 0 20 h-21"></path>
+        <path class="topf__koerper" d="M38 78 L47 206 Q49 228 76 228 L244 228 Q271 228 273 206 L282 78 Z"></path>
+        <ellipse class="topf__rand" cx="160" cy="78" rx="126" ry="15"></ellipse>
+        <ellipse class="topf__bruehe topf__bruehe--servlet" cx="160" cy="79" rx="115" ry="10"></ellipse>
+      </svg>
+      <div class="topf__inhalt topf__inhalt--servlet topf__chips" id="topf-tech-servlet-chips"></div>
+      <p class="topf__leer" id="topf-servlet-leer">– noch leer –</p>
+    </div>
   </div>
   <ul class="topf__legende" aria-label="Legende der Linien">
     <li><svg viewBox="0 0 40 10" aria-hidden="true" focusable="false"><path class="topf__draht topf__draht--hinein" d="M2 5 H30"></path></svg> hineinlegen</li>
     <li><svg viewBox="0 0 40 10" aria-hidden="true" focusable="false"><path class="topf__draht topf__draht--inject" d="M2 5 H30"></path></svg> verdrahten (<code>@Inject</code>)</li>
     <li><svg viewBox="0 0 40 10" aria-hidden="true" focusable="false"><path class="topf__draht topf__draht--heraus" d="M2 5 H30"></path></svg> herausnehmen</li>
+    <li id="topf-legende-aufruf" hidden><svg viewBox="0 0 40 10" aria-hidden="true" focusable="false"><path class="topf__draht topf__draht--aufruf" d="M2 5 H30" marker-end="url(#topf-spitze-aufruf)"></path></svg> aufrufen</li>
   </ul>
   <p class="topf__merksatz" id="topf-merksatz" hidden></p>
 </div>
-<div class="topf__spalte topf__spalte--server">
+<div class="topf__spalte topf__spalte--server" id="topf-server">
   <div class="skr-didaktikon-simulation-panel skr-didaktikon-simulation-panel--tone-3">
     <h2 class="skr-didaktikon-simulation-panel__title">Der Server <span class="skr-didaktikon-simulation-panel__hint">Open Liberty oder WildFly</span></h2>
     <div class="topf__techniken">
-      <div class="topf__tech" id="topf-tech-servlet">
-        <p class="topf__tech-name">Servlet-Container</p>
-        <p class="topf__tech-info">erzeugt die Servlets, ruft sie bei Anfragen auf</p>
-        <div class="topf__chips" id="topf-tech-servlet-chips"></div>
-      </div>
-      <div class="topf__tech" id="topf-tech-pages">
-        <p class="topf__tech-name">Jakarta Pages</p>
-        <p class="topf__tech-info">JSP mit Expression Language</p>
-        <div class="topf__chips" id="topf-tech-pages-chips"></div>
-      </div>
-      <div class="topf__tech" id="topf-tech-faces">
-        <p class="topf__tech-name">Jakarta Faces</p>
-        <p class="topf__tech-info">Oberflächen aus Komponenten</p>
-        <div class="topf__chips" id="topf-tech-faces-chips"></div>
-      </div>
-      <div class="topf__tech" id="topf-tech-rest">
-        <p class="topf__tech-name">Jakarta REST</p>
-        <p class="topf__tech-info">REST-Ressourcen</p>
-        <div class="topf__chips" id="topf-tech-rest-chips"></div>
-      </div>
-      <div class="topf__tech" id="topf-tech-validation">
-        <p class="topf__tech-name">Bean Validation</p>
-        <p class="topf__tech-info">prüft Constraints</p>
-        <div class="topf__chips" id="topf-tech-validation-chips"></div>
-      </div>
-      <div class="topf__tech" id="topf-tech-persistence">
-        <p class="topf__tech-name">Jakarta Persistence</p>
-        <p class="topf__tech-info">Zugriff auf die Datenbank</p>
-        <div class="topf__chips" id="topf-tech-persistence-chips"></div>
+      <div class="topf__tech" id="topf-tech-health">
+        <p class="topf__tech-name">MicroProfile Health</p>
+        <div class="topf__chips" id="topf-tech-health-chips"></div>
       </div>
       <div class="topf__tech" id="topf-tech-config">
         <p class="topf__tech-name">MicroProfile Config</p>
         <p class="topf__tech-info">Konfigurationswerte</p>
         <div class="topf__chips" id="topf-tech-config-chips"></div>
       </div>
+      <div class="topf__tech" id="topf-tech-validation">
+        <p class="topf__tech-name">Bean Validation</p>
+        <p class="topf__tech-info">prüft Constraints</p>
+        <div class="topf__chips" id="topf-tech-validation-chips"></div>
+      </div>
     </div>
+  </div>
+  <div class="topf__tech topf__tech--aussen" id="topf-tech-aussen">
+    <p class="topf__tech-name">Von außen</p>
+    <p class="topf__tech-info">Browser, Load Balancer oder Kubernetes</p>
+    <div class="topf__chips" id="topf-tech-aussen-chips"></div>
   </div>
 </div>
 </div>

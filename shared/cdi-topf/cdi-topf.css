@@ -7,18 +7,35 @@
   min-height: 100%;
 }
 
-/* Drei Spalten: Du – Topf – Server. Die Lücken sind breit, weil dort die Linien laufen. */
+/* Drei Spalten: Du – Topf – Server. Die Lücken sind breit, weil dort die Linien laufen.
+   Links und rechts nur so breit wie nötig (der Server höchstens 16rem), der Topf nimmt den
+   Rest. */
 .topf {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(15rem, 1fr) minmax(12rem, 0.8fr);
+  grid-template-columns: max-content minmax(15rem, 1fr) fit-content(16rem);
   gap: clamp(1.5rem, 0.8rem + 2.5vw, 3.5rem);
   align-items: start;
 }
+/* Ohne Server entfällt die rechte Spalte. */
+.topf--ohne-server { grid-template-columns: max-content minmax(15rem, 1fr); }
+/* Luftig: Die Bühne beginnt nicht oben am Rand; Karten und Server stehen auf Höhe des
+   Topfs statt auf Höhe seines Titels. Feste Abstände statt Zentrieren – sonst spränge
+   alles, sobald der Merksatz erscheint. */
+.topf--luftig { padding-top: clamp(1.5rem, 8vh, 5rem); }
+.topf--luftig > .topf__spalte--du,
+.topf--luftig > .topf__spalte--server { margin-top: 4.5rem; }
+/* Der Aufrufer steht unter dem Server: Dazwischen ist Platz für den Pfeil mit der Anfrage,
+   der von unten an Health geht. */
+.topf--luftig .topf__tech--aussen { margin-top: 5rem; }
 @container (max-width: 860px) {
   .topf { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+  .topf--luftig > .topf__spalte--du,
+  .topf--luftig > .topf__spalte--server { margin-top: 0; }
+  .topf--luftig .topf__tech--aussen { margin-top: 3.5rem; }
 }
 
+.topf__spalte[hidden] { display: none; }
 .topf__spalte { display: flex; flex-direction: column; gap: var(--skr-space-4); min-width: 0; }
 .topf__szene[hidden] { display: none; }
 .topf__szene { display: flex; flex-direction: column; gap: var(--skr-space-3); min-width: 0; }
@@ -40,6 +57,9 @@
 .topf__spitze--inject { fill: var(--skr-color-accent); }
 .topf__spitze--hinein { fill: var(--skr-color-ink-muted); }
 .topf__spitze--heraus { fill: var(--skr-color-success); }
+/* Aufrufe – eine HTTP-Anfrage, ein Methodenaufruf: dünn, durchgezogen, offene Spitze. */
+.topf__draht--aufruf { stroke: var(--skr-color-headline); stroke-width: 1.75; }
+.topf__spitze--aufruf { fill: none; stroke: var(--skr-color-headline); stroke-width: 1.5; stroke-linejoin: round; }
 
 /* Neue Linien entstehen sichtbar: die durchgezogene wird gezogen, die gestrichelten
    laufen in Pfeilrichtung an. */
@@ -64,14 +84,20 @@
   border: 2px solid var(--skr-color-border);
   border-radius: var(--skr-radius);
   background: var(--skr-color-bg);
-  transition: border-color var(--skr-transition, 200ms);
+  transition: border-color var(--skr-transition, 200ms), opacity 300ms ease-out;
 }
+/* Eine Karte, die erst später erscheint, hält ihren Platz schon frei. */
+.topf__klasse--platzhalter { visibility: hidden; opacity: 0; }
+.topf__klasse-kopf { margin: 0; font-family: var(--skr-font-mono); color: var(--skr-color-ink); }
 .topf__klasse-name {
-  margin: 0;
-  font-family: var(--skr-font-mono);
   font-weight: var(--skr-fw-bold);
   color: var(--skr-color-headline);
 }
+/* Was hinter dem Namen steht („implements HealthCheck {“) und die schließende Klammer:
+   Code, aber nicht hervorgehoben. */
+.topf__klasse-zusatz { font-size: 0.85em; }
+.topf__klasse-schluss { margin: 0; font-family: var(--skr-font-mono); color: var(--skr-color-ink); }
+.topf__klasse-schluss[hidden] { display: none; }
 .topf__annos {
   display: flex;
   flex-wrap: wrap;
@@ -81,30 +107,82 @@
   list-style: none;
 }
 .topf__annos:empty { display: none; }
+/* Die Annotationen der Klasse stehen über dem Namen, wie im Code. Ihre Zeile ist
+   immer reserviert: Erscheint eine Annotation, wächst die Karte nicht. */
+.topf__annos--klasse,
+.topf__annos--klasse:empty,
+.topf__annos--glieder,
+.topf__annos--glieder:empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: calc(0.78em * 1.5);
+  margin: 0 0 var(--skr-space-1);
+}
+/* Annotationen der Klasse je eine Zeile; so viele Zeilen sind reserviert, wie die Karte
+   am Ende braucht (--topf-zeilen). Felder und Schnittstellen ebenso untereinander. */
+.topf__annos--klasse,
+.topf__annos--klasse:empty { min-height: calc(var(--topf-zeilen, 1) * 0.78em * 1.5 + (var(--topf-zeilen, 1) - 1) * var(--skr-space-1)); }
+.topf__annos--glieder,
+.topf__annos--glieder:empty { margin: var(--skr-space-1) 0 0; flex-direction: column; align-items: flex-start; }
 .topf__anno {
   margin: 0;
   padding: 0 var(--skr-space-2);
   border-radius: 999px;
   font-family: var(--skr-font-mono);
   font-size: 0.78em;
+  line-height: 1.5;
   color: var(--skr-color-ink);
   background: color-mix(in srgb, var(--skr-color-accent) 14%, var(--skr-color-bg));
 }
+.topf__anno-text { white-space: nowrap; }
+/* Platzhalter: stehen schon da und halten ihren Platz, sind aber unsichtbar. */
+.topf__anno--verborgen,
+.topf__bohne--platzhalter,
+.topf__chip--platzhalter { visibility: hidden; }
+.topf__anno--code.is-active { box-shadow: inset 3px 0 0 var(--skr-color-accent); }
+/* Ein Stück Java in der Karte, eingerückt wie im Rumpf der Klasse. */
+.topf__anno--code {
+  padding: 0 0 0 1.2em;
+  border-radius: 0;
+  background: none;
+  white-space: pre;
+  line-height: 1.45;
+}
+.topf__anno--code code { font-size: 1em; background: none; padding: 0; }
+/* Nimmt die Breite der fertigen Annotation gleich ein: Die Spalte wächst nicht beim Tippen. */
+.topf__anno--platz { min-width: calc(var(--topf-zeichen) * 1ch + 2 * var(--skr-space-2)); }
+
+/* Tippen: Die Annotation erscheint Zeichen für Zeichen hinter einer Schreibmarke.
+   Die Breite in `ch` stimmt, weil die Schrift dicktengleich ist; die Zahl der
+   Zeichen setzt das Skript als --topf-zeichen. 70 ms je Zeichen; was dazugehört,
+   wartet so lange (--topf-verzug, ebenfalls vom Skript). */
+@media (prefers-reduced-motion: no-preference) {
+  .topf__anno--tippen .topf__anno-text {
+    display: inline-block;
+    vertical-align: bottom;
+    overflow: hidden;
+    border-right: 2px solid transparent;
+    animation:
+      topf-tippen calc(var(--topf-zeichen) * 70ms) steps(var(--topf-zeichen), end) both,
+      topf-schreibmarke 400ms step-end 4;
+  }
+}
+@keyframes topf-tippen {
+  from { width: 0; }
+  to   { width: calc(var(--topf-zeichen) * 1ch); }
+}
+@keyframes topf-schreibmarke {
+  0%  { border-right-color: currentColor; }
+  50% { border-right-color: transparent; }
+}
+
 .topf__anno--problem {
   color: var(--skr-color-ink);
   background: color-mix(in srgb, var(--skr-color-warning) 28%, var(--skr-color-bg));
   outline: 1px dashed var(--skr-color-warning);
 }
 
-.topf__code .skr-didaktikon-simulation-code { margin: 0; font-size: 0.8em; }
-.topf__hinweis {
-  margin: 0;
-  padding: var(--skr-space-2) var(--skr-space-3);
-  border-left: 4px solid var(--skr-color-warning);
-  border-radius: var(--skr-radius);
-  background: color-mix(in srgb, var(--skr-color-warning) 14%, var(--skr-color-bg));
-  color: var(--skr-color-ink);
-}
 
 /* --- Mitte: der Topf --------------------------------------------------------- */
 .topf__spalte--topf { align-items: center; }
@@ -124,7 +202,7 @@
   position: relative;
   width: 100%;
   max-width: 26rem;
-  aspect-ratio: 320 / 250;
+  aspect-ratio: 320 / 175;
 }
 .topf__bild { display: block; width: 100%; height: 100%; overflow: visible; }
 
@@ -134,19 +212,17 @@
 .topf__rand    { fill: color-mix(in srgb, var(--skr-color-ink-muted) 40%, var(--skr-color-bg)); stroke: var(--skr-color-ink); stroke-width: 2.5; }
 .topf__bruehe  { fill: color-mix(in srgb, var(--skr-color-accent) 30%, var(--skr-color-bg)); }
 .topf__griff   { fill: none; stroke: var(--skr-color-ink); stroke-width: 6; stroke-linecap: round; }
-.topf__dampf path { fill: none; stroke: var(--skr-color-ink-muted); stroke-width: 3; stroke-linecap: round; opacity: 0.55; }
-.topf__flammen path { fill: var(--skr-color-warning); stroke: var(--skr-color-danger); stroke-width: 1.5; stroke-linejoin: round; }
 
 /* Die Beans liegen IM Topf: über dem Körper, unterhalb des Randes. */
 .topf__inhalt {
   position: absolute;
   left: 17%;
   right: 17%;
-  top: 32%;
-  bottom: 4%;
+  top: 16%;
+  bottom: 5%;
   display: flex;
-  flex-wrap: wrap;
-  align-content: center;
+  flex-direction: column;
+  align-items: center;
   justify-content: center;
   gap: var(--skr-space-2);
 }
@@ -157,7 +233,7 @@
   position: absolute;
   left: 0;
   right: 0;
-  top: 58%;
+  top: 50%;
   margin: 0;
   text-align: center;
   font-size: 0.85em;
@@ -184,12 +260,76 @@
 .topf__bohne-info { font-size: 0.68em; }
 .topf__bohne-etikett { font-family: var(--skr-font-mono); font-size: 0.68em; font-weight: var(--skr-fw-bold); }
 .topf__bohne-etikett[hidden] { display: none; }
+/* Ein Qualifier an der Bean, etwa @Readiness: farbig abgesetzt wie die Linie zum Herausnehmen. */
+.topf__bohne-marke {
+  margin-top: 0.15rem;
+  padding: 0 0.4rem;
+  border-radius: 999px;
+  font-family: var(--skr-font-mono);
+  font-size: 0.66em;
+  font-weight: var(--skr-fw-bold);
+  color: var(--skr-color-ink);
+  background: color-mix(in srgb, var(--skr-color-success) 30%, var(--skr-color-bg));
+  outline: 1px solid var(--skr-color-success);
+}
+.topf__bohne-marke[hidden] { display: none; }
+.topf__bohne-marke--leer { visibility: hidden; }
 
 /* Hineinlegen: Eine eigene Bean fällt von oben hinein, eine vom Server kommt von rechts. */
 @media (prefers-reduced-motion: no-preference) {
   .topf__bohne.is-new { animation: topf-eintauchen 700ms cubic-bezier(0.3, 0.7, 0.4, 1.2); }
   .topf__bohne--server.is-new { animation: topf-einschwenken 700ms ease-out; }
   .topf__chip.is-new { animation: topf-einschwenken 500ms ease-out; }
+  /* Servlets fallen in ihren Topf wie Beans in den CDI-Topf. */
+  .topf__inhalt--servlet .topf__chip.is-new { animation: topf-eintauchen 700ms cubic-bezier(0.3, 0.7, 0.4, 1.2); }
+  /* Erst getippt, dann hineingelegt bzw. verdrahtet: Bean, Servlet und Linie warten,
+     bis die Annotation steht. */
+  /* Die Linie zum Hineinlegen wächst von links nach rechts (600 ms); erst danach landet
+     die Bean bzw. das Servlet im Topf. Gestrichelt lässt sie sich nicht über
+     stroke-dashoffset ziehen, deshalb deckt ein Ausschnitt sie auf – mit Rand, damit
+     die Pfeilspitze nicht abgeschnitten wird. Nach der Animation entfällt er. */
+  .topf__bohne.is-new.topf__bohne--nach-tippen,
+  .topf__chip.is-new.topf__chip--nach-tippen {
+    animation-delay: calc(var(--topf-verzug) + 600ms);
+    animation-fill-mode: backwards;
+  }
+  .topf__draht--hinein.topf__draht--neu.topf__draht--nach-tippen {
+    animation: topf-aufdecken 600ms ease-in-out var(--topf-verzug) backwards;
+  }
+  .topf__draht--inject.topf__draht--neu.topf__draht--nach-tippen {
+    animation: topf-ziehen 650ms ease-out var(--topf-verzug) both;
+  }
+  /* Ein Platzhalter, der sichtbar wird, blendet nach seinem Verzug ein. */
+  .is-new.topf--spaeter { animation-delay: var(--topf-verzug); animation-fill-mode: backwards; }
+  /* Abläufe ohne Tippen: Chip, Linie und Merksatz erscheinen nach festem Verzug. */
+  .topf__chip.is-new.topf__chip--spaeter { animation-delay: var(--topf-verzug); animation-fill-mode: backwards; }
+  .topf__draht--neu.topf__draht--spaeter {
+    animation: topf-aufdecken 600ms ease-in-out var(--topf-verzug) backwards;
+  }
+  .topf__draht--neu.topf__draht--spaeter.topf__draht--rueckwaerts { animation-name: topf-aufdecken-links; }
+  /* Durchgezogene Aufrufe wachsen entlang ihres Wegs, in jede Richtung. */
+  .topf__draht--aufruf.topf__draht--neu.topf__draht--spaeter {
+    animation: topf-ziehen 600ms ease-out var(--topf-verzug) both;
+  }
+  .topf__bohne-marke--nach-tippen { animation: topf-einblenden 400ms ease-out var(--topf-verzug) backwards; }
+  .topf__merksatz--spaeter {
+    animation: topf-einblenden 500ms ease-out var(--topf-verzug) backwards;
+  }
+  /* Der Merksatz zum Schluss: erst wenn getippt und die Linie gezogen ist (650 ms). */
+  .topf__merksatz--nach-tippen {
+    animation: topf-einblenden 500ms ease-out calc(var(--topf-verzug) + 650ms) backwards;
+  }
+}
+@keyframes topf-einblenden {
+  from { opacity: 0; transform: translateY(0.5rem); }
+}
+@keyframes topf-aufdecken-links {
+  from { clip-path: inset(-12px -12px -12px 100%); }
+  to   { clip-path: inset(-12px -12px -12px -12px); }
+}
+@keyframes topf-aufdecken {
+  from { clip-path: inset(-12px 100% -12px -12px); }
+  to   { clip-path: inset(-12px -12px -12px -12px); }
 }
 @keyframes topf-eintauchen {
   0%   { opacity: 0; transform: translateY(-9rem) scale(0.85); }
@@ -213,6 +353,7 @@
   color: var(--skr-color-ink);
 }
 .topf__legende li { display: flex; align-items: center; gap: var(--skr-space-1); }
+.topf__legende li[hidden] { display: none; }
 .topf__legende svg { width: 2.2rem; height: 0.6rem; overflow: visible; }
 
 .topf__merksatz {
@@ -227,7 +368,53 @@
 }
 .topf__merksatz[hidden] { display: none; }
 
+/* Der Servlet-Container als zweiter, kleinerer Topf unter dem CDI-Topf, ohne Rahmen;
+   die Servlets liegen darin. */
+.topf__servlet {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--skr-space-1);
+  width: 100%;
+}
+.topf__servlet[hidden] { display: none; }
+.topf__gefaess--klein { max-width: 20rem; }
+.topf__bruehe--servlet { fill: color-mix(in srgb, var(--skr-didaktikon-tone-3) 30%, var(--skr-color-bg)); }
+.topf__inhalt--servlet {
+  left: 13%;
+  right: 13%;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--skr-space-1);
+}
+.topf__inhalt--servlet:not(:empty) { margin-top: 0; }
+.topf__inhalt--servlet .topf__chip { font-size: 0.72em; background: var(--skr-color-bg); }
+.topf__servlet.is-active .topf__koerper,
+.topf__servlet.is-active .topf__rand { stroke: var(--skr-color-accent); stroke-width: 4; }
+
 /* --- Rechts: der Server ------------------------------------------------------ */
+.topf__tech[hidden] { display: none; }
+/* Der Aufrufer steht außerhalb des Servers: gestrichelt, mit Platz für den Pfeil. Die
+   Zeile für die Antwort ist von Anfang an frei – der Kasten wächst nicht, wenn sie kommt. */
+.topf__tech--aussen { border-style: dashed; margin-top: var(--skr-space-5, 2rem); }
+.topf__tech--aussen .topf__chips { min-height: 1.4rem; margin-top: var(--skr-space-2); }
+/* Beschriftung an einer Linie, etwa die HTTP-Anfrage. */
+.topf__draht-text {
+  font-family: var(--skr-font-mono);
+  font-size: 0.75rem;
+  font-weight: var(--skr-fw-bold);
+  fill: var(--skr-color-headline);
+  dominant-baseline: middle;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .topf__draht-text--neu.topf__draht-text--spaeter {
+    animation: topf-auftauchen 300ms ease-out calc(var(--topf-verzug) + 300ms) backwards;
+  }
+}
+@keyframes topf-auftauchen {
+  from { opacity: 0; }
+}
 .topf__techniken { display: flex; flex-direction: column; gap: var(--skr-space-2); }
 .topf__tech {
   padding: var(--skr-space-2) var(--skr-space-3);
