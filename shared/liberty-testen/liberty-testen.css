@@ -53,3 +53,47 @@
 /* Lange Code-Stellen im Fließtext (Koordinaten, JDBC-URLs) dürfen umbrechen – sonst
    läuft die Seite auf schmalen Bildschirmen waagerecht über. */
 .skr-stage__main :not(pre) > code{overflow-wrap:anywhere;}
+
+/* Klickbare Kästen der Skizze: öffnen ein Popup (natives `popover`, ohne Skript). */
+.lt-kasten--knopf{display:flex;justify-content:space-between;align-items:center;gap:.4rem;width:100%;font:inherit;font-size:.85rem;text-align:left;cursor:pointer;}
+.lt-kasten--knopf::after{content:"ⓘ";color:var(--skr-color-accent);font-size:.95rem;line-height:1;}
+.lt-kasten--knopf:hover{border-color:var(--skr-color-accent);}
+.lt-kasten--knopf:focus-visible{outline:2px solid var(--skr-color-accent);outline-offset:2px;}
+
+.lt-popup{width:min(38rem,calc(100vw - 2rem));max-height:calc(100vh - 2rem);overflow:auto;padding:1rem 1.25rem;border:1px solid var(--skr-color-border);border-radius:var(--skr-radius,8px);background:var(--skr-color-bg);color:var(--skr-color-ink);box-shadow:0 .75rem 2rem rgb(0 0 0 / .25);}
+.lt-popup::backdrop{background:rgb(0 0 0 / .3);}
+.lt-popup__kopf{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin:0 0 .5rem;font-size:1.05rem;}
+.lt-popup__zu{flex:none;width:2rem;height:2rem;font:inherit;font-size:1.3rem;line-height:1;color:var(--skr-color-ink-muted);background:transparent;border:1px solid var(--skr-color-border);border-radius:var(--skr-radius,6px);cursor:pointer;}
+.lt-popup__zu:hover{color:var(--skr-color-ink);}
+.lt-popup__zu:focus-visible{outline:2px solid var(--skr-color-accent);outline-offset:2px;}
+.lt-popup pre{margin-bottom:0;}
+
+@media print{
+  .lt-popup{display:none;}
+}
+
+/* Mittig im Fenster: das tut das native `popover` von selbst (inset 0, margin auto) –
+   das `* { margin: 0 }` des Kerns hebt es aber auf. */
+.lt-popup{position:fixed;inset:0;margin:auto;height:fit-content;}
+
+/* Entscheidungshilfe: gegebene Antworten als Pfad, dann die aktuelle Frage oder die
+   Empfehlung. Farben aus den Tokens. */
+.lt-entscheidung{margin:1rem 0 1.5rem;padding:1rem 1.1rem;border:1px solid var(--skr-color-border);border-left:4px solid var(--skr-color-accent);border-radius:var(--skr-radius,8px);background:var(--skr-color-bg-subtle);}
+.lt-pfad{list-style:none;margin:0 0 .9rem;padding:0;display:flex;flex-direction:column;gap:.35rem;}
+.lt-pfad__schritt{display:flex;flex-wrap:wrap;gap:.15rem .6rem;width:100%;padding:.35rem .6rem;font:inherit;font-size:.85rem;text-align:left;color:var(--skr-color-ink-muted);background:transparent;border:1px dashed var(--skr-color-border);border-radius:var(--skr-radius,6px);cursor:pointer;}
+.lt-pfad__schritt:hover{border-color:var(--skr-color-accent);color:var(--skr-color-ink);}
+.lt-pfad__antwort{font-weight:700;color:var(--skr-color-ink);}
+.lt-pfad__antwort::before{content:"→ ";color:var(--skr-color-accent);}
+.lt-frage{margin:0 0 .6rem;font-weight:700;}
+.lt-antworten{display:flex;flex-wrap:wrap;gap:.5rem;}
+.lt-antwort{padding:.5rem .8rem;font:inherit;font-size:.92rem;text-align:left;color:var(--skr-color-ink);background:var(--skr-color-bg);border:1px solid var(--skr-color-border);border-radius:var(--skr-radius,6px);cursor:pointer;}
+.lt-antwort:hover{border-color:var(--skr-color-accent);}
+.lt-antwort--weiter{margin-top:.6rem;font-weight:700;border-color:var(--skr-color-accent);}
+.lt-empfehlung__kopf{margin:0 0 .4rem;font-size:1.05rem;font-weight:700;color:var(--skr-color-accent);}
+.lt-empfehlung__text{margin:0;}
+.lt-neu{margin-top:.8rem;padding:0;font:inherit;font-size:.85rem;color:var(--skr-color-ink-muted);background:none;border:0;text-decoration:underline;cursor:pointer;}
+.lt-neu:hover{color:var(--skr-color-ink);}
+.lt-pfad__schritt:focus-visible,.lt-antwort:focus-visible,.lt-neu:focus-visible{outline:2px solid var(--skr-color-accent);outline-offset:2px;}
+@media print{
+  .lt-entscheidung{display:none;}
+}
