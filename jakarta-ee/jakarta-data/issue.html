@@ -43,7 +43,7 @@
 <script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=e77f1eca" defer></script>
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=d333ff3e" defer></script>
 <link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
@@ -97,7 +97,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=e77f1eca"
+     data-index="../../skriptorium/search/de.json?v=d333ff3e"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -304,7 +304,8 @@ anders, siehe nächster Schritt),</li>
 <p><strong>Hinweis:</strong> Bei einer Abfrage per Methodenname ergibt sich die Bedingung aus dem Namen:
 <code>findBy</code> + Attribut der Entity. Die Sortierung legt <code>@OrderBy(&quot;createdAt&quot;)</code> fest. Eine Methode mit
 <code>@Find</code> und ohne Parameter liefert alle Entities; ihr Name ist frei. In JDQL steht <code>THIS</code>
-für die Entity selbst: <code>SELECT COUNT(THIS) FROM TicketEntity</code>. <code>findById</code> und <code>insert</code>
+für die Entity selbst: <code>SELECT COUNT(THIS) FROM Ticket</code> – mit dem Namen der Entity
+aus <code>@Entity(name = &quot;Ticket&quot;)</code>, wie in JPQL. <code>findById</code> und <code>insert</code>
 musst Du nicht deklarieren – sie kommen aus <code>CrudRepository</code>.</p>
 </blockquote>
 <h3 id="das-repository-mit-der-persistence-unit-verbinden" aria-labelledby="skr-label-das-repository-mit-der-persistence-unit-verbinden"><span id="skr-label-das-repository-mit-der-persistence-unit-verbinden">Das Repository mit der Persistence Unit verbinden</span><a class="skr-heading-anchor" href="#das-repository-mit-der-persistence-unit-verbinden" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>

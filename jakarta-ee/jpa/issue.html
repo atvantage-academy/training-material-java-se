@@ -43,7 +43,7 @@
 <script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=e77f1eca" defer></script>
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=d333ff3e" defer></script>
 <link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
@@ -98,7 +98,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=e77f1eca"
+     data-index="../../skriptorium/search/de.json?v=d333ff3e"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -175,7 +175,7 @@
 <ul>
 <li>Du bringst einen JDBC-Treiber in den Server und konfigurierst eine Datenquelle – bei Open Liberty in der <code>server.xml</code>, bei WildFly in einer Datei <code>tickets-ds.xml</code>.</li>
 <li>Du legst eine Persistence Unit an, die die Datenquelle über ihren JNDI-Namen nutzt.</li>
-<li>Du machst eine Klasse zur Entity und speicherst Enums als Text.</li>
+<li>Du machst eine Klasse zur Entity und legst die Namen von Entity, Tabelle und Spalten ausdrücklich fest.</li>
 <li>Du liest mit <code>find</code> und JPQL und schreibst mit <code>persist</code> in einer Transaktion.</li>
 <li>Du führst Code beim Start der Anwendung aus und legst Beispieldaten nur in eine leere Datenbank.</li>
 </ul>
@@ -192,7 +192,7 @@
 </ul>
 <h3 id="entity-und-service" aria-labelledby="skr-label-entity-und-service"><span id="skr-label-entity-und-service">Entity und Service</span><a class="skr-heading-anchor" href="#entity-und-service" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Ticket ist eine Entity mit der Tabelle TICKET; Status und Priorität stehen als Text in der Tabelle." disabled="disabled"> <code>Ticket</code> ist eine Entity mit der Tabelle <code>TICKET</code>; Status und Priorität stehen als Text in der Tabelle.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Ticket ist eine Entity mit dem Namen Ticket und der Tabelle TICKETS; jedes Feld nennt seine Spalte mit @Column." disabled="disabled"> <code>Ticket</code> ist eine Entity mit dem Namen <code>Ticket</code> und der Tabelle <code>TICKETS</code>; jedes Feld nennt seine Spalte mit <code>@Column</code>.</li>
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="TicketService liest und schreibt über den EntityManager; create läuft in einer Transaktion." disabled="disabled"> <code>TicketService</code> liest und schreibt über den <code>EntityManager</code>; <code>create</code> läuft in einer Transaktion.</li>
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Der SampleDataInitializer legt beim Start drei Beispieltickets an, wenn die Datenbank leer ist." disabled="disabled"> Der <code>SampleDataInitializer</code> legt beim Start drei Beispieltickets an, wenn die Datenbank leer ist.</li>
 </ul>
@@ -364,11 +364,30 @@ ließe sich ein Ticket, dessen Fälligkeit inzwischen in der Vergangenheit liegt
 Service.</p>
 </blockquote>
 <h3 id="das-ticket-zur-entity-machen" aria-labelledby="skr-label-das-ticket-zur-entity-machen"><span id="skr-label-das-ticket-zur-entity-machen">Das Ticket zur Entity machen</span><a class="skr-heading-anchor" href="#das-ticket-zur-entity-machen" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
-<p>Mach die Klasse <code>Ticket</code> zu einer Entity, die in der Tabelle <code>TICKET</code> gespeichert wird:</p>
+<p>Mach die Klasse <code>Ticket</code> zu einer Entity. Lege dabei die Namen ausdrücklich fest, statt sie
+Jakarta Persistence aus dem Code ableiten zu lassen:</p>
 <ul>
-<li>Die <code>id</code> ist der Primärschlüssel; beim Speichern erzeugt JPA eine UUID dafür.</li>
-<li><code>status</code> und <code>priority</code> stehen als Text in der Tabelle (<code>OPEN</code>, <code>HIGH</code>), nicht als Zahl.</li>
+<li>
+<p>Die Entity heißt in JPQL <code>Ticket</code>, die Tabelle <code>TICKETS</code>. Die Kommentare im Kopf der Klasse
+zeigen, wo welcher Name gilt:</p>
+<pre><code class="language-java">@Entity(name = &quot;Ticket&quot;) // JPQL: SELECT t FROM Ticket t
+@Table(name = &quot;TICKETS&quot;) // table name in the database
+public class Ticket {
+</code></pre>
+</li>
+<li>
+<p>Jedes Feld nennt seine Spalte mit <code>@Column(name = …)</code>: <code>ID</code>, <code>TITLE</code>, <code>DESCRIPTION</code>,
+<code>STATUS</code>, <code>PRIORITY</code>, <code>DUE_DATE</code> und <code>CREATED_AT</code>.</p>
+</li>
+<li>
+<p>Die <code>id</code> ist der Primärschlüssel; beim Speichern erzeugt JPA eine UUID dafür.</p>
+</li>
 </ul>
+<blockquote>
+<p><strong>Hinweis:</strong> Eine Spalte für einen <code>String</code> ist ohne Angabe 255 Zeichen lang. Die
+Beschreibung darf laut Validierung 1000 Zeichen haben – gib ihr deshalb
+<code>@Column(name = &quot;DESCRIPTION&quot;, length = 1000)</code>.</p>
+</blockquote>
 <blockquote>
 <p><strong>Hinweis:</strong> Die Annotationen stehen in <code>jakarta.persistence</code>. Eine UUID erzeugt
 <code>@GeneratedValue(strategy = GenerationType.UUID)</code>, seit Jakarta Persistence 3.1. In der
@@ -455,7 +474,8 @@ Prüfe auch die Filter nach Status und ein ungültiges Formular.</p>
 <ol>
 <li>Warum steht H2 in der POM mit <code>scope provided</code> – und wie kommt der Treiber trotzdem zur Datenbank?</li>
 <li>Warum braucht <code>create</code> ein <code>@Transactional</code>, <code>findAll</code> aber nicht?</li>
-<li>Wozu <code>@Enumerated(EnumType.STRING)</code>? Was stünde sonst in der Tabelle, und warum wäre das gefährlich?</li>
+<li>Warum nennen wir den Namen der Entity, der Tabelle und der Spalten ausdrücklich, statt die Konvention zu nutzen?</li>
+<li>Wie bildet Jakarta Persistence die Enums <code>Status</code> und <code>Priority</code> in der Tabelle ab, wenn Du nichts weiter angibst – und was passiert, wenn später eine Konstante dazukommt?</li>
 <li>Warum legt ein eigener <code>SampleDataInitializer</code> die Beispieldaten an und nicht mehr das <code>@PostConstruct</code> des Service?</li>
 <li>Was passiert mit Deinen Tickets bei <code>mvn clean</code> – und warum?</li>
 </ol>

@@ -43,7 +43,7 @@
 <script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=e77f1eca" defer></script>
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=d333ff3e" defer></script>
 <link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
@@ -98,7 +98,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=e77f1eca"
+     data-index="../../skriptorium/search/de.json?v=d333ff3e"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -185,7 +185,7 @@
 <div class="skr-guide-done">
 <h3 id="persistenz" aria-labelledby="skr-label-persistenz"><span id="skr-label-persistenz">Persistenz</span><a class="skr-heading-anchor" href="#persistenz" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="TicketEntity in persistence trägt die Annotationen von Jakarta Persistence und speichert weiter in die Tabelle TICKET." disabled="disabled"> <code>TicketEntity</code> in <code>persistence</code> trägt die Annotationen von Jakarta Persistence und speichert weiter in die Tabelle <code>TICKET</code>.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="TicketEntity in persistence trägt die Annotationen von Jakarta Persistence und speichert weiter in die Tabelle TICKETS; ihr Name in JPQL bleibt Ticket." disabled="disabled"> <code>TicketEntity</code> in <code>persistence</code> trägt die Annotationen von Jakarta Persistence und speichert weiter in die Tabelle <code>TICKETS</code>; ihr Name in JPQL bleibt <code>Ticket</code>.</li>
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="TicketEntityMapper übersetzt zwischen Ticket und TicketEntity in beide Richtungen; JpaTicketSink arbeitet intern nur mit der Entity." disabled="disabled"> <code>TicketEntityMapper</code> übersetzt zwischen <code>Ticket</code> und <code>TicketEntity</code> in beide Richtungen; <code>JpaTicketSink</code> arbeitet intern nur mit der Entity.</li>
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Ticket in domain trägt nur noch Bean-Validation-Annotationen; in domain steht kein Import aus jakarta.persistence." disabled="disabled"> <code>Ticket</code> in <code>domain</code> trägt nur noch Bean-Validation-Annotationen; in <code>domain</code> steht kein Import aus <code>jakarta.persistence</code>.</li>
 </ul>
@@ -220,9 +220,10 @@ Ticket gespeichert wird: dieselben Felder wie <code>Ticket</code>, mit Gettern u
 Annotationen von Jakarta Persistence – aber <strong>ohne</strong> die Annotationen von Bean Validation. Die
 Fachregeln bleiben in der Domäne.</p>
 <blockquote>
-<p><strong>Hinweis:</strong> Setz <code>@Table(name = &quot;TICKET&quot;)</code> an die Entity. So bleibt die Tabelle dieselbe,
-Deine Daten in der H2-Datei bleiben erhalten, und die AssertJ-DB-Tests prüfen weiter die
-Tabelle <code>TICKET</code>.</p>
+<p><strong>Hinweis:</strong> Nimm die Annotationen von <code>Ticket</code> vollständig mit, auch
+<code>@Entity(name = &quot;Ticket&quot;)</code>, <code>@Table(name = &quot;TICKETS&quot;)</code> und die <code>@Column</code>-Namen. So bleibt
+die Tabelle dieselbe, Deine Daten in der H2-Datei bleiben erhalten, und die AssertJ-DB-Tests
+prüfen weiter die Tabelle <code>TICKETS</code>.</p>
 </blockquote>
 <p>Entferne danach aus <code>Ticket</code> alle Annotationen und Imports von Jakarta Persistence.</p>
 <h3 id="an-der-grenze-der-persistenz-übersetzen" aria-labelledby="skr-label-an-der-grenze-der-persistenz-übersetzen"><span id="skr-label-an-der-grenze-der-persistenz-übersetzen">An der Grenze der Persistenz übersetzen</span><a class="skr-heading-anchor" href="#an-der-grenze-der-persistenz-übersetzen" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
@@ -234,8 +235,9 @@ public Ticket toDomain(TicketEntity entity)
 <p>Bau <code>JpaTicketSink</code> so um, dass sie intern nur mit <code>TicketEntity</code> arbeitet und nach außen nur
 <code>Ticket</code> herausgibt. Den Mapper bekommt sie per <code>@Inject</code>.</p>
 <blockquote>
-<p><strong>Hinweis:</strong> JPQL fragt Entities ab, nicht Tabellen: Aus <code>SELECT t FROM Ticket t</code> wird
-<code>SELECT t FROM TicketEntity t</code>.</p>
+<p><strong>Hinweis:</strong> Die JPQL-Abfragen bleiben, wie sie sind: <code>SELECT t FROM Ticket t</code> nennt den
+Namen der Entity aus <code>@Entity(name = &quot;Ticket&quot;)</code>, nicht den Klassennamen. Nur der Typ des
+Ergebnisses wird <code>TicketEntity.class</code>.</p>
 </blockquote>
 <blockquote>
 <p><strong>Hinweis:</strong> Die ID vergibt die Datenbank erst beim <code>persist</code>. Gib in <code>save</code> deshalb die

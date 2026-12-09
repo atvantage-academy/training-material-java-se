@@ -43,7 +43,7 @@
 <script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=e77f1eca" defer></script>
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=d333ff3e" defer></script>
 <link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
@@ -98,7 +98,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=e77f1eca"
+     data-index="../../skriptorium/search/de.json?v=d333ff3e"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -293,42 +293,31 @@ BOMs. JUnit führt die Tests aus, AssertJ prüft die Ergebnisse (<code>assertTha
 </code></pre>
 <h3 id="mockito-als-java-agent-einbinden" aria-labelledby="skr-label-mockito-als-java-agent-einbinden"><span id="skr-label-mockito-als-java-agent-einbinden">Mockito als Java-Agent einbinden</span><a class="skr-heading-anchor" href="#mockito-als-java-agent-einbinden" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <p>Mockito hängt sich sonst zur Laufzeit selbst in die JVM ein, und die JVM warnt davor. Deshalb
-kommt es als Java-Agent in die JVM der Unit-Tests. Ergänze die Versionen von Surefire (führt
-die Unit-Tests aus) und dem <code>maven-dependency-plugin</code> als Properties:</p>
+kommt es als Java-Agent in die JVM der Unit-Tests. Ergänze die Version von Surefire (führt
+die Unit-Tests aus) als Property:</p>
 <pre><code class="language-xml">&lt;maven-surefire-plugin.version&gt;3.6.1&lt;/maven-surefire-plugin.version&gt;
-&lt;maven-dependency-plugin.version&gt;3.11.0&lt;/maven-dependency-plugin.version&gt;
 </code></pre>
-<p>Ergänze im <code>pluginManagement</code> beide Plugins, Surefire mit dem Agenten in der <code>argLine</code>:</p>
+<p>Ergänze Surefire im <code>pluginManagement</code>, mit dem Agenten in der <code>argLine</code>:</p>
 <pre><code class="language-xml">&lt;plugin&gt;
   &lt;groupId&gt;org.apache.maven.plugins&lt;/groupId&gt;
   &lt;artifactId&gt;maven-surefire-plugin&lt;/artifactId&gt;
   &lt;version&gt;${maven-surefire-plugin.version}&lt;/version&gt;
   &lt;configuration&gt;
-    &lt;argLine&gt;-javaagent:${org.mockito:mockito-core:jar}&lt;/argLine&gt;
+    &lt;!-- Unit tests (*Test) run without a server. Mockito comes into
+         the test JVM as a Java agent instead of attaching itself at
+         runtime (the JVM warns otherwise). Maven fills in the path
+         into the local repository when it reads the POM - so it also
+         holds for the tests that Liberty's dev mode starts. --&gt;
+    &lt;argLine&gt;-javaagent:${settings.localRepository}/org/mockito/mockito-core/${mockito.version}/mockito-core-${mockito.version}.jar&lt;/argLine&gt;
   &lt;/configuration&gt;
 &lt;/plugin&gt;
-&lt;plugin&gt;
-  &lt;groupId&gt;org.apache.maven.plugins&lt;/groupId&gt;
-  &lt;artifactId&gt;maven-dependency-plugin&lt;/artifactId&gt;
-  &lt;version&gt;${maven-dependency-plugin.version}&lt;/version&gt;
-&lt;/plugin&gt;
 </code></pre>
-<p>Binde in <code>plugins</code> – außerhalb der Profile – das Ziel <code>properties</code> an. Es setzt für jede
-Abhängigkeit eine Property mit dem Pfad zu ihrer JAR, die <code>argLine</code> von Surefire nutzt sie:</p>
-<pre><code class="language-xml">&lt;!-- Unit tests (*Test) run without a server. Mockito comes into the JVM of the tests as a
-     Java agent instead of attaching itself at runtime (otherwise the JVM warns). --&gt;
-&lt;plugin&gt;
-  &lt;groupId&gt;org.apache.maven.plugins&lt;/groupId&gt;
-  &lt;artifactId&gt;maven-dependency-plugin&lt;/artifactId&gt;
-  &lt;executions&gt;
-    &lt;execution&gt;
-      &lt;goals&gt;
-        &lt;goal&gt;properties&lt;/goal&gt;
-      &lt;/goals&gt;
-    &lt;/execution&gt;
-  &lt;/executions&gt;
-&lt;/plugin&gt;
-</code></pre>
+<blockquote>
+<p><strong>Hinweis:</strong> Der Pfad zeigt auf die JAR von Mockito im lokalen Maven-Repository; die
+Version kommt aus der Property <code>mockito.version</code>, die auch die <code>mockito-bom</code> nutzt. Maven
+setzt ihn schon beim Lesen der POM ein. Deshalb gilt er auch, wenn der Dev-Modus von Open
+Liberty die Tests selbst startet.</p>
+</blockquote>
 <h3 id="den-service-mit-einem-unit-test-prüfen" aria-labelledby="skr-label-den-service-mit-einem-unit-test-prüfen"><span id="skr-label-den-service-mit-einem-unit-test-prüfen">Den Service mit einem Unit-Test prüfen</span><a class="skr-heading-anchor" href="#den-service-mit-einem-unit-test-prüfen" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <p>Lege unter <code>src/test/java</code> im Paket <code>de.schulung.tickets</code> die Klasse <code>TicketServiceTest</code> an.
 Mockito erzeugt den <code>TicketService</code> und setzt einen Mock des <code>EntityManager</code> in sein Feld

@@ -42,7 +42,7 @@
 <script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=e77f1eca" defer></script>
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=d333ff3e" defer></script>
 <link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
@@ -68,7 +68,7 @@
   <div class="skr-stage__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=e77f1eca"
+     data-index="../../skriptorium/search/de.json?v=d333ff3e"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -248,7 +248,7 @@ einzelne Werte – oder, wie im Kurs, <strong>die Änderungen</strong> zwischen 
 (<code>Changes</code>). Es verbindet sich per JDBC selbst mit der Datenbank, am Server vorbei. Weil es
 nur die Änderung prüft, stören Daten nicht, die schon in der Tabelle liegen.</p>
 <pre><code class="language-java">Changes changes = connection.changes()
-    .table(&quot;TICKET&quot;)
+    .table(&quot;TICKETS&quot;)
     .build();
 
 changes.setStartPointNow();
@@ -488,8 +488,8 @@ Konfiguration des Servers fehlen. H2 im Speicher ist nicht die Datenbank der App
 Persistence Provider im Test ist nicht unbedingt der des Servers. Der CDI-Container kennt nur, was
 der Test nennt.</p>
 <h4 id="c-kurs">Im Kurs</h4>
-<p>Nach der Dependency Inversion (<code>TicketServiceWeldTest</code> neben dem Unit-Test,
-zum Vergleich), im Modul <em>CDI Events</em> (ein Beobachter nur für den Test sammelt die
+<p>Nach der Onion Architecture im eigenen Modul <em>Den TicketService im CDI-Container testen</em>
+(<code>TicketServiceWeldTest</code> neben dem Unit-Test, zum Vergleich), im Modul <em>CDI Events</em> (ein Beobachter nur für den Test sammelt die
 Ereignisse) und im Modul <em>Interceptors</em>. Den Test der Persistenz mit JPA-Container zeigt
 die Musterlösung nicht.</p>
 </div>
@@ -650,7 +650,7 @@ nicht erschienen ist. Open Liberty führt heute einen Guide zu <strong>Testconta
 <ol class="lt-weg">
 <li><strong>Manuell.</strong> Bis zum Modul <em>Integrationstests</em> prüfst Du die App im Browser und mit <code>curl</code>. Der Aufwand dafür ist der Grund für alles Weitere.</li>
 <li><strong>A und B vor der Schichtenarchitektur.</strong> Ein Unit-Test prüft den <code>TicketService</code> ohne Server, mit einem Mock des <code>EntityManager</code>. Weil er die Servlets nicht erreicht, kommen Blackbox-Tests gegen den laufenden Server dazu, ab <em>Tests mit Datenbank</em> mit AssertJ-DB – das Sicherheitsnetz für den Umbau, weil sie vom Inneren nichts wissen.</li>
-<li><strong>A einfacher und C nach der Dependency Inversion.</strong> Sobald der <code>TicketService</code> nur noch <code>TicketSink</code> kennt, mockt der Unit-Test nur noch die Ablage, und – zum Vergleich – läuft derselbe Test im CDI-Container mit weld-junit5. B bleibt für das Zusammenspiel.</li>
+<li><strong>A einfacher nach der Dependency Inversion, dann C.</strong> Sobald der <code>TicketService</code> nur noch <code>TicketSink</code> kennt, mockt der Unit-Test nur noch die Ablage. Nach dem Umbau läuft – zum Vergleich – derselbe Test im CDI-Container mit weld-junit5. B bleibt für das Zusammenspiel.</li>
 <li><strong>D als Ausblick.</strong> Wer Beans im echten Server ersetzen will, findet hier den Weg – mit Aufwand.</li>
 <li><strong>E entfällt.</strong> Ohne lokale Docker-Container gibt es weder Testcontainers noch MicroShed.</li>
 </ol>

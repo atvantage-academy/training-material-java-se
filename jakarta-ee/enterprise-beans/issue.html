@@ -43,7 +43,7 @@
 <script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=e77f1eca" defer></script>
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=d333ff3e" defer></script>
 <link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
@@ -96,7 +96,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=e77f1eca"
+     data-index="../../skriptorium/search/de.json?v=d333ff3e"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -214,7 +214,7 @@ public class TicketMaintenance {
 
   @PostConstruct
   void warmUp() {
-    em.createQuery(&quot;SELECT t FROM TicketEntity t&quot;, TicketEntity.class)
+    em.createQuery(&quot;SELECT t FROM Ticket t&quot;, TicketEntity.class)
         .getResultList()
         .forEach(t -&gt; titleCache.put(t.getId(), t.getTitle()));
   }
@@ -222,7 +222,7 @@ public class TicketMaintenance {
   @Schedule(hour = &quot;3&quot;, minute = &quot;0&quot;) // every night at 3:00
   @TransactionAttribute(TransactionAttributeType.REQUIRES_NEW)
   public void archiveDoneTickets() {
-    em.createQuery(&quot;DELETE FROM TicketEntity t WHERE t.status = :done&quot;)
+    em.createQuery(&quot;DELETE FROM Ticket t WHERE t.status = :done&quot;)
         .setParameter(&quot;done&quot;, Ticket.Status.DONE)
         .executeUpdate();
   }
@@ -230,7 +230,7 @@ public class TicketMaintenance {
   @Asynchronous
   public Future&lt;Integer&gt; exportAll() {
     List&lt;TicketEntity&gt; tickets = em
-        .createQuery(&quot;SELECT t FROM TicketEntity t&quot;, TicketEntity.class)
+        .createQuery(&quot;SELECT t FROM Ticket t&quot;, TicketEntity.class)
         .getResultList();
     exporter.write(tickets);
     return new AsyncResult&lt;&gt;(tickets.size());

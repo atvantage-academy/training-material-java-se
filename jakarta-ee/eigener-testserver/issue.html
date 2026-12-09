@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="de" data-skr-effects="page-transitions translucent-header reading-progress">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="skr-root" content="../../">
+<meta name="skr-scope" content="training-concept-java-se">
+<script src="../../skriptorium/skr.js?v=bedd27fa"></script>
+<title>Vertiefung: Integrationstests gegen einen eigenen Server · ATVANTAGE Academy</title>
+<meta name="description" content="mvn verify teilt sich bisher Server, Port und Datenbank mit dem Dev-Modus. Gib dem Build einen eigenen Server mit eigenem Port und eigener Datenbank – die Tests laufen aus dem Dev-Modus und aus der IDE weiter gegen den Server des Dev-Modus.">
+
+<meta property="og:site_name" content="ATVANTAGE Academy">
+<meta property="og:title" content="Vertiefung: Integrationstests gegen einen eigenen Server">
+<meta property="og:description" content="mvn verify teilt sich bisher Server, Port und Datenbank mit dem Dev-Modus. Gib dem Build einen eigenen Server mit eigenem Port und eigener Datenbank – die Tests laufen aus dem Dev-Modus und aus der IDE weiter gegen den Server des Dev-Modus.">
+<meta property="og:type" content="article">
+<link rel="preload" href="../../themes/atvantage/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../themes/default/theme.css?v=33a749bd" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/fonts.css?v=0f189d71" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/tokens/colors.css?v=8ed47a94" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/tokens/typography.css?v=6445d4d3" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/tokens/spacing.css?v=58e35278" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/tokens/components.css?v=3fcd65a3" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/tokens/base.css?v=b47b1e2d" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/atvantage/theme.css?v=e7026433" data-skr-source="theme">
+<link rel="stylesheet" href="../../themes/didaktikon/theme.css?v=4a593b58" data-skr-source="theme">
+<link rel="stylesheet" href="../../skriptorium/tokens.css?v=b0e4475e">
+<link rel="stylesheet" href="../../extensions/didaktikon/tokens.css?v=5966d76a">
+<link rel="stylesheet" href="../../skriptorium/base.css?v=86e37c43">
+<link rel="stylesheet" href="../../skriptorium/components.css?v=f4b2c82c">
+<link rel="stylesheet" href="../../skriptorium/doclinks.css?v=2ef23515">
+<link rel="stylesheet" href="../../skriptorium/linkmarks.css?v=2fce153f">
+<link rel="stylesheet" href="../../skriptorium/site.css?v=825d2514">
+<link rel="stylesheet" href="../../skriptorium/logo.css?v=43a7fbaf">
+<link rel="stylesheet" href="../../skriptorium/guide.css?v=b1acb596">
+<link rel="stylesheet" media="print" href="../../skriptorium/print.css?v=b0a486f3">
+
+<meta name="generator" content="Skriptorium 2.0.0-rc.37">
+<script type="application/json" id="skr-build-info">{"audience":"learner","extensions":[{"name":"didaktikon","version":"2.0.0-rc.16"}],"internal":false,"languages":["de"],"skriptorium":"2.0.0-rc.37","theme":"didaktikon","themeOptions":["didaktikon"],"themes":[{"name":"didaktikon","version":"2.0.0-rc.16"},{"name":"atvantage","version":"2.2.0"},{"name":"default","version":"2.0.0-rc.37"}]}</script>
+<script type="application/json" id="skr-page-info">{"clientApi":"full","defaultLanguage":"de","description":"mvn verify teilt sich bisher Server, Port und Datenbank mit dem Dev-Modus. Gib dem Build einen eigenen Server mit eigenem Port und eigener Datenbank – die Tests laufen aus dem Dev-Modus und aus der IDE weiter gegen den Server des Dev-Modus.","duration":45,"fields":null,"language":"de","languages":["de"],"layout":"didaktikon.exercise","pageId":"jakarta-ee.eigener-testserver-uebung","runtimeFragments":null,"siteIndex":"/skriptorium/site.json","title":"Vertiefung: Integrationstests gegen einen eigenen Server","topics":["Integrationstests","Maven Failsafe","Maven","H2","Ticket-App"],"untranslated":null,"url":"/jakarta-ee/eigener-testserver/issue.html"}</script>
+<script type="application/json" id="skr-texts">{"didaktikon.capture":"Capture-Modus","didaktikon.captureExit":"beenden","didaktikon.captureText":"Text einblenden","didaktikon.crosswordAcross":"Waagerecht","didaktikon.crosswordCellAcross":"{number} waagerecht, Buchstabe {position}","didaktikon.crosswordCellDown":"{number} senkrecht, Buchstabe {position}","didaktikon.crosswordDown":"Senkrecht","didaktikon.crosswordHintLetter":"Tipp: Buchstabe","didaktikon.crosswordHintWord":"Tipp: Wort","didaktikon.crosswordRestart":"Neu beginnen","didaktikon.crosswordRestartText":"Deine Eingaben in diesem Rätsel werden gelöscht.","didaktikon.crosswordRestartTitle":"Kreuzworträtsel neu beginnen?","didaktikon.crosswordReveal":"Auflösen","didaktikon.crosswordRevealText":"Alle Felder werden ausgefüllt.","didaktikon.crosswordRevealTitle":"Kreuzworträtsel auflösen?","didaktikon.crosswordSolution":"Lösungswort","didaktikon.crosswordSolutionCell":"Lösungswort, Buchstabe {position}","didaktikon.crosswordSolved":"Gelöst – alle Begriffe stimmen.","didaktikon.doclinkCrossword":"Kreuzworträtsel","didaktikon.doclinkExercise":"Übung","didaktikon.doclinkQuiz":"Wissens-Check","didaktikon.doclinkSimulation":"Simulation","didaktikon.doclinkVisualization":"Visualisierung","didaktikon.exerciseDoneNote":"Du hast diese Übung als erledigt gespeichert – in diesem Browser.","didaktikon.exerciseDoneReopen":"Wieder als offen markieren","didaktikon.exerciseDoneReopened":"Die Übung ist wieder offen.","didaktikon.exerciseDoneSave":"Diese Übung als erledigt speichern","didaktikon.exerciseDoneSaved":"Die Übung ist als erledigt gespeichert.","didaktikon.exerciseDoneSection":"Stand dieser Übung","didaktikon.exerciseDoneTag":"Erledigt","didaktikon.exerciseDoneUndo":"Rückgängig: wieder als offen markieren","didaktikon.exerciseObjectives":"Lernziele","didaktikon.exerciseQuestionsDone":"Du hast die Kontrollfragen beantwortet","didaktikon.exerciseReflectiveQuestions":"Reflexionsfragen","didaktikon.exerciseUserStory":"User Story","didaktikon.fillTableCell":"{row}, {column}","didaktikon.fillTableClear":"Eingaben löschen","didaktikon.fillTableCopied":"Als Markdown kopiert.","didaktikon.fillTableCopy":"Als Markdown kopieren","didaktikon.fillTableCopyManual":"Die Zwischenablage ist hier nicht erreichbar – kopiere den markierten Text von Hand.","didaktikon.fillTableDate":"Erwartet: ein Datum, etwa 24.12.2026","didaktikon.fillTableEmpty":"leer","didaktikon.fillTableExport":"Die Tabelle als Markdown","didaktikon.fillTableNoStorage":"Dein Browser speichert hier nichts – die Eingaben bleiben nur, solange die Seite offen ist.","didaktikon.fillTableNumber":"Erwartet: eine Zahl, etwa 12 oder 3,5","didaktikon.fillTableNumberMax":"Erwartet: eine Zahl bis {max}","didaktikon.fillTableNumberMin":"Erwartet: eine Zahl ab {min}","didaktikon.fillTableNumberRange":"Erwartet: eine Zahl von {min} bis {max}","didaktikon.fillTablePasted":"Übernommen: {count} Zeilen.","didaktikon.fillTableTermCancelled":"Auswahl aufgehoben.","didaktikon.fillTableTermHint":"Wähle zuerst einen Begriff für „{column}“ über der Tabelle.","didaktikon.fillTableTermPicked":"„{term}“ gewählt – wähle ein Feld der Spalte „{column}“, Escape bricht ab.","didaktikon.fillTableTermPlaced":"„{term}“ steht in der Zeile „{row}“.","didaktikon.fillTableTermRemoved":"„{term}“ entfernt.","didaktikon.fillTableTermUsed":"{term} (vergeben)","didaktikon.fillTableTerms":"Begriffe für „{column}“","didaktikon.fillTableVersion":"Erwartet: eine Versionsnummer, etwa 2.1.0","didaktikon.materialsDoneBadge":"erledigt","didaktikon.materialsHits":"Treffer: {count}","didaktikon.materialsMarkDone":"„{title}“ als erledigt markieren","didaktikon.materialsMarkOpen":"„{title}“ wieder als offen markieren","didaktikon.materialsMarkedDone":"„{title}“ ist als erledigt markiert.","didaktikon.materialsMarkedOpen":"„{title}“ ist wieder offen.","didaktikon.materialsNoHits":"Kein Titel enthält den Suchbegriff.","didaktikon.materialsProgress":"{done} von {total} erledigt","didaktikon.materialsReset":"Alle als offen markieren","didaktikon.materialsResetConfirm":"Alle Übungen dieser Übersicht wieder als offen markieren?","didaktikon.materialsResetDone":"Alle Übungen sind wieder offen.","didaktikon.materialsSearch":"Suchen:","didaktikon.moduleBlock":"Grobthema: {block}","didaktikon.moduleDuration":"{minutes} Minuten","didaktikon.moduleMaterial":"Material","didaktikon.moduleMaterialOver":"Das Material dauert zusammen {material}′ – länger als das Modul mit {module}′.","didaktikon.overviewMaterialsEmpty":"noch kein Material","didaktikon.overviewMaterialsLoose":"Material ohne Modul","didaktikon.overviewModulePage":"Zur Modulseite","didaktikon.overviewModulesDay":"Tag {day}","didaktikon.overviewModulesNone":"Die Schulung hat noch keine Module.","didaktikon.overviewModulesOverhang":"Überhang – nach dem letzten Tag","didaktikon.overviewModulesSpill":"+{minutes}′ Überhang","didaktikon.overviewWithoutModule":"(ohne Modul)","didaktikon.puzzleCancel":"Abbrechen","didaktikon.puzzleClear":"Alle Begriffe löschen","didaktikon.puzzleClearText":"Begriffe, Hinweise und Dein Stand im Rätsel werden gelöscht.","didaktikon.puzzleClearTitle":"Alle Begriffe löschen?","didaktikon.puzzleClue":"Hinweis","didaktikon.puzzleClueAria":"Hinweis zu Begriff {number}","didaktikon.puzzleCopied":"Kopiert!","didaktikon.puzzleDiscard":"Änderungen verwerfen","didaktikon.puzzleDiscardConfirm":"Verwerfen","didaktikon.puzzleDiscardText":"Was Du seit dem Öffnen des Editors an Begriffen und Hinweisen geändert hast, geht verloren.","didaktikon.puzzleDiscardTitle":"Änderungen verwerfen?","didaktikon.puzzleDuplicate":"„{term}“ steht doppelt.","didaktikon.puzzleExport":"Exportieren","didaktikon.puzzleExportLabel":"Code des Rätsels","didaktikon.puzzleExportManual":"Die Zwischenablage ist gesperrt – kopier den Code von Hand.","didaktikon.puzzleHelp":"Hilfe","didaktikon.puzzleImport":"Code importieren","didaktikon.puzzleImportContinue":"Weiter","didaktikon.puzzleImportLabel":"Code einfügen","didaktikon.puzzleImportLoad":"Laden","didaktikon.puzzleImportText":"Die aktuellen Fragen verfallen – das Rätsel aus dem Code ersetzt sie.","didaktikon.puzzleImportTitle":"Rätsel ersetzen?","didaktikon.puzzleImported":"Importiert: {count} Begriffe.","didaktikon.puzzleInvalid":"Dieser Code enthält kein Kreuzworträtsel mit mindestens zwei Begriffen.","didaktikon.puzzleModeEdit":"Bearbeiten","didaktikon.puzzleNoClue":"„{term}“ hat noch keinen Hinweis.","didaktikon.puzzleNoScript":"Das Kreuzworträtsel zum Selbstbauen braucht JavaScript.","didaktikon.puzzleNoSolution":"Das Lösungswort lässt sich nicht im Gitter legen – ein Buchstabe fehlt oder ist zu selten.","didaktikon.puzzlePanel":"Hinweise und Werkzeuge","didaktikon.puzzleRemoveAria":"Begriff {number} entfernen","didaktikon.puzzleSave":"Speichern","didaktikon.puzzleShort":"„{term}“ hat weniger als zwei Buchstaben.","didaktikon.puzzleSolution":"Lösungswort (optional)","didaktikon.puzzleSplitter":"Breite der Spalte","didaktikon.puzzleStartEdit":"Begriffe eingeben","didaktikon.puzzleStartText":"Denk Dir selbst Begriffe und Hinweise aus – oder lade das Rätsel von jemand anderem über einen Code.","didaktikon.puzzleStartTitle":"Noch kein Rätsel","didaktikon.puzzleTerm":"Begriff","didaktikon.puzzleTermAria":"Begriff {number}","didaktikon.puzzleTerms":"Begriffe und Hinweise","didaktikon.puzzleZoom":"Zoom","didaktikon.puzzleZoomFit":"Einpassen","didaktikon.puzzleZoomIn":"Vergrößern","didaktikon.puzzleZoomOut":"Verkleinern","didaktikon.quizAgain":"Noch einmal","didaktikon.quizCorrect":"Richtig.","didaktikon.quizCorrectCount":"{count} richtig","didaktikon.quizCorrectWouldBe":"Richtig wäre gewesen:","didaktikon.quizDone":"Fertig","didaktikon.quizEvaluate":"Auswertung","didaktikon.quizJump":"Zu Frage springen","didaktikon.quizNext":"Weiter","didaktikon.quizOverview":"Alle Fragen","didaktikon.quizOverviewClose":"Zurück zum Check","didaktikon.quizOverviewCorrect":"(richtig)","didaktikon.quizOverviewGoTo":"Zu dieser Frage","didaktikon.quizProgress":"Fortschritt","didaktikon.quizQuestionOf":"Frage {current} von {total}","didaktikon.quizRestart":"Neu beginnen","didaktikon.quizRestartText":"Deine Antworten in diesem Wissens-Check werden gelöscht.","didaktikon.quizRestartTitle":"Wissens-Check neu beginnen?","didaktikon.quizResult":"{correct} von {total} richtig","didaktikon.quizResultLong":"{correct} von {total} Fragen richtig","didaktikon.quizTrainerOnly":"Nur für Trainer:innen","didaktikon.quizWrong":"Nicht ganz.","didaktikon.scenarios":"Szenarien","didaktikon.simAllScenarios":"Alle Szenarien (Taste 0)","didaktikon.simNext":"Schritt vor (→)","didaktikon.simNextAria":"Schritt vor","didaktikon.simOverview":"Übersicht","didaktikon.simPause":"Pause (Leertaste)","didaktikon.simPauseAria":"Pause","didaktikon.simPlay":"Abspielen (Leertaste)","didaktikon.simPlayAria":"Abspielen","didaktikon.simPrev":"Schritt zurück (←)","didaktikon.simPrevAria":"Schritt zurück","didaktikon.simPrintHint":"Diese Simulation lebt von der Bewegung. Auf Papier steht nur der gerade sichtbare Schritt – der QR-Code oben führt zurück zur laufenden Fassung.","didaktikon.simReset":"Zurück auf Anfang (Taste R)","didaktikon.simResetAria":"Zurück auf Anfang","didaktikon.simResize":"Breite der Erklärspalte (Pfeiltasten)","didaktikon.simScenarioCount":"{count} Szenarien","didaktikon.simScenarioKey":"{title} (Taste {number})","didaktikon.simScenarioTitle":"Szenario {number}","didaktikon.simSpeed":"Tempo wählen (Taste T)","didaktikon.simSpeedAria":"Tempo wählen","didaktikon.simSpeedMenu":"Tempo","didaktikon.simStepCount":"{count} Schritte","didaktikon.simStepCountOne":"{count} Schritt","didaktikon.simStepCounter":"Schritt {current} / {total}","didaktikon.speedFast":"zügig","didaktikon.speedNormal":"normal","didaktikon.speedSlow":"langsam","didaktikon.speedTurbo":"im Zeitraffer","didaktikon.speedValue":"{speed}×","didaktikon.stepNote":"Erklärung zum aktuellen Schritt","didaktikon.trainerNoteBox":"Als Kasten","didaktikon.trainerNoteBoxHint":"Der Hinweis steht immer als Kasten an seiner Stelle statt hinter dem Knopf mit dem Studentenhut.","didaktikon.trainerNoteClose":"Schließen","didaktikon.trainerNoteOpen":"Hinweis für Trainer:innen anzeigen","didaktikon.trainerNoteTitle":"Hinweis für Trainer:innen","didaktikon.trainingCatalogEmpty":"Hier gibt es noch keine Schulung.","didaktikon.trainingCatalogTrainings":"Schulungen","didaktikon.trainingDays":"{days} Tage","didaktikon.trainingDaysOne":"{days} Tag","didaktikon.trainingGeneral":"Allgemeines zum Kurs","didaktikon.trainingHomeInfo":"Kursbeschreibung","didaktikon.trainingHomeManifest":"Didaktisches Manifest","didaktikon.trainingHomeSales":"Sales-Asset","didaktikon.trainingInfoAudience":"Zielgruppe","didaktikon.trainingInfoContents":"Inhalte","didaktikon.trainingInfoObjectives":"Lernziele","didaktikon.trainingInfoObjectivesLead":"Die Lernenden …","didaktikon.trainingInfoOverview":"Überblick","didaktikon.trainingInfoPrerequisites":"Voraussetzungen","didaktikon.trainingMaterials":"Kursmaterial","didaktikon.trainingMaterialsExercises":"Übungen","didaktikon.trainingMaterialsLead":"Links stehen die **Übungen**, an denen Du selbst arbeitest, rechts das **Material zum Nachschlagen**.","didaktikon.trainingMaterialsMore":"Weitere Themen","didaktikon.trainingMaterialsNone":"Die Schulung hat noch kein Material für Lernende.","didaktikon.trainingMaterialsOther":"Sonstige Unterlagen","didaktikon.trainingMaterialsReference":"Zum Nachschlagen","didaktikon.trainingModules":"Module","didaktikon.trainingModulesBlock":"Grobthema","didaktikon.trainingModulesDuration":"Dauer","didaktikon.trainingModulesMaterial":"Material","didaktikon.trainingModulesModule":"Modul","didaktikon.trainingModulesOver":"länger als das Modul","didaktikon.trainingSalesBuyers":"Käufer","didaktikon.trainingSalesPitch":"Pitch","didaktikon.trainingSalesPricing":"Preisrahmen","didaktikon.trainingSalesUsp":"Unterscheidungsmerkmale","didaktikon.trainingSalesValueProposition":"Nutzenversprechen","didaktikon.trainingViewMaterials":"Materialien (Lernende)","didaktikon.trainingViewModules":"Module (Trainer)","didaktikon.trainingViews":"Ansicht","didaktikon.wheel":"Glücksrad","didaktikon.wheelAllDrawn":"Alle gezogen","didaktikon.wheelClear":"Leeren","didaktikon.wheelClearText":"Die Liste wird geleert, auch die Markierungen der Gezogenen.","didaktikon.wheelClearTitle":"Alle Einträge löschen?","didaktikon.wheelDecide":"Aus dem Rad nehmen?","didaktikon.wheelDrawnMark":"gezogen","didaktikon.wheelEmpty":"Noch keine Einträge","didaktikon.wheelEntries":"Einträge","didaktikon.wheelEntriesHint":"Ein Eintrag je Zeile – Namen, Themen, Gruppen.","didaktikon.wheelKeep":"Behalten","didaktikon.wheelKept":"{entry} bleibt im Rad.","didaktikon.wheelLabel":"Glücksrad mit {count} Einträgen","didaktikon.wheelPanel":"Einträge und Werkzeuge","didaktikon.wheelRemove":"Entfernen","didaktikon.wheelRemoved":"{entry} ist aus dem Rad.","didaktikon.wheelRestart":"Neu beginnen","didaktikon.wheelResult":"Gezogen: {entry}","didaktikon.wheelShuffle":"Mischen","didaktikon.wheelSound":"Ton","didaktikon.wheelSoundOff":"Ton aus","didaktikon.wheelSoundOn":"Ton an","didaktikon.wheelSpin":"Drehen","didaktikon.wheelSpinHint":"Drehen (Leertaste)","didaktikon.wheelVolume":"Lautstärke"}</script>
+
+<script src="../../skriptorium/client.js?v=0a97e768" defer></script>
+<script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
+
+<script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=d333ff3e" defer></script>
+<link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
+<script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
+<link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
+<link rel="icon" sizes="32x32" href="../../themes/atvantage/assets/icon-32.png">
+<link rel="icon" sizes="16x16" href="../../themes/atvantage/assets/icon-16.png">
+
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+  <link rel="stylesheet" href="../../skriptorium/page-transitions.css?v=716872f0">
+<link rel="stylesheet" href="../../skriptorium/guide-layout.css?v=ca7e6344">
+<link rel="stylesheet" href="../../extensions/didaktikon/exercise.css?v=f5a5f85f">
+<script src="../../skriptorium/guide-layout.js?v=c42b0f29" defer></script>
+<script src="../../extensions/didaktikon/done.js?v=0b5165e6" defer></script>
+<script src="../../extensions/didaktikon/exercise.js?v=4e8d8ce3" defer></script>
+
+
+
+
+</head><body class="skr-guide" data-skr-layout="didaktikon.exercise" data-skr-layouts="didaktikon.exercise skriptorium.guide skriptorium.page" data-skr-lang="de" data-skr-audience="learner">
+<div class="skr-reading-progress" aria-hidden="true"></div>
+  <a class="skr-skip-link" href="#skr-content">Zum Inhalt springen</a>
+  <div class="skr-metanav"><span>ATVANTAGE Academy</span></div>
+  <header class="skr-header" data-skr-header>
+  <a class="skr-header__brand" href="../../" aria-label="Startseite"><img class="skr-header__logo" src="../../themes/didaktikon/assets/logo-schulung.svg" alt="ATVANTAGE Academy"><span class="skr-header__logo-mask" role="img" aria-label="ATVANTAGE Academy" data-skr-logo-mask></span>
+    <img class="skr-header__mark" src="../../themes/atvantage/assets/icon-180.png" alt="">
+  </a>
+  <button class="skr-tool skr-header__burger" data-skr-nav-toggle="#skr-main-nav"
+          aria-label="Navigation umschalten" aria-expanded="false"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <nav class="skr-header__nav" id="skr-main-nav">
+      <a href="../../">Start</a>
+      <div class="skr-header__group" data-skr-menu>
+        <button type="button" class="skr-header__grouptoggle"
+                aria-expanded="false" aria-haspopup="true">Schulungsprogramm<span class="skr-header__caret" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M5 8h14l-7 9z"/></svg></span></button>
+        <div class="skr-header__submenu" role="menu">
+          <a role="menuitem" href="../../java-basics/oop-mit-java/">Objektorientierte Programmierung mit Java</a>
+          <a role="menuitem" href="../../java-basics/oo-umsteiger/">Java für OO-Umsteiger</a>
+          <a role="menuitem" href="../../java-basics/java-aufbau/">Java-Aufbau</a>
+          <a role="menuitem" href="../../java-update/">Java-Update</a>
+          <a role="menuitem" href="../../jakarta-ee/">Jakarta EE und MicroProfile</a>
+          <a role="menuitem" href="../../intellij-umsteiger/">IntelliJ IDEA Ultimate für Umsteiger</a>
+        </div>
+      </div>
+      <div class="skr-header__group" data-skr-menu>
+        <button type="button" class="skr-header__grouptoggle"
+                aria-expanded="false" aria-haspopup="true">Allgemeines<span class="skr-header__caret" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M5 8h14l-7 9z"/></svg></span></button>
+        <div class="skr-header__submenu" role="menu">
+          <a role="menuitem" href="../../allgemeines/wheel.html">Glücksrad</a>
+          <a role="menuitem" href="../../allgemeines/crossword.html">Kreuzworträtsel</a>
+        </div>
+      </div>
+  </nav>
+  <div class="skr-header__tools">
+<div class="skr-search" data-skr-search hidden
+     data-mode="expand" data-shortcut="double_shift"
+     data-index="../../skriptorium/search/de.json?v=d333ff3e"
+     data-base="../../">
+  <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
+          aria-expanded="false" aria-controls="skr-search-dialog"
+          title="Suchen (zweimal Umschalt)" aria-label="Suchen"><svg viewBox="0 0 24 24" width="1em" height="1em"
+          fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"
+          ><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+  <dialog class="skr-search__dialog" id="skr-search-dialog" aria-label="Suchen">
+    <div class="skr-search__bar" role="search"><label class="skr-search__field skr-search__field--scope" hidden>
+        <span class="skr-search__label">Bereich</span>
+        <select class="skr-search__scope">
+          <option value="">Alle</option>
+        </select>
+      </label>
+      <div class="skr-search__field skr-search__field--kind" hidden>
+        <span class="skr-search__label" id="skr-search-kind-label">Art</span>
+        <button type="button" class="skr-search__kind" aria-expanded="false" aria-controls="skr-search-kinds"
+                aria-labelledby="skr-search-kind-label skr-search-kind-value"
+                data-all="Alle Arten" data-count="{n} Arten"
+                data-none="Keine Art"><span
+                class="skr-search__kind-value" id="skr-search-kind-value">Alle Arten</span></button>
+      </div>
+      <fieldset class="skr-search__kinds" id="skr-search-kinds" hidden
+                data-label-only="nur" data-none-selected="Keine Art gewählt.">
+        <legend class="skr-visually-hidden">Art</legend>
+        <ul class="skr-search__kind-list"></ul>
+        <button type="button" class="skr-search__kind-all">Alle auswählen</button>
+      </fieldset>
+      <label class="skr-search__field skr-search__field--query">
+        <span class="skr-search__label">Suchbegriff</span>
+        <input type="search" class="skr-search__input"
+               placeholder="Diese Site durchsuchen" autocomplete="off" spellcheck="false"
+               aria-describedby="skr-search-status">
+      </label>
+      <button type="button" class="skr-tool skr-search__close" data-skr-search-close
+              title="Suche schließen" aria-label="Suche schließen"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <p class="skr-search__status" id="skr-search-status" data-skr-search-status role="status"></p>
+    <ul class="skr-search__results" data-skr-search-results aria-label="Suchergebnisse"></ul>
+  </dialog>
+</div>
+<script src="../../skriptorium/search.js?v=679c2a13" defer></script>
+<button type="button" class="skr-qr" data-skr-qr hidden
+        title="Diese Seite auf Deinem Smartphone öffnen"
+        aria-label="Diese Seite auf Deinem Smartphone öffnen"></button>
+<button type="button" class="skr-tool skr-tool--scheme" data-skr-scheme-toggle
+        title="Farbschema umschalten (hell/dunkel)"
+        aria-label="Dunkles Farbschema"><svg viewBox="0 0 24 24" width="1em" height="1em"
+        fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"
+        ><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+</div>
+</header>
+<section class="skr-guide-hero"
+         aria-labelledby="skr-page-title"><nav class="skr-guide-hero__crumbs" aria-label="Brotkrumen"><a href="../../jakarta-ee/">Jakarta EE und MicroProfile</a><span>/</span><span aria-current="page">Vertiefung: Integrationstests gegen einen eigenen Server</span></nav>
+  <div class="skr-guide-hero__meta">
+    <div class="skr-guide-hero__tags"><span class="skr-tag skr-tag--time">ca. 45 Minuten</span><span class="skr-tag">Integrationstests</span><span class="skr-tag">Maven Failsafe</span><span class="skr-tag">Maven</span><span class="skr-tag">H2</span><span class="skr-tag">Ticket-App</span>
+    </div>
+    <div class="skr-guide-hero__actions">
+    </div>
+  </div><h1 id="skr-page-title">Vertiefung: Integrationstests gegen einen eigenen Server</h1>
+</section>
+
+  <div class="skr-guide-layout">
+    <main class="skr-guide-main" id="skr-content"><div class="skr-guide-panels" data-skr-arrangement="fold">
+<details id="user-story" class="skr-fold skr-didaktikon-guide-about" data-skr-slot="guide.about">
+<summary>User Story</summary>
+<div class="skr-didaktikon-user-story" data-skr-field="didaktikon.user_story">
+<p>Als Entwickler:in der Ticket-App möchte ich den ganzen Build mit allen Tests laufen lassen, während ich im Dev-Modus weiterarbeite, damit mir die Tests weder den Server blockieren noch meine Daten aus dem manuellen Testen durcheinanderbringen.</p>
+</div>
+</details>
+<details id="lernziele" class="skr-fold skr-didaktikon-guide-about" data-skr-slot="guide.about">
+<summary>Lernziele</summary>
+<div class="skr-didaktikon-objectives" data-skr-field="didaktikon.objectives">
+<ul>
+<li>Du gibst dem Build einen eigenen Server mit eigenem Port und eigener Datenbank, getrennt vom Server des Dev-Modus.</li>
+<li>Du legst die Adressen für die Integrationstests so ab, dass die Tests aus der IDE, im Dev-Modus und im Build laufen – mit verschiedenen Werten im Build.</li>
+<li>Du setzt Werte der Serverkonfiguration je Server von außen, statt die Konfiguration zu verdoppeln.</li>
+</ul>
+</div>
+</details>
+<details id="definition-of-done" class="skr-fold">
+<summary>Definition of Done</summary>
+<div class="skr-guide-done">
+<h3 id="adressen-fr-die-tests" aria-labelledby="skr-label-adressen-fr-die-tests"><span id="skr-label-adressen-fr-die-tests">Adressen für die Tests</span><a class="skr-heading-anchor" href="#adressen-fr-die-tests" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Die POM legt die Ports des Dev-Modus (http.port, https.port) und die des Testservers (test.http.port, test.https.port) als Properties fest, dazu test.db.url neben db.url." disabled="disabled"> Die POM legt die Ports des Dev-Modus (<code>http.port</code>, <code>https.port</code>) und die des Testservers (<code>test.http.port</code>, <code>test.https.port</code>) als Properties fest, dazu <code>test.db.url</code> neben <code>db.url</code>.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="src/test/resources/it.properties trägt app.url und db.url des Dev-Modus; Maven füllt die Werte aus der POM." disabled="disabled"> <code>src/test/resources/it.properties</code> trägt <code>app.url</code> und <code>db.url</code> des Dev-Modus; Maven füllt die Werte aus der POM.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Die Integrationstests lesen beides über die Klasse TestServer; eine System-Property hat Vorrang vor der Datei." disabled="disabled"> Die Integrationstests lesen beides über die Klasse <code>TestServer</code>; eine System-Property hat Vorrang vor der Datei.</li>
+</ul>
+<h3 id="eigener-server-fr-mvn-verify" aria-labelledby="skr-label-eigener-server-fr-mvn-verify"><span id="skr-label-eigener-server-fr-mvn-verify">Eigener Server für mvn verify</span><a class="skr-heading-anchor" href="#eigener-server-fr-mvn-verify" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Ports und URL der Datenbank kommen je Server von außen (Open Liberty: Variablen in der server.xml und bootstrapProperties, WildFly: java-opts)." disabled="disabled"> Ports und URL der Datenbank kommen je Server von außen (Open Liberty: Variablen in der <code>server.xml</code> und <code>bootstrapProperties</code>, WildFly: <code>java-opts</code>).</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="mvn verify bzw. mvn -Pwildfly verify startet einen eigenen Server auf Port 9180 mit der Datenbank target/ticketdb-test und stoppt ihn danach." disabled="disabled"> <code>mvn verify</code> bzw. <code>mvn -Pwildfly verify</code> startet einen eigenen Server auf Port 9180 mit der Datenbank <code>target/ticketdb-test</code> und stoppt ihn danach.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Failsafe hat zwei Ausführungen: dev-mode ohne Phase und test-server, die die Adressen des Testservers setzt." disabled="disabled"> Failsafe hat zwei Ausführungen: <code>dev-mode</code> ohne Phase und <code>test-server</code>, die die Adressen des Testservers setzt.</li>
+</ul>
+<h3 id="ergebnis" aria-labelledby="skr-label-ergebnis"><span id="skr-label-ergebnis">Ergebnis</span><a class="skr-heading-anchor" href="#ergebnis" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="mvn verify bzw. mvn -Pwildfly verify ist grün, auch während der Dev-Modus läuft." disabled="disabled"> <code>mvn verify</code> bzw. <code>mvn -Pwildfly verify</code> ist grün, auch während der Dev-Modus läuft.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Bei laufendem Dev-Modus sind die Integrationstests aus der IDE grün; unter Open Liberty auch mit der Eingabetaste im Dev-Modus." disabled="disabled"> Bei laufendem Dev-Modus sind die Integrationstests aus der IDE grün; unter Open Liberty auch mit der Eingabetaste im Dev-Modus.</li>
+</ul>
+<h3 id="fr-die-ganze-seite" aria-labelledby="skr-label-fr-die-ganze-seite"><span id="skr-label-fr-die-ganze-seite">Für die ganze Seite</span><a class="skr-heading-anchor" href="#fr-die-ganze-seite" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Du hast die Kontrollfragen beantwortet" disabled="disabled"> Du hast die Kontrollfragen beantwortet</li>
+</ul>
+</div>
+</details>
+</div>
+<p><code>mvn verify</code> startet bisher denselben Server wie der Dev-Modus: dieselbe Konfiguration,
+derselbe Port, dieselbe Datenbank. Bevor Du den Build laufen lässt, musst Du den Dev-Modus
+beenden – und danach stehen in Deiner Liste die Tickets der Tests. Du gibst dem Build einen
+eigenen Server: Port 9180 statt 9080, die Datenbank <code>target/ticketdb-test</code> statt
+<code>target/ticketdb</code>. Aus der IDE und im Dev-Modus sollen die Tests aber weiter gegen den Server
+des Dev-Modus laufen.</p>
+<p>Du arbeitest in Deinem Projekt <code>ticket-app</code> weiter, mit dem Stand nach <em>MicroProfile Config</em>.</p>
+<h2 id="arbeitsschritte" aria-labelledby="skr-label-arbeitsschritte"><span id="skr-label-arbeitsschritte">Arbeitsschritte</span><a class="skr-heading-anchor" href="#arbeitsschritte" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h2>
+<h3 id="die-adressen-der-tests-in-eine-datei-legen" aria-labelledby="skr-label-die-adressen-der-tests-in-eine-datei-legen"><span id="skr-label-die-adressen-der-tests-in-eine-datei-legen">Die Adressen der Tests in eine Datei legen</span><a class="skr-heading-anchor" href="#die-adressen-der-tests-in-eine-datei-legen" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
+<p>Bisher holen sich die Tests die Adresse des Servers mit <code>System.getProperty(&quot;app.url&quot;, …)</code>
+und die URL der Datenbank mit <code>System.getProperty(&quot;db.url&quot;)</code>. Beides setzt Failsafe. Startest
+Du einen Test aus der IDE, fehlt die URL der Datenbank, und <code>TicketDatabaseIT</code> scheitert.</p>
+<p>Ergänze in der POM in den <code>properties</code>, direkt unter <code>db.url</code>, die Ports des Servers für den
+Dev-Modus und die Werte des Testservers:</p>
+<pre><code class="language-xml">&lt;!-- The server for manual tests and dev mode --&gt;
+&lt;http.port&gt;9080&lt;/http.port&gt;
+&lt;https.port&gt;9443&lt;/https.port&gt;
+&lt;!-- The server for mvn verify: its own ports and its own database, so that
+     it does not touch the server of dev mode and runs next to it --&gt;
+&lt;test.http.port&gt;9180&lt;/test.http.port&gt;
+&lt;test.https.port&gt;9543&lt;/test.https.port&gt;
+&lt;test.management.port&gt;10090&lt;/test.management.port&gt;
+&lt;test.db.path&gt;${project.build.directory}/ticketdb-test&lt;/test.db.path&gt;
+&lt;test.db.url&gt;jdbc:h2:file:${test.db.path};AUTO_SERVER=TRUE&lt;/test.db.url&gt;
+</code></pre>
+<blockquote>
+<p><strong>Hinweis:</strong> <code>test.management.port</code> braucht nur WildFly – Maven steuert ihn über seinen
+Verwaltungsport.</p>
+</blockquote>
+<p>Leg die Datei <code>src/test/resources/it.properties</code> an. Sie nennt die Adressen des Servers für
+den Dev-Modus; die Werte setzt Maven aus der POM ein:</p>
+<pre><code class="language-properties"># Where the integration tests find the server: the one of dev mode.
+# Maven fills in the values from pom.xml (filtering) - for the IDE and
+# for dev mode. mvn verify overrides them (failsafe, test-server).
+app.url=http://localhost:${http.port}
+db.url=${db.url}
+</code></pre>
+<p>Schalte dafür in der POM unter <code>build</code>, direkt nach <code>finalName</code>, das Filtern der
+Testressourcen ein:</p>
+<pre><code class="language-xml">&lt;!-- it.properties gets the addresses of the dev mode server from the
+     properties above - for the IDE and for dev mode --&gt;
+&lt;testResources&gt;
+  &lt;testResource&gt;
+    &lt;directory&gt;src/test/resources&lt;/directory&gt;
+    &lt;filtering&gt;true&lt;/filtering&gt;
+  &lt;/testResource&gt;
+&lt;/testResources&gt;
+</code></pre>
+<p>Leg unter <code>src/test/java</code> im Paket <code>de.schulung.tickets</code> die Klasse <code>TestServer</code> an. Sie liest
+die Datei und lässt eine System-Property Vorrang haben:</p>
+<pre><code class="language-java">package de.schulung.tickets;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.UncheckedIOException;
+import java.util.Properties;
+
+/**
+ * Where the integration tests find the server. A system property
+ * (set by mvn verify) wins over it.properties (dev mode, IDE).
+ */
+final class TestServer {
+
+  private static final Properties DEFAULTS = load();
+
+  private TestServer() {
+  }
+
+  static String appUrl() {
+    return get(&quot;app.url&quot;);
+  }
+
+  static String dbUrl() {
+    return get(&quot;db.url&quot;);
+  }
+
+  private static String get(String key) {
+    return System.getProperty(key, DEFAULTS.getProperty(key));
+  }
+
+  private static Properties load() {
+    Properties properties = new Properties();
+    try (InputStream in = TestServer.class
+        .getResourceAsStream(&quot;/it.properties&quot;)) {
+      properties.load(in);
+    } catch (IOException e) {
+      throw new UncheckedIOException(e);
+    }
+    return properties;
+  }
+}
+</code></pre>
+<p>Stell die drei Integrationstests darauf um – <code>TicketServletsIT</code>, <code>TicketsResourceIT</code> und
+<code>TicketDatabaseIT</code> – je in der Methode <code>setUp</code>:</p>
+<pre><code class="language-java">RestAssured.baseURI = TestServer.appUrl();
+</code></pre>
+<p>In <code>TicketDatabaseIT</code> ebenso die Verbindung zur Datenbank:</p>
+<pre><code class="language-java">connection = AssertDbConnectionFactory
+    .of(TestServer.dbUrl(), &quot;sa&quot;, &quot;&quot;)
+    .create();
+</code></pre>
+<p>Starte den Dev-Modus und führe <code>TicketDatabaseIT</code> aus der IDE aus. Der Test läuft gegen den
+Server des Dev-Modus.</p>
+<blockquote>
+<p><strong>Hinweis:</strong> Die IDE übernimmt das Filtern aus der POM. Steht in
+<code>target/test-classes/it.properties</code> noch <code>${db.url}</code>, lade das Maven-Projekt in der IDE neu.</p>
+</blockquote>
+<h3 id="ports-und-datenbank-je-server-von-außen-setzen" aria-labelledby="skr-label-ports-und-datenbank-je-server-von-außen-setzen"><span id="skr-label-ports-und-datenbank-je-server-von-außen-setzen">Ports und Datenbank je Server von außen setzen</span><a class="skr-heading-anchor" href="#ports-und-datenbank-je-server-von-außen-setzen" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
+<p>Ein zweiter Server braucht dieselbe Konfiguration mit anderen Ports und einer anderen
+Datenbank. Statt die Konfiguration zu verdoppeln, setzt Du diese Werte von außen.</p>
+<div class="skr-tabs" data-skr-tabs-group="server">
+<details class="skr-tabs__panel" name="werte" open>
+<summary>Open Liberty</summary>
+<p>Ersetze in der <code>server.xml</code> den festen <code>httpEndpoint</code> durch Variablen:</p>
+<pre><code class="language-xml">&lt;!-- The ports: pom.xml sets them per server (bootstrapProperties) -
+     for dev mode and for the test server of mvn verify --&gt;
+&lt;variable name=&quot;http.port&quot; defaultValue=&quot;9080&quot;/&gt;
+&lt;variable name=&quot;https.port&quot; defaultValue=&quot;9443&quot;/&gt;
+&lt;httpEndpoint id=&quot;defaultHttpEndpoint&quot; host=&quot;*&quot;
+              httpPort=&quot;${http.port}&quot; httpsPort=&quot;${https.port}&quot;/&gt;
+</code></pre>
+<p>Lösch in den <code>properties</code> der POM die Zeile mit <code>liberty.var.db.url</code>. Ergänze stattdessen im
+Profil <code>liberty</code> am <code>liberty-maven-plugin</code> in der <code>configuration</code>, vor <code>copyDependencies</code>, die
+Werte für den Server des Dev-Modus:</p>
+<pre><code class="language-xml">&lt;!-- The variables of server.xml for the server of dev mode --&gt;
+&lt;bootstrapProperties&gt;
+  &lt;http.port&gt;${http.port}&lt;/http.port&gt;
+  &lt;https.port&gt;${https.port}&lt;/https.port&gt;
+  &lt;db.url&gt;${db.url}&lt;/db.url&gt;
+&lt;/bootstrapProperties&gt;
+</code></pre>
+<blockquote>
+<p><strong>Hinweis:</strong> Eine Property <code>liberty.var.«name»</code> gilt für <strong>jeden</strong> Server, den das Plugin
+anlegt, und schlägt jeden anderen Wert – auch den des Testservers. <code>bootstrapProperties</code>
+schreibt die Werte in die <code>bootstrap.properties</code> eines Servers. Sie gelten nur für ihn und
+schlagen das <code>defaultValue</code> in der <code>server.xml</code>.</p>
+</blockquote>
+</details>
+<details class="skr-tabs__panel" name="werte">
+<summary>WildFly</summary>
+<p>Die URL der Datenbank kommt schon von außen (<code>-Ddb.url</code>). Nimm im Profil <code>wildfly</code> unter
+<code>java-opts</code> auch den Port aus der POM:</p>
+<pre><code class="language-xml">&lt;!-- The same port as with Liberty --&gt;
+&lt;java-opt&gt;-Djboss.http.port=${http.port}&lt;/java-opt&gt;
+</code></pre>
+</details>
+</div>
+<h3 id="einen-eigenen-server-für-mvn-verify-starten" aria-labelledby="skr-label-einen-eigenen-server-für-mvn-verify-starten"><span id="skr-label-einen-eigenen-server-für-mvn-verify-starten">Einen eigenen Server für mvn verify starten</span><a class="skr-heading-anchor" href="#einen-eigenen-server-für-mvn-verify-starten" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
+<div class="skr-tabs" data-skr-tabs-group="server">
+<details class="skr-tabs__panel" name="testserver" open>
+<summary>Open Liberty</summary>
+<p>Gib im Profil <code>liberty</code> den Ausführungen <code>start-server</code> und <code>stop-server</code> einen eigenen
+Server, <code>testServer</code>, und dem Start dessen Werte:</p>
+<pre><code class="language-xml">&lt;!-- mvn verify: start a server of its own before the integration
+     tests, stop it afterwards. Dev mode takes the first execution
+     of each goal - runnable-jar, not this one. --&gt;
+&lt;execution&gt;
+  &lt;id&gt;start-server&lt;/id&gt;
+  &lt;phase&gt;pre-integration-test&lt;/phase&gt;
+  &lt;goals&gt;
+    &lt;goal&gt;create&lt;/goal&gt;
+    &lt;goal&gt;install-feature&lt;/goal&gt;
+    &lt;goal&gt;deploy&lt;/goal&gt;
+    &lt;goal&gt;start&lt;/goal&gt;
+  &lt;/goals&gt;
+  &lt;configuration&gt;
+    &lt;serverName&gt;testServer&lt;/serverName&gt;
+    &lt;bootstrapProperties&gt;
+      &lt;http.port&gt;${test.http.port}&lt;/http.port&gt;
+      &lt;https.port&gt;${test.https.port}&lt;/https.port&gt;
+      &lt;db.url&gt;${test.db.url}&lt;/db.url&gt;
+    &lt;/bootstrapProperties&gt;
+  &lt;/configuration&gt;
+&lt;/execution&gt;
+&lt;execution&gt;
+  &lt;id&gt;stop-server&lt;/id&gt;
+  &lt;phase&gt;post-integration-test&lt;/phase&gt;
+  &lt;goals&gt;
+    &lt;goal&gt;stop&lt;/goal&gt;
+  &lt;/goals&gt;
+  &lt;configuration&gt;
+    &lt;serverName&gt;testServer&lt;/serverName&gt;
+  &lt;/configuration&gt;
+&lt;/execution&gt;
+</code></pre>
+<blockquote>
+<p><strong>Hinweis:</strong> Die <code>bootstrapProperties</code> der Ausführung ersetzen die gleichnamigen Werte aus
+der <code>configuration</code> des Plugins; die übrigen bleiben. Der Testserver liegt neben dem des
+Dev-Modus unter <code>target/liberty/wlp/usr/servers/testServer</code>.</p>
+</blockquote>
+</details>
+<details class="skr-tabs__panel" name="testserver">
+<summary>WildFly</summary>
+<p>Gib im Profil <code>wildfly</code> den Ausführungen <code>start-server</code> und <code>stop-server</code> den Verwaltungsport
+des Testservers und dem Start dessen Werte:</p>
+<pre><code class="language-xml">&lt;execution&gt;
+  &lt;id&gt;start-server&lt;/id&gt;
+  &lt;phase&gt;pre-integration-test&lt;/phase&gt;
+  &lt;goals&gt;
+    &lt;goal&gt;start&lt;/goal&gt;
+  &lt;/goals&gt;
+  &lt;configuration&gt;
+    &lt;!-- Maven controls the test server through this port --&gt;
+    &lt;port&gt;${test.management.port}&lt;/port&gt;
+    &lt;!-- Replaces the java-opts above: the ports and the
+         database of the test server --&gt;
+    &lt;java-opts combine.self=&quot;override&quot;&gt;
+      &lt;java-opt&gt;-Djboss.http.port=${test.http.port}&lt;/java-opt&gt;
+      &lt;java-opt&gt;-Djboss.https.port=${test.https.port}&lt;/java-opt&gt;
+      &lt;java-opt&gt;-Djboss.management.http.port=${test.management.port}&lt;/java-opt&gt;
+      &lt;java-opt&gt;-Ddb.url=${test.db.url}&lt;/java-opt&gt;
+    &lt;/java-opts&gt;
+  &lt;/configuration&gt;
+&lt;/execution&gt;
+&lt;execution&gt;
+  &lt;id&gt;stop-server&lt;/id&gt;
+  &lt;phase&gt;post-integration-test&lt;/phase&gt;
+  &lt;goals&gt;
+    &lt;goal&gt;shutdown&lt;/goal&gt;
+  &lt;/goals&gt;
+  &lt;configuration&gt;
+    &lt;port&gt;${test.management.port}&lt;/port&gt;
+  &lt;/configuration&gt;
+&lt;/execution&gt;
+</code></pre>
+<blockquote>
+<p><strong>Hinweis:</strong> Ohne <code>combine.self=&quot;override&quot;</code> mischt Maven die Liste der Ausführung mit der
+aus der <code>configuration</code> des Plugins – dann stünden die Ports zweimal da.</p>
+</blockquote>
+</details>
+</div>
+<h3 id="die-tests-im-build-gegen-den-testserver-richten" aria-labelledby="skr-label-die-tests-im-build-gegen-den-testserver-richten"><span id="skr-label-die-tests-im-build-gegen-den-testserver-richten">Die Tests im Build gegen den Testserver richten</span><a class="skr-heading-anchor" href="#die-tests-im-build-gegen-den-testserver-richten" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
+<p>Lösch in der POM im <code>pluginManagement</code> an Failsafe die <code>configuration</code> mit den
+<code>systemPropertyVariables</code> – die Adressen des Dev-Modus stehen jetzt in <code>it.properties</code>.</p>
+<p>Ersetze unter <code>plugins</code> die Ausführung von Failsafe durch zwei:</p>
+<pre><code class="language-xml">&lt;executions&gt;
+  &lt;!-- Liberty's dev mode takes the configuration of the first
+       execution with the goal integration-test. This one is bound
+       to no phase: dev mode tests against its own server, with the
+       addresses from it.properties - like the IDE. --&gt;
+  &lt;execution&gt;
+    &lt;id&gt;dev-mode&lt;/id&gt;
+    &lt;phase&gt;none&lt;/phase&gt;
+    &lt;goals&gt;
+      &lt;goal&gt;integration-test&lt;/goal&gt;
+    &lt;/goals&gt;
+  &lt;/execution&gt;
+  &lt;!-- mvn verify: the tests against the test server --&gt;
+  &lt;execution&gt;
+    &lt;id&gt;test-server&lt;/id&gt;
+    &lt;goals&gt;
+      &lt;goal&gt;integration-test&lt;/goal&gt;
+      &lt;goal&gt;verify&lt;/goal&gt;
+    &lt;/goals&gt;
+    &lt;configuration&gt;
+      &lt;systemPropertyVariables&gt;
+        &lt;app.url&gt;http://localhost:${test.http.port}&lt;/app.url&gt;
+        &lt;db.url&gt;${test.db.url}&lt;/db.url&gt;
+      &lt;/systemPropertyVariables&gt;
+    &lt;/configuration&gt;
+  &lt;/execution&gt;
+&lt;/executions&gt;
+</code></pre>
+<blockquote>
+<p><strong>Hinweis:</strong> Der Dev-Modus von Open Liberty startet die Tests mit Failsafe und nimmt dafür
+die Konfiguration der <strong>ersten</strong> Ausführung, die das Ziel <code>integration-test</code> nennt – an
+welche Phase sie gebunden ist, prüft er nicht. Ohne <code>dev-mode</code> liefen die Tests im
+Dev-Modus gegen den Testserver, und der läuft dann nicht. Er meldet die Wahl als Warnung:
+<code>default to &quot;dev-mode&quot; execution</code>. Unter WildFly schadet die Ausführung nicht; sein
+Dev-Modus startet keine Tests.</p>
+</blockquote>
+<h3 id="den-build-neben-dem-dev-modus-laufen-lassen" aria-labelledby="skr-label-den-build-neben-dem-dev-modus-laufen-lassen"><span id="skr-label-den-build-neben-dem-dev-modus-laufen-lassen">Den Build neben dem Dev-Modus laufen lassen</span><a class="skr-heading-anchor" href="#den-build-neben-dem-dev-modus-laufen-lassen" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
+<div class="skr-tabs" data-skr-tabs-group="server">
+<details class="skr-tabs__panel" name="parallel" open>
+<summary>Open Liberty</summary>
+<p>Starte den Dev-Modus neu – die <code>server.xml</code> und die POM haben sich geändert:</p>
+<pre><code class="language-bash">mvn liberty:dev
+</code></pre>
+<p>Lass ihn laufen und führe in einem zweiten Terminal den Build mit allen Tests aus:</p>
+<pre><code class="language-bash">mvn verify
+</code></pre>
+<p>Drück danach im Dev-Modus die Eingabetaste. Die Tests laufen jetzt gegen den Server des
+Dev-Modus, auf Port 9080.</p>
+</details>
+<details class="skr-tabs__panel" name="parallel">
+<summary>WildFly</summary>
+<p>Starte den Dev-Modus neu – die POM hat sich geändert:</p>
+<pre><code class="language-bash">mvn -Pwildfly wildfly:dev
+</code></pre>
+<p>Lass ihn laufen und führe in einem zweiten Terminal den Build mit allen Tests aus:</p>
+<pre><code class="language-bash">mvn -Pwildfly verify
+</code></pre>
+</details>
+</div>
+<p>Sieh nach, welche Datenbanken unter <code>target</code> liegen – <code>ticketdb</code> für den Dev-Modus,
+<code>ticketdb-test</code> für den Build:</p>
+<pre><code class="language-bash">ls target
+</code></pre>
+<h3 id="die-testdatenbank-bei-jedem-lauf-frisch-anlegen-erweiterung" aria-labelledby="skr-label-die-testdatenbank-bei-jedem-lauf-frisch-anlegen-erweiterung"><span id="skr-label-die-testdatenbank-bei-jedem-lauf-frisch-anlegen-erweiterung">Die Testdatenbank bei jedem Lauf frisch anlegen (Erweiterung)</span><a class="skr-heading-anchor" href="#die-testdatenbank-bei-jedem-lauf-frisch-anlegen-erweiterung" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
+<p>Die Datei <code>target/ticketdb-test</code> wächst mit jedem Lauf. Lass sie vor dem Start des
+Testservers löschen. Ergänze die Version des
+<a href="https://central.sonatype.com/artifact/org.apache.maven.plugins/maven-clean-plugin"><code>maven-clean-plugin</code></a>
+als Property – erprobt ist die angegebene:</p>
+<pre><code class="language-xml">&lt;maven-clean-plugin.version&gt;3.5.0&lt;/maven-clean-plugin.version&gt;
+</code></pre>
+<p>Ergänze das Plugin mit seiner Version im <code>pluginManagement</code>:</p>
+<pre><code class="language-xml">&lt;plugin&gt;
+  &lt;groupId&gt;org.apache.maven.plugins&lt;/groupId&gt;
+  &lt;artifactId&gt;maven-clean-plugin&lt;/artifactId&gt;
+  &lt;version&gt;${maven-clean-plugin.version}&lt;/version&gt;
+&lt;/plugin&gt;
+</code></pre>
+<p>Binde es unter <code>plugins</code> ein – außerhalb der Profile, für beide Server:</p>
+<pre><code class="language-xml">&lt;!-- mvn verify: a fresh database for the test server on every run --&gt;
+&lt;plugin&gt;
+  &lt;groupId&gt;org.apache.maven.plugins&lt;/groupId&gt;
+  &lt;artifactId&gt;maven-clean-plugin&lt;/artifactId&gt;
+  &lt;executions&gt;
+    &lt;execution&gt;
+      &lt;id&gt;delete-test-db&lt;/id&gt;
+      &lt;phase&gt;pre-integration-test&lt;/phase&gt;
+      &lt;goals&gt;
+        &lt;goal&gt;clean&lt;/goal&gt;
+      &lt;/goals&gt;
+      &lt;configuration&gt;
+        &lt;excludeDefaultDirectories&gt;true&lt;/excludeDefaultDirectories&gt;
+        &lt;filesets&gt;
+          &lt;fileset&gt;
+            &lt;directory&gt;${project.build.directory}&lt;/directory&gt;
+            &lt;includes&gt;
+              &lt;include&gt;ticketdb-test.*&lt;/include&gt;
+            &lt;/includes&gt;
+          &lt;/fileset&gt;
+        &lt;/filesets&gt;
+      &lt;/configuration&gt;
+    &lt;/execution&gt;
+  &lt;/executions&gt;
+&lt;/plugin&gt;
+</code></pre>
+<blockquote>
+<p><strong>Hinweis:</strong> <code>excludeDefaultDirectories</code> lässt den Rest von <code>target</code> stehen – sonst löschte
+das Plugin mitten im Build das gebaute WAR.</p>
+</blockquote>
+<p>Führe den Build zweimal hintereinander aus; in der Ausgabe steht jeweils vor dem Start des
+Testservers <code>Deleting …</code>.</p>
+<div class="skr-didaktikon-guide-review" data-skr-slot="guide.review">
+<h2 id="reflexionsfragen" aria-labelledby="skr-label-reflexionsfragen"><span id="skr-label-reflexionsfragen">Reflexionsfragen</span><a class="skr-heading-anchor" href="#reflexionsfragen" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h2>
+<div class="skr-didaktikon-reflective-questions" data-skr-field="didaktikon.reflective_questions">
+<ol>
+<li>Was gewinnst Du, wenn der Build einen eigenen Server mit eigener Datenbank startet – und warum sollen die Tests trotzdem robust gegen vorhandene Daten bleiben?</li>
+<li>Warum stehen die Adressen für den Dev-Modus in einer Datei unter <code>src/test/resources</code> und nicht in der Konfiguration von Failsafe?</li>
+<li>Warum löscht der Build die Datei der Testdatenbank, statt in der <code>persistence.xml</code> die Tabellen mit <code>drop-and-create</code> bei jedem Start neu anlegen zu lassen?</li>
+</ol>
+</div>
+</div>
+
+    </main><aside class="skr-guide-sidebar">
+  <details class="skr-guide-side skr-guide-side--toc skr-fold" data-skr-toc-box
+           data-skr-toc-limit="12" open>
+    <summary class="skr-guide-side__label">Auf dieser Seite</summary>
+    <nav class="skr-toc skr-fold__body" data-skr-toc aria-label="Inhaltsverzeichnis"><a href="#user-story">User Story</a><a href="#lernziele">Lernziele</a><a href="#definition-of-done">Definition of Done</a><a href="#arbeitsschritte">Arbeitsschritte</a><a href="#die-adressen-der-tests-in-eine-datei-legen" class="skr-toc--h3">Die Adressen der Tests in eine Datei legen</a><a href="#ports-und-datenbank-je-server-von-außen-setzen" class="skr-toc--h3">Ports und Datenbank je Server von außen setzen</a><a href="#einen-eigenen-server-für-mvn-verify-starten" class="skr-toc--h3">Einen eigenen Server für mvn verify starten</a><a href="#die-tests-im-build-gegen-den-testserver-richten" class="skr-toc--h3">Die Tests im Build gegen den Testserver richten</a><a href="#den-build-neben-dem-dev-modus-laufen-lassen" class="skr-toc--h3">Den Build neben dem Dev-Modus laufen lassen</a><a href="#die-testdatenbank-bei-jedem-lauf-frisch-anlegen-erweiterung" class="skr-toc--h3">Die Testdatenbank bei jedem Lauf frisch anlegen (Erweiterung)</a><a href="#reflexionsfragen">Reflexionsfragen</a></nav>
+  </details>
+  <section class="skr-guide-side skr-guide-side--bordered skr-guide-progress" data-skr-card="skriptorium.progress"
+           aria-labelledby="skr-card-skriptorium-progress" data-skr-progress-text="{done} / {total} erledigt">
+    <div class="skr-guide-side__label" id="skr-card-skriptorium-progress">Fortschritt</div>
+    <div class="skr-guide-side__body">
+      <div class="skr-guide-progress__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="skr-card-skriptorium-progress"><div class="skr-guide-progress__fill"></div></div>
+      <div class="skr-guide-progress__text" aria-live="polite">0 / 9 erledigt</div>
+    </div>
+  </section>
+  <template data-skr-sidebar-cards></template>
+  <div class="skr-guide-side skr-guide-side--bordered">
+    <div class="skr-guide-side__label">Weiterführende Informationen</div>
+    <div class="skr-guide-side__links">
+      <a href="https://github.com/OpenLiberty/ci.maven/blob/main/docs/common-server-parameters.md" target="_blank" rel="noopener"><span>liberty-maven-plugin: gemeinsame Parameter (serverName, bootstrapProperties)</span></a>
+      <a href="https://github.com/OpenLiberty/ci.maven/blob/main/docs/dev.md" target="_blank" rel="noopener"><span>liberty-maven-plugin: Dev-Modus und seine Parameter</span></a>
+      <a href="https://openliberty.io/docs/latest/reference/config/server-configuration-overview.html" target="_blank" rel="noopener"><span>Open Liberty: Konfigurationsvariablen in der server.xml</span></a>
+      <a href="https://docs.wildfly.org/wildfly-maven-plugin/" target="_blank" rel="noopener"><span>WildFly Maven Plugin: Dokumentation</span></a>
+      <a href="https://maven.apache.org/surefire/maven-failsafe-plugin/" target="_blank" rel="noopener"><span>Maven Failsafe Plugin</span></a>
+      <a href="https://maven.apache.org/plugins/maven-resources-plugin/examples/filter.html" target="_blank" rel="noopener"><span>Maven Resources Plugin: Filtering</span></a>
+      <a href="https://maven.apache.org/plugins/maven-clean-plugin/examples/delete_additional_files.html" target="_blank" rel="noopener"><span>Maven Clean Plugin: weitere Dateien löschen</span></a>
+    </div>
+  </div>
+</aside>
+
+  </div>
+  <div class="skr-print-contact" aria-hidden="true">
+  <span>Kontakt: https://atvantage-academy.github.io/academy-online/</span>
+  <span>academy@atvantage.com</span>
+</div>
+
+<footer class="skr-footer">
+  <div class="skr-footer__grid">
+    <div><strong>ATVANTAGE Academy</strong>
+      <p>Schulungen im Bereich „Java SE“</p>
+    </div><div>
+      <strong>Kontakt</strong>
+      <p><a href="https://atvantage-academy.github.io/academy-online/" target="_blank" rel="noopener">Website</a><br><a href="mailto:academy@atvantage.com">academy@atvantage.com</a><br>
+      </p>
+    </div>
+  </div>
+  <div class="skr-footer__legal">
+    © <span data-skr-year>2026</span> ATVANTAGE
+  </div>
+</footer>
+
+</body>
+</html>

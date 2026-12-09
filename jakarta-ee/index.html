@@ -43,7 +43,7 @@
 <script src="../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../" data-index="../skriptorium/search/de.json?v=e77f1eca" defer></script>
+        data-base="../" data-index="../skriptorium/search/de.json?v=d333ff3e" defer></script>
 <link rel="stylesheet" href="../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../themes/atvantage/assets/icon-180.png">
@@ -97,7 +97,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../skriptorium/search/de.json?v=e77f1eca"
+     data-index="../skriptorium/search/de.json?v=d333ff3e"
      data-base="../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -249,6 +249,7 @@ und von Übung zu Übung weiterbaust.</p>
 <li><a class="skr-doclink skr-doclink--exercise" href="../jakarta-ee/onion-schichten/issue.html">Die Ticket-App in die Schichten der Onion Architecture schneiden</a></li>
 <li><a class="skr-doclink skr-doclink--exercise" href="../jakarta-ee/onion-dependency-inversion/issue.html">Die Abhängigkeit zur Persistenz umdrehen und die Domäne mit Mockito testen</a></li>
 <li><a class="skr-doclink skr-doclink--exercise" href="../jakarta-ee/onion-modell-je-schicht/issue.html">Jeder Schicht der Ticket-App ihr eigenes Modell geben</a></li>
+<li><a class="skr-doclink skr-doclink--exercise" href="../jakarta-ee/tests-cdi-container/issue.html">Den TicketService mit weld-junit5 im CDI-Container testen</a></li>
 </ul>
 </div>
 <div class="skr-didaktikon-materials__col">
@@ -274,13 +275,13 @@ und von Übung zu Übung weiterbaust.</p>
 </div>
 <div class="skr-didaktikon-materials__topic">
 <h3 id="clean-code" aria-labelledby="skr-label-clean-code"><span id="skr-label-clean-code">Clean Code</span><a class="skr-heading-anchor" href="#clean-code" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
-<p>Modularer, schlanker Code: eigene Constraints, Interceptors für Laufzeitmessung und Ereignisse, Repositories mit Jakarta Data – optional MapStruct und Lombok.</p>
+<p>Modularer, schlanker Code: eigene Constraints, ein Interceptor für die Laufzeitmessung, Repositories mit Jakarta Data – optional MapStruct und Lombok.</p>
 <div class="skr-didaktikon-materials">
 <div class="skr-didaktikon-materials__col skr-didaktikon-materials__col--exercises">
 <p class="skr-didaktikon-materials__head">Übungen</p>
 <ul>
 <li><a class="skr-doclink skr-doclink--exercise" href="../jakarta-ee/eigene-constraints/issue.html">Eigene Constraints für Titel und Fälligkeit bauen und ohne Server testen</a></li>
-<li><a class="skr-doclink skr-doclink--exercise" href="../jakarta-ee/interceptors/issue.html">Laufzeit messen und Ereignisse feuern mit Interceptors</a></li>
+<li><a class="skr-doclink skr-doclink--exercise" href="../jakarta-ee/interceptors/issue.html">Laufzeit messen mit einem Interceptor</a></li>
 <li><a class="skr-doclink skr-doclink--exercise" href="../jakarta-ee/jakarta-data/issue.html">Die Abfragen der Ticket-App durch ein Jakarta-Data-Repository ersetzen</a></li>
 <li><a class="skr-doclink skr-doclink--exercise" href="../jakarta-ee/mapstruct-lombok/issue.html">Getter, Setter und Mapper mit Lombok und MapStruct erzeugen</a></li>
 </ul>
@@ -315,6 +316,21 @@ und von Übung zu Übung weiterbaust.</p>
 <ul>
 <li><a class="skr-doclink skr-doclink--visualization" href="../shared/zwoelf-faktoren/zwoelf-faktoren.html">Die zwölf Faktoren – und welche im Container zählen</a></li>
 <li><a class="skr-doclink skr-doclink--visualization" href="../shared/microprofile/microprofile.html">MicroProfile</a></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="skr-didaktikon-materials__topic">
+<h3 id="vertiefungen" aria-labelledby="skr-label-vertiefungen"><span id="skr-label-vertiefungen">Vertiefungen</span><a class="skr-heading-anchor" href="#vertiefungen" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
+<p>Für Schnelle und zum Nacharbeiten: Enums mit eigenem Converter speichern, Fehler der REST-API nach RFC 9457, Ereignisse mit einem Interceptor feuern, Integrationstests gegen einen eigenen Server.</p>
+<div class="skr-didaktikon-materials">
+<div class="skr-didaktikon-materials__col skr-didaktikon-materials__col--exercises">
+<p class="skr-didaktikon-materials__head">Übungen</p>
+<ul>
+<li><a class="skr-doclink skr-doclink--exercise" href="../jakarta-ee/enum-converter/issue.html">Vertiefung: Enums mit eigenem Converter speichern</a></li>
+<li><a class="skr-doclink skr-doclink--exercise" href="../jakarta-ee/problem-details/issue.html">Vertiefung: Fehler der REST-API nach RFC 9457 beschreiben</a></li>
+<li><a class="skr-doclink skr-doclink--exercise" href="../jakarta-ee/interceptor-ereignisse/issue.html">Vertiefung: Ereignisse mit einem Interceptor feuern</a></li>
+<li><a class="skr-doclink skr-doclink--exercise" href="../jakarta-ee/eigener-testserver/issue.html">Vertiefung: Integrationstests gegen einen eigenen Server</a></li>
 </ul>
 </div>
 </div>
