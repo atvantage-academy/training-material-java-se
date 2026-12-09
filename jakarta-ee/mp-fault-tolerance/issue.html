@@ -43,7 +43,7 @@
 <script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=a23c28f8" defer></script>
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=e77f1eca" defer></script>
 <link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
@@ -98,7 +98,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=a23c28f8"
+     data-index="../../skriptorium/search/de.json?v=e77f1eca"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -694,6 +694,7 @@ beiden Richtungen des <code>TicketDtoMapper</code>.</p>
 <pre><code class="language-java">package de.schulung.tickets.boundary.rest;
 
 import de.schulung.tickets.domain.UnknownAssigneeException;
+import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.ext.ExceptionMapper;
 import jakarta.ws.rs.ext.Provider;
@@ -701,25 +702,29 @@ import jakarta.ws.rs.ext.Provider;
 import java.util.List;
 
 /**
- * An unknown assignee is an invalid request: 400 with the field, like a failed validation.
+ * An unknown assignee is an invalid request: 400 with the field,
+ * like a failed validation.
  */
 @Provider
-public class UnknownAssigneeExceptionMapper implements ExceptionMapper&lt;UnknownAssigneeException&gt; {
+public class UnknownAssigneeExceptionMapper
+    implements ExceptionMapper&lt;UnknownAssigneeException&gt; {
 
   @Override
   public Response toResponse(UnknownAssigneeException exception) {
-    Problem problem = new Problem(
-        &quot;about:blank&quot;,
+    ValidationErrorDto error = new ValidationErrorDto(
         &quot;Invalid ticket&quot;,
-        Response.Status.BAD_REQUEST.getStatusCode(),
-        exception.getMessage(),
-        List.of(new Problem.Violation(&quot;assignee&quot;, &quot;unbekannter Benutzer&quot;))
+        List.of(new ValidationErrorDto.Violation(
+            &quot;assignee&quot;,
+            &quot;unbekannter Benutzer&quot;
+        ))
     );
-    return Response.status(Response.Status.BAD_REQUEST)
-        .type(Problem.MEDIA_TYPE)
-        .entity(problem)
+    return Response
+        .status(Response.Status.BAD_REQUEST)
+        .type(MediaType.APPLICATION_JSON)
+        .entity(error)
         .build();
   }
+
 }
 </code></pre>
 </details>

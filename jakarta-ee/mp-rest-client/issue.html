@@ -43,7 +43,7 @@
 <script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=a23c28f8" defer></script>
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=e77f1eca" defer></script>
 <link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
@@ -98,7 +98,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=a23c28f8"
+     data-index="../../skriptorium/search/de.json?v=e77f1eca"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -174,7 +174,7 @@
 <ul>
 <li>Du rufst einen anderen Dienst mit einem typsicheren Client von MicroProfile REST Client auf und konfigurierst seine Adresse über MicroProfile Config.</li>
 <li>Du definierst in der Domäne ein Interface für das, was sie vom anderen Dienst braucht, und setzt es in einem äußeren Ring um.</li>
-<li>Du übersetzt eine Ausnahme der Domäne in eine Fehlerantwort nach RFC 9457.</li>
+<li>Du übersetzt eine Ausnahme der Domäne in dieselbe Fehlerantwort wie bei einer gescheiterten Validierung.</li>
 <li>Du testest die Regel ohne Server mit Mockito und gegen den laufenden Server mit WireMock statt des echten Dienstes.</li>
 </ul>
 </div>
@@ -656,12 +656,12 @@ der Server.</p>
 <li><code>TicketDtoMapper</code> (beide Richtungen).</li>
 </ul>
 <p>Leg in <code>boundary.rest</code> den <code>UnknownAssigneeExceptionMapper</code> an. Er antwortet mit 400 und einem
-<code>Problem</code> mit dem Titel „Invalid ticket“, der Meldung der Ausnahme als <code>detail</code> und einer
-Verletzung am Feld <code>assignee</code> mit der Meldung „unbekannter Benutzer“.</p>
+<code>ValidationErrorDto</code> mit dem Titel „Invalid ticket“ und einer Verletzung am Feld <code>assignee</code>
+mit der Meldung „unbekannter Benutzer“.</p>
 <blockquote>
 <p><strong>Hinweis:</strong> Der Aufbau ist derselbe wie beim <code>ExceptionMapper</code> für die
-<code>ConstraintViolationException</code>: <code>@Provider</code>, <code>implements ExceptionMapper&lt;…&gt;</code>, Antwort mit
-<code>Problem.MEDIA_TYPE</code>.</p>
+<code>ConstraintViolationException</code>: <code>@Provider</code>, <code>implements ExceptionMapper&lt;…&gt;</code>, Antwort als
+<code>MediaType.APPLICATION_JSON</code>.</p>
 </blockquote>
 <blockquote>
 <p><strong>Hinweis:</strong> Die Tabelle <code>TICKET</code> gibt es schon, und <code>create</code> in der <code>persistence.xml</code> legt

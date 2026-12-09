@@ -42,7 +42,7 @@
 <script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=a23c28f8" defer></script>
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=e77f1eca" defer></script>
 <link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
@@ -68,7 +68,7 @@
   <div class="skr-stage__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=a23c28f8"
+     data-index="../../skriptorium/search/de.json?v=e77f1eca"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -455,9 +455,10 @@ class LogPerformanceInterceptorTest {
   void callIsLoggedWithMethodName() {
     String result = bean.work();
 
-    // the interceptor passes the result through
-    assertEquals(&quot;done&quot;, result);
-    assertEquals(1, records.size());
+    assertThat(result)
+        .isEqualTo(&quot;done&quot;); // the interceptor passes the result through
+    assertThat(records)
+        .hasSize(1);
   }
 }
 </code></pre>
@@ -488,7 +489,8 @@ Persistence Provider im Test ist nicht unbedingt der des Servers. Der CDI-Contai
 der Test nennt.</p>
 <h4 id="c-kurs">Im Kurs</h4>
 <p>Nach der Dependency Inversion (<code>TicketServiceWeldTest</code> neben dem Unit-Test,
-zum Vergleich) und im Modul <em>Interceptors</em>. Den Test der Persistenz mit JPA-Container zeigt
+zum Vergleich), im Modul <em>CDI Events</em> (ein Beobachter nur für den Test sammelt die
+Ereignisse) und im Modul <em>Interceptors</em>. Den Test der Persistenz mit JPA-Container zeigt
 die Musterlösung nicht.</p>
 </div>
 </details>

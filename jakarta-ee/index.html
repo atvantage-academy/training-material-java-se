@@ -43,7 +43,7 @@
 <script src="../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../" data-index="../skriptorium/search/de.json?v=a23c28f8" defer></script>
+        data-base="../" data-index="../skriptorium/search/de.json?v=e77f1eca" defer></script>
 <link rel="stylesheet" href="../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../themes/atvantage/assets/icon-180.png">
@@ -97,7 +97,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../skriptorium/search/de.json?v=a23c28f8"
+     data-index="../skriptorium/search/de.json?v=e77f1eca"
      data-base="../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -167,8 +167,9 @@
 <p>Willkommen! In diesen fünf Tagen baust Du eine Ticket-App – Tickets wie bei GitHub Issues,
 nur schlanker – mit Jakarta EE und MicroProfile auf Open Liberty. Zuerst bringst Du sie
 pragmatisch zum Laufen, mit Servlets, JSP, CDI und einer Datenbank. Dann sicherst Du sie mit
-Tests ab, schneidest sie sauber nach Onion Architecture und bietest sie als REST-API an, die
-ein fertiges Frontend sofort nutzt.</p>
+Tests ab und schneidest sie sauber nach Onion Architecture. Auf der neuen Architektur bietest
+Du sie als REST-API an, die ein fertiges Frontend sofort nutzt, und machst den Code mit eigenen
+Constraints, Interceptors und Jakarta Data schlank.</p>
 <p>Alle Übungen laufen in <strong>einem eigenen Maven-Projekt</strong>, das Du am ersten Vormittag anlegst
 und von Übung zu Übung weiterbaust.</p>
 <div class="skr-didaktikon-content-after" data-skr-slot="content.after">
@@ -239,8 +240,8 @@ und von Übung zu Übung weiterbaust.</p>
 </div>
 </div>
 <div class="skr-didaktikon-materials__topic">
-<h3 id="clean-code-onion-architecture-und-modularer-code" aria-labelledby="skr-label-clean-code-onion-architecture-und-modularer-code"><span id="skr-label-clean-code-onion-architecture-und-modularer-code">Clean Code: Onion Architecture und modularer Code</span><a class="skr-heading-anchor" href="#clean-code-onion-architecture-und-modularer-code" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
-<p>Die Anwendung in drei Schritten nach Onion Architecture schneiden, die Domäne als Schicht testen, eigene Constraints, Interceptors und Repositories mit Jakarta Data.</p>
+<h3 id="clean-architecture--umbau" aria-labelledby="skr-label-clean-architecture--umbau"><span id="skr-label-clean-architecture--umbau">Clean Architecture – Umbau</span><a class="skr-heading-anchor" href="#clean-architecture--umbau" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
+<p>Die Anwendung in drei Schritten nach Onion Architecture schneiden: Schichten, Abhängigkeiten umdrehen, ein Modell je Schicht – mit der Domäne als Schicht im Test.</p>
 <div class="skr-didaktikon-materials">
 <div class="skr-didaktikon-materials__col skr-didaktikon-materials__col--exercises">
 <p class="skr-didaktikon-materials__head">Übungen</p>
@@ -248,30 +249,47 @@ und von Übung zu Übung weiterbaust.</p>
 <li><a class="skr-doclink skr-doclink--exercise" href="../jakarta-ee/onion-schichten/issue.html">Die Ticket-App in die Schichten der Onion Architecture schneiden</a></li>
 <li><a class="skr-doclink skr-doclink--exercise" href="../jakarta-ee/onion-dependency-inversion/issue.html">Die Abhängigkeit zur Persistenz umdrehen und die Domäne mit Mockito testen</a></li>
 <li><a class="skr-doclink skr-doclink--exercise" href="../jakarta-ee/onion-modell-je-schicht/issue.html">Jeder Schicht der Ticket-App ihr eigenes Modell geben</a></li>
-<li><a class="skr-doclink skr-doclink--exercise" href="../jakarta-ee/eigene-constraints/issue.html">Eigene Constraints für Titel und Fälligkeit bauen und ohne Server testen</a></li>
-<li><a class="skr-doclink skr-doclink--exercise" href="../jakarta-ee/interceptors/issue.html">Die Laufzeit der Service-Methoden mit einem Interceptor messen</a></li>
-<li><a class="skr-doclink skr-doclink--exercise" href="../jakarta-ee/jakarta-data/issue.html">Die Abfragen der Ticket-App durch ein Jakarta-Data-Repository ersetzen</a></li>
 </ul>
 </div>
 <div class="skr-didaktikon-materials__col">
 <p class="skr-didaktikon-materials__head">Zum Nachschlagen</p>
 <ul>
 <li><a class="skr-doclink skr-doclink--visualization" href="../shared/dependency-injection/dependency-injection.html">Dependency Injection und Mocks</a></li>
-<li><a class="skr-doclink skr-doclink--visualization" href="../shared/annotationen/annotationen.html">Eigene Annotationen</a></li>
-<li><a class="skr-doclink skr-doclink--visualization" href="../shared/dynamic-proxy/dynamic-proxy.html">Dynamic Proxy</a></li>
 </ul>
 </div>
 </div>
 </div>
 <div class="skr-didaktikon-materials__topic">
-<h3 id="rest-apis-mit-jakarta-rest" aria-labelledby="skr-label-rest-apis-mit-jakarta-rest"><span id="skr-label-rest-apis-mit-jakarta-rest">REST-APIs mit Jakarta REST</span><a class="skr-heading-anchor" href="#rest-apis-mit-jakarta-rest" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
-<p>Die vorgegebene OpenAPI umsetzen: Tickets lesen und anlegen als zweite Boundary neben den Servlets – mit Fehlern nach RFC 9457 und CORS für das Frontend.</p>
+<h3 id="clean-architecture--erweiterung" aria-labelledby="skr-label-clean-architecture--erweiterung"><span id="skr-label-clean-architecture--erweiterung">Clean Architecture – Erweiterung</span><a class="skr-heading-anchor" href="#clean-architecture--erweiterung" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
+<p>Die neue Architektur trägt: eine REST-API als zweite Boundary für das vorgegebene Frontend und CDI Events, auf die eine neue Schicht infrastructure reagiert.</p>
 <div class="skr-didaktikon-materials">
 <div class="skr-didaktikon-materials__col skr-didaktikon-materials__col--exercises">
 <p class="skr-didaktikon-materials__head">Übungen</p>
 <ul>
-<li><a class="skr-doclink skr-doclink--exercise" href="../jakarta-ee/rest-lesen/issue.html">Tickets nach der OpenAPI als REST-Ressource anbieten</a></li>
-<li><a class="skr-doclink skr-doclink--exercise" href="../jakarta-ee/rest-anlegen/issue.html">Tickets über die REST-API anlegen und Fehler nach RFC 9457 melden</a></li>
+<li><a class="skr-doclink skr-doclink--exercise" href="../jakarta-ee/rest/issue.html">Tickets über eine REST-API lesen und anlegen</a></li>
+<li><a class="skr-doclink skr-doclink--exercise" href="../jakarta-ee/cdi-events/issue.html">Neue Tickets mit einem CDI-Event protokollieren</a></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="skr-didaktikon-materials__topic">
+<h3 id="clean-code" aria-labelledby="skr-label-clean-code"><span id="skr-label-clean-code">Clean Code</span><a class="skr-heading-anchor" href="#clean-code" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
+<p>Modularer, schlanker Code: eigene Constraints, Interceptors für Laufzeitmessung und Ereignisse, Repositories mit Jakarta Data – optional MapStruct und Lombok.</p>
+<div class="skr-didaktikon-materials">
+<div class="skr-didaktikon-materials__col skr-didaktikon-materials__col--exercises">
+<p class="skr-didaktikon-materials__head">Übungen</p>
+<ul>
+<li><a class="skr-doclink skr-doclink--exercise" href="../jakarta-ee/eigene-constraints/issue.html">Eigene Constraints für Titel und Fälligkeit bauen und ohne Server testen</a></li>
+<li><a class="skr-doclink skr-doclink--exercise" href="../jakarta-ee/interceptors/issue.html">Laufzeit messen und Ereignisse feuern mit Interceptors</a></li>
+<li><a class="skr-doclink skr-doclink--exercise" href="../jakarta-ee/jakarta-data/issue.html">Die Abfragen der Ticket-App durch ein Jakarta-Data-Repository ersetzen</a></li>
+<li><a class="skr-doclink skr-doclink--exercise" href="../jakarta-ee/mapstruct-lombok/issue.html">Getter, Setter und Mapper mit Lombok und MapStruct erzeugen</a></li>
+</ul>
+</div>
+<div class="skr-didaktikon-materials__col">
+<p class="skr-didaktikon-materials__head">Zum Nachschlagen</p>
+<ul>
+<li><a class="skr-doclink skr-doclink--visualization" href="../shared/annotationen/annotationen.html">Eigene Annotationen</a></li>
+<li><a class="skr-doclink skr-doclink--visualization" href="../shared/dynamic-proxy/dynamic-proxy.html">Dynamic Proxy</a></li>
 </ul>
 </div>
 </div>
@@ -311,21 +329,20 @@ und von Übung zu Übung weiterbaust.</p>
 <li><a class="skr-doclink skr-doclink--exercise" href="../jakarta-ee/wiederholung-tag-1/issue.html">Wiederholung Tag 1: Fragen zu Servlets und JSP und eine Detailseite je Ticket</a></li>
 <li><a class="skr-doclink skr-doclink--exercise" href="../jakarta-ee/wiederholung-tag-2/issue.html">Wiederholung Tag 2: Fragen zu CDI, Validierung und JPA – und Tickets schließen</a></li>
 <li><a class="skr-doclink skr-doclink--exercise" href="../jakarta-ee/wiederholung-tag-3/issue.html">Tag 3 wiederholen – Fragen zur Onion Architecture und Tickets löschen</a></li>
-<li><a class="skr-doclink skr-doclink--exercise" href="../jakarta-ee/wiederholung-tag-4/issue.html">Tag 4 wiederholen – Fragen zu REST und Jakarta Data, Status per PATCH ändern</a></li>
+<li><a class="skr-doclink skr-doclink--exercise" href="../jakarta-ee/wiederholung-tag-4/issue.html">Tag 4 wiederholen – Fragen zu REST, Events und Clean Code, Status per PATCH ändern</a></li>
 </ul>
 </div>
 </div>
 </div>
 <div class="skr-didaktikon-materials__topic">
 <h3 id="ausblick-und-bonus" aria-labelledby="skr-label-ausblick-und-bonus"><span id="skr-label-ausblick-und-bonus">Ausblick und Bonus</span><a class="skr-heading-anchor" href="#ausblick-und-bonus" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
-<p>Jakarta EE 12, Spring und Quarkus im Vergleich, Enterprise Beans und ihre Ablösung, MapStruct und Lombok.</p>
+<p>Jakarta EE 12, Spring und Quarkus im Vergleich, Enterprise Beans und ihre Ablösung.</p>
 <div class="skr-didaktikon-materials">
 <div class="skr-didaktikon-materials__col skr-didaktikon-materials__col--exercises">
 <p class="skr-didaktikon-materials__head">Übungen</p>
 <ul>
 <li><a class="skr-doclink skr-doclink--exercise" href="../jakarta-ee/ausblick/issue.html">Jakarta EE 12 erkunden und die Ticket-App mit Spring Boot und Quarkus vergleichen</a></li>
 <li><a class="skr-doclink skr-doclink--exercise" href="../jakarta-ee/enterprise-beans/issue.html">Eine Enterprise Bean auf CDI, JTA und Concurrency prüfen</a></li>
-<li><a class="skr-doclink skr-doclink--exercise" href="../jakarta-ee/mapstruct-lombok/issue.html">Getter, Setter und Mapper mit Lombok und MapStruct erzeugen</a></li>
 </ul>
 </div>
 <div class="skr-didaktikon-materials__col">

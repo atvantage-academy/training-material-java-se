@@ -43,7 +43,7 @@
 <script src="../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../" data-index="../skriptorium/search/de.json?v=a23c28f8" defer></script>
+        data-base="../" data-index="../skriptorium/search/de.json?v=e77f1eca" defer></script>
 <link rel="stylesheet" href="../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../themes/atvantage/assets/icon-180.png">
@@ -92,7 +92,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../skriptorium/search/de.json?v=a23c28f8"
+     data-index="../skriptorium/search/de.json?v=e77f1eca"
      data-base="../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -160,7 +160,7 @@
 <details id="berblick" class="skr-fold skr-didaktikon-sections" data-skr-slot="didaktikon.sections" name="skr-arranged-didaktikon.sections" open>
 <summary>Überblick</summary>
 <div class="skr-didaktikon-overview" data-skr-field="didaktikon.overview">
-<p>Jakarta EE ist der offene Standard für Java im Unternehmen, MicroProfile ergänzt ihn um das, was Microservices brauchen. Der Kurs baut beides an einer durchgehenden Anwendung auf, einer schlanken Ticket-App nach dem Vorbild von GitHub Issues. Zuerst bringt die Gruppe die App pragmatisch zum Laufen: Servlets und JSP, Dependency Injection mit CDI, Bean Validation und Jakarta Persistence auf Open Liberty. Dann sichert sie den Stand mit Tests gegen den laufenden Server ab und baut die App Schritt für Schritt nach Onion Architecture um. Mit eigenen Constraints, Interceptors und Repositories aus Jakarta Data wird der Code dabei modular und schlank, und die Domäne lässt sich mit Mocks ohne Server testen. Auf dieser Grundlage entsteht eine REST-API nach vorgegebener OpenAPI, die ein fertiges Frontend sofort nutzt. Zum Abschluss kommen MicroProfile Config und, nach Wahl der Gruppe, Health, OpenAPI, REST Client, Fault Tolerance, Telemetry und JWT. Container braucht es dafür nicht.</p>
+<p>Jakarta EE ist der offene Standard für Java im Unternehmen, MicroProfile ergänzt ihn um das, was Microservices brauchen. Der Kurs baut beides an einer durchgehenden Ticket-App nach dem Vorbild von GitHub Issues auf. Zuerst läuft die App pragmatisch: Servlets und JSP, CDI, Bean Validation und Jakarta Persistence auf Open Liberty. Dann sichern Tests gegen den laufenden Server den Stand ab, und die App wird nach Onion Architecture umgebaut. Die neue Architektur trägt eine REST-API für ein fertiges Frontend und CDI Events; eigene Constraints, Interceptors und Jakarta Data machen den Code danach schlank. Zum Abschluss kommen MicroProfile Config und, nach Wahl der Gruppe, Health, OpenAPI, REST Client, Fault Tolerance, Telemetry und JWT. Container braucht es dafür nicht.</p>
 </div>
 </details>
 <details id="zielgruppe" class="skr-fold skr-didaktikon-sections" data-skr-slot="didaktikon.sections" name="skr-arranged-didaktikon.sections">
@@ -178,8 +178,9 @@
 <li>nehmen HTTP-Anfragen mit Servlets entgegen und stellen Daten mit Jakarta Pages (JSP) dar.</li>
 <li>verdrahten Klassen mit CDI, prüfen Eingaben mit Bean Validation und speichern Daten mit Jakarta Persistence.</li>
 <li>sichern eine Anwendung mit Integrationstests gegen den laufenden Server ab und prüfen dabei auch den Inhalt der Datenbank.</li>
-<li>schneiden eine Anwendung in drei Schritten nach Onion Architecture, testen die Domäne mit Mockito ohne Server und reduzieren wiederkehrenden Code mit eigenen Constraints, Interceptors und Jakarta-Data-Repositories.</li>
-<li>setzen eine vorgegebene REST-Schnittstelle mit Jakarta REST um – samt Statuscodes, Fehlerbeschreibungen nach RFC 9457 und CORS.</li>
+<li>schneiden eine Anwendung in drei Schritten nach Onion Architecture und testen die Domäne mit Mockito ohne Server.</li>
+<li>erweitern die Anwendung um eine vorgegebene REST-Schnittstelle mit Jakarta REST – samt Statuscodes, Validierungsfehlern und CORS – und entkoppeln Schichten mit CDI Events.</li>
+<li>reduzieren wiederkehrenden Code mit eigenen Constraints, Interceptors und Jakarta-Data-Repositories.</li>
 <li>konfigurieren eine Anwendung von außen mit MicroProfile Config und setzen ausgewählte MicroProfile-Spezifikationen für Microservices ein.</li>
 </ul>
 </div>
@@ -215,18 +216,22 @@
 <li>Integrationstests mit REST Assured gegen Open Liberty, im Dev-Modus auf Tastendruck</li>
 <li>Die Datenbank im Test prüfen mit AssertJ-DB</li>
 </ul>
-<h3 id="clean-code-onion-architecture-und-modularer-code" aria-labelledby="skr-label-clean-code-onion-architecture-und-modularer-code"><span id="skr-label-clean-code-onion-architecture-und-modularer-code">Clean Code: Onion Architecture und modularer Code</span><a class="skr-heading-anchor" href="#clean-code-onion-architecture-und-modularer-code" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
+<h3 id="clean-architecture--umbau" aria-labelledby="skr-label-clean-architecture--umbau"><span id="skr-label-clean-architecture--umbau">Clean Architecture – Umbau</span><a class="skr-heading-anchor" href="#clean-architecture--umbau" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <ul>
 <li>Onion Architecture in drei Schritten: Schichten, Dependency Inversion, ein Modell je Schicht</li>
 <li>Die Domäne als Schicht testen: Mocks hinter Interfaces, ein CDI-Container mit Weld</li>
-<li>Wiederverwendbare Regeln als eigene Constraints</li>
-<li>Querschnittsaufgaben mit Interceptors</li>
-<li>Repositories mit Jakarta Data</li>
 </ul>
-<h3 id="rest-apis-mit-jakarta-rest" aria-labelledby="skr-label-rest-apis-mit-jakarta-rest"><span id="skr-label-rest-apis-mit-jakarta-rest">REST-APIs mit Jakarta REST</span><a class="skr-heading-anchor" href="#rest-apis-mit-jakarta-rest" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
+<h3 id="clean-architecture--erweiterung" aria-labelledby="skr-label-clean-architecture--erweiterung"><span id="skr-label-clean-architecture--erweiterung">Clean Architecture – Erweiterung</span><a class="skr-heading-anchor" href="#clean-architecture--erweiterung" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <ul>
-<li>Eine vorgegebene OpenAPI umsetzen: Ressourcen lesen und anlegen, JSON-B, Statuscodes</li>
-<li>Fehler nach RFC 9457 (Problem Details), CORS für ein Frontend</li>
+<li>Eine REST-API als zweite Boundary: eine vorgegebene OpenAPI umsetzen, Ressourcen lesen und anlegen, JSON-B, Statuscodes, Validierungsfehler, CORS für ein Frontend</li>
+<li>Schichten entkoppeln mit CDI Events: Ereignisse feuern und beobachten, eine Schicht für Infrastruktur</li>
+</ul>
+<h3 id="clean-code" aria-labelledby="skr-label-clean-code"><span id="skr-label-clean-code">Clean Code</span><a class="skr-heading-anchor" href="#clean-code" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
+<ul>
+<li>Wiederverwendbare Regeln als eigene Constraints</li>
+<li>Querschnittsaufgaben mit Interceptors: Laufzeit messen, Ereignisse feuern</li>
+<li>Repositories mit Jakarta Data</li>
+<li>Auf Wunsch: Mapper und Boilerplate mit MapStruct und Lombok</li>
 </ul>
 <h3 id="microprofile" aria-labelledby="skr-label-microprofile"><span id="skr-label-microprofile">MicroProfile</span><a class="skr-heading-anchor" href="#microprofile" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <ul>
@@ -236,7 +241,7 @@
 <h3 id="ausblick" aria-labelledby="skr-label-ausblick"><span id="skr-label-ausblick">Ausblick</span><a class="skr-heading-anchor" href="#ausblick" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <ul>
 <li>Jakarta EE 12 und Jakarta EE im Vergleich mit Spring und Quarkus</li>
-<li>Auf Wunsch: Enterprise Beans und ihre Ablösung durch CDI, MapStruct und Lombok</li>
+<li>Auf Wunsch: Enterprise Beans und ihre Ablösung durch CDI</li>
 </ul>
 </details>
 </div>
@@ -245,7 +250,7 @@
   <details class="skr-guide-side skr-guide-side--toc skr-fold" data-skr-toc-box
            data-skr-toc-limit="12" open>
     <summary class="skr-guide-side__label">Auf dieser Seite</summary>
-    <nav class="skr-toc skr-fold__body" data-skr-toc aria-label="Inhaltsverzeichnis"><a href="#berblick">Überblick</a><a href="#zielgruppe">Zielgruppe</a><a href="#lernziele">Lernziele</a><a href="#voraussetzungen">Voraussetzungen</a><a href="#inhalte">Inhalte</a><a href="#web-grundlagen-servlets-und-jsp" class="skr-toc--h3">Web-Grundlagen: Servlets und JSP</a><a href="#die-anwendung-zum-laufen-bringen" class="skr-toc--h3">Die Anwendung zum Laufen bringen</a><a href="#testen-ohne-und-mit-server" class="skr-toc--h3">Testen ohne und mit Server</a><a href="#clean-code-onion-architecture-und-modularer-code" class="skr-toc--h3">Clean Code: Onion Architecture und modularer Code</a><a href="#rest-apis-mit-jakarta-rest" class="skr-toc--h3">REST-APIs mit Jakarta REST</a><a href="#microprofile" class="skr-toc--h3">MicroProfile</a><a href="#ausblick" class="skr-toc--h3">Ausblick</a></nav>
+    <nav class="skr-toc skr-fold__body" data-skr-toc aria-label="Inhaltsverzeichnis"><a href="#berblick">Überblick</a><a href="#zielgruppe">Zielgruppe</a><a href="#lernziele">Lernziele</a><a href="#voraussetzungen">Voraussetzungen</a><a href="#inhalte">Inhalte</a><a href="#web-grundlagen-servlets-und-jsp" class="skr-toc--h3">Web-Grundlagen: Servlets und JSP</a><a href="#die-anwendung-zum-laufen-bringen" class="skr-toc--h3">Die Anwendung zum Laufen bringen</a><a href="#testen-ohne-und-mit-server" class="skr-toc--h3">Testen ohne und mit Server</a><a href="#clean-architecture--umbau" class="skr-toc--h3">Clean Architecture – Umbau</a><a href="#clean-architecture--erweiterung" class="skr-toc--h3">Clean Architecture – Erweiterung</a><a href="#clean-code" class="skr-toc--h3">Clean Code</a><a href="#microprofile" class="skr-toc--h3">MicroProfile</a><a href="#ausblick" class="skr-toc--h3">Ausblick</a></nav>
   </details>
   <template data-skr-sidebar-cards></template>
 </aside>

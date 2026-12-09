@@ -43,7 +43,7 @@
 <script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=a23c28f8" defer></script>
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=e77f1eca" defer></script>
 <link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
@@ -98,7 +98,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=a23c28f8"
+     data-index="../../skriptorium/search/de.json?v=e77f1eca"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -185,8 +185,8 @@
 <div class="skr-guide-done">
 <h3 id="konfiguration" aria-labelledby="skr-label-konfiguration"><span id="skr-label-konfiguration">Konfiguration</span><a class="skr-heading-anchor" href="#konfiguration" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Die POM legt db.path unter ${project.build.directory} fest und gibt den Pfad an den Server (Open Liberty: liberty.var.db.path, WildFly: -Ddb.path=${db.path} unter java-opts) und als db.url an Failsafe." disabled="disabled"> Die POM legt <code>db.path</code> unter <code>${project.build.directory}</code> fest und gibt den Pfad an den Server (Open Liberty: <code>liberty.var.db.path</code>, WildFly: <code>-Ddb.path=${db.path}</code> unter <code>java-opts</code>) und als <code>db.url</code> an Failsafe.</li>
-<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Die URL der Datenquelle (server.xml bzw. tickets-ds.xml) und db.url tragen beide AUTO_SERVER=TRUE." disabled="disabled"> Die URL der Datenquelle (<code>server.xml</code> bzw. <code>tickets-ds.xml</code>) und <code>db.url</code> tragen beide <code>AUTO_SERVER=TRUE</code>.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Die POM legt die URL der Datenbank einmal als db.url fest – mit AUTO_SERVER=TRUE, die Datei unter ${project.build.directory} – und gibt sie an den Server (Open Liberty: liberty.var.db.url, WildFly: -Ddb.url=${db.url} unter java-opts) und an Failsafe." disabled="disabled"> Die POM legt die URL der Datenbank einmal als <code>db.url</code> fest – mit <code>AUTO_SERVER=TRUE</code>, die Datei unter <code>${project.build.directory}</code> – und gibt sie an den Server (Open Liberty: <code>liberty.var.db.url</code>, WildFly: <code>-Ddb.url=${db.url}</code> unter <code>java-opts</code>) und an Failsafe.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Die Datenquelle (server.xml bzw. tickets-ds.xml) nimmt die URL aus ${db.url}, statt sie selbst zusammenzusetzen." disabled="disabled"> Die Datenquelle (<code>server.xml</code> bzw. <code>tickets-ds.xml</code>) nimmt die URL aus <code>${db.url}</code>, statt sie selbst zusammenzusetzen.</li>
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Nach mvn verify bzw. mvn -Pwildfly verify liegt die Datenbank unter target/ticketdb.mv.db." disabled="disabled"> Nach <code>mvn verify</code> bzw. <code>mvn -Pwildfly verify</code> liegt die Datenbank unter <code>target/ticketdb.mv.db</code>.</li>
 </ul>
 <h3 id="tests" aria-labelledby="skr-label-tests"><span id="skr-label-tests">Tests</span><a class="skr-heading-anchor" href="#tests" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
@@ -211,47 +211,48 @@ Verbindung zur Datei in das Bild von Variante B passt, zeigt die Visualisierung
 „Technische Voraussetzungen“.</p>
 <p>Du arbeitest in Deinem Projekt <code>ticket-app</code> weiter, mit dem Stand nach <em>Integrationstests</em>.</p>
 <h2 id="arbeitsschritte" aria-labelledby="skr-label-arbeitsschritte"><span id="skr-label-arbeitsschritte">Arbeitsschritte</span><a class="skr-heading-anchor" href="#arbeitsschritte" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h2>
-<h3 id="den-pfad-der-datenbank-in-der-pom-festlegen" aria-labelledby="skr-label-den-pfad-der-datenbank-in-der-pom-festlegen"><span id="skr-label-den-pfad-der-datenbank-in-der-pom-festlegen">Den Pfad der Datenbank in der POM festlegen</span><a class="skr-heading-anchor" href="#den-pfad-der-datenbank-in-der-pom-festlegen" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
-<p>Die Tests sollen dieselbe Datei öffnen wie der Server; den Pfad legt deshalb die POM fest.
-Ergänze in den <code>properties</code>:</p>
-<pre><code class="language-xml">&lt;!-- The H2 database lives under target/ - the server and the tests (db.url) open the same
-     file. Absolute, because server and tests run in different working directories. --&gt;
+<h3 id="die-url-der-datenbank-in-der-pom-festlegen" aria-labelledby="skr-label-die-url-der-datenbank-in-der-pom-festlegen"><span id="skr-label-die-url-der-datenbank-in-der-pom-festlegen">Die URL der Datenbank in der POM festlegen</span><a class="skr-heading-anchor" href="#die-url-der-datenbank-in-der-pom-festlegen" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
+<p>Die Tests sollen dieselbe Datei öffnen wie der Server. Die URL steht deshalb einmal in der
+POM, und Server und Tests bekommen sie von dort. Ergänze in den <code>properties</code>:</p>
+<pre><code class="language-xml">&lt;!-- The H2 database lives under target/ - server and tests open it with the same
+     URL (db.url), Liberty as a variable in server.xml. An absolute path, because
+     server and tests run in different working directories. --&gt;
 &lt;db.path&gt;${project.build.directory}/ticketdb&lt;/db.path&gt;
+&lt;db.url&gt;jdbc:h2:file:${db.path};AUTO_SERVER=TRUE&lt;/db.url&gt;
 </code></pre>
-<p>Gib den Pfad an den Server weiter.</p>
+<blockquote>
+<p><strong>Hinweis:</strong> Eine H2-Datei sperrt der erste Prozess für sich allein. <code>AUTO_SERVER=TRUE</code>
+lässt einen zweiten Prozess dieselbe Datei öffnen – den der Tests.</p>
+</blockquote>
+<h3 id="die-url-an-den-server-geben" aria-labelledby="skr-label-die-url-an-den-server-geben"><span id="skr-label-die-url-an-den-server-geben">Die URL an den Server geben</span><a class="skr-heading-anchor" href="#die-url-an-den-server-geben" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <div class="skr-tabs" data-skr-tabs-group="server">
-<details class="skr-tabs__panel" name="db-pfad" open>
+<details class="skr-tabs__panel" name="db-url" open>
 <summary>Open Liberty</summary>
-<p>Bisher legt die <code>server.xml</code> die Datei mit dem <code>defaultValue</code> der Variable <code>db.path</code> unter
-dem Serververzeichnis ab. Ergänze in den <code>properties</code>, direkt unter <code>db.path</code>:</p>
-<pre><code class="language-xml">&lt;!-- Liberty: overrides the variable db.path in server.xml --&gt;
-&lt;liberty.var.db.path&gt;${db.path}&lt;/liberty.var.db.path&gt;
+<p>Ergänze in den <code>properties</code> der POM, direkt unter <code>db.url</code>:</p>
+<pre><code class="language-xml">&lt;!-- Liberty: sets the variable db.url in server.xml --&gt;
+&lt;liberty.var.db.url&gt;${db.url}&lt;/liberty.var.db.url&gt;
 </code></pre>
 <blockquote>
 <p><strong>Hinweis:</strong> Das <code>liberty-maven-plugin</code> macht aus jeder Maven-Property <code>liberty.var.«name»</code>
 eine Server-Variable <code>«name»</code>. Sie überschreibt das <code>defaultValue</code> in der <code>server.xml</code>.</p>
 </blockquote>
+<p>Bisher setzt die <code>server.xml</code> die URL aus der Variable <code>db.path</code> zusammen. Ersetze die
+Variable durch <code>db.url</code>:</p>
+<pre><code class="language-xml">&lt;variable name=&quot;db.url&quot; defaultValue=&quot;jdbc:h2:file:${server.output.dir}/ticketdb;AUTO_SERVER=TRUE&quot;/&gt;
+</code></pre>
+<p>Nimm sie in der Datenquelle als URL:</p>
+<pre><code class="language-xml">&lt;properties URL=&quot;${db.url}&quot; user=&quot;sa&quot; password=&quot;&quot;/&gt;
+</code></pre>
 </details>
-<details class="skr-tabs__panel" name="db-pfad">
+<details class="skr-tabs__panel" name="db-url">
 <summary>WildFly</summary>
-<p>Ersetze im Profil <code>wildfly</code> unter <code>java-opts</code> den festen Pfad durch die Property:</p>
+<p>Ersetze im Profil <code>wildfly</code> unter <code>java-opts</code> den festen Pfad durch die URL:</p>
 <pre><code class="language-xml">&lt;!-- The database file (tickets-ds.xml), the same as for the tests --&gt;
-&lt;java-opt&gt;-Ddb.path=${db.path}&lt;/java-opt&gt;
+&lt;java-opt&gt;-Ddb.url=${db.url}&lt;/java-opt&gt;
 </code></pre>
-</details>
-</div>
-<h3 id="die-datei-für-eine-zweite-verbindung-öffnen" aria-labelledby="skr-label-die-datei-für-eine-zweite-verbindung-öffnen"><span id="skr-label-die-datei-für-eine-zweite-verbindung-öffnen">Die Datei für eine zweite Verbindung öffnen</span><a class="skr-heading-anchor" href="#die-datei-für-eine-zweite-verbindung-öffnen" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
-<div class="skr-tabs" data-skr-tabs-group="server">
-<details class="skr-tabs__panel" name="auto-server" open>
-<summary>Open Liberty</summary>
-<p>Ergänze in der <code>server.xml</code> die URL der Datenquelle um <code>;AUTO_SERVER=TRUE</code>:</p>
-<pre><code class="language-xml">&lt;properties URL=&quot;jdbc:h2:file:${db.path};AUTO_SERVER=TRUE&quot; user=&quot;sa&quot; password=&quot;&quot;/&gt;
+<p>Nimm sie in der <code>tickets-ds.xml</code> als URL:</p>
+<pre><code class="language-xml">&lt;connection-url&gt;${db.url}&lt;/connection-url&gt;
 </code></pre>
-</details>
-<details class="skr-tabs__panel" name="auto-server">
-<summary>WildFly</summary>
-<p>Hier ist nichts zu tun: Die URL in der <code>tickets-ds.xml</code> trägt <code>;AUTO_SERVER=TRUE</code> schon
-seit <em>Jakarta Persistence</em>.</p>
 </details>
 </div>
 <h3 id="assertj-db-einbinden-und-die-url-an-die-tests-geben" aria-labelledby="skr-label-assertj-db-einbinden-und-die-url-an-die-tests-geben"><span id="skr-label-assertj-db-einbinden-und-die-url-an-die-tests-geben">AssertJ-DB einbinden und die URL an die Tests geben</span><a class="skr-heading-anchor" href="#assertj-db-einbinden-und-die-url-an-die-tests-geben" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
@@ -272,9 +273,8 @@ Property – erprobt ist die angegebene:</p>
 &lt;/dependency&gt;
 </code></pre>
 <p>Ergänze in der Konfiguration von Failsafe im <code>pluginManagement</code> unter
-<code>systemPropertyVariables</code>, neben <code>app.url</code>, die URL der Datenbank – ebenfalls mit
-<code>AUTO_SERVER=TRUE</code>:</p>
-<pre><code class="language-xml">&lt;db.url&gt;jdbc:h2:file:${db.path};AUTO_SERVER=TRUE&lt;/db.url&gt;
+<code>systemPropertyVariables</code>, neben <code>app.url</code>, dieselbe URL der Datenbank:</p>
+<pre><code class="language-xml">&lt;db.url&gt;${db.url}&lt;/db.url&gt;
 </code></pre>
 <blockquote>
 <p><strong>Hinweis:</strong> H2 steht schon mit <code>scope provided</code> in der POM. Das reicht für die Tests: Was
@@ -401,8 +401,8 @@ lass beide Testklassen laufen. Welche schlägt an? Nimm die Änderung zurück.</
 <ol>
 <li>Was kann <code>TicketDatabaseIT</code> finden, was <code>TicketServletsIT</code> übersieht?</li>
 <li>Warum prüfst Du die Änderung zwischen zwei Zeitpunkten und nicht, wie viele Zeilen die Tabelle hat?</li>
-<li>Wozu <code>AUTO_SERVER=TRUE</code> – und warum muss es in beiden URLs stehen?</li>
-<li>Warum steht der Pfad als absoluter Pfad in der POM und nicht relativ, etwa <code>./ticketdb</code>?</li>
+<li>Wozu <code>AUTO_SERVER=TRUE</code> – und warum gehört es in die gemeinsame URL?</li>
+<li>Warum steht der Pfad in der URL absolut und nicht relativ, etwa <code>./ticketdb</code>?</li>
 </ol>
 </div>
 </div>
@@ -411,7 +411,7 @@ lass beide Testklassen laufen. Welche schlägt an? Nimm die Änderung zurück.</
   <details class="skr-guide-side skr-guide-side--toc skr-fold" data-skr-toc-box
            data-skr-toc-limit="12" open>
     <summary class="skr-guide-side__label">Auf dieser Seite</summary>
-    <nav class="skr-toc skr-fold__body" data-skr-toc aria-label="Inhaltsverzeichnis"><a href="#user-story">User Story</a><a href="#lernziele">Lernziele</a><a href="#definition-of-done">Definition of Done</a><a href="#arbeitsschritte">Arbeitsschritte</a><a href="#den-pfad-der-datenbank-in-der-pom-festlegen" class="skr-toc--h3">Den Pfad der Datenbank in der POM festlegen</a><a href="#die-datei-für-eine-zweite-verbindung-öffnen" class="skr-toc--h3">Die Datei für eine zweite Verbindung öffnen</a><a href="#assertj-db-einbinden-und-die-url-an-die-tests-geben" class="skr-toc--h3">AssertJ-DB einbinden und die URL an die Tests geben</a><a href="#den-test-für-das-anlegen-schreiben" class="skr-toc--h3">Den Test für das Anlegen schreiben</a><a href="#den-test-für-ein-ungültiges-ticket-schreiben" class="skr-toc--h3">Den Test für ein ungültiges Ticket schreiben</a><a href="#die-tests-ausführen" class="skr-toc--h3">Die Tests ausführen</a><a href="#die-beschreibung-mitprüfen-erweiterung" class="skr-toc--h3">Die Beschreibung mitprüfen (Erweiterung)</a><a href="#reflexionsfragen">Reflexionsfragen</a></nav>
+    <nav class="skr-toc skr-fold__body" data-skr-toc aria-label="Inhaltsverzeichnis"><a href="#user-story">User Story</a><a href="#lernziele">Lernziele</a><a href="#definition-of-done">Definition of Done</a><a href="#arbeitsschritte">Arbeitsschritte</a><a href="#die-url-der-datenbank-in-der-pom-festlegen" class="skr-toc--h3">Die URL der Datenbank in der POM festlegen</a><a href="#die-url-an-den-server-geben" class="skr-toc--h3">Die URL an den Server geben</a><a href="#assertj-db-einbinden-und-die-url-an-die-tests-geben" class="skr-toc--h3">AssertJ-DB einbinden und die URL an die Tests geben</a><a href="#den-test-für-das-anlegen-schreiben" class="skr-toc--h3">Den Test für das Anlegen schreiben</a><a href="#den-test-für-ein-ungültiges-ticket-schreiben" class="skr-toc--h3">Den Test für ein ungültiges Ticket schreiben</a><a href="#die-tests-ausführen" class="skr-toc--h3">Die Tests ausführen</a><a href="#die-beschreibung-mitprüfen-erweiterung" class="skr-toc--h3">Die Beschreibung mitprüfen (Erweiterung)</a><a href="#reflexionsfragen">Reflexionsfragen</a></nav>
   </details>
   <section class="skr-guide-side skr-guide-side--bordered skr-guide-progress" data-skr-card="skriptorium.progress"
            aria-labelledby="skr-card-skriptorium-progress" data-skr-progress-text="{done} / {total} erledigt">
