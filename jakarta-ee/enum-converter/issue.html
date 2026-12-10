@@ -43,7 +43,7 @@
 <script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=d333ff3e" defer></script>
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=56371cde" defer></script>
 <link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
@@ -97,7 +97,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=d333ff3e"
+     data-index="../../skriptorium/search/de.json?v=56371cde"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -172,7 +172,7 @@
 <div class="skr-didaktikon-objectives" data-skr-field="didaktikon.objectives">
 <ul>
 <li>Du schreibst einen <code>AttributeConverter</code>, der ein Enum auf einen festen Code in der Tabelle abbildet.</li>
-<li>Du bindest den Converter mit <code>@Convert</code> an ein Feld der Entity.</li>
+<li>Du lässt den Converter mit <code>autoApply</code> für jedes Feld seines Typs gelten.</li>
 <li>Du vergleichst Ordinalzahl, Name der Konstante und eigenen Code als Abbildung eines Enums.</li>
 </ul>
 </div>
@@ -183,7 +183,7 @@
 <h3 id="converter" aria-labelledby="skr-label-converter"><span id="skr-label-converter">Converter</span><a class="skr-heading-anchor" href="#converter" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <ul class="task-list">
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="In persistence liegen TicketStatusConverter und TicketPriorityConverter; sie bilden jede Konstante auf einen festen Text ab und zurück." disabled="disabled"> In <code>persistence</code> liegen <code>TicketStatusConverter</code> und <code>TicketPriorityConverter</code>; sie bilden jede Konstante auf einen festen Text ab und zurück.</li>
-<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Die Felder status und priority der TicketEntity tragen @Convert mit ihrem Converter." disabled="disabled"> Die Felder <code>status</code> und <code>priority</code> der <code>TicketEntity</code> tragen <code>@Convert</code> mit ihrem Converter.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Beide Converter tragen @Converter(autoApply = true); die Felder status und priority der TicketEntity brauchen keine eigene Annotation dafür." disabled="disabled"> Beide Converter tragen <code>@Converter(autoApply = true)</code>; die Felder <code>status</code> und <code>priority</code> der <code>TicketEntity</code> brauchen keine eigene Annotation dafür.</li>
 </ul>
 <h3 id="ergebnis" aria-labelledby="skr-label-ergebnis"><span id="skr-label-ergebnis">Ergebnis</span><a class="skr-heading-anchor" href="#ergebnis" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <ul class="task-list">
@@ -206,7 +206,8 @@ Converter, der jede Konstante auf einen festen Code abbildet.</p>
 <h2 id="arbeitsschritte" aria-labelledby="skr-label-arbeitsschritte"><span id="skr-label-arbeitsschritte">Arbeitsschritte</span><a class="skr-heading-anchor" href="#arbeitsschritte" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h2>
 <h3 id="den-converter-für-den-status-schreiben" aria-labelledby="skr-label-den-converter-für-den-status-schreiben"><span id="skr-label-den-converter-für-den-status-schreiben">Den Converter für den Status schreiben</span><a class="skr-heading-anchor" href="#den-converter-für-den-status-schreiben" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <p>Leg in <code>de.schulung.tickets.persistence</code> die Klasse <code>TicketStatusConverter</code> an. Sie
-implementiert <code>AttributeConverter&lt;Ticket.Status, String&gt;</code> und trägt <code>@Converter</code>:</p>
+implementiert <code>AttributeConverter&lt;Ticket.Status, String&gt;</code> und trägt
+<code>@Converter(autoApply = true)</code> – so gilt er für jedes Feld vom Typ <code>Ticket.Status</code>:</p>
 <ul>
 <li><code>convertToDatabaseColumn</code> bildet jede Konstante auf einen festen Text ab: <code>OPEN</code>,
 <code>IN_PROGRESS</code>, <code>DONE</code>.</li>
@@ -234,11 +235,10 @@ der Tabelle. Entscheidend ist, dass sie im Converter stehen: <code>Status.name()
 <h3 id="den-converter-für-die-priorität-schreiben" aria-labelledby="skr-label-den-converter-für-die-priorität-schreiben"><span id="skr-label-den-converter-für-die-priorität-schreiben">Den Converter für die Priorität schreiben</span><a class="skr-heading-anchor" href="#den-converter-für-die-priorität-schreiben" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <p>Leg ebenso <code>TicketPriorityConverter</code> für <code>Ticket.Priority</code> an, mit den Codes <code>LOW</code>, <code>MEDIUM</code>
 und <code>HIGH</code>.</p>
-<h3 id="die-converter-an-die-entity-binden" aria-labelledby="skr-label-die-converter-an-die-entity-binden"><span id="skr-label-die-converter-an-die-entity-binden">Die Converter an die Entity binden</span><a class="skr-heading-anchor" href="#die-converter-an-die-entity-binden" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
-<p>Setz in der <code>TicketEntity</code> an die Felder <code>status</code> und <code>priority</code> je ein <code>@Convert</code> mit ihrem
-Converter. Gib den beiden Spalten dabei eine Länge, die zu den Codes passt:</p>
+<h3 id="die-spalten-der-entity-anpassen" aria-labelledby="skr-label-die-spalten-der-entity-anpassen"><span id="skr-label-die-spalten-der-entity-anpassen">Die Spalten der Entity anpassen</span><a class="skr-heading-anchor" href="#die-spalten-der-entity-anpassen" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
+<p>Wegen <code>autoApply</code> brauchen die Felder <code>status</code> und <code>priority</code> der <code>TicketEntity</code> keine eigene
+Annotation für den Converter. Gib den beiden Spalten aber eine Länge, die zu den Codes passt:</p>
 <pre><code class="language-java">@Column(name = &quot;STATUS&quot;, length = 20)
-@Convert(converter = TicketStatusConverter.class)
 private Ticket.Status status;
 </code></pre>
 <h3 id="die-datenbank-neu-anlegen" aria-labelledby="skr-label-die-datenbank-neu-anlegen"><span id="skr-label-die-datenbank-neu-anlegen">Die Datenbank neu anlegen</span><a class="skr-heading-anchor" href="#die-datenbank-neu-anlegen" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
@@ -273,7 +273,7 @@ beim nächsten Start entstehen Tabelle und Beispieldaten neu.</p>
 <ol>
 <li>Drei Wege, ein Enum zu speichern: Ordinalzahl, Name der Konstante, eigener Code. Was bricht bei welchem Weg, wenn sich das Enum ändert?</li>
 <li>Warum hat das <code>switch</code> über die Konstanten im Converter kein <code>default</code>?</li>
-<li>Warum nennt die Entity den Converter mit <code>@Convert</code>, statt ihn mit <code>autoApply</code> für jedes Feld dieses Typs gelten zu lassen?</li>
+<li>Warum genügt hier <code>autoApply</code>, statt jedes Feld mit <code>@Convert</code> an seinen Converter zu binden?</li>
 </ol>
 </div>
 </div>
@@ -282,7 +282,7 @@ beim nächsten Start entstehen Tabelle und Beispieldaten neu.</p>
   <details class="skr-guide-side skr-guide-side--toc skr-fold" data-skr-toc-box
            data-skr-toc-limit="12" open>
     <summary class="skr-guide-side__label">Auf dieser Seite</summary>
-    <nav class="skr-toc skr-fold__body" data-skr-toc aria-label="Inhaltsverzeichnis"><a href="#user-story">User Story</a><a href="#lernziele">Lernziele</a><a href="#definition-of-done">Definition of Done</a><a href="#arbeitsschritte">Arbeitsschritte</a><a href="#den-converter-für-den-status-schreiben" class="skr-toc--h3">Den Converter für den Status schreiben</a><a href="#den-converter-für-die-priorität-schreiben" class="skr-toc--h3">Den Converter für die Priorität schreiben</a><a href="#die-converter-an-die-entity-binden" class="skr-toc--h3">Die Converter an die Entity binden</a><a href="#die-datenbank-neu-anlegen" class="skr-toc--h3">Die Datenbank neu anlegen</a><a href="#den-datenbanktest-anpassen" class="skr-toc--h3">Den Datenbanktest anpassen</a><a href="#reflexionsfragen">Reflexionsfragen</a></nav>
+    <nav class="skr-toc skr-fold__body" data-skr-toc aria-label="Inhaltsverzeichnis"><a href="#user-story">User Story</a><a href="#lernziele">Lernziele</a><a href="#definition-of-done">Definition of Done</a><a href="#arbeitsschritte">Arbeitsschritte</a><a href="#den-converter-für-den-status-schreiben" class="skr-toc--h3">Den Converter für den Status schreiben</a><a href="#den-converter-für-die-priorität-schreiben" class="skr-toc--h3">Den Converter für die Priorität schreiben</a><a href="#die-spalten-der-entity-anpassen" class="skr-toc--h3">Die Spalten der Entity anpassen</a><a href="#die-datenbank-neu-anlegen" class="skr-toc--h3">Die Datenbank neu anlegen</a><a href="#den-datenbanktest-anpassen" class="skr-toc--h3">Den Datenbanktest anpassen</a><a href="#reflexionsfragen">Reflexionsfragen</a></nav>
   </details>
   <section class="skr-guide-side skr-guide-side--bordered skr-guide-progress" data-skr-card="skriptorium.progress"
            aria-labelledby="skr-card-skriptorium-progress" data-skr-progress-text="{done} / {total} erledigt">
