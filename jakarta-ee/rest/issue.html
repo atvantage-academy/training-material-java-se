@@ -43,7 +43,7 @@
 <script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=56de15d6" defer></script>
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=9524096c" defer></script>
 <link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
@@ -98,7 +98,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=56de15d6"
+     data-index="../../skriptorium/search/de.json?v=9524096c"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -223,8 +223,9 @@ Ticket-App. Deine Servlets helfen ihm nicht.</p>
 <code>TicketService</code>; die Domäne bleibt, wie sie ist.</p>
 <h2 id="arbeitsschritte" aria-labelledby="skr-label-arbeitsschritte"><span id="skr-label-arbeitsschritte">Arbeitsschritte</span><a class="skr-heading-anchor" href="#arbeitsschritte" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h2>
 <h3 id="die-vorgegebene-api-lesen" aria-labelledby="skr-label-die-vorgegebene-api-lesen"><span id="skr-label-die-vorgegebene-api-lesen">Die vorgegebene API lesen</span><a class="skr-heading-anchor" href="#die-vorgegebene-api-lesen" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
-<p>Öffne die
-<a href="https://github.com/atvantage-academy/code-template-jakarta-ee/blob/loesung/rest/vorlagen/openapi.yaml">OpenAPI der Ticket-App</a>.
+<p>Öffne die OpenAPI der Ticket-App. Du findest sie in der Seitenfassung der Musterlösung:
+Wähle oben unter „Version“ den Stand „REST-API“ und öffne im Dateibaum
+<code>vorlagen/openapi.yaml</code>.
 Such Dir die drei Operationen heraus, um die es geht: <code>findTickets</code>, <code>findTicketById</code> und
 <code>createTicket</code>. Notier für jede:</p>
 <ul>
@@ -395,9 +396,9 @@ einer Schleife über <code>Path.Node</code> durchlaufen.</p>
 <p>Schick das ungültige Ticket noch einmal ab. Jetzt nennt die Antwort das Feld <code>title</code> und seine
 Meldung.</p>
 <h3 id="das-frontend-starten" aria-labelledby="skr-label-das-frontend-starten"><span id="skr-label-das-frontend-starten">Das Frontend starten</span><a class="skr-heading-anchor" href="#das-frontend-starten" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
-<p>Lade die vier Dateien des
-<a href="https://github.com/atvantage-academy/code-template-jakarta-ee/tree/loesung/rest/vorlagen/frontend">Frontends</a>
-in einen eigenen Ordner herunter, außerhalb Deines Projekts – etwa <code>ticket-frontend</code>. Die
+<p>Das Frontend liegt ebenfalls in der Seitenfassung der Musterlösung, im Stand „REST-API“ unter
+<code>vorlagen/frontend</code>. Übernimm seine vier Dateien in einen eigenen Ordner außerhalb Deines
+Projekts – etwa <code>ticket-frontend</code>. Die
 Adresse der API steht in <code>config.js</code>; sie passt, wenn Deine App auf Port 9080 läuft.</p>
 <p>Starte in einem zweiten Terminal den Webserver des JDK. Ersetze dabei <code>«absoluter Pfad»</code> durch
 den absoluten Pfad zu Deinem Ordner:</p>
