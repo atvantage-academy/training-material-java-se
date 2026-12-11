@@ -43,7 +43,7 @@
 <script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=56371cde" defer></script>
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=9778db93" defer></script>
 <link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
@@ -98,7 +98,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=56371cde"
+     data-index="../../skriptorium/search/de.json?v=9778db93"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -186,7 +186,7 @@
 <ul class="task-list">
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Im Paket de.schulung.tickets.shared.interceptors liegen @FireEvent mit einem @Nonbinding-Attribut value und der FireEventInterceptor." disabled="disabled"> Im Paket <code>de.schulung.tickets.shared.interceptors</code> liegen <code>@FireEvent</code> mit einem <code>@Nonbinding</code>-Attribut <code>value</code> und der <code>FireEventInterceptor</code>.</li>
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="create im TicketService trägt @FireEvent(TicketCreatedEvent.class); das Feld Event&lt;TicketCreatedEvent&gt; und der Aufruf von fire sind weg." disabled="disabled"> <code>create</code> im <code>TicketService</code> trägt <code>@FireEvent(TicketCreatedEvent.class)</code>; das Feld <code>Event&lt;TicketCreatedEvent&gt;</code> und der Aufruf von <code>fire</code> sind weg.</li>
-<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Nach dem Anlegen eines Tickets steht die Zeile des TicketCreatedLogger weiterhin genau einmal im Log." disabled="disabled"> Nach dem Anlegen eines Tickets steht die Zeile des <code>TicketCreatedLogger</code> weiterhin genau einmal im Log.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Nach dem Anlegen eines Tickets steht die Zeile des TicketEventLogger weiterhin genau einmal im Log." disabled="disabled"> Nach dem Anlegen eines Tickets steht die Zeile des <code>TicketEventLogger</code> weiterhin genau einmal im Log.</li>
 </ul>
 <h3 id="tests" aria-labelledby="skr-label-tests"><span id="skr-label-tests">Tests</span><a class="skr-heading-anchor" href="#tests" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <ul class="task-list">
@@ -325,7 +325,7 @@ public Ticket create(@Valid @NotNull Ticket ticket) {
 <p>Starte den Server im Dev-Modus, falls er nicht läuft, und lege ein Ticket an. Sieh danach in
 das Log des Servers (Open Liberty: <code>target/liberty/wlp/usr/servers/defaultServer/logs/messages.log</code>,
 WildFly: <code>target/server/standalone/log/server.log</code>): Dort steht genau einmal die Zeile
-<code>Ticket created: …</code> des <code>TicketCreatedLogger</code>.</p>
+<code>Ticket created: …</code> des <code>TicketEventLogger</code>.</p>
 <blockquote>
 <p><strong>Hinweis:</strong> Fehlt die Zeile, prüfe <code>@Nonbinding</code> an <code>value</code>. Steht sie zweimal da, ist das
 manuelle <code>fire</code> noch im <code>TicketService</code>.</p>
@@ -343,6 +343,8 @@ ein:</p>
     TicketService.class,
     TicketServiceWeldTest.EventRecorder.class
 })
+// Bean Validation for CDI beans: registers the interceptor for method validation.
+@AddExtensions(ValidationExtension.class)
 // The event comes from the interceptor: without it, no event.
 @AddEnabledInterceptors(FireEventInterceptor.class)
 @ExtendWith(MockitoExtension.class)

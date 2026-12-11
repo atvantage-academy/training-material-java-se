@@ -43,7 +43,7 @@
 <script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=56371cde" defer></script>
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=9778db93" defer></script>
 <link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
@@ -97,7 +97,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=56371cde"
+     data-index="../../skriptorium/search/de.json?v=9778db93"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -173,8 +173,7 @@
 <ul>
 <li>Du legst ein Ereignis als Record in der Domäne an und feuerst es über ein injiziertes <code>Event&lt;T&gt;</code>.</li>
 <li>Du schreibst einen Beobachter mit <code>@Observes</code> in der neuen Schicht <code>infrastructure</code> und findest seine Meldung im Log des Servers.</li>
-<li>Du begründest, warum der Unit-Test einen Mock für <code>Event&lt;T&gt;</code> braucht und der Test im CDI-Container nicht.</li>
-<li>Du prüfst mit einem Beobachter nur für den Test, dass der Container das Ereignis zustellt.</li>
+<li>Du findest heraus, welche Tests der Umbau bricht, und entscheidest, wie Du das neue Verhalten testest.</li>
 </ul>
 </div>
 </details>
@@ -184,13 +183,13 @@
 <h3 id="ereignis-und-beobachter" aria-labelledby="skr-label-ereignis-und-beobachter"><span id="skr-label-ereignis-und-beobachter">Ereignis und Beobachter</span><a class="skr-heading-anchor" href="#ereignis-und-beobachter" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <ul class="task-list">
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="In domain liegt der Record TicketCreatedEvent; der TicketService feuert ihn nach dem Speichern." disabled="disabled"> In <code>domain</code> liegt der Record <code>TicketCreatedEvent</code>; der <code>TicketService</code> feuert ihn nach dem Speichern.</li>
-<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="In infrastructure liegt der TicketCreatedLogger; in domain steht kein Import von java.util.logging." disabled="disabled"> In <code>infrastructure</code> liegt der <code>TicketCreatedLogger</code>; in <code>domain</code> steht kein Import von <code>java.util.logging</code>.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="In infrastructure liegt der TicketEventLogger; in domain steht kein Import von java.util.logging." disabled="disabled"> In <code>infrastructure</code> liegt der <code>TicketEventLogger</code>; in <code>domain</code> steht kein Import von <code>java.util.logging</code>.</li>
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Nach dem Anlegen eines Tickets steht im Log des Servers eine Zeile wie „Ticket created: Drucker defekt (…)“." disabled="disabled"> Nach dem Anlegen eines Tickets steht im Log des Servers eine Zeile wie „Ticket created: Drucker defekt (…)“.</li>
 </ul>
 <h3 id="tests" aria-labelledby="skr-label-tests"><span id="skr-label-tests">Tests</span><a class="skr-heading-anchor" href="#tests" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="TicketServiceTest mockt Event&lt;TicketCreatedEvent&gt; und prüft mit verify, dass create das Ereignis feuert." disabled="disabled"> <code>TicketServiceTest</code> mockt <code>Event&lt;TicketCreatedEvent&gt;</code> und prüft mit <code>verify</code>, dass <code>create</code> das Ereignis feuert.</li>
-<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="TicketServiceWeldTest prüft mit dem EventRecorder, dass das Ereignis beim Beobachter ankommt." disabled="disabled"> <code>TicketServiceWeldTest</code> prüft mit dem <code>EventRecorder</code>, dass das Ereignis beim Beobachter ankommt.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Du weißt, welche Tests nach dem Umbau scheitern und warum, und hast sie angepasst." disabled="disabled"> Du weißt, welche Tests nach dem Umbau scheitern und warum, und hast sie angepasst.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Mindestens ein neuer Test prüft, dass ein neues Ticket gemeldet wird." disabled="disabled"> Mindestens ein neuer Test prüft, dass ein neues Ticket gemeldet wird.</li>
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="mvn verify ist grün – mit allen Tests aus den Modulen davor." disabled="disabled"> <code>mvn verify</code> ist grün – mit allen Tests aus den Modulen davor.</li>
 </ul>
 <h3 id="fr-die-ganze-seite" aria-labelledby="skr-label-fr-die-ganze-seite"><span id="skr-label-fr-die-ganze-seite">Für die ganze Seite</span><a class="skr-heading-anchor" href="#fr-die-ganze-seite" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
@@ -243,10 +242,6 @@ Event&lt;TicketCreatedEvent&gt; ticketCreated;
   return created;
 }
 </code></pre>
-<p>Führe die Tests aus, bevor Du weitermachst – im Dev-Modus von Open Liberty mit der
-Eingabetaste, sonst mit <code>mvn verify</code> bzw. <code>mvn -Pwildfly verify</code>. Der <code>TicketServiceTest</code>
-scheitert jetzt mit einer <code>NullPointerException</code>, der <code>TicketServiceWeldTest</code> nicht. Merk Dir
-das für die Reflexion; repariert wird der Test weiter unten.</p>
 <h3 id="den-beobachter-in-der-schicht-infrastructure-anlegen" aria-labelledby="skr-label-den-beobachter-in-der-schicht-infrastructure-anlegen"><span id="skr-label-den-beobachter-in-der-schicht-infrastructure-anlegen">Den Beobachter in der Schicht infrastructure anlegen</span><a class="skr-heading-anchor" href="#den-beobachter-in-der-schicht-infrastructure-anlegen" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <p>Das Protokollieren ist eine technische Reaktion auf das, was in der Domäne passiert. Dafür
 bekommt die Ticket-App eine neue Schicht <code>infrastructure</code> – außen, wie <code>persistence</code> und
@@ -259,7 +254,8 @@ bekommt die Ticket-App eine neue Schicht <code>infrastructure</code> – außen,
  */
 package de.schulung.tickets.infrastructure;
 </code></pre>
-<p>Lege darin die Klasse <code>TicketCreatedLogger</code> an. Ihre Methode <code>log</code> beobachtet das Ereignis –
+<p>Lege darin die Klasse <code>TicketEventLogger</code> an. Ihre Methode <code>logCreated</code> beobachtet das
+Ereignis –
 das sagt <code>@Observes</code> am Parameter:</p>
 <pre><code class="language-java">package de.schulung.tickets.infrastructure;
 
@@ -271,16 +267,17 @@ import jakarta.enterprise.event.Observes;
 import java.util.logging.Logger;
 
 /**
- * Reacts to new tickets and writes them to the log. The TicketService
- * does not know this class: the container delivers the event.
+ * Reacts to what happens to tickets and writes it to the log. The
+ * TicketService does not know this class: the container delivers
+ * the events.
  */
 @ApplicationScoped
-public class TicketCreatedLogger {
+public class TicketEventLogger {
 
   private static final Logger LOG = Logger
-      .getLogger(TicketCreatedLogger.class.getName());
+      .getLogger(TicketEventLogger.class.getName());
 
-  void log(@Observes TicketCreatedEvent event) {
+  void logCreated(@Observes TicketCreatedEvent event) {
     Ticket ticket = event.ticket();
     LOG.info(() -&gt; &quot;Ticket created: %s (%s)&quot;.formatted(
         ticket.getTitle(),
@@ -319,82 +316,16 @@ im <code>messages.log</code>.</p>
 <p>Die Zeile erscheint auf der Konsole und im Log unter <code>target/server/standalone/log/server.log</code>.</p>
 </details>
 </div>
-<h3 id="den-unit-test-reparieren" aria-labelledby="skr-label-den-unit-test-reparieren"><span id="skr-label-den-unit-test-reparieren">Den Unit-Test reparieren</span><a class="skr-heading-anchor" href="#den-unit-test-reparieren" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
-<p>Im <code>TicketServiceTest</code> gibt es keinen Container, der ein <code>Event</code> liefert. <code>@InjectMocks</code> lässt
-das Feld deshalb leer. Ein Mock springt ein – ergänze ihn unter dem Mock für <code>sink</code>:</p>
-<pre><code class="language-java">// Without a container, nobody delivers events: a mock stands in.
-@Mock
-Event&lt;TicketCreatedEvent&gt; ticketCreated;
-</code></pre>
-<p>Der Import ist wieder <code>jakarta.enterprise.event.Event</code>. Damit sind die bisherigen Tests grün.
-Ergänze einen Test, der prüft, dass <code>create</code> das Ereignis mit dem gespeicherten Ticket feuert:</p>
-<pre><code class="language-java">@Test
-void createAnnouncesTheTicket() {
-  Ticket ticket = new Ticket();
-  when(sink.save(any()))
-      .thenAnswer(invocation -&gt; invocation.getArgument(0));
-
-  Ticket created = service.create(ticket);
-
-  verify(ticketCreated)
-      .fire(new TicketCreatedEvent(created));
-}
-</code></pre>
-<blockquote>
-<p><strong>Hinweis:</strong> <code>verify</code> vergleicht das Ereignis mit <code>equals</code>. Ein Record bringt <code>equals</code> über
-seine Komponenten mit – deshalb genügt ein neues <code>TicketCreatedEvent</code> mit demselben Ticket.</p>
-</blockquote>
-<h3 id="die-zustellung-im-cdi-container-prüfen" aria-labelledby="skr-label-die-zustellung-im-cdi-container-prüfen"><span id="skr-label-die-zustellung-im-cdi-container-prüfen">Die Zustellung im CDI-Container prüfen</span><a class="skr-heading-anchor" href="#die-zustellung-im-cdi-container-prüfen" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
-<p>Der Unit-Test zeigt, dass der Service ankündigt – aber nicht, ob das Ereignis ankommt. Das
-prüft der <code>TicketServiceWeldTest</code>: Er meldet einen Beobachter an, den es nur im Test gibt.</p>
-<p>Nimm im <code>TicketServiceWeldTest</code> den <code>EventRecorder</code> in die Bean-Klassen auf:</p>
-<pre><code class="language-java">@AddBeanClasses({
-    TicketService.class,
-    TicketServiceWeldTest.EventRecorder.class
-})
-</code></pre>
-<p>Ergänze in der Klasse den Beobachter und lass ihn Dir injizieren, unter dem Feld <code>service</code>:</p>
-<pre><code class="language-java">@Inject
-EventRecorder recorder;
-
-// An observer only for the test: it collects what the container delivers.
-@ApplicationScoped
-static class EventRecorder {
-
-  private final List&lt;TicketCreatedEvent&gt; events = new ArrayList&lt;&gt;();
-
-  void record(@Observes TicketCreatedEvent event) {
-    events.add(event);
-  }
-
-  // A method, not the field: the test gets a proxy of the bean.
-  List&lt;TicketCreatedEvent&gt; events() {
-    return events;
-  }
-
-}
-</code></pre>
-<blockquote>
-<p><strong>Hinweis:</strong> Injiziert bekommt der Test nicht den <code>EventRecorder</code> selbst, sondern einen
-Stellvertreter. Dessen Felder sind leer; nur Methodenaufrufe kommen bei der echten Instanz
-an. Greif deshalb über <code>events()</code> zu, nie über das Feld.</p>
-</blockquote>
-<p>Ergänze den Test:</p>
-<pre><code class="language-java">@Test
-void createDeliversTheEventToObservers() {
-  Ticket ticket = new Ticket();
-  when(sink.save(any()))
-      .thenAnswer(invocation -&gt; invocation.getArgument(0));
-
-  Ticket created = service.create(ticket);
-
-  assertThat(recorder.events())
-      .extracting(TicketCreatedEvent::ticket)
-      .containsExactly(created);
-}
-</code></pre>
-<p>Die neuen Imports sind <code>jakarta.enterprise.context.ApplicationScoped</code>,
-<code>jakarta.enterprise.event.Observes</code>, <code>java.util.ArrayList</code> und <code>java.util.List</code>.</p>
+<h3 id="die-tests-prüfen" aria-labelledby="skr-label-die-tests-prüfen"><span id="skr-label-die-tests-prüfen">Die Tests prüfen</span><a class="skr-heading-anchor" href="#die-tests-prüfen" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
+<p>Der <code>TicketService</code> hat ein neues Feld bekommen, und er tut etwas Neues. Führe alle Tests aus
+und finde heraus:</p>
+<ul>
+<li>Welche der bisherigen Tests scheitern jetzt – und warum? Passe sie an.</li>
+<li>Wie lässt sich das neue Verhalten testen? Überlege für jede Art von Test, die Du kennst –
+Unit-Test mit Mocks, Test im CDI-Container, Integrationstest gegen den laufenden Server –,
+was sie prüfen kann und was nicht. Schreibe mindestens einen Test, der prüft, dass ein
+neues Ticket gemeldet wird.</li>
+</ul>
 <div class="skr-tabs" data-skr-tabs-group="server">
 <details class="skr-tabs__panel" name="tests" open>
 <summary>Open Liberty</summary>
@@ -416,11 +347,10 @@ eigenen WildFly:</p>
 <h2 id="reflexionsfragen" aria-labelledby="skr-label-reflexionsfragen"><span id="skr-label-reflexionsfragen">Reflexionsfragen</span><a class="skr-heading-anchor" href="#reflexionsfragen" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h2>
 <div class="skr-didaktikon-reflective-questions" data-skr-field="didaktikon.reflective_questions">
 <ol>
-<li>Nach dem Umbau des <code>TicketService</code> scheitert der <code>TicketServiceTest</code> mit einer <code>NullPointerException</code>, der <code>TicketServiceWeldTest</code> aber nicht. Warum?</li>
-<li>Was beweist der Unit-Test mit <code>verify(ticketCreated).fire(…)</code>, was der Weld-Test mit dem <code>EventRecorder</code> – und was beweist keiner der beiden?</li>
-<li>Der <code>EventRecorder</code> gibt seine Liste über die Methode <code>events()</code> heraus. Was ginge schief, wenn der Test direkt auf das Feld zugriffe?</li>
-<li>In welche Richtung zeigen die Abhängigkeiten zwischen <code>TicketService</code>, <code>TicketCreatedEvent</code> und <code>TicketCreatedLogger</code>? Was folgt daraus für eine zweite Reaktion, etwa eine Mail?</li>
-<li>Wann kehrt <code>fire</code> zurück, und was passiert, wenn ein Beobachter eine Exception wirft?</li>
+<li>Welche Änderungen an den Tests waren notwendig? Wie testest Du das neue Feature?</li>
+<li>Warum loggst Du nicht direkt im <code>TicketService</code> oder injizierst den <code>TicketEventLogger</code> in den <code>TicketService</code>?</li>
+<li>Was ist der Unterschied zwischen <code>fire()</code> und <code>fireAsync()</code>?</li>
+<li>Wie würden die Klassen <code>TicketService</code> und <code>TicketEventLogger</code> erweitert, wenn wir auch das Löschen eines Tickets protokollieren wollten?</li>
 </ol>
 </div>
 </div>
@@ -429,7 +359,7 @@ eigenen WildFly:</p>
   <details class="skr-guide-side skr-guide-side--toc skr-fold" data-skr-toc-box
            data-skr-toc-limit="12" open>
     <summary class="skr-guide-side__label">Auf dieser Seite</summary>
-    <nav class="skr-toc skr-fold__body" data-skr-toc aria-label="Inhaltsverzeichnis"><a href="#user-story">User Story</a><a href="#lernziele">Lernziele</a><a href="#definition-of-done">Definition of Done</a><a href="#arbeitsschritte">Arbeitsschritte</a><a href="#das-ereignis-anlegen" class="skr-toc--h3">Das Ereignis anlegen</a><a href="#das-ereignis-im-ticketservice-feuern" class="skr-toc--h3">Das Ereignis im TicketService feuern</a><a href="#den-beobachter-in-der-schicht-infrastructure-anlegen" class="skr-toc--h3">Den Beobachter in der Schicht infrastructure anlegen</a><a href="#ein-ticket-anlegen-und-ins-log-sehen" class="skr-toc--h3">Ein Ticket anlegen und ins Log sehen</a><a href="#den-unit-test-reparieren" class="skr-toc--h3">Den Unit-Test reparieren</a><a href="#die-zustellung-im-cdi-container-prüfen" class="skr-toc--h3">Die Zustellung im CDI-Container prüfen</a><a href="#reflexionsfragen">Reflexionsfragen</a></nav>
+    <nav class="skr-toc skr-fold__body" data-skr-toc aria-label="Inhaltsverzeichnis"><a href="#user-story">User Story</a><a href="#lernziele">Lernziele</a><a href="#definition-of-done">Definition of Done</a><a href="#arbeitsschritte">Arbeitsschritte</a><a href="#das-ereignis-anlegen" class="skr-toc--h3">Das Ereignis anlegen</a><a href="#das-ereignis-im-ticketservice-feuern" class="skr-toc--h3">Das Ereignis im TicketService feuern</a><a href="#den-beobachter-in-der-schicht-infrastructure-anlegen" class="skr-toc--h3">Den Beobachter in der Schicht infrastructure anlegen</a><a href="#ein-ticket-anlegen-und-ins-log-sehen" class="skr-toc--h3">Ein Ticket anlegen und ins Log sehen</a><a href="#die-tests-prüfen" class="skr-toc--h3">Die Tests prüfen</a><a href="#reflexionsfragen">Reflexionsfragen</a></nav>
   </details>
   <section class="skr-guide-side skr-guide-side--bordered skr-guide-progress" data-skr-card="skriptorium.progress"
            aria-labelledby="skr-card-skriptorium-progress" data-skr-progress-text="{done} / {total} erledigt">

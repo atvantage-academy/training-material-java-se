@@ -43,7 +43,7 @@
 <script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=56371cde" defer></script>
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=9778db93" defer></script>
 <link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
@@ -98,7 +98,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=56371cde"
+     data-index="../../skriptorium/search/de.json?v=9778db93"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -193,9 +193,10 @@
 <h3 id="anlegen" aria-labelledby="skr-label-anlegen"><span id="skr-label-anlegen">Anlegen</span><a class="skr-heading-anchor" href="#anlegen" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <ul class="task-list">
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="POST /api/tickets antwortet mit 201, der Adresse des neuen Tickets im Header Location und dem Ticket als JSON; ein neues Ticket ist offen, ohne Priorität bekommt es MEDIUM." disabled="disabled"> <code>POST /api/tickets</code> antwortet mit 201, der Adresse des neuen Tickets im Header <code>Location</code> und dem Ticket als JSON; ein neues Ticket ist offen, ohne Priorität bekommt es <code>MEDIUM</code>.</li>
-<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="NewTicketDto trägt dieselben Regeln wie das Ticket der Domäne." disabled="disabled"> <code>NewTicketDto</code> trägt dieselben Regeln wie das <code>Ticket</code> der Domäne.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="TicketDto trägt an Titel, Beschreibung und Fälligkeit dieselben Regeln wie das Ticket der Domäne." disabled="disabled"> <code>TicketDto</code> trägt an Titel, Beschreibung und Fälligkeit dieselben Regeln wie das <code>Ticket</code> der Domäne.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Schickt ein Client id, status oder createdAt mit, ignoriert die API sie: Das neue Ticket bekommt eine eigene ID und ist offen." disabled="disabled"> Schickt ein Client <code>id</code>, <code>status</code> oder <code>createdAt</code> mit, ignoriert die API sie: Das neue Ticket bekommt eine eigene ID und ist offen.</li>
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Ein ungültiges Ticket ergibt 400 mit application/json und je ungültigem Feld einen Eintrag in violations." disabled="disabled"> Ein ungültiges Ticket ergibt 400 mit <code>application/json</code> und je ungültigem Feld einen Eintrag in <code>violations</code>.</li>
-<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="TicketsResource, die DTOs, TicketDtoMapper und ConstraintViolationExceptionMapper liegen in boundary.rest; in domain hat sich nichts geändert." disabled="disabled"> <code>TicketsResource</code>, die DTOs, <code>TicketDtoMapper</code> und <code>ConstraintViolationExceptionMapper</code> liegen in <code>boundary.rest</code>; in <code>domain</code> hat sich nichts geändert.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="TicketsResource, TicketDto, ValidationErrorDto, TicketDtoMapper und ConstraintViolationExceptionMapper liegen in boundary.rest; in domain hat sich nichts geändert." disabled="disabled"> <code>TicketsResource</code>, <code>TicketDto</code>, <code>ValidationErrorDto</code>, <code>TicketDtoMapper</code> und <code>ConstraintViolationExceptionMapper</code> liegen in <code>boundary.rest</code>; in <code>domain</code> hat sich nichts geändert.</li>
 </ul>
 <h3 id="frontend" aria-labelledby="skr-label-frontend"><span id="skr-label-frontend">Frontend</span><a class="skr-heading-anchor" href="#frontend" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <ul class="task-list">
@@ -223,7 +224,7 @@ Ticket-App. Deine Servlets helfen ihm nicht.</p>
 <h2 id="arbeitsschritte" aria-labelledby="skr-label-arbeitsschritte"><span id="skr-label-arbeitsschritte">Arbeitsschritte</span><a class="skr-heading-anchor" href="#arbeitsschritte" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h2>
 <h3 id="die-vorgegebene-api-lesen" aria-labelledby="skr-label-die-vorgegebene-api-lesen"><span id="skr-label-die-vorgegebene-api-lesen">Die vorgegebene API lesen</span><a class="skr-heading-anchor" href="#die-vorgegebene-api-lesen" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <p>Öffne die
-<a href="https://github.com/atvantage-academy/code-template-jakarta-ee/blob/main/vorlagen/openapi.yaml">OpenAPI der Ticket-App</a>.
+<a href="https://github.com/atvantage-academy/code-template-jakarta-ee/blob/loesung/rest/vorlagen/openapi.yaml">OpenAPI der Ticket-App</a>.
 Such Dir die drei Operationen heraus, um die es geht: <code>findTickets</code>, <code>findTicketById</code> und
 <code>createTicket</code>. Notier für jede:</p>
 <ul>
@@ -231,8 +232,8 @@ Such Dir die drei Operationen heraus, um die es geht: <code>findTickets</code>, 
 <li>die Parameter bzw. den Rumpf der Anfrage,</li>
 <li>die Antworten mit Statuscode, Header und Schema.</li>
 </ul>
-<p>Schau Dir die Schemas an: Welche Felder hat <code>Ticket</code>, welche <code>NewTicket</code> – und welches davon
-ist Pflicht? Wie beschreibt <code>ValidationError</code> ein ungültiges Feld?</p>
+<p>Schau Dir das Schema <code>Ticket</code> an: Welche Felder hat es, welche davon sind Pflicht – und welche
+tragen <code>readOnly: true</code>? Wie beschreibt <code>ValidationError</code> ein ungültiges Feld?</p>
 <h3 id="jakarta-rest-aktivieren" aria-labelledby="skr-label-jakarta-rest-aktivieren"><span id="skr-label-jakarta-rest-aktivieren">Jakarta REST aktivieren</span><a class="skr-heading-anchor" href="#jakarta-rest-aktivieren" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <div class="skr-tabs" data-skr-tabs-group="server">
 <details class="skr-tabs__panel" name="rest-aktivieren" open>
@@ -270,13 +271,13 @@ public class TicketsApplication extends Application {
 </code></pre>
 </details>
 <h3 id="beschreiben-was-nach-außen-geht" aria-labelledby="skr-label-beschreiben-was-nach-außen-geht"><span id="skr-label-beschreiben-was-nach-außen-geht">Beschreiben, was nach außen geht</span><a class="skr-heading-anchor" href="#beschreiben-was-nach-außen-geht" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
-<p>Leg in <code>boundary.rest</code> den Record <code>TicketDto</code> an. Er hat genau die Felder des Schemas <code>Ticket</code>
-der OpenAPI. Status und Priorität sind die Enums der Domäne – die API spricht in Codes wie
+<p>Leg in <code>boundary.rest</code> die Klasse <code>TicketDto</code> an, mit privaten Feldern, Gettern und Settern.
+Sie hat genau die Felder des Schemas <code>Ticket</code> der OpenAPI. Status und Priorität sind die Enums der Domäne – die API spricht in Codes wie
 <code>OPEN</code>, nicht in Bezeichnungen wie „Offen“.</p>
 <p>Schreib dazu die CDI-Bean <code>TicketDtoMapper</code> mit einer Methode <code>TicketDto toDto(Ticket ticket)</code>.</p>
 <blockquote>
-<p><strong>Hinweis:</strong> Das <code>TicketWebDto</code> der JSP verwendest Du bewusst nicht wieder. Jede Boundary hat
-ihr eigenes Modell.</p>
+<p><strong>Hinweis:</strong> Anders als die JSP gibt die API das <code>Ticket</code> der Domäne bewusst nicht direkt
+heraus. Ihr Modell ist ein Vertrag mit dem Frontend und ändert sich nur mit ihm.</p>
 </blockquote>
 <h3 id="alle-tickets-liefern-und-nach-status-filtern" aria-labelledby="skr-label-alle-tickets-liefern-und-nach-status-filtern"><span id="skr-label-alle-tickets-liefern-und-nach-status-filtern">Alle Tickets liefern und nach Status filtern</span><a class="skr-heading-anchor" href="#alle-tickets-liefern-und-nach-status-filtern" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <p>Leg in <code>boundary.rest</code> die Klasse <code>TicketsResource</code> an: <code>@Path(&quot;tickets&quot;)</code>, sie liefert JSON
@@ -322,11 +323,17 @@ Datei (<code>-d @ticket.json</code>) oder nutzt die Git Bash.</p>
 <pre><code class="language-bash">curl -i http://localhost:9080/api/tickets/00000000-0000-0000-0000-000000000000
 </code></pre>
 <h3 id="die-eingabe-beschreiben" aria-labelledby="skr-label-die-eingabe-beschreiben"><span id="skr-label-die-eingabe-beschreiben">Die Eingabe beschreiben</span><a class="skr-heading-anchor" href="#die-eingabe-beschreiben" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
-<p>Leg in <code>boundary.rest</code> den Record <code>NewTicketDto</code> an, mit den Feldern des Schemas <code>NewTicket</code>:
-<code>title</code>, <code>description</code>, <code>priority</code> (das Enum der Domäne) und <code>dueDate</code>. Versieh die Felder mit
-denselben Regeln, die das <code>Ticket</code> der Domäne an diesen Feldern trägt. Die Priorität bleibt
-ohne Regel – sie darf fehlen.</p>
-<p>Ergänze den <code>TicketDtoMapper</code> um eine Methode <code>Ticket toDomain(NewTicketDto dto)</code>. Ein neues
+<p>Ein neues Ticket kommt ebenfalls als <code>TicketDto</code> herein. Drei Felder vergibt aber der Server:
+<code>id</code>, <code>status</code> und <code>createdAt</code> – die OpenAPI markiert sie mit <code>readOnly: true</code>. Ein Client soll
+sie nicht setzen können. Versieh deshalb ihre <strong>Setter</strong> mit <code>@JsonbTransient</code>: JSON-B schreibt
+die Felder weiter in die Antwort, liest sie aber nicht mehr aus der Anfrage.</p>
+<blockquote>
+<p><strong>Hinweis:</strong> An Feld oder Getter blendet <code>@JsonbTransient</code> das Feld in beide Richtungen aus –
+dann fehlte es auch in der Antwort. Nur am Setter gilt es allein für das Einlesen.</p>
+</blockquote>
+<p>Versieh <code>title</code>, <code>description</code> und <code>dueDate</code> mit denselben Regeln, die das <code>Ticket</code> der Domäne
+an diesen Feldern trägt. Die Priorität bleibt ohne Regel – sie darf fehlen.</p>
+<p>Ergänze den <code>TicketDtoMapper</code> um eine Methode <code>Ticket toDomain(TicketDto dto)</code>. Ein neues
 Ticket ist immer offen (<code>OPEN</code>); ohne Priorität gilt <code>MEDIUM</code>.</p>
 <h3 id="tickets-per-post-annehmen" aria-labelledby="skr-label-tickets-per-post-annehmen"><span id="skr-label-tickets-per-post-annehmen">Tickets per POST annehmen</span><a class="skr-heading-anchor" href="#tickets-per-post-annehmen" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <p>Ergänze die <code>TicketsResource</code> um eine Methode <code>createTicket</code> für <code>POST /api/tickets</code>. Sie nimmt
@@ -342,6 +349,10 @@ Methode läuft. Die Adresse baust Du aus <code>@Context UriInfo uriInfo</code>:
 <pre><code class="language-bash">curl -i -X POST -H &quot;Content-Type: application/json&quot; -d '{&quot;title&quot;:&quot;Drucker im 2. OG druckt nicht&quot;,&quot;priority&quot;:&quot;HIGH&quot;}' http://localhost:9080/api/tickets
 </code></pre>
 <p>Ruf die Adresse aus dem Header <code>Location</code> mit <code>curl -i</code> auf – sie liefert das neue Ticket.</p>
+<p>Schick nun einen Status mit:</p>
+<pre><code class="language-bash">curl -i -X POST -H &quot;Content-Type: application/json&quot; -d '{&quot;title&quot;:&quot;Server neu starten&quot;,&quot;status&quot;:&quot;DONE&quot;}' http://localhost:9080/api/tickets
+</code></pre>
+<p>Das neue Ticket ist trotzdem offen – den Status vergibt der Server.</p>
 <p>Probier dann ein ungültiges Ticket:</p>
 <pre><code class="language-bash">curl -i -X POST -H &quot;Content-Type: application/json&quot; -d '{&quot;title&quot;:&quot;ab&quot;}' http://localhost:9080/api/tickets
 </code></pre>
@@ -385,7 +396,7 @@ einer Schleife über <code>Path.Node</code> durchlaufen.</p>
 Meldung.</p>
 <h3 id="das-frontend-starten" aria-labelledby="skr-label-das-frontend-starten"><span id="skr-label-das-frontend-starten">Das Frontend starten</span><a class="skr-heading-anchor" href="#das-frontend-starten" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <p>Lade die vier Dateien des
-<a href="https://github.com/atvantage-academy/code-template-jakarta-ee/tree/main/vorlagen/frontend">Frontends</a>
+<a href="https://github.com/atvantage-academy/code-template-jakarta-ee/tree/loesung/rest/vorlagen/frontend">Frontends</a>
 in einen eigenen Ordner herunter, außerhalb Deines Projekts – etwa <code>ticket-frontend</code>. Die
 Adresse der API steht in <code>config.js</code>; sie passt, wenn Deine App auf Port 9080 läuft.</p>
 <p>Starte in einem zweiten Terminal den Webserver des JDK. Ersetze dabei <code>«absoluter Pfad»</code> durch
@@ -460,6 +471,7 @@ import static io.restassured.RestAssured.when;
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.everyItem;
 import static org.hamcrest.Matchers.hasItem;
+import static org.hamcrest.Matchers.not;
 
 class TicketsResourceIT {
 
@@ -595,6 +607,22 @@ class TicketsResourceIT {
   }
 
   @Test
+  void createIgnoresReadOnlyProperties() {
+    String id = UUID.randomUUID().toString();
+    given()
+        .contentType(ContentType.JSON)
+        .body(&quot;&quot;&quot;
+            { &quot;id&quot;: &quot;%s&quot;, &quot;title&quot;: &quot;Test %s&quot;, &quot;status&quot;: &quot;DONE&quot; }
+            &quot;&quot;&quot;.formatted(id, UUID.randomUUID()))
+        .when()
+        .post(&quot;/api/tickets&quot;)
+        .then()
+        .statusCode(201)
+        .body(&quot;id&quot;, not(equalTo(id)))
+        .body(&quot;status&quot;, equalTo(&quot;OPEN&quot;));
+  }
+
+  @Test
   void invalidTicketIsBadRequestWithViolations() {
     given()
         .contentType(ContentType.JSON)
@@ -645,9 +673,9 @@ einhält.</p>
 <div class="skr-didaktikon-reflective-questions" data-skr-field="didaktikon.reflective_questions">
 <ol>
 <li>Welche Klasse der Domäne hast Du für die REST-API geändert – und was sagt das über den Umbau in die Onion Architecture?</li>
-<li>Warum hat die REST-API eigene DTOs, statt das <code>TicketWebDto</code> der JSP wiederzuverwenden – und warum ist <code>NewTicketDto</code> ein anderes Modell als <code>TicketDto</code>?</li>
+<li>Warum hat die REST-API eigene DTOs, während die JSP das <code>Ticket</code> der Domäne direkt anzeigt – und warum kann ein Client <code>id</code> und <code>status</code> nicht setzen, obwohl sie im <code>TicketDto</code> stehen?</li>
 <li>Warum nimmst Du den Status als <code>String</code> entgegen und nicht als <code>Ticket.Status</code>?</li>
-<li>Das <code>NewTicketDto</code> und das <code>Ticket</code> der Domäne werden beide validiert. Ist das doppelt – und warum bleibt es trotzdem so?</li>
+<li>Das <code>TicketDto</code> und das <code>Ticket</code> der Domäne werden beide validiert. Ist das doppelt – und warum bleibt es trotzdem so?</li>
 <li>Wie viele Stellen änderst Du, wenn ein Titel künftig 120 Zeichen haben darf?</li>
 <li>Warum bekommt <code>curl</code> die Tickets auch ohne CORS-Eintrag, das Frontend im Browser aber nicht?</li>
 </ol>
@@ -665,7 +693,7 @@ einhält.</p>
     <div class="skr-guide-side__label" id="skr-card-skriptorium-progress">Fortschritt</div>
     <div class="skr-guide-side__body">
       <div class="skr-guide-progress__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="skr-card-skriptorium-progress"><div class="skr-guide-progress__fill"></div></div>
-      <div class="skr-guide-progress__text" aria-live="polite">0 / 12 erledigt</div>
+      <div class="skr-guide-progress__text" aria-live="polite">0 / 13 erledigt</div>
     </div>
   </section>
   <template data-skr-sidebar-cards></template>

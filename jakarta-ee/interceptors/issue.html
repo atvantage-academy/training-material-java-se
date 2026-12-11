@@ -43,7 +43,7 @@
 <script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=56371cde" defer></script>
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=9778db93" defer></script>
 <link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
@@ -98,7 +98,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=56371cde"
+     data-index="../../skriptorium/search/de.json?v=9778db93"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -192,6 +192,11 @@
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="LogPerformanceInterceptorTest prüft den Interceptor mit weld-junit5 an einer Bean, die nur im Test existiert." disabled="disabled"> <code>LogPerformanceInterceptorTest</code> prüft den Interceptor mit weld-junit5 an einer Bean, die nur im Test existiert.</li>
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="mvn verify ist grün – mit allen Tests aus den Modulen davor." disabled="disabled"> <code>mvn verify</code> ist grün – mit allen Tests aus den Modulen davor.</li>
 </ul>
+<h3 id="optional-level-und-meldung" aria-labelledby="skr-label-optional-level-und-meldung"><span id="skr-label-optional-level-und-meldung">Optional: Level und Meldung</span><a class="skr-heading-anchor" href="#optional-level-und-meldung" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="@LogPerformance hat die Attribute level (Default INFO) und message (Default {0}.{1} took {2} ms); an einer Methode überstimmt die Annotation die an der Klasse." disabled="disabled"> <code>@LogPerformance</code> hat die Attribute <code>level</code> (Default INFO) und <code>message</code> (Default <code>{0}.{1} took {2} ms</code>); an einer Methode überstimmt die Annotation die an der Klasse.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="LogPerformanceInterceptorTest prüft an einer Methode mit eigenem Level und eigener Meldung, was im Log ankommt." disabled="disabled"> <code>LogPerformanceInterceptorTest</code> prüft an einer Methode mit eigenem Level und eigener Meldung, was im Log ankommt.</li>
+</ul>
 <h3 id="fr-die-ganze-seite" aria-labelledby="skr-label-fr-die-ganze-seite"><span id="skr-label-fr-die-ganze-seite">Für die ganze Seite</span><a class="skr-heading-anchor" href="#fr-die-ganze-seite" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <ul class="task-list">
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Du hast die Kontrollfragen beantwortet" disabled="disabled"> Du hast die Kontrollfragen beantwortet</li>
@@ -203,8 +208,8 @@
 welche seiner Methoden wie lange brauchen – ohne in jede Methode eine Zeitmessung zu schreiben.
 Die Messung legst Du einmal um die Methoden herum – mit einem <strong>Interceptor</strong>. Wie ein Aufruf durch einen Stellvertreter läuft, zeigt die Visualisierung
 <a class="skr-doclink skr-doclink--visualization" href="../../shared/dynamic-proxy/dynamic-proxy.html">Dynamic Proxy</a>.</p>
-<p>Der Code ist vollständig vorgegeben. Lies ihn, bevor Du ihn übernimmst – die Hinweise sagen,
-worauf es ankommt.</p>
+<p>Der Code der Pflichtschritte ist vollständig vorgegeben. Lies ihn, bevor Du ihn übernimmst –
+die Hinweise sagen, worauf es ankommt. Die optionale Aufgabe am Ende löst Du selbst.</p>
 <p>Du arbeitest in Deinem Projekt <code>ticket-app</code> weiter, mit dem Stand nach <em>CDI Events</em>.</p>
 <h2 id="arbeitsschritte" aria-labelledby="skr-label-arbeitsschritte"><span id="skr-label-arbeitsschritte">Arbeitsschritte</span><a class="skr-heading-anchor" href="#arbeitsschritte" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h2>
 <h3 id="die-laufzeit-messen-das-binding" aria-labelledby="skr-label-die-laufzeit-messen-das-binding"><span id="skr-label-die-laufzeit-messen-das-binding">Die Laufzeit messen: das Binding</span><a class="skr-heading-anchor" href="#die-laufzeit-messen-das-binding" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
@@ -423,15 +428,48 @@ eigenen WildFly:</p>
 </code></pre>
 </details>
 </div>
+<h3 id="level-und-meldung-einstellbar-machen-optional" aria-labelledby="skr-label-level-und-meldung-einstellbar-machen-optional"><span id="skr-label-level-und-meldung-einstellbar-machen-optional">Level und Meldung einstellbar machen (optional)</span><a class="skr-heading-anchor" href="#level-und-meldung-einstellbar-machen-optional" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
+<p>Nicht jede Methode ist gleich wichtig: Mal genügt die Laufzeit im Detail, mal soll sie als
+Warnung auffallen. Erweitere <code>@LogPerformance</code> um zwei Attribute:</p>
+<ul>
+<li><code>level</code> – die Stufe, mit der geloggt wird; Default ist INFO.</li>
+<li><code>message</code> – die Meldung mit den Platzhaltern <code>{0}</code> (Klasse), <code>{1}</code> (Methode) und <code>{2}</code>
+(Millisekunden); Default ist <code>{0}.{1} took {2} ms</code>.</li>
+</ul>
+<p>An einer Methode soll die Annotation die an der Klasse überstimmen, etwa so:</p>
+<pre><code class="language-java">@LogPerformance(
+    level = LogLevel.WARNING,
+    message = &quot;{1} needed {2} ms&quot;
+)
+</code></pre>
+<blockquote>
+<p><strong>Hinweis:</strong> Ein Attribut einer Annotation kann nicht vom Typ <code>java.util.logging.Level</code> sein.
+Erlaubt sind nur primitive Typen, <code>String</code>, <code>Class</code>, Enums, Annotationen und Arrays davon –
+etwa eine eigene Enum <code>LogLevel</code>.</p>
+</blockquote>
+<blockquote>
+<p><strong>Hinweis:</strong> Markiere die Attribute mit <code>@Nonbinding</code> (<code>jakarta.enterprise.util</code>). Probier aus,
+was ohne passiert.</p>
+</blockquote>
+<blockquote>
+<p><strong>Hinweis:</strong> Welche Annotation für einen Aufruf gilt – die an der Methode oder die an der
+Klasse –, liefert Dir <code>context.getInterceptorBinding(LogPerformance.class)</code> mit ihren
+Attributen.</p>
+</blockquote>
+<p>Erweitere den <code>LogPerformanceInterceptorTest</code>: Gib der <code>SampleBean</code> eine zweite Methode mit
+eigenem Level und eigener Meldung und prüfe, was im Log ankommt – das Level des <code>LogRecord</code> und
+die fertige Meldung.</p>
+<blockquote>
+<p><strong>Hinweis:</strong> <code>getMessage()</code> liefert das Muster mit den Platzhaltern. Die fertige Meldung
+setzt ein <code>Formatter</code> zusammen, etwa <code>new SimpleFormatter().formatMessage(record)</code>.</p>
+</blockquote>
 <div class="skr-didaktikon-guide-review" data-skr-slot="guide.review">
 <h2 id="reflexionsfragen" aria-labelledby="skr-label-reflexionsfragen"><span id="skr-label-reflexionsfragen">Reflexionsfragen</span><a class="skr-heading-anchor" href="#reflexionsfragen" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h2>
 <div class="skr-didaktikon-reflective-questions" data-skr-field="didaktikon.reflective_questions">
 <ol>
-<li>Im <code>TicketService</code> steht nur eine Annotation mehr. Wer sorgt dafür, dass Dein Interceptor trotzdem bei jedem Aufruf läuft?</li>
+<li>Bei welchen Tests wird der Interceptor aufgerufen, bei welchen nicht?</li>
 <li>Was verlangt der Stellvertreter von der Klasse <code>TicketService</code>?</li>
-<li>Der <code>TicketServiceTest</code> und der <code>TicketServiceWeldTest</code> sehen keine Zeile der Zeitmessung. Warum nicht?</li>
 <li>Warum liegt der Interceptor nicht im Paket <code>domain</code>, obwohl die Annotation am <code>TicketService</code> steht?</li>
-<li>Welche Annotation aus den Modulen davor arbeitet nach demselben Prinzip wie <code>@LogPerformance</code>?</li>
 </ol>
 </div>
 </div>
@@ -440,14 +478,14 @@ eigenen WildFly:</p>
   <details class="skr-guide-side skr-guide-side--toc skr-fold" data-skr-toc-box
            data-skr-toc-limit="12" open>
     <summary class="skr-guide-side__label">Auf dieser Seite</summary>
-    <nav class="skr-toc skr-fold__body" data-skr-toc aria-label="Inhaltsverzeichnis"><a href="#user-story">User Story</a><a href="#lernziele">Lernziele</a><a href="#definition-of-done">Definition of Done</a><a href="#arbeitsschritte">Arbeitsschritte</a><a href="#die-laufzeit-messen-das-binding" class="skr-toc--h3">Die Laufzeit messen: das Binding</a><a href="#die-laufzeit-messen-der-interceptor" class="skr-toc--h3">Die Laufzeit messen: der Interceptor</a><a href="#im-log-nachsehen" class="skr-toc--h3">Im Log nachsehen</a><a href="#den-interceptor-testen" class="skr-toc--h3">Den Interceptor testen</a><a href="#reflexionsfragen">Reflexionsfragen</a></nav>
+    <nav class="skr-toc skr-fold__body" data-skr-toc aria-label="Inhaltsverzeichnis"><a href="#user-story">User Story</a><a href="#lernziele">Lernziele</a><a href="#definition-of-done">Definition of Done</a><a href="#arbeitsschritte">Arbeitsschritte</a><a href="#die-laufzeit-messen-das-binding" class="skr-toc--h3">Die Laufzeit messen: das Binding</a><a href="#die-laufzeit-messen-der-interceptor" class="skr-toc--h3">Die Laufzeit messen: der Interceptor</a><a href="#im-log-nachsehen" class="skr-toc--h3">Im Log nachsehen</a><a href="#den-interceptor-testen" class="skr-toc--h3">Den Interceptor testen</a><a href="#level-und-meldung-einstellbar-machen-optional" class="skr-toc--h3">Level und Meldung einstellbar machen (optional)</a><a href="#reflexionsfragen">Reflexionsfragen</a></nav>
   </details>
   <section class="skr-guide-side skr-guide-side--bordered skr-guide-progress" data-skr-card="skriptorium.progress"
            aria-labelledby="skr-card-skriptorium-progress" data-skr-progress-text="{done} / {total} erledigt">
     <div class="skr-guide-side__label" id="skr-card-skriptorium-progress">Fortschritt</div>
     <div class="skr-guide-side__body">
       <div class="skr-guide-progress__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="skr-card-skriptorium-progress"><div class="skr-guide-progress__fill"></div></div>
-      <div class="skr-guide-progress__text" aria-live="polite">0 / 6 erledigt</div>
+      <div class="skr-guide-progress__text" aria-live="polite">0 / 8 erledigt</div>
     </div>
   </section>
   <template data-skr-sidebar-cards></template>

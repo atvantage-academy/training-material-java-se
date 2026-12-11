@@ -43,7 +43,7 @@
 <script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=56371cde" defer></script>
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=9778db93" defer></script>
 <link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
@@ -98,7 +98,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=56371cde"
+     data-index="../../skriptorium/search/de.json?v=9778db93"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -186,8 +186,8 @@
 <h3 id="constraints" aria-labelledby="skr-label-constraints"><span id="skr-label-constraints">Constraints</span><a class="skr-heading-anchor" href="#constraints" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <ul class="task-list">
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="@TicketTitle in domain.validation setzt sich aus @NotBlank und @Size(min = 3, max = 100) zusammen und meldet einen einzigen Verstoß." disabled="disabled"> <code>@TicketTitle</code> in <code>domain.validation</code> setzt sich aus <code>@NotBlank</code> und <code>@Size(min = 3, max = 100)</code> zusammen und meldet einen einzigen Verstoß.</li>
-<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="@MaximumFuture hat die Attribute value und unit (Default ChronoUnit.DAYS); MaximumFutureValidator lässt null und Daten bis zur Grenze zu." disabled="disabled"> <code>@MaximumFuture</code> hat die Attribute <code>value</code> und <code>unit</code> (Default <code>ChronoUnit.DAYS</code>); <code>MaximumFutureValidator</code> lässt <code>null</code> und Daten bis zur Grenze zu.</li>
-<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Ticket und NewTicketDto nutzen @TicketTitle am Titel und @MaximumFuture(value = 1, unit = ChronoUnit.YEARS) an der Fälligkeit; @NotBlank und @Size(min = 3, max = 100) stehen an keiner der beiden Klassen mehr." disabled="disabled"> <code>Ticket</code> und <code>NewTicketDto</code> nutzen <code>@TicketTitle</code> am Titel und <code>@MaximumFuture(value = 1, unit = ChronoUnit.YEARS)</code> an der Fälligkeit; <code>@NotBlank</code> und <code>@Size(min = 3, max = 100)</code> stehen an keiner der beiden Klassen mehr.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="@MaximumFuture in shared.validation hat die Attribute value und unit (Default ChronoUnit.DAYS); MaximumFutureValidator lässt null und Daten bis zur Grenze zu." disabled="disabled"> <code>@MaximumFuture</code> in <code>shared.validation</code> hat die Attribute <code>value</code> und <code>unit</code> (Default <code>ChronoUnit.DAYS</code>); <code>MaximumFutureValidator</code> lässt <code>null</code> und Daten bis zur Grenze zu.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Die Modelle der Anwendungsschichten nutzen @TicketTitle am Titel und @MaximumFuture(value = 1, unit = ChronoUnit.YEARS) an der Fälligkeit; @NotBlank und @Size(min = 3, max = 100) stehen an keinem Modell mehr." disabled="disabled"> Die Modelle der Anwendungsschichten nutzen <code>@TicketTitle</code> am Titel und <code>@MaximumFuture(value = 1, unit = ChronoUnit.YEARS)</code> an der Fälligkeit; <code>@NotBlank</code> und <code>@Size(min = 3, max = 100)</code> stehen an keinem Modell mehr.</li>
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="ValidationMessages.properties enthält eine Meldung für jeden der beiden Constraints." disabled="disabled"> <code>ValidationMessages.properties</code> enthält eine Meldung für jeden der beiden Constraints.</li>
 </ul>
 <h3 id="tests" aria-labelledby="skr-label-tests"><span id="skr-label-tests">Tests</span><a class="skr-heading-anchor" href="#tests" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
@@ -195,7 +195,7 @@
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="TicketConstraintsTest prüft ohne Server einen gültigen Titel, einen leeren, einen zu kurzen und einen zu langen Titel sowie eine Fälligkeit genau ein Jahr und ein Jahr und einen Tag voraus." disabled="disabled"> <code>TicketConstraintsTest</code> prüft ohne Server einen gültigen Titel, einen leeren, einen zu kurzen und einen zu langen Titel sowie eine Fälligkeit genau ein Jahr und ein Jahr und einen Tag voraus.</li>
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Ein leerer Titel ergibt im Test genau einen Verstoß." disabled="disabled"> Ein leerer Titel ergibt im Test genau einen Verstoß.</li>
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Im Browser lehnt das Formular ein Ticket ab, das in zwei Jahren fällig wäre, und zeigt Deine Meldung." disabled="disabled"> Im Browser lehnt das Formular ein Ticket ab, das in zwei Jahren fällig wäre, und zeigt Deine Meldung.</li>
-<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="TicketsResourceIT prüft, dass die REST-API ein Ticket mit einer Fälligkeit in zwei Jahren mit 400 und einem Verstoß an dueDate ablehnt." disabled="disabled"> <code>TicketsResourceIT</code> prüft, dass die REST-API ein Ticket mit einer Fälligkeit in zwei Jahren mit 400 und einem Verstoß an <code>dueDate</code> ablehnt.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Ein Integrationstest prüft, dass ein Ticket mit einer Fälligkeit in zwei Jahren mit 400 abgelehnt wird." disabled="disabled"> Ein Integrationstest prüft, dass ein Ticket mit einer Fälligkeit in zwei Jahren mit 400 abgelehnt wird.</li>
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Alle Unit- und Integrationstests laufen grün." disabled="disabled"> Alle Unit- und Integrationstests laufen grün.</li>
 </ul>
 <h3 id="fr-die-ganze-seite" aria-labelledby="skr-label-fr-die-ganze-seite"><span id="skr-label-fr-die-ganze-seite">Für die ganze Seite</span><a class="skr-heading-anchor" href="#fr-die-ganze-seite" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
@@ -205,12 +205,12 @@
 </div>
 </details>
 </div>
-<p>Die Regel für den Titel steht zweimal im Code: am <code>Ticket</code> der Domäne und am <code>NewTicketDto</code>
+<p>Die Regel für den Titel steht zweimal im Code: am <code>Ticket</code> der Domäne und am <code>TicketDto</code>
 der REST-API, jeweils als Kombination aus <code>@NotBlank</code> und <code>@Size(min = 3, max = 100)</code>. Jedes
 weitere Eingabemodell, etwa für ein Formular, wäre die dritte Kopie – und beim ersten
 Änderungswunsch liefen die Kopien auseinander. Dazu kommt eine neue Fachregel: Die Fälligkeit
 darf höchstens ein Jahr in der Zukunft liegen. Dafür gibt es keine fertige Annotation.</p>
-<p>Du baust zwei eigene Constraints und setzt sie an beide Klassen. Hast Du noch nie eine eigene
+<p>Du baust zwei eigene Constraints und verwendest sie an den Modellen der Anwendungsschichten. Hast Du noch nie eine eigene
 Annotation geschrieben oder willst auffrischen, was <code>@Retention</code> und <code>@Target</code> bedeuten, nimm
 die Visualisierung <a class="skr-doclink skr-doclink--visualization" href="../../shared/annotationen/annotationen.html">Eigene Annotationen</a>.</p>
 <p>Du arbeitest in Deinem Projekt <code>ticket-app</code> weiter, mit dem Stand nach <em>CDI Events</em>.</p>
@@ -218,9 +218,10 @@ die Visualisierung <a class="skr-doclink skr-doclink--visualization" href="../..
 <h3 id="die-regeln-für-den-titel-zusammenfassen" aria-labelledby="skr-label-die-regeln-für-den-titel-zusammenfassen"><span id="skr-label-die-regeln-für-den-titel-zusammenfassen">Die Regeln für den Titel zusammenfassen</span><a class="skr-heading-anchor" href="#die-regeln-für-den-titel-zusammenfassen" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <p>Leg das Package <code>de.schulung.tickets.domain.validation</code> an und darin die Annotation
 <code>@TicketTitle</code>. Sie trägt selbst <code>@NotBlank</code> und <code>@Size(min = 3, max = 100)</code> und meldet bei
-einem Verstoß <strong>einen</strong> Fehler mit eigener Meldung.</p>
-<p>Das Gerüst eines Constraints, das Du für beide Annotationen brauchst:</p>
-<pre><code class="language-java">@Documented
+einem Verstoß <strong>einen</strong> Fehler mit eigener Meldung:</p>
+<pre><code class="language-java">@NotBlank
+@Size(min = 3, max = 100)
+@Documented
 @Constraint(validatedBy = {})
 @Target({ElementType.FIELD, ElementType.METHOD, ElementType.PARAMETER, ElementType.ANNOTATION_TYPE})
 @Retention(RetentionPolicy.RUNTIME)
@@ -238,21 +239,15 @@ public @interface TicketTitle {
 (<code>validatedBy = {}</code>). Damit aus den Verstößen der beiden Einzelregeln einer wird, gibt es die
 Annotation <code>@ReportAsSingleViolation</code>.</p>
 </blockquote>
-<p>Ersetze am Titel des <code>Ticket</code> und an der Komponente <code>title</code> des <code>NewTicketDto</code> die beiden
-Annotationen durch <code>@TicketTitle</code>. Der Kommentar am <code>NewTicketDto</code>, die Regeln seien „repeated
-for now“, stimmt dann nicht mehr – pass ihn an.</p>
+<p>Das Gerüst ab <code>@Documented</code> brauchst Du ebenso für die zweite Annotation.</p>
 <h3 id="die-fälligkeit-nach-oben-begrenzen" aria-labelledby="skr-label-die-fälligkeit-nach-oben-begrenzen"><span id="skr-label-die-fälligkeit-nach-oben-begrenzen">Die Fälligkeit nach oben begrenzen</span><a class="skr-heading-anchor" href="#die-fälligkeit-nach-oben-begrenzen" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
-<p>Leg in <code>domain.validation</code> die Annotation <code>@MaximumFuture</code> an. Sie hat zwei Attribute:
-<code>long value()</code> und <code>ChronoUnit unit()</code> mit dem Default <code>ChronoUnit.DAYS</code>. Am Ticket soll sie so
-stehen:</p>
+<p>Diese Regel weiß nichts von Tickets – sie passt zu jedem Datum. Leg deshalb das Package
+<code>de.schulung.tickets.shared.validation</code> an und darin die Annotation <code>@MaximumFuture</code>. Sie hat
+zwei Attribute: <code>long value()</code> und <code>ChronoUnit unit()</code> mit dem Default <code>ChronoUnit.DAYS</code>. An
+einer Fälligkeit soll sie so stehen:</p>
 <pre><code class="language-java">@FutureOrPresent
 @MaximumFuture(value = 1, unit = ChronoUnit.YEARS)
 private LocalDate dueDate;
-</code></pre>
-<p>Im <code>NewTicketDto</code> steht sie ebenso an der Komponente <code>dueDate</code>:</p>
-<pre><code class="language-java">@FutureOrPresent
-@MaximumFuture(value = 1, unit = ChronoUnit.YEARS)
-LocalDate dueDate
 </code></pre>
 <p>Schreib dazu die Klasse <code>MaximumFutureValidator</code>, die
 <code>ConstraintValidator&lt;MaximumFuture, LocalDate&gt;</code> implementiert, und trag sie in
@@ -265,12 +260,9 @@ einem Feld. In <code>isValid</code> ist ein Datum gültig, wenn es nicht nach he
 <h3 id="die-meldungen-festlegen" aria-labelledby="skr-label-die-meldungen-festlegen"><span id="skr-label-die-meldungen-festlegen">Die Meldungen festlegen</span><a class="skr-heading-anchor" href="#die-meldungen-festlegen" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <p>Leg unter <code>src/main/resources</code> die Datei <code>ValidationMessages.properties</code> an, mit einem Eintrag je
 Constraint. Der Schlüssel ist der Wert in den geschweiften Klammern von <code>message</code>:</p>
-<pre><code class="language-properties">de.schulung.tickets.domain.validation.MaximumFuture.message=liegt zu weit in der Zukunft
-de.schulung.tickets.domain.validation.TicketTitle.message=muss zwischen 3 und 100 Zeichen lang sein
+<pre><code class="language-properties">de.schulung.tickets.domain.validation.TicketTitle.message=muss zwischen 3 und 100 Zeichen lang sein
+de.schulung.tickets.shared.validation.MaximumFuture.message=liegt zu weit in der Zukunft
 </code></pre>
-<p>Leg im Browser ein Ticket mit dem Titel „ab“ an und eines, das in zwei Jahren fällig ist. Beide
-werden abgelehnt, und das Formular zeigt Deine Meldungen. Im Frontend erscheinen sie neben den
-Feldern – die REST-API gibt sie im <code>ValidationErrorDto</code> weiter.</p>
 <h3 id="die-constraints-ohne-server-testen" aria-labelledby="skr-label-die-constraints-ohne-server-testen"><span id="skr-label-die-constraints-ohne-server-testen">Die Constraints ohne Server testen</span><a class="skr-heading-anchor" href="#die-constraints-ohne-server-testen" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <p>Im Server bringt das Feature <code>validation-3.1</code> (bei WildFly der Layer <code>bean-validation</code>) die
 Implementierung von Bean Validation mit, im Unit-Test niemand. Ergänze in der <code>pom.xml</code> die Properties:</p>
@@ -298,6 +290,7 @@ Test nicht von den übrigen Regeln des <code>Ticket</code> abhängt:</p>
 <summary>TicketConstraintsTest</summary>
 <pre><code class="language-java">package de.schulung.tickets.domain.validation;
 
+import de.schulung.tickets.shared.validation.MaximumFuture;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.Validation;
 import jakarta.validation.Validator;
@@ -354,33 +347,16 @@ class TicketConstraintsTest {
 <p>Schreib die Tests für die <code>TODO</code>s und starte die Unit-Tests ohne Server:</p>
 <pre><code class="language-bash">mvn test
 </code></pre>
-<h3 id="die-fälligkeit-über-die-rest-api-absichern" aria-labelledby="skr-label-die-fälligkeit-über-die-rest-api-absichern"><span id="skr-label-die-fälligkeit-über-die-rest-api-absichern">Die Fälligkeit über die REST-API absichern</span><a class="skr-heading-anchor" href="#die-fälligkeit-über-die-rest-api-absichern" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
-<p><code>TicketsResourceIT</code> schickt in <code>invalidTicketIsBadRequestWithViolations</code> ein Ticket mit einer
-Fälligkeit in der Vergangenheit und erwartet einen Verstoß an <code>dueDate</code>. Lass den Test die neue
-Regel prüfen: Schick eine Fälligkeit in zwei Jahren.</p>
-<pre><code class="language-java">.body(&quot;&quot;&quot;
-    { &quot;title&quot;: &quot;ab&quot;, &quot;dueDate&quot;: &quot;%s&quot; }
-    &quot;&quot;&quot;.formatted(LocalDate.now().plusYears(2)))
-</code></pre>
-<p>Vor Deiner Änderung am <code>NewTicketDto</code> wäre diese Fälligkeit gültig gewesen; jetzt meldet die
-REST-API einen Verstoß an <code>dueDate</code>.</p>
-<h3 id="die-fälligkeit-über-das-formular-absichern-optional" aria-labelledby="skr-label-die-fälligkeit-über-das-formular-absichern-optional"><span id="skr-label-die-fälligkeit-über-das-formular-absichern-optional">Die Fälligkeit über das Formular absichern (optional)</span><a class="skr-heading-anchor" href="#die-fälligkeit-über-das-formular-absichern-optional" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
-<p>Ergänze in <code>TicketServletsIT</code> einen Test, der ein Ticket mit einer Fälligkeit in zwei Jahren
-über das Formular anlegt und den Statuscode 400 erwartet.</p>
-<details class="skr-reveal">
-<summary>dueDateTooFarInTheFutureIsRejected</summary>
-<pre><code class="language-java">@Test
-void dueDateTooFarInTheFutureIsRejected() {
-  given()
-      .formParam(&quot;title&quot;, uniqueTitle())
-      .formParam(&quot;dueDate&quot;, LocalDate.now().plusYears(2).toString())
-      .when()
-      .post(&quot;/create-ticket&quot;)
-      .then()
-      .statusCode(400);
-}
-</code></pre>
-</details>
+<h3 id="die-annotationen-an-den-modellen-der-anwendungsschichten-verwenden" aria-labelledby="skr-label-die-annotationen-an-den-modellen-der-anwendungsschichten-verwenden"><span id="skr-label-die-annotationen-an-den-modellen-der-anwendungsschichten-verwenden">Die Annotationen an den Modellen der Anwendungsschichten verwenden</span><a class="skr-heading-anchor" href="#die-annotationen-an-den-modellen-der-anwendungsschichten-verwenden" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
+<p>Verwende <code>@TicketTitle</code> und <code>@MaximumFuture(value = 1, unit = ChronoUnit.YEARS)</code> an den
+Modellen der Anwendungsschichten – überall, wo ein Titel oder eine Fälligkeit geprüft wird. Wo
+am Titel <code>@NotBlank</code> und <code>@Size(min = 3, max = 100)</code> stehen, ersetzt <code>@TicketTitle</code> beide.
+Kommentare, die von wiederholten Regeln sprechen, stimmen danach nicht mehr – pass sie an.</p>
+<p>Leg im Browser ein Ticket mit dem Titel „ab“ an und eines, das in zwei Jahren fällig ist. Beide
+werden abgelehnt, und das Formular zeigt Deine Meldungen. Im Frontend erscheinen sie neben den
+Feldern – die REST-API gibt sie im <code>ValidationErrorDto</code> weiter.</p>
+<p>Lass auch die Integrationstests die neue Regel prüfen: Ein Ticket mit einer Fälligkeit in zwei
+Jahren wird mit 400 abgelehnt.</p>
 <h3 id="alle-tests-laufen-lassen" aria-labelledby="skr-label-alle-tests-laufen-lassen"><span id="skr-label-alle-tests-laufen-lassen">Alle Tests laufen lassen</span><a class="skr-heading-anchor" href="#alle-tests-laufen-lassen" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <p>Lass alle Unit- und Integrationstests laufen:</p>
 <div class="skr-tabs" data-skr-tabs-group="server">
@@ -406,8 +382,8 @@ muss frei sein:</p>
 <ol>
 <li>Was ändert sich, wenn ein Titel künftig 120 Zeichen lang sein darf?</li>
 <li>Warum gibt <code>MaximumFutureValidator</code> für <code>null</code> <code>true</code> zurück?</li>
-<li>Was meldet der Validator für einen leeren Titel ohne <code>@ReportAsSingleViolation</code> – und warum ist eine Meldung besser?</li>
-<li>Warum liegen die Constraints in <code>domain.validation</code> und nicht in einer Boundary?</li>
+<li>Was bedeutet die Annotation <code>@ReportAsSingleViolation</code>?</li>
+<li>Wo sollten eigene Constraints liegen? Warum liegt <code>@TicketTitle</code> in <code>domain.validation</code>, <code>@MaximumFuture</code> aber in <code>shared.validation</code>?</li>
 </ol>
 </div>
 </div>
@@ -416,7 +392,7 @@ muss frei sein:</p>
   <details class="skr-guide-side skr-guide-side--toc skr-fold" data-skr-toc-box
            data-skr-toc-limit="12" open>
     <summary class="skr-guide-side__label">Auf dieser Seite</summary>
-    <nav class="skr-toc skr-fold__body" data-skr-toc aria-label="Inhaltsverzeichnis"><a href="#user-story">User Story</a><a href="#lernziele">Lernziele</a><a href="#definition-of-done">Definition of Done</a><a href="#arbeitsschritte">Arbeitsschritte</a><a href="#die-regeln-für-den-titel-zusammenfassen" class="skr-toc--h3">Die Regeln für den Titel zusammenfassen</a><a href="#die-fälligkeit-nach-oben-begrenzen" class="skr-toc--h3">Die Fälligkeit nach oben begrenzen</a><a href="#die-meldungen-festlegen" class="skr-toc--h3">Die Meldungen festlegen</a><a href="#die-constraints-ohne-server-testen" class="skr-toc--h3">Die Constraints ohne Server testen</a><a href="#die-fälligkeit-über-die-rest-api-absichern" class="skr-toc--h3">Die Fälligkeit über die REST-API absichern</a><a href="#die-fälligkeit-über-das-formular-absichern-optional" class="skr-toc--h3">Die Fälligkeit über das Formular absichern (optional)</a><a href="#alle-tests-laufen-lassen" class="skr-toc--h3">Alle Tests laufen lassen</a><a href="#reflexionsfragen">Reflexionsfragen</a></nav>
+    <nav class="skr-toc skr-fold__body" data-skr-toc aria-label="Inhaltsverzeichnis"><a href="#user-story">User Story</a><a href="#lernziele">Lernziele</a><a href="#definition-of-done">Definition of Done</a><a href="#arbeitsschritte">Arbeitsschritte</a><a href="#die-regeln-für-den-titel-zusammenfassen" class="skr-toc--h3">Die Regeln für den Titel zusammenfassen</a><a href="#die-fälligkeit-nach-oben-begrenzen" class="skr-toc--h3">Die Fälligkeit nach oben begrenzen</a><a href="#die-meldungen-festlegen" class="skr-toc--h3">Die Meldungen festlegen</a><a href="#die-constraints-ohne-server-testen" class="skr-toc--h3">Die Constraints ohne Server testen</a><a href="#die-annotationen-an-den-modellen-der-anwendungsschichten-verwenden" class="skr-toc--h3">Die Annotationen an den Modellen der Anwendungsschichten verwenden</a><a href="#alle-tests-laufen-lassen" class="skr-toc--h3">Alle Tests laufen lassen</a><a href="#reflexionsfragen">Reflexionsfragen</a></nav>
   </details>
   <section class="skr-guide-side skr-guide-side--bordered skr-guide-progress" data-skr-card="skriptorium.progress"
            aria-labelledby="skr-card-skriptorium-progress" data-skr-progress-text="{done} / {total} erledigt">

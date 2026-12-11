@@ -43,7 +43,7 @@
 <script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=56371cde" defer></script>
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=9778db93" defer></script>
 <link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
@@ -98,7 +98,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=56371cde"
+     data-index="../../skriptorium/search/de.json?v=9778db93"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -173,6 +173,7 @@
 <div class="skr-didaktikon-objectives" data-skr-field="didaktikon.objectives">
 <ul>
 <li>Du bindest MicroProfile Config ein und injizierst einen Konfigurationswert mit <code>@ConfigProperty</code> in das Feld einer Bean.</li>
+<li>Du bündelst die Einstellungen der Domäne in einer eigenen Bean und begründest, warum.</li>
 <li>Du legst einen Vorgabewert in <code>META-INF/microprofile-config.properties</code> ab und überschreibst ihn von außen mit einer Umgebungsvariablen.</li>
 <li>Du verlegst eine Regel, die für alle Boundaries gilt, aus den Boundaries in die Domäne.</li>
 </ul>
@@ -185,7 +186,8 @@
 <ul class="task-list">
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="In der server.xml steht das Feature mpConfig-3.1 bzw. im Profil wildfly der Layer microprofile-config, in der pom.xml die Abhängigkeit microprofile-config-api mit Version als Property." disabled="disabled"> In der <code>server.xml</code> steht das Feature <code>mpConfig-3.1</code> bzw. im Profil <code>wildfly</code> der Layer <code>microprofile-config</code>, in der <code>pom.xml</code> die Abhängigkeit <code>microprofile-config-api</code> mit Version als Property.</li>
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="src/main/resources/META-INF/microprofile-config.properties enthält tickets.default-priority=MEDIUM." disabled="disabled"> <code>src/main/resources/META-INF/microprofile-config.properties</code> enthält <code>tickets.default-priority=MEDIUM</code>.</li>
-<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Der TicketService bekommt die Standardpriorität über @ConfigProperty in ein Feld und setzt sie in create, wenn ein Ticket keine Priorität hat." disabled="disabled"> Der <code>TicketService</code> bekommt die Standardpriorität über <code>@ConfigProperty</code> in ein Feld und setzt sie in <code>create</code>, wenn ein Ticket keine Priorität hat.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Die Bean DomainConfig im Paket domain bekommt die Standardpriorität über @ConfigProperty in ein Feld und gibt sie über eine Methode heraus." disabled="disabled"> Die Bean <code>DomainConfig</code> im Paket <code>domain</code> bekommt die Standardpriorität über <code>@ConfigProperty</code> in ein Feld und gibt sie über eine Methode heraus.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Der TicketService bekommt die DomainConfig injiziert und setzt deren Standardpriorität in create, wenn ein Ticket keine Priorität hat." disabled="disabled"> Der <code>TicketService</code> bekommt die <code>DomainConfig</code> injiziert und setzt deren Standardpriorität in <code>create</code>, wenn ein Ticket keine Priorität hat.</li>
 </ul>
 <h3 id="boundaries" aria-labelledby="skr-label-boundaries"><span id="skr-label-boundaries">Boundaries</span><a class="skr-heading-anchor" href="#boundaries" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <ul class="task-list">
@@ -250,16 +252,24 @@ Config</strong>.</p>
 tickets.default-priority=MEDIUM
 </code></pre>
 </details>
-<h3 id="die-standardpriorität-im-ticketservice-setzen" aria-labelledby="skr-label-die-standardpriorität-im-ticketservice-setzen"><span id="skr-label-die-standardpriorität-im-ticketservice-setzen">Die Standardpriorität im TicketService setzen</span><a class="skr-heading-anchor" href="#die-standardpriorität-im-ticketservice-setzen" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
-<p>Gib dem <code>TicketService</code> ein Feld <code>defaultPriority</code> vom Typ <code>Ticket.Priority</code>. Er bekommt den
-Wert per <code>@Inject</code> aus der Konfiguration. In <code>create</code> setzt er ihn, wenn das Ticket keine
-Priorität hat.</p>
+<h3 id="die-einstellungen-der-domäne-bündeln" aria-labelledby="skr-label-die-einstellungen-der-domäne-bündeln"><span id="skr-label-die-einstellungen-der-domäne-bündeln">Die Einstellungen der Domäne bündeln</span><a class="skr-heading-anchor" href="#die-einstellungen-der-domäne-bündeln" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
+<p>Lege im Paket <code>de.schulung.tickets.domain</code> die Bean <code>DomainConfig</code> an (<code>@ApplicationScoped</code>).
+Sie bündelt die Einstellungen der Domäne – vorerst eine: Ein Feld <code>defaultPriority</code> vom Typ
+<code>Ticket.Priority</code> bekommt den Wert per <code>@Inject</code> aus der Konfiguration, eine Methode
+<code>getDefaultPriority()</code> gibt ihn heraus.</p>
 <blockquote>
 <p><strong>Hinweis:</strong> Das Feld trägt <code>@ConfigProperty</code> aus
 <code>org.eclipse.microprofile.config.inject</code> mit dem Schlüssel <code>tickets.default-priority</code>.
 Mit <code>defaultValue = &quot;MEDIUM&quot;</code> läuft die App auch ohne Datei. Den Text wandelt MicroProfile
 Config selbst in das Enum um.</p>
 </blockquote>
+<blockquote>
+<p><strong>Hinweis:</strong> Wer die <code>DomainConfig</code> injiziert bekommt, bekommt einen Stellvertreter, dessen
+eigene Felder leer sind. Greif deshalb über die Methode zu, nie über das Feld.</p>
+</blockquote>
+<h3 id="die-standardpriorität-im-ticketservice-setzen" aria-labelledby="skr-label-die-standardpriorität-im-ticketservice-setzen"><span id="skr-label-die-standardpriorität-im-ticketservice-setzen">Die Standardpriorität im TicketService setzen</span><a class="skr-heading-anchor" href="#die-standardpriorität-im-ticketservice-setzen" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
+<p>Lass Dir im <code>TicketService</code> die <code>DomainConfig</code> injizieren. In <code>create</code> setzt er deren
+Standardpriorität, wenn das Ticket keine Priorität hat.</p>
 <p>Entferne im Domänenmodell <code>Ticket</code> das <code>@NotNull</code> an <code>priority</code> und ersetze es durch einen
 Kommentar, der sagt, wer die Lücke füllt.</p>
 <blockquote>
@@ -271,19 +281,21 @@ Vorgabe setzen kann.</p>
 <p>Die Regel gilt jetzt im Service. Ändere die beiden Stellen, an denen heute <code>MEDIUM</code> steht:</p>
 <ul>
 <li><code>CreateTicketServlet</code>: Ist die Priorität im Formular leer, setzt das Servlet <code>null</code>.</li>
-<li><code>TicketDtoMapper</code> (REST): Er übernimmt die Priorität aus dem <code>NewTicketDto</code> unverändert,
+<li><code>TicketDtoMapper</code> (REST): Er übernimmt die Priorität aus dem <code>TicketDto</code> unverändert,
 auch wenn sie <code>null</code> ist.</li>
 </ul>
 <p>Ergänze im Formular der <code>tickets.jsp</code> in der Auswahl der Priorität eine erste Option mit
 leerem Wert und der Beschriftung „Standard“ und wähle sie vor.</p>
 <h3 id="den-unit-test-anpassen-und-ergänzen" aria-labelledby="skr-label-den-unit-test-anpassen-und-ergänzen"><span id="skr-label-den-unit-test-anpassen-und-ergänzen">Den Unit-Test anpassen und ergänzen</span><a class="skr-heading-anchor" href="#den-unit-test-anpassen-und-ergänzen" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
-<p>Lass die Unit-Tests laufen. Der <code>TicketServiceWeldTest</code> startet nicht mehr: Der Container
-findet keinen Wert für das Feld mit <code>@ConfigProperty</code>. Gib ihm im Test ein Producer-Feld mit
-demselben Qualifier und einer festen Priorität, etwa <code>Ticket.Priority.LOW</code>. Im
-<code>TicketServiceTest</code> bleibt das Feld dagegen still <code>null</code> – setz es dort selbst in einer Methode
-mit <code>@BeforeEach</code>, auf denselben Wert.</p>
-<p>Ergänze im <code>TicketServiceTest</code> zwei Tests: Ein Ticket ohne Priorität bekommt die hineingereichte Vorgabe; ein Ticket
-mit Priorität behält seine.</p>
+<p>Lass die Unit-Tests laufen. Der <code>TicketServiceWeldTest</code> startet nicht mehr: Im Container läuft
+die echte <code>DomainConfig</code>, und er findet keinen Wert für ihr Feld mit <code>@ConfigProperty</code> – der
+Test-Container hat kein MicroProfile Config. Nimm die <code>DomainConfig</code> in <code>@AddBeanClasses</code> auf
+und gib dem Test ein Producer-Feld mit demselben Qualifier und einer festen Priorität, etwa
+<code>Ticket.Priority.LOW</code>. Im <code>TicketServiceTest</code> gibt es keinen Container: Ein Mock der
+<code>DomainConfig</code> springt ein.</p>
+<p>Ergänze im <code>TicketServiceTest</code> zwei Tests: Ein Ticket ohne Priorität bekommt die Vorgabe, die
+der Mock der <code>DomainConfig</code> liefert (<code>when(…).thenReturn(…)</code>); ein Ticket mit Priorität behält
+seine.</p>
 <p>Benenne im Integrationstest der REST-API den Test, der ein Ticket ohne Priorität anlegt, so
 um, dass er von der konfigurierten Vorgabe spricht statt von <code>MEDIUM</code>.</p>
 <h3 id="die-vorgabe-von-außen-überschreiben" aria-labelledby="skr-label-die-vorgabe-von-außen-überschreiben"><span id="skr-label-die-vorgabe-von-außen-überschreiben">Die Vorgabe von außen überschreiben</span><a class="skr-heading-anchor" href="#die-vorgabe-von-außen-überschreiben" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
@@ -343,9 +355,9 @@ beende den Dev-Modus mit <strong>Strg+C</strong> und lass alle Tests laufen:</p>
 <div class="skr-didaktikon-reflective-questions" data-skr-field="didaktikon.reflective_questions">
 <ol>
 <li>Warum steht die Standardpriorität jetzt im <code>TicketService</code> und nicht mehr in den Boundaries?</li>
-<li>Der Wert steht in <code>microprofile-config.properties</code> <strong>und</strong> in <code>defaultValue</code> der Annotation. Brauchst Du beides?</li>
-<li>Setzt Du die Vorgabe für die Priorität in der Umgebung des Servers auf <code>HIGH</code>, wird <code>mvn verify</code> rot. Warum – und was sagt Dir das über Tests und Umgebungen?</li>
-<li>Im <code>TicketServiceWeldTest</code> gibt es kein MicroProfile Config. Wie kommt die Priorität trotzdem in den Service?</li>
+<li>Hätten wir die Einstellung auch direkt in den <code>TicketService</code> injizieren können? Wenn ja, warum ist die eigene Bean <code>DomainConfig</code> sinnvoller?</li>
+<li>Warum keine allgemeine Config-Klasse für die ganze Anwendung – warum liegt die <code>DomainConfig</code> in der Domäne?</li>
+<li>Einstellungen können an der Annotation mit <code>defaultValue</code>, in der <code>microprofile-config.properties</code> und als Umgebungsvariable gesetzt werden. Welche Einstellung hat Vorrang?</li>
 </ol>
 </div>
 </div>
@@ -354,14 +366,14 @@ beende den Dev-Modus mit <strong>Strg+C</strong> und lass alle Tests laufen:</p>
   <details class="skr-guide-side skr-guide-side--toc skr-fold" data-skr-toc-box
            data-skr-toc-limit="12" open>
     <summary class="skr-guide-side__label">Auf dieser Seite</summary>
-    <nav class="skr-toc skr-fold__body" data-skr-toc aria-label="Inhaltsverzeichnis"><a href="#user-story">User Story</a><a href="#lernziele">Lernziele</a><a href="#definition-of-done">Definition of Done</a><a href="#arbeitsschritte">Arbeitsschritte</a><a href="#microprofile-config-einbinden" class="skr-toc--h3">MicroProfile Config einbinden</a><a href="#den-vorgabewert-ablegen" class="skr-toc--h3">Den Vorgabewert ablegen</a><a href="#die-standardpriorität-im-ticketservice-setzen" class="skr-toc--h3">Die Standardpriorität im TicketService setzen</a><a href="#die-boundaries-entlasten" class="skr-toc--h3">Die Boundaries entlasten</a><a href="#den-unit-test-anpassen-und-ergänzen" class="skr-toc--h3">Den Unit-Test anpassen und ergänzen</a><a href="#die-vorgabe-von-außen-überschreiben" class="skr-toc--h3">Die Vorgabe von außen überschreiben</a><a href="#reflexionsfragen">Reflexionsfragen</a></nav>
+    <nav class="skr-toc skr-fold__body" data-skr-toc aria-label="Inhaltsverzeichnis"><a href="#user-story">User Story</a><a href="#lernziele">Lernziele</a><a href="#definition-of-done">Definition of Done</a><a href="#arbeitsschritte">Arbeitsschritte</a><a href="#microprofile-config-einbinden" class="skr-toc--h3">MicroProfile Config einbinden</a><a href="#den-vorgabewert-ablegen" class="skr-toc--h3">Den Vorgabewert ablegen</a><a href="#die-einstellungen-der-domäne-bündeln" class="skr-toc--h3">Die Einstellungen der Domäne bündeln</a><a href="#die-standardpriorität-im-ticketservice-setzen" class="skr-toc--h3">Die Standardpriorität im TicketService setzen</a><a href="#die-boundaries-entlasten" class="skr-toc--h3">Die Boundaries entlasten</a><a href="#den-unit-test-anpassen-und-ergänzen" class="skr-toc--h3">Den Unit-Test anpassen und ergänzen</a><a href="#die-vorgabe-von-außen-überschreiben" class="skr-toc--h3">Die Vorgabe von außen überschreiben</a><a href="#reflexionsfragen">Reflexionsfragen</a></nav>
   </details>
   <section class="skr-guide-side skr-guide-side--bordered skr-guide-progress" data-skr-card="skriptorium.progress"
            aria-labelledby="skr-card-skriptorium-progress" data-skr-progress-text="{done} / {total} erledigt">
     <div class="skr-guide-side__label" id="skr-card-skriptorium-progress">Fortschritt</div>
     <div class="skr-guide-side__body">
       <div class="skr-guide-progress__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="skr-card-skriptorium-progress"><div class="skr-guide-progress__fill"></div></div>
-      <div class="skr-guide-progress__text" aria-live="polite">0 / 8 erledigt</div>
+      <div class="skr-guide-progress__text" aria-live="polite">0 / 9 erledigt</div>
     </div>
   </section>
   <template data-skr-sidebar-cards></template>

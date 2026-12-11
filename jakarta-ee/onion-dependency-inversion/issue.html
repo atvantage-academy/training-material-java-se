@@ -43,7 +43,7 @@
 <script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=56371cde" defer></script>
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=9778db93" defer></script>
 <link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
@@ -98,7 +98,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=56371cde"
+     data-index="../../skriptorium/search/de.json?v=9778db93"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -186,7 +186,7 @@
 <h3 id="dependency-inversion" aria-labelledby="skr-label-dependency-inversion"><span id="skr-label-dependency-inversion">Dependency Inversion</span><a class="skr-heading-anchor" href="#dependency-inversion" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <ul class="task-list">
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Das Interface TicketSink liegt in domain und hat die Methoden findAll, findByStatus, findById, count und save." disabled="disabled"> Das Interface <code>TicketSink</code> liegt in <code>domain</code> und hat die Methoden <code>findAll</code>, <code>findByStatus</code>, <code>findById</code>, <code>count</code> und <code>save</code>.</li>
-<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="JpaTicketSink in persistence setzt TicketSink mit dem EntityManager um; save trägt @Transactional." disabled="disabled"> <code>JpaTicketSink</code> in <code>persistence</code> setzt <code>TicketSink</code> mit dem <code>EntityManager</code> um; <code>save</code> trägt <code>@Transactional</code>.</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="JpaTicketSink in persistence setzt TicketSink mit dem EntityManager um und ist mit @Typed(TicketSink.class) nur unter dem Interface eine Bean; save trägt @Transactional." disabled="disabled"> <code>JpaTicketSink</code> in <code>persistence</code> setzt <code>TicketSink</code> mit dem <code>EntityManager</code> um und ist mit <code>@Typed(TicketSink.class)</code> nur unter dem Interface eine Bean; <code>save</code> trägt <code>@Transactional</code>.</li>
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Der TicketService bekommt TicketSink per @Inject in ein Feld; in der Domäne steht kein Import aus jakarta.persistence oder jakarta.transaction mehr." disabled="disabled"> Der <code>TicketService</code> bekommt <code>TicketSink</code> per <code>@Inject</code> in ein Feld; in der Domäne steht kein Import aus <code>jakarta.persistence</code> oder <code>jakarta.transaction</code> mehr.</li>
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Die package-info.java der Persistenz beschreibt das nächste offene Problem." disabled="disabled"> Die <code>package-info.java</code> der Persistenz beschreibt das nächste offene Problem.</li>
 <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" aria-label="Die Integrationstests laufen unverändert grün." disabled="disabled"> Die Integrationstests laufen unverändert grün.</li>
@@ -236,6 +236,9 @@ das Feld mit <code>@PersistenceContext</code>, die JPQL-Abfragen und das <code>p
 der Container findet keine Umsetzung von <code>TicketSink</code>. <code>@Transactional</code> gehört jetzt an
 <code>save</code> – dort, wo geschrieben wird.</p>
 </blockquote>
+<p>Setz außerdem <code>@Typed(TicketSink.class)</code> an die Klasse. Ohne diese Annotation ist die Bean
+unter allen ihren Typen sichtbar – auch als <code>JpaTicketSink</code>. Mit ihr gibt es sie nur als
+<code>TicketSink</code>: Wer sie injizieren will, muss das Interface nennen.</p>
 <h3 id="dem-service-die-ablage-injizieren" aria-labelledby="skr-label-dem-service-die-ablage-injizieren"><span id="skr-label-dem-service-die-ablage-injizieren">Dem Service die Ablage injizieren</span><a class="skr-heading-anchor" href="#dem-service-die-ablage-injizieren" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <p>Bau den <code>TicketService</code> um: Statt des <code>EntityManager</code> bekommt er ein Feld <code>TicketSink sink</code>
 mit <code>@Inject</code>. Jede Methode fragt nur noch <code>sink</code>. <code>create</code> setzt weiter den Zeitpunkt der

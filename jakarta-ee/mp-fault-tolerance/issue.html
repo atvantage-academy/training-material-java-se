@@ -43,7 +43,7 @@
 <script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=56371cde" defer></script>
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=9778db93" defer></script>
 <link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
@@ -98,7 +98,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=56371cde"
+     data-index="../../skriptorium/search/de.json?v=9778db93"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -593,7 +593,7 @@ public Ticket create(@Valid @NotNull Ticket ticket) {
   }
   ticket.setCreatedAt(LocalDateTime.now());
   if (ticket.getPriority() == null) {
-    ticket.setPriority(defaultPriority);
+    ticket.setPriority(config.getDefaultPriority());
   }
   return sink.save(ticket);
 }
@@ -685,9 +685,9 @@ public class RestUserDirectory implements UserDirectory {
 </code></pre>
 </details>
 <p>Reich das Feld <code>assignee</code> (ein <code>String</code>) durch Persistenz und REST-API: Ergänze es in
-<code>TicketEntity</code> samt Getter und Setter und in beiden Richtungen des <code>TicketEntityMapper</code>, als
-letzte Komponente in <code>TicketDto</code> und – mit <code>@Size(max = 50)</code> – in <code>NewTicketDto</code>, und in
-beiden Richtungen des <code>TicketDtoMapper</code>.</p>
+<code>TicketEntity</code> samt Getter und Setter und in beiden Richtungen des <code>TicketEntityMapper</code>, mit
+<code>@Size(max = 50)</code> samt Getter und Setter im <code>TicketDto</code> und in beiden Richtungen des
+<code>TicketDtoMapper</code>.</p>
 <p>Leg in <code>de.schulung.tickets.boundary.rest</code> den Mapper für die neue Ausnahme an:</p>
 <details class="skr-reveal">
 <summary>UnknownAssigneeExceptionMapper</summary>
