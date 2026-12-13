@@ -43,7 +43,7 @@
 <script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=9524096c" defer></script>
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=e0013abf" defer></script>
 <link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
@@ -98,7 +98,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=9524096c"
+     data-index="../../skriptorium/search/de.json?v=e0013abf"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -319,37 +319,181 @@ im <code>messages.log</code>. Steht dort keine Laufzeit, prüfe, ob der Intercep
 </details>
 </div>
 <h3 id="den-interceptor-testen" aria-labelledby="skr-label-den-interceptor-testen"><span id="skr-label-den-interceptor-testen">Den Interceptor testen</span><a class="skr-heading-anchor" href="#den-interceptor-testen" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
-<p>weld-junit5 hast Du seit <em>Den TicketService im CDI-Container testen</em> im Projekt. Lege unter <code>src/test/java</code> im
-Paket <code>de.schulung.tickets.shared.interceptors</code> den Test an. Er bringt eine kleine Bean mit,
-die nur für den Test da ist – so hängt er nicht von der App ab.</p>
+<p>weld-junit5 hast Du seit <em>Den TicketService im CDI-Container testen</em> im Projekt. Was der
+Interceptor protokolliert, sammelt im Test eine kleine JUnit-Erweiterung ein: <code>@CaptureOutput</code>
+hängt vor jedem Test einen Handler an <code>java.util.logging</code> und reicht dem Test die Meldungen als
+Parameter. Lege sie unter <code>src/test/java</code> im Paket <code>de.schulung.tickets.testing</code> an.</p>
+<details class="skr-reveal">
+<summary>CaptureOutput</summary>
+<pre><code class="language-java">package de.schulung.tickets.testing;
+
+import org.junit.jupiter.api.extension.AfterEachCallback;
+import org.junit.jupiter.api.extension.BeforeEachCallback;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.api.extension.ExtensionContext;
+import org.junit.jupiter.api.extension.ParameterContext;
+import org.junit.jupiter.api.extension.ParameterResolver;
+
+import java.lang.annotation.ElementType;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+import java.lang.annotation.Target;
+import java.util.function.Supplier;
+import java.util.logging.Formatter;
+import java.util.logging.Handler;
+import java.util.logging.LogRecord;
+import java.util.logging.Logger;
+import java.util.logging.SimpleFormatter;
+
+/**
+ * Captures what the code under test logs with
+ * java.util.logging - in the same JVM only. Before each
+ * test, the extension adds a handler to the root logger and
+ * removes it afterwards; the test gets the messages as a
+ * parameter of type CapturedOutput, one per line, each
+ * with its level in front (&quot;WARNING: ...&quot;), as the
+ * console shows it.
+ *
+ * &lt;p&gt;Not System.out: the ConsoleHandler of
+ * java.util.logging writes to System.err and keeps the
+ * stream it found when it was created. Redirecting
+ * System.out or System.err in a test would catch nothing.
+ */
+@Retention(RetentionPolicy.RUNTIME)
+@Target({
+    ElementType.METHOD,
+    ElementType.TYPE
+})
+@ExtendWith(CaptureOutput.OutputCaptureExtension.class)
+public @interface CaptureOutput {
+
+  // The messages logged so far, read anew on each access.
+  record CapturedOutput(Supplier&lt;String&gt; output)
+      implements CharSequence {
+
+    @Override
+    public int length() {
+      return output.get().length();
+    }
+
+    @Override
+    public char charAt(int index) {
+      return output.get().charAt(index);
+    }
+
+    @Override
+    public CharSequence subSequence(int start, int end) {
+      return output.get().subSequence(start, end);
+    }
+
+    @Override
+    public String toString() {
+      return output.get();
+    }
+  }
+
+  class OutputCaptureExtension implements
+      BeforeEachCallback,
+      AfterEachCallback,
+      ParameterResolver {
+
+    // Fills in the parameters of a message, like a handler
+    // of java.util.logging does.
+    private static final Formatter FORMATTER =
+        new SimpleFormatter();
+
+    private Handler handler;
+    private CapturedOutput capturedOutput;
+
+    @Override
+    public void beforeEach(ExtensionContext context) {
+      StringBuffer messages = new StringBuffer();
+      handler = new Handler() {
+
+        @Override
+        public void publish(LogRecord logRecord) {
+          messages
+              .append(logRecord.getLevel().getName())
+              .append(&quot;: &quot;)
+              .append(FORMATTER.formatMessage(logRecord))
+              .append(System.lineSeparator());
+        }
+
+        @Override
+        public void flush() {
+        }
+
+        @Override
+        public void close() {
+        }
+      };
+      capturedOutput =
+          new CapturedOutput(messages::toString);
+      Logger
+          .getLogger(&quot;&quot;)
+          .addHandler(handler);
+    }
+
+    @Override
+    public void afterEach(ExtensionContext context) {
+      Logger
+          .getLogger(&quot;&quot;)
+          .removeHandler(handler);
+      handler = null;
+      capturedOutput = null;
+    }
+
+    @Override
+    public boolean supportsParameter(
+        ParameterContext parameterContext,
+        ExtensionContext context) {
+      return parameterContext
+          .getParameter()
+          .getType()
+          .equals(CapturedOutput.class);
+    }
+
+    @Override
+    public Object resolveParameter(
+        ParameterContext parameterContext,
+        ExtensionContext context) {
+      return capturedOutput;
+    }
+
+  }
+
+}
+</code></pre>
+</details>
+<p>Lege dann im Paket <code>de.schulung.tickets.shared.interceptors</code> den Test an. Er bringt eine kleine
+Bean mit, die nur für den Test da ist – so hängt er nicht von der App ab.</p>
 <details class="skr-reveal">
 <summary>LogPerformanceInterceptorTest</summary>
 <pre><code class="language-java">package de.schulung.tickets.shared.interceptors;
 
+import de.schulung.tickets.testing.CaptureOutput;
+import de.schulung.tickets.testing.CaptureOutput.CapturedOutput;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
+import org.jboss.weld.junit5.ExplicitParamInjection;
 import org.jboss.weld.junit5.auto.AddBeanClasses;
 import org.jboss.weld.junit5.auto.AddEnabledInterceptors;
 import org.jboss.weld.junit5.auto.EnableAutoWeld;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.logging.Handler;
-import java.util.logging.LogRecord;
-import java.util.logging.Logger;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
  * Tests the interceptor with a real CDI container (Weld) in the test JVM - without Liberty.
  * A small bean in the test carries the annotation, so the test does not depend on the app.
+ * CaptureOutput collects what is logged meanwhile.
  */
 @EnableAutoWeld
 @AddBeanClasses(LogPerformanceInterceptorTest.SampleBean.class)
 @AddEnabledInterceptors(LogPerformanceInterceptor.class)
+@CaptureOutput
+// Weld must not resolve CapturedOutput; that is up to CaptureOutput.
+@ExplicitParamInjection
 class LogPerformanceInterceptorTest {
 
   @ApplicationScoped
@@ -363,50 +507,23 @@ class LogPerformanceInterceptorTest {
   @Inject
   SampleBean bean;
 
-  private final List&lt;LogRecord&gt; records = new ArrayList&lt;&gt;();
-  private final Logger logger = Logger.getLogger(SampleBean.class.getName());
-  private final Handler handler = new Handler() {
-    @Override
-    public void publish(LogRecord record) {
-      records.add(record);
-    }
-
-    @Override
-    public void flush() {
-    }
-
-    @Override
-    public void close() {
-    }
-  };
-
-  @BeforeEach
-  void captureLog() {
-    logger.addHandler(handler);
-  }
-
-  @AfterEach
-  void releaseLog() {
-    logger.removeHandler(handler);
-  }
-
   @Test
-  void callIsLoggedWithMethodName() {
+  void callIsLoggedWithMethodName(CapturedOutput output) {
     String result = bean.work();
 
     assertThat(result)
         .isEqualTo(&quot;done&quot;); // the interceptor passes the result through
-    assertThat(records)
-        .hasSize(1);
-    Object[] parameters = records.getFirst().getParameters();
-    assertThat(parameters[0])
-        .isEqualTo(&quot;SampleBean&quot;);
-    assertThat(parameters[1])
-        .isEqualTo(&quot;work&quot;);
+    assertThat(output.toString())
+        .containsPattern(&quot;INFO: SampleBean\\.work took \\d+ ms&quot;);
   }
 }
 </code></pre>
 </details>
+<blockquote>
+<p><strong>Hinweis:</strong> Ohne <code>@ExplicitParamInjection</code> versucht Weld, den Parameter <code>CapturedOutput</code> als
+Bean zu injizieren, und der Test scheitert. Mit der Annotation überlässt Weld solche
+Parameter den anderen Erweiterungen.</p>
+</blockquote>
 <blockquote>
 <p><strong>Hinweis:</strong> <code>@AddEnabledInterceptors</code> schaltet einen Interceptor im Test-Container ein.
 Nimm die Zeile probeweise heraus: Der Test der Bean läuft dann am Interceptor vorbei.</p>
@@ -457,11 +574,11 @@ Klasse –, liefert Dir <code>context.getInterceptorBinding(LogPerformance.class
 Attributen.</p>
 </blockquote>
 <p>Erweitere den <code>LogPerformanceInterceptorTest</code>: Gib der <code>SampleBean</code> eine zweite Methode mit
-eigenem Level und eigener Meldung und prüfe, was im Log ankommt – das Level des <code>LogRecord</code> und
+eigenem Level und eigener Meldung und prüfe, was im Log ankommt – das Level und
 die fertige Meldung.</p>
 <blockquote>
-<p><strong>Hinweis:</strong> <code>getMessage()</code> liefert das Muster mit den Platzhaltern. Die fertige Meldung
-setzt ein <code>Formatter</code> zusammen, etwa <code>new SimpleFormatter().formatMessage(record)</code>.</p>
+<p><strong>Hinweis:</strong> <code>CapturedOutput</code> zeigt jede Meldung mit ihrem Level davor (<code>WARNING: …</code>), die
+Platzhalter sind schon ersetzt.</p>
 </blockquote>
 <div class="skr-didaktikon-guide-review" data-skr-slot="guide.review">
 <h2 id="reflexionsfragen" aria-labelledby="skr-label-reflexionsfragen"><span id="skr-label-reflexionsfragen">Reflexionsfragen</span><a class="skr-heading-anchor" href="#reflexionsfragen" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h2>
