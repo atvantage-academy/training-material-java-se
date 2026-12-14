@@ -77,7 +77,7 @@
       ohne: "Ohne `uses` verweigert der `ServiceLoader` die Arbeit. Ohne `provides` findet er nichts – eine Datei unter `META-INF/services` beachtet die JVM in einem benannten Modul nicht:", meldung: "java.util.ServiceConfigurationError: shop.katalog.export.Exportformat:\n  module app does not declare `uses`" }
   ];
 
-  const zustand = { panne: "doppelt", direktive: "requires" };
+  const zustand = { warum: "zentrum", panne: "doppelt", direktive: "requires" };
 
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
   function text(s) {
@@ -170,7 +170,78 @@
     knöpfe("mx-direktiven", direktiven, function (id) { return id === zustand.direktive; }, function (id) { setzen("direktive", id); });
   }
 
+  // ---- Warum · Mindmap: Knoten und Details stehen in der Seite ----
+  function mindmapKnöpfe() {
+    return Array.prototype.slice.call(document.querySelectorAll("#mx-mindmap .mx-mm__knoten"));
+  }
+  function mindmapIds() {
+    return mindmapKnöpfe().map(function (k) { return k.dataset.mm; });
+  }
+
+  function linieZiehen(karte, von, nach) {
+    // Kurve vom Rand des Zentrums zum Kopf eines Astes – waagerecht, wenn der Ast
+    // daneben liegt, sonst senkrecht.
+    const k = karte.getBoundingClientRect(), a = von.getBoundingClientRect(), b = nach.getBoundingClientRect();
+    const daneben = b.right <= a.left || b.left >= a.right;
+    let x1, y1, x2, y2, d;
+    if (daneben) {
+      const links = b.right <= a.left;
+      x1 = (links ? a.left : a.right) - k.left; y1 = a.top + a.height / 2 - k.top;
+      x2 = (links ? b.right : b.left) - k.left; y2 = b.top + b.height / 2 - k.top;
+      const mx = (x1 + x2) / 2;
+      d = "M" + x1 + "," + y1 + " C" + mx + "," + y1 + " " + mx + "," + y2 + " " + x2 + "," + y2;
+    } else {
+      x1 = a.left + a.width / 2 - k.left; y1 = a.bottom - k.top;
+      x2 = b.left + b.width / 2 - k.left; y2 = b.top - k.top;
+      const my = (y1 + y2) / 2;
+      d = "M" + x1 + "," + y1 + " C" + x1 + "," + my + " " + x2 + "," + my + " " + x2 + "," + y2;
+    }
+    return '<path d="' + d + '"/>';
+  }
+  function mindmapLinien() {
+    const karte = document.getElementById("mx-mindmap");
+    const svg = document.getElementById("mx-mm-linien");
+    if (!karte || !svg) return;
+    const zentrum = karte.querySelector(".mx-mm__knoten--zentrum");
+    svg.innerHTML = Array.prototype.map.call(karte.querySelectorAll(".mx-mm__knoten--kopf"), function (kopf) {
+      return linieZiehen(karte, zentrum, kopf);
+    }).join("");
+  }
+
+  function mindmapZeichnen() {
+    const karte = document.getElementById("mx-mindmap");
+    if (!karte) return;
+    mindmapKnöpfe().forEach(function (k) {
+      k.setAttribute("aria-pressed", String(k.dataset.mm === zustand.warum));
+    });
+    document.querySelectorAll("#mx-mm-details [data-mm-detail]").forEach(function (d) {
+      d.hidden = d.dataset.mmDetail !== zustand.warum;
+    });
+  }
+
+  function mindmapWählen(id) {
+    zustand.warum = id;
+    mindmapZeichnen();
+    const details = document.getElementById("mx-mm-details");
+    const r = details.getBoundingClientRect();
+    if (r.top > window.innerHeight || r.bottom < 0) details.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    if (window.skr && window.skr.state) window.skr.state.update();
+  }
+
+  function mindmapEinrichten() {
+    const karte = document.getElementById("mx-mindmap");
+    if (!karte) return;
+    karte.addEventListener("click", function (ereignis) {
+      const k = ereignis.target.closest(".mx-mm__knoten");
+      if (k) mindmapWählen(k.dataset.mm);
+    });
+    mindmapLinien();
+    if (window.ResizeObserver) new ResizeObserver(mindmapLinien).observe(karte);
+    else window.addEventListener("resize", mindmapLinien);
+  }
+
   function zeichnen() {
+    mindmapZeichnen();
     pannenZeichnen();
     direktiveZeichnen();
   }
@@ -194,6 +265,9 @@
   function anmelden() {
     if (!(window.skr && window.skr.state)) return;
     const st = window.skr.state;
+    st.register({ key: "warum",
+      read: function () { return zustand.warum; },
+      apply: function (w) { zustand.warum = mindmapIds().indexOf(w) !== -1 ? w : "zentrum"; mindmapZeichnen(); } });
     st.register({ key: "panne",
       read: function () { return zustand.panne; },
       apply: function (w) { zustand.panne = gültig(pannen, w, "doppelt"); zeichnen(); } });
@@ -203,6 +277,7 @@
   }
 
   function start() {
+    mindmapEinrichten();
     zeichnen();
     anmelden();
   }

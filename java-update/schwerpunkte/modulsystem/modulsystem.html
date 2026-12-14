@@ -7,11 +7,11 @@
 <meta name="skr-scope" content="training-concept-java-se">
 <script src="../../../skriptorium/skr.js?v=bedd27fa"></script>
 <title>Das Modulsystem · ATVANTAGE Academy</title>
-<meta name="description" content="Was ein Modul ist und was der Modulpfad beim Start prüft, was in module-info.java steht und was ohne sie passiert – und wie jlink aus Modulen und JMOD-Dateien eine eigene Laufzeitumgebung baut.">
+<meta name="description" content="Welche Probleme des Klassenpfads es löst, was ein Modul ist und was der Modulpfad beim Start prüft, was in module-info.java steht und was ohne sie passiert – und wie jlink aus Modulen und JMOD-Dateien eine eigene Laufzeitumgebung baut.">
 
 <meta property="og:site_name" content="ATVANTAGE Academy">
 <meta property="og:title" content="Das Modulsystem">
-<meta property="og:description" content="Was ein Modul ist und was der Modulpfad beim Start prüft, was in module-info.java steht und was ohne sie passiert – und wie jlink aus Modulen und JMOD-Dateien eine eigene Laufzeitumgebung baut.">
+<meta property="og:description" content="Welche Probleme des Klassenpfads es löst, was ein Modul ist und was der Modulpfad beim Start prüft, was in module-info.java steht und was ohne sie passiert – und wie jlink aus Modulen und JMOD-Dateien eine eigene Laufzeitumgebung baut.">
 <meta property="og:type" content="website">
 <link rel="preload" href="../../../themes/atvantage/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../themes/default/theme.css?v=33a749bd" data-skr-source="theme">
@@ -35,14 +35,14 @@
 
 <meta name="generator" content="Skriptorium 2.0.0-rc.37">
 <script type="application/json" id="skr-build-info">{"audience":"learner","extensions":[{"name":"didaktikon","version":"2.0.0-rc.16"}],"internal":false,"languages":["de"],"skriptorium":"2.0.0-rc.37","theme":"didaktikon","themeOptions":["didaktikon"],"themes":[{"name":"didaktikon","version":"2.0.0-rc.16"},{"name":"atvantage","version":"2.2.0"},{"name":"default","version":"2.0.0-rc.37"}]}</script>
-<script type="application/json" id="skr-page-info">{"clientApi":"full","defaultLanguage":"de","description":"Was ein Modul ist und was der Modulpfad beim Start prüft, was in module-info.java steht und was ohne sie passiert – und wie jlink aus Modulen und JMOD-Dateien eine eigene Laufzeitumgebung baut.","duration":null,"fields":null,"language":"de","languages":["de"],"layout":"didaktikon.visualization","pageAssets":[{"path":"java-update/schwerpunkte/modulsystem/modulsystem.css","src":"modulsystem.css","type":"style"},{"path":"java-update/schwerpunkte/modulsystem/modulsystem.js","src":"modulsystem.js","type":"script"}],"pageId":"java-update.modulsystem","runtimeFragments":null,"siteIndex":"/skriptorium/site.json","title":"Das Modulsystem","topics":null,"untranslated":null,"url":"/java-update/schwerpunkte/modulsystem/modulsystem.html"}</script>
+<script type="application/json" id="skr-page-info">{"clientApi":"full","defaultLanguage":"de","description":"Welche Probleme des Klassenpfads es löst, was ein Modul ist und was der Modulpfad beim Start prüft, was in module-info.java steht und was ohne sie passiert – und wie jlink aus Modulen und JMOD-Dateien eine eigene Laufzeitumgebung baut.","duration":null,"fields":null,"language":"de","languages":["de"],"layout":"didaktikon.visualization","pageAssets":[{"path":"java-update/schwerpunkte/modulsystem/modulsystem.css","src":"modulsystem.css","type":"style"},{"path":"java-update/schwerpunkte/modulsystem/modulsystem.js","src":"modulsystem.js","type":"script"}],"pageId":"java-update.modulsystem","runtimeFragments":null,"siteIndex":"/skriptorium/site.json","title":"Das Modulsystem","topics":null,"untranslated":null,"url":"/java-update/schwerpunkte/modulsystem/modulsystem.html"}</script>
 <script type="application/json" id="skr-texts">{"didaktikon.capture":"Capture-Modus","didaktikon.captureExit":"beenden","didaktikon.captureText":"Text einblenden","didaktikon.crosswordAcross":"Waagerecht","didaktikon.crosswordCellAcross":"{number} waagerecht, Buchstabe {position}","didaktikon.crosswordCellDown":"{number} senkrecht, Buchstabe {position}","didaktikon.crosswordDown":"Senkrecht","didaktikon.crosswordHintLetter":"Tipp: Buchstabe","didaktikon.crosswordHintWord":"Tipp: Wort","didaktikon.crosswordRestart":"Neu beginnen","didaktikon.crosswordRestartText":"Deine Eingaben in diesem Rätsel werden gelöscht.","didaktikon.crosswordRestartTitle":"Kreuzworträtsel neu beginnen?","didaktikon.crosswordReveal":"Auflösen","didaktikon.crosswordRevealText":"Alle Felder werden ausgefüllt.","didaktikon.crosswordRevealTitle":"Kreuzworträtsel auflösen?","didaktikon.crosswordSolution":"Lösungswort","didaktikon.crosswordSolutionCell":"Lösungswort, Buchstabe {position}","didaktikon.crosswordSolved":"Gelöst – alle Begriffe stimmen.","didaktikon.doclinkCrossword":"Kreuzworträtsel","didaktikon.doclinkExercise":"Übung","didaktikon.doclinkQuiz":"Wissens-Check","didaktikon.doclinkSimulation":"Simulation","didaktikon.doclinkVisualization":"Visualisierung","didaktikon.exerciseDoneNote":"Du hast diese Übung als erledigt gespeichert – in diesem Browser.","didaktikon.exerciseDoneReopen":"Wieder als offen markieren","didaktikon.exerciseDoneReopened":"Die Übung ist wieder offen.","didaktikon.exerciseDoneSave":"Diese Übung als erledigt speichern","didaktikon.exerciseDoneSaved":"Die Übung ist als erledigt gespeichert.","didaktikon.exerciseDoneSection":"Stand dieser Übung","didaktikon.exerciseDoneTag":"Erledigt","didaktikon.exerciseDoneUndo":"Rückgängig: wieder als offen markieren","didaktikon.exerciseObjectives":"Lernziele","didaktikon.exerciseQuestionsDone":"Du hast die Kontrollfragen beantwortet","didaktikon.exerciseReflectiveQuestions":"Reflexionsfragen","didaktikon.exerciseUserStory":"User Story","didaktikon.fillTableCell":"{row}, {column}","didaktikon.fillTableClear":"Eingaben löschen","didaktikon.fillTableCopied":"Als Markdown kopiert.","didaktikon.fillTableCopy":"Als Markdown kopieren","didaktikon.fillTableCopyManual":"Die Zwischenablage ist hier nicht erreichbar – kopiere den markierten Text von Hand.","didaktikon.fillTableDate":"Erwartet: ein Datum, etwa 24.12.2026","didaktikon.fillTableEmpty":"leer","didaktikon.fillTableExport":"Die Tabelle als Markdown","didaktikon.fillTableNoStorage":"Dein Browser speichert hier nichts – die Eingaben bleiben nur, solange die Seite offen ist.","didaktikon.fillTableNumber":"Erwartet: eine Zahl, etwa 12 oder 3,5","didaktikon.fillTableNumberMax":"Erwartet: eine Zahl bis {max}","didaktikon.fillTableNumberMin":"Erwartet: eine Zahl ab {min}","didaktikon.fillTableNumberRange":"Erwartet: eine Zahl von {min} bis {max}","didaktikon.fillTablePasted":"Übernommen: {count} Zeilen.","didaktikon.fillTableTermCancelled":"Auswahl aufgehoben.","didaktikon.fillTableTermHint":"Wähle zuerst einen Begriff für „{column}“ über der Tabelle.","didaktikon.fillTableTermPicked":"„{term}“ gewählt – wähle ein Feld der Spalte „{column}“, Escape bricht ab.","didaktikon.fillTableTermPlaced":"„{term}“ steht in der Zeile „{row}“.","didaktikon.fillTableTermRemoved":"„{term}“ entfernt.","didaktikon.fillTableTermUsed":"{term} (vergeben)","didaktikon.fillTableTerms":"Begriffe für „{column}“","didaktikon.fillTableVersion":"Erwartet: eine Versionsnummer, etwa 2.1.0","didaktikon.materialsDoneBadge":"erledigt","didaktikon.materialsHits":"Treffer: {count}","didaktikon.materialsMarkDone":"„{title}“ als erledigt markieren","didaktikon.materialsMarkOpen":"„{title}“ wieder als offen markieren","didaktikon.materialsMarkedDone":"„{title}“ ist als erledigt markiert.","didaktikon.materialsMarkedOpen":"„{title}“ ist wieder offen.","didaktikon.materialsNoHits":"Kein Titel enthält den Suchbegriff.","didaktikon.materialsProgress":"{done} von {total} erledigt","didaktikon.materialsReset":"Alle als offen markieren","didaktikon.materialsResetConfirm":"Alle Übungen dieser Übersicht wieder als offen markieren?","didaktikon.materialsResetDone":"Alle Übungen sind wieder offen.","didaktikon.materialsSearch":"Suchen:","didaktikon.moduleBlock":"Grobthema: {block}","didaktikon.moduleDuration":"{minutes} Minuten","didaktikon.moduleMaterial":"Material","didaktikon.moduleMaterialOver":"Das Material dauert zusammen {material}′ – länger als das Modul mit {module}′.","didaktikon.overviewMaterialsEmpty":"noch kein Material","didaktikon.overviewMaterialsLoose":"Material ohne Modul","didaktikon.overviewModulePage":"Zur Modulseite","didaktikon.overviewModulesDay":"Tag {day}","didaktikon.overviewModulesNone":"Die Schulung hat noch keine Module.","didaktikon.overviewModulesOverhang":"Überhang – nach dem letzten Tag","didaktikon.overviewModulesSpill":"+{minutes}′ Überhang","didaktikon.overviewWithoutModule":"(ohne Modul)","didaktikon.puzzleCancel":"Abbrechen","didaktikon.puzzleClear":"Alle Begriffe löschen","didaktikon.puzzleClearText":"Begriffe, Hinweise und Dein Stand im Rätsel werden gelöscht.","didaktikon.puzzleClearTitle":"Alle Begriffe löschen?","didaktikon.puzzleClue":"Hinweis","didaktikon.puzzleClueAria":"Hinweis zu Begriff {number}","didaktikon.puzzleCopied":"Kopiert!","didaktikon.puzzleDiscard":"Änderungen verwerfen","didaktikon.puzzleDiscardConfirm":"Verwerfen","didaktikon.puzzleDiscardText":"Was Du seit dem Öffnen des Editors an Begriffen und Hinweisen geändert hast, geht verloren.","didaktikon.puzzleDiscardTitle":"Änderungen verwerfen?","didaktikon.puzzleDuplicate":"„{term}“ steht doppelt.","didaktikon.puzzleExport":"Exportieren","didaktikon.puzzleExportLabel":"Code des Rätsels","didaktikon.puzzleExportManual":"Die Zwischenablage ist gesperrt – kopier den Code von Hand.","didaktikon.puzzleHelp":"Hilfe","didaktikon.puzzleImport":"Code importieren","didaktikon.puzzleImportContinue":"Weiter","didaktikon.puzzleImportLabel":"Code einfügen","didaktikon.puzzleImportLoad":"Laden","didaktikon.puzzleImportText":"Die aktuellen Fragen verfallen – das Rätsel aus dem Code ersetzt sie.","didaktikon.puzzleImportTitle":"Rätsel ersetzen?","didaktikon.puzzleImported":"Importiert: {count} Begriffe.","didaktikon.puzzleInvalid":"Dieser Code enthält kein Kreuzworträtsel mit mindestens zwei Begriffen.","didaktikon.puzzleModeEdit":"Bearbeiten","didaktikon.puzzleNoClue":"„{term}“ hat noch keinen Hinweis.","didaktikon.puzzleNoScript":"Das Kreuzworträtsel zum Selbstbauen braucht JavaScript.","didaktikon.puzzleNoSolution":"Das Lösungswort lässt sich nicht im Gitter legen – ein Buchstabe fehlt oder ist zu selten.","didaktikon.puzzlePanel":"Hinweise und Werkzeuge","didaktikon.puzzleRemoveAria":"Begriff {number} entfernen","didaktikon.puzzleSave":"Speichern","didaktikon.puzzleShort":"„{term}“ hat weniger als zwei Buchstaben.","didaktikon.puzzleSolution":"Lösungswort (optional)","didaktikon.puzzleSplitter":"Breite der Spalte","didaktikon.puzzleStartEdit":"Begriffe eingeben","didaktikon.puzzleStartText":"Denk Dir selbst Begriffe und Hinweise aus – oder lade das Rätsel von jemand anderem über einen Code.","didaktikon.puzzleStartTitle":"Noch kein Rätsel","didaktikon.puzzleTerm":"Begriff","didaktikon.puzzleTermAria":"Begriff {number}","didaktikon.puzzleTerms":"Begriffe und Hinweise","didaktikon.puzzleZoom":"Zoom","didaktikon.puzzleZoomFit":"Einpassen","didaktikon.puzzleZoomIn":"Vergrößern","didaktikon.puzzleZoomOut":"Verkleinern","didaktikon.quizAgain":"Noch einmal","didaktikon.quizCorrect":"Richtig.","didaktikon.quizCorrectCount":"{count} richtig","didaktikon.quizCorrectWouldBe":"Richtig wäre gewesen:","didaktikon.quizDone":"Fertig","didaktikon.quizEvaluate":"Auswertung","didaktikon.quizJump":"Zu Frage springen","didaktikon.quizNext":"Weiter","didaktikon.quizOverview":"Alle Fragen","didaktikon.quizOverviewClose":"Zurück zum Check","didaktikon.quizOverviewCorrect":"(richtig)","didaktikon.quizOverviewGoTo":"Zu dieser Frage","didaktikon.quizProgress":"Fortschritt","didaktikon.quizQuestionOf":"Frage {current} von {total}","didaktikon.quizRestart":"Neu beginnen","didaktikon.quizRestartText":"Deine Antworten in diesem Wissens-Check werden gelöscht.","didaktikon.quizRestartTitle":"Wissens-Check neu beginnen?","didaktikon.quizResult":"{correct} von {total} richtig","didaktikon.quizResultLong":"{correct} von {total} Fragen richtig","didaktikon.quizTrainerOnly":"Nur für Trainer:innen","didaktikon.quizWrong":"Nicht ganz.","didaktikon.scenarios":"Szenarien","didaktikon.simAllScenarios":"Alle Szenarien (Taste 0)","didaktikon.simNext":"Schritt vor (→)","didaktikon.simNextAria":"Schritt vor","didaktikon.simOverview":"Übersicht","didaktikon.simPause":"Pause (Leertaste)","didaktikon.simPauseAria":"Pause","didaktikon.simPlay":"Abspielen (Leertaste)","didaktikon.simPlayAria":"Abspielen","didaktikon.simPrev":"Schritt zurück (←)","didaktikon.simPrevAria":"Schritt zurück","didaktikon.simPrintHint":"Diese Simulation lebt von der Bewegung. Auf Papier steht nur der gerade sichtbare Schritt – der QR-Code oben führt zurück zur laufenden Fassung.","didaktikon.simReset":"Zurück auf Anfang (Taste R)","didaktikon.simResetAria":"Zurück auf Anfang","didaktikon.simResize":"Breite der Erklärspalte (Pfeiltasten)","didaktikon.simScenarioCount":"{count} Szenarien","didaktikon.simScenarioKey":"{title} (Taste {number})","didaktikon.simScenarioTitle":"Szenario {number}","didaktikon.simSpeed":"Tempo wählen (Taste T)","didaktikon.simSpeedAria":"Tempo wählen","didaktikon.simSpeedMenu":"Tempo","didaktikon.simStepCount":"{count} Schritte","didaktikon.simStepCountOne":"{count} Schritt","didaktikon.simStepCounter":"Schritt {current} / {total}","didaktikon.speedFast":"zügig","didaktikon.speedNormal":"normal","didaktikon.speedSlow":"langsam","didaktikon.speedTurbo":"im Zeitraffer","didaktikon.speedValue":"{speed}×","didaktikon.stepNote":"Erklärung zum aktuellen Schritt","didaktikon.trainerNoteBox":"Als Kasten","didaktikon.trainerNoteBoxHint":"Der Hinweis steht immer als Kasten an seiner Stelle statt hinter dem Knopf mit dem Studentenhut.","didaktikon.trainerNoteClose":"Schließen","didaktikon.trainerNoteOpen":"Hinweis für Trainer:innen anzeigen","didaktikon.trainerNoteTitle":"Hinweis für Trainer:innen","didaktikon.trainingCatalogEmpty":"Hier gibt es noch keine Schulung.","didaktikon.trainingCatalogTrainings":"Schulungen","didaktikon.trainingDays":"{days} Tage","didaktikon.trainingDaysOne":"{days} Tag","didaktikon.trainingGeneral":"Allgemeines zum Kurs","didaktikon.trainingHomeInfo":"Kursbeschreibung","didaktikon.trainingHomeManifest":"Didaktisches Manifest","didaktikon.trainingHomeSales":"Sales-Asset","didaktikon.trainingInfoAudience":"Zielgruppe","didaktikon.trainingInfoContents":"Inhalte","didaktikon.trainingInfoObjectives":"Lernziele","didaktikon.trainingInfoObjectivesLead":"Die Lernenden …","didaktikon.trainingInfoOverview":"Überblick","didaktikon.trainingInfoPrerequisites":"Voraussetzungen","didaktikon.trainingMaterials":"Kursmaterial","didaktikon.trainingMaterialsExercises":"Übungen","didaktikon.trainingMaterialsLead":"Links stehen die **Übungen**, an denen Du selbst arbeitest, rechts das **Material zum Nachschlagen**.","didaktikon.trainingMaterialsMore":"Weitere Themen","didaktikon.trainingMaterialsNone":"Die Schulung hat noch kein Material für Lernende.","didaktikon.trainingMaterialsOther":"Sonstige Unterlagen","didaktikon.trainingMaterialsReference":"Zum Nachschlagen","didaktikon.trainingModules":"Module","didaktikon.trainingModulesBlock":"Grobthema","didaktikon.trainingModulesDuration":"Dauer","didaktikon.trainingModulesMaterial":"Material","didaktikon.trainingModulesModule":"Modul","didaktikon.trainingModulesOver":"länger als das Modul","didaktikon.trainingSalesBuyers":"Käufer","didaktikon.trainingSalesPitch":"Pitch","didaktikon.trainingSalesPricing":"Preisrahmen","didaktikon.trainingSalesUsp":"Unterscheidungsmerkmale","didaktikon.trainingSalesValueProposition":"Nutzenversprechen","didaktikon.trainingViewMaterials":"Materialien (Lernende)","didaktikon.trainingViewModules":"Module (Trainer)","didaktikon.trainingViews":"Ansicht","didaktikon.wheel":"Glücksrad","didaktikon.wheelAllDrawn":"Alle gezogen","didaktikon.wheelClear":"Leeren","didaktikon.wheelClearText":"Die Liste wird geleert, auch die Markierungen der Gezogenen.","didaktikon.wheelClearTitle":"Alle Einträge löschen?","didaktikon.wheelDecide":"Aus dem Rad nehmen?","didaktikon.wheelDrawnMark":"gezogen","didaktikon.wheelEmpty":"Noch keine Einträge","didaktikon.wheelEntries":"Einträge","didaktikon.wheelEntriesHint":"Ein Eintrag je Zeile – Namen, Themen, Gruppen.","didaktikon.wheelKeep":"Behalten","didaktikon.wheelKept":"{entry} bleibt im Rad.","didaktikon.wheelLabel":"Glücksrad mit {count} Einträgen","didaktikon.wheelPanel":"Einträge und Werkzeuge","didaktikon.wheelRemove":"Entfernen","didaktikon.wheelRemoved":"{entry} ist aus dem Rad.","didaktikon.wheelRestart":"Neu beginnen","didaktikon.wheelResult":"Gezogen: {entry}","didaktikon.wheelShuffle":"Mischen","didaktikon.wheelSound":"Ton","didaktikon.wheelSoundOff":"Ton aus","didaktikon.wheelSoundOn":"Ton an","didaktikon.wheelSpin":"Drehen","didaktikon.wheelSpinHint":"Drehen (Leertaste)","didaktikon.wheelVolume":"Lautstärke"}</script>
 
 <script src="../../../skriptorium/client.js?v=0a97e768" defer></script>
 <script src="../../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../../" data-index="../../../skriptorium/search/de.json?v=e0013abf" defer></script>
+        data-base="../../../" data-index="../../../skriptorium/search/de.json?v=09f05674" defer></script>
 <link rel="stylesheet" href="../../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../../themes/atvantage/assets/icon-180.png">
@@ -54,8 +54,8 @@
 
 
 
-<link rel="stylesheet" href="../../../java-update/schwerpunkte/modulsystem/modulsystem.css?v=8ffde2a0">
-<script src="../../../java-update/schwerpunkte/modulsystem/modulsystem.js?v=84d65587" defer></script>
+<link rel="stylesheet" href="../../../java-update/schwerpunkte/modulsystem/modulsystem.css?v=2d41134b">
+<script src="../../../java-update/schwerpunkte/modulsystem/modulsystem.js?v=47f95158" defer></script>
 
 </head>
 <body class="skr-stage" data-skr-layout="didaktikon.visualization" data-skr-layouts="didaktikon.visualization skriptorium.stage" data-skr-lang="de" data-skr-stage-home="../../../" data-skr-audience="learner">
@@ -67,7 +67,7 @@
   <div class="skr-stage__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../../skriptorium/search/de.json?v=e0013abf"
+     data-index="../../../skriptorium/search/de.json?v=09f05674"
      data-base="../../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -134,6 +134,172 @@
   <main class="skr-stage__main" id="skr-stage-main">
     <p class="mx-lead">Seit Java 9 kann ein JAR sagen, <strong>was es braucht</strong> und <strong>was es zeigt</strong>. Die JVM prüft das beim Start – statt mitten im Betrieb festzustellen, dass etwas fehlt. Das Modulsystem ist freiwillig; seine Kapselung des JDK betrifft trotzdem alle.</p>
 <p class="mx-marken"><span class="skr-badge">seit Java 9</span> <span class="skr-badge">LTS 11</span> <span class="skr-badge"><a class="skr-doclink skr-doclink--visualization" href="../../../shared/jep-landkarte/jep-landkarte.html#/?jep=261">JEP 261</a></span> <span class="skr-badge">jlink: <a class="skr-doclink skr-doclink--visualization" href="../../../shared/jep-landkarte/jep-landkarte.html#/?jep=282">JEP 282</a></span> <span class="skr-badge">Modul-Importe: LTS 25, <a class="skr-doclink skr-doclink--visualization" href="../../../shared/jep-landkarte/jep-landkarte.html#/?jep=511">JEP 511</a></span></p>
+<h2 id="warum">Warum: drei Probleme des Klassenpfads</h2>
+<p>Bis Java 8 gab es nur den Klassenpfad: eine Liste von JARs, aus der die JVM Klassen lädt, sobald sie gebraucht werden. Drei Dinge kann er nicht – und jedes davon fällt erst im Betrieb auf. Klicke einen Knoten an, um die Details zu sehen.</p>
+<p class="mx-mm__legende"><span><span role="img" aria-label="Kritikpunkt">⚠️</span> Kritikpunkt</span> <span><span role="img" aria-label="Chance">💡</span> Chance durch Module</span></p>
+<div class="mx-mm" id="mx-mindmap" role="group" aria-label="Mindmap: Warum ein Modulsystem?">
+<svg class="mx-mm__linien" id="mx-mm-linien" aria-hidden="true" focusable="false"></svg>
+<div class="mx-mm__zentrum">
+<button type="button" class="mx-mm__knoten mx-mm__knoten--zentrum" data-mm="zentrum" aria-controls="mx-mm-details" aria-pressed="false"><strong>Warum ein Modulsystem?</strong> <span>Der Klassenpfad bis Java 8</span></button>
+</div>
+<div class="mx-mm__ast mx-mm__ast--a">
+<button type="button" class="mx-mm__knoten mx-mm__knoten--kopf mx-mm__knoten--problem" data-mm="abhaengigkeiten" aria-controls="mx-mm-details" aria-pressed="false"><span role="img" aria-label="Kritikpunkt">⚠️</span> <span>Abhängigkeiten unsichtbar</span></button>
+<ul class="mx-mm__blaetter">
+<li><button type="button" class="mx-mm__knoten mx-mm__knoten--problem" data-mm="jar-schweigt" aria-controls="mx-mm-details" aria-pressed="false"><span role="img" aria-label="Kritikpunkt">⚠️</span> <span>Das JAR nennt nicht, was es braucht</span></button></li>
+<li><button type="button" class="mx-mm__knoten mx-mm__knoten--problem" data-mm="twelve-factor" aria-controls="mx-mm-details" aria-pressed="false"><span role="img" aria-label="Kritikpunkt">⚠️</span> <span>Twelve-Factor: nur der Build prüft</span></button></li>
+<li><button type="button" class="mx-mm__knoten mx-mm__knoten--problem" data-mm="jdk-block" aria-controls="mx-mm-details" aria-pressed="false"><span role="img" aria-label="Kritikpunkt">⚠️</span> <span>Das JDK als ein Block</span></button></li>
+<li><button type="button" class="mx-mm__knoten mx-mm__knoten--chance" data-mm="fail-fast" aria-controls="mx-mm-details" aria-pressed="false"><span role="img" aria-label="Chance">💡</span> <span>Fail-Fast</span></button></li>
+<li><button type="button" class="mx-mm__knoten mx-mm__knoten--chance" data-mm="jlink" aria-controls="mx-mm-details" aria-pressed="false"><span role="img" aria-label="Chance">💡</span> <span>Laufzeit nach Maß mit jlink</span></button></li>
+</ul>
+</div>
+<div class="mx-mm__ast mx-mm__ast--k">
+<button type="button" class="mx-mm__knoten mx-mm__knoten--kopf mx-mm__knoten--problem" data-mm="kapselung" aria-controls="mx-mm-details" aria-pressed="false"><span role="img" aria-label="Kritikpunkt">⚠️</span> <span>Kapselung zu grob</span></button>
+<ul class="mx-mm__blaetter">
+<li><button type="button" class="mx-mm__knoten mx-mm__knoten--problem" data-mm="public-fuer-alle" aria-controls="mx-mm-details" aria-pressed="false"><span role="img" aria-label="Kritikpunkt">⚠️</span> <span><code>public</code> heißt „für alle“</span></button></li>
+<li><button type="button" class="mx-mm__knoten mx-mm__knoten--problem" data-mm="unsafe" aria-controls="mx-mm-details" aria-pressed="false"><span role="img" aria-label="Kritikpunkt">⚠️</span> <span>Interna des JDK: <code>sun.misc.Unsafe</code></span></button></li>
+<li><button type="button" class="mx-mm__knoten mx-mm__knoten--chance" data-mm="exports" aria-controls="mx-mm-details" aria-pressed="false"><span role="img" aria-label="Chance">💡</span> <span><code>exports</code>: nur die API ist sichtbar</span></button></li>
+<li><button type="button" class="mx-mm__knoten mx-mm__knoten--chance" data-mm="exports-to" aria-controls="mx-mm-details" aria-pressed="false"><span role="img" aria-label="Chance">💡</span> <span><code>exports … to</code>: API für bestimmte Module</span></button></li>
+</ul>
+</div>
+<div class="mx-mm__ast mx-mm__ast--d">
+<button type="button" class="mx-mm__knoten mx-mm__knoten--kopf mx-mm__knoten--problem" data-mm="doppelt" aria-controls="mx-mm-details" aria-pressed="false"><span role="img" aria-label="Kritikpunkt">⚠️</span> <span>Klassen doppelt</span></button>
+<ul class="mx-mm__blaetter">
+<li><button type="button" class="mx-mm__knoten mx-mm__knoten--problem" data-mm="erste-gewinnt" aria-controls="mx-mm-details" aria-pressed="false"><span role="img" aria-label="Kritikpunkt">⚠️</span> <span>Die erste Klasse gewinnt</span></button></li>
+<li><button type="button" class="mx-mm__knoten mx-mm__knoten--problem" data-mm="reihenfolge" aria-controls="mx-mm-details" aria-pressed="false"><span role="img" aria-label="Kritikpunkt">⚠️</span> <span>Die Reihenfolge ist ungewiss</span></button></li>
+<li><button type="button" class="mx-mm__knoten mx-mm__knoten--problem" data-mm="jar-hell" aria-controls="mx-mm-details" aria-pressed="false"><span role="img" aria-label="Kritikpunkt">⚠️</span> <span>JAR Hell: <code>NoSuchMethodError</code></span></button></li>
+<li><button type="button" class="mx-mm__knoten mx-mm__knoten--chance" data-mm="beim-start" aria-controls="mx-mm-details" aria-pressed="false"><span role="img" aria-label="Chance">💡</span> <span>Doppeltes fällt beim Start auf</span></button></li>
+<li><button type="button" class="mx-mm__knoten mx-mm__knoten--problem" data-mm="keine-versionen" aria-controls="mx-mm-details" aria-pressed="false"><span role="img" aria-label="Kritikpunkt">⚠️</span> <span>Grenze: keine Versionen</span></button></li>
+</ul>
+</div>
+</div>
+<div class="mx-urteil mx-mm__details" id="mx-mm-details" aria-live="polite">
+<div data-mm-detail="zentrum">
+<p class="mx-titel">Warum ein Modulsystem?</p>
+<p>Der Klassenpfad hat drei Schwächen: Abhängigkeiten sind unsichtbar, die Kapselung ist zu
+grob, und doppelte Klassen bemerkt niemand. An jedem Ast stehen die
+<strong>Kritikpunkte</strong> (⚠️) und die <strong>Chancen</strong>, die Module bieten (💡) – und eine Grenze,
+die auch Module nicht überwinden.</p>
+</div>
+<div data-mm-detail="abhaengigkeiten">
+<p class="mx-titel">⚠️ Abhängigkeiten unsichtbar</p>
+<p>Was ein JAR braucht, steht nirgends, wo Compiler und JVM es lesen. Das trifft die eigene
+Anwendung ebenso wie das JDK selbst – und es verhindert, die Laufzeit auf das Nötige zu
+verkleinern.</p>
+</div>
+<div data-mm-detail="jar-schweigt">
+<p class="mx-titel">⚠️ Das JAR nennt nicht, was es braucht</p>
+<p>Die POM kennt die Abhängigkeiten beim Bauen; im ausgelieferten JAR steht davon nichts.
+Ob alles da ist, zeigt erst der Lauf – mit einem <code>NoClassDefFoundError</code>, sobald die
+erste fehlende Klasse gebraucht wird (<a href="#ueberblick">Teil 1</a>, Reiter „Classloading
+bisher“).</p>
+</div>
+<div data-mm-detail="twelve-factor">
+<p class="mx-titel">⚠️ Twelve-Factor: nur der Build prüft</p>
+<p>Faktor II der Twelve-Factor App („Dependencies“) verlangt, Abhängigkeiten ausdrücklich
+und vollständig zu erklären. Für die Anwendung als Ganzes leistet das der Build – zur
+Laufzeit prüft es niemand.</p>
+</div>
+<div data-mm-detail="jdk-block">
+<p class="mx-titel">⚠️ Das JDK als ein Block</p>
+<p>Bis Java 8 war das JDK ein Block (<code>rt.jar</code>), dessen Teile unerklärt voneinander
+abhingen. Welche davon eine Anwendung braucht, ließ sich nicht ermitteln – also kam die
+ganze Laufzeitumgebung mit, in jedes Container-Image: Platz und Angriffsfläche, die
+niemand nutzt. Java 8 bot dafür nur drei feste Teilmengen, die <em>Compact Profiles</em>.</p>
+</div>
+<div data-mm-detail="fail-fast">
+<p class="mx-titel">💡 Fail-Fast</p>
+<p>Die <code>module-info.java</code> erklärt die Abhängigkeiten im JAR selbst. Die JVM prüft beim
+Start, bevor <code>main</code> läuft, ob jedes <code>requires</code> erfüllt ist – ein fehlendes Modul
+verhindert den Start, statt mitten im Betrieb aufzufallen (<a href="#ueberblick">Teil 1</a>,
+Reiter „mit Modulen“).</p>
+</div>
+<div data-mm-detail="jlink">
+<p class="mx-titel">💡 Laufzeit nach Maß mit jlink</p>
+<p>Weil auch das JDK seit Java 9 aus Modulen mit erklärten Abhängigkeiten besteht, baut
+jlink eine Laufzeit, die nur die nötigen Module enthält – kleinere Container-Images,
+weniger Angriffsfläche (<a href="#jlink">Teil 4</a>). Das geht sogar für eine Anwendung auf dem
+Klassenpfad (<a href="#use-cases">Teil 6</a>).</p>
+</div>
+<div data-mm-detail="kapselung">
+<p class="mx-titel">⚠️ Kapselung zu grob</p>
+<p>Java kennt <code>private</code>, die Package-Sichtbarkeit, <code>protected</code> für Unterklassen und
+<code>public</code>. Was fehlt: <strong>sichtbar in allen Packages meines JARs, aber nicht außerhalb.</strong></p>
+</div>
+<div data-mm-detail="public-fuer-alle">
+<p class="mx-titel">⚠️ public heißt „für alle“</p>
+<p>Sobald ein JAR seine Interna in ein eigenes Package legt, müssen sie <code>public</code> sein:</p>
+<pre><code class="language-java">package shop.katalog;
+
+import shop.katalog.intern.Cache;
+
+public class Artikel {
+    public Artikel(String name) {
+        Cache.merken(this);   // Cache liegt in einem anderen Package …
+    }
+}
+</code></pre>
+<pre><code class="language-java">package shop.katalog.intern;
+
+import shop.katalog.Artikel;
+
+public class Cache {          // … also muss er public sein – für alle
+    public static void merken(Artikel artikel) { … }
+}
+</code></pre>
+<p>Ein Package <code>intern</code> ist nur ein Name: Jedes andere JAR kann <code>Cache</code> benutzen, und
+jede Änderung daran kann fremden Code brechen.</p>
+</div>
+<div data-mm-detail="unsafe">
+<p class="mx-titel">⚠️ Interna des JDK: sun.misc.Unsafe</p>
+<p>Das JDK hatte dasselbe Problem. <code>sun.misc.Unsafe</code> war nie als API gedacht, wurde aber
+von vielen Bibliotheken benutzt – weil es erreichbar war. Jede Änderung an solchen
+Interna wurde dadurch zum Kompatibilitätsrisiko.</p>
+</div>
+<div data-mm-detail="exports">
+<p class="mx-titel">💡 exports: nur die API ist sichtbar</p>
+<p>Nur die <code>public</code>-Typen exportierter Packages sind von außen erreichbar – beim
+Übersetzen und zur Laufzeit. <code>public</code> heißt damit „für alle, die das Package sehen“.
+Seit Java 9 kapselt sich so auch das JDK (<a href="#ueberblick">Teil 1</a>).</p>
+</div>
+<div data-mm-detail="exports-to">
+<p class="mx-titel">💡 exports … to: API für bestimmte Module</p>
+<p>Ein Package lässt sich genau den genannten Modulen zeigen, etwa einem Exportformat aus
+demselben Haus. Die Kopplung bleibt sichtbar, statt das Package für alle zu öffnen
+(<a href="#wie">Teil 3</a>).</p>
+</div>
+<div data-mm-detail="doppelt">
+<p class="mx-titel">⚠️ Klassen doppelt</p>
+<p>Der Klassenpfad ist eine Liste. Liegt dieselbe Klasse zweimal darin, bemerkt das
+niemand – bis sich die beiden Fassungen unterscheiden.</p>
+</div>
+<div data-mm-detail="erste-gewinnt">
+<p class="mx-titel">⚠️ Die erste Klasse gewinnt</p>
+<p>Liegt dieselbe Klasse in zwei JARs, gewinnt still die vordere – typisch für zwei
+Fassungen einer Bibliothek, die über verschiedene Abhängigkeiten oder im <code>lib</code>-Ordner
+eines Servers zusammenkommen.</p>
+</div>
+<div data-mm-detail="reihenfolge">
+<p class="mx-titel">⚠️ Die Reihenfolge ist ungewiss</p>
+<p>Welche Fassung vorne liegt, ist oft Zufall: Bei <code>-cp &quot;lib/*&quot;</code> legt Java die Reihenfolge
+der JARs ausdrücklich nicht fest, und ein Server liest seine Ordner, wie er will.</p>
+</div>
+<div data-mm-detail="jar-hell">
+<p class="mx-titel">⚠️ JAR Hell: NoSuchMethodError</p>
+<p>Die Folge zeigt sich spät: Wurde der Code gegen Fassung 2.0 übersetzt und die JVM lädt
+1.2, endet ein Aufruf mit <code>NoSuchMethodError</code> – mitten im Betrieb, an einer Stelle,
+die mit der Ursache nichts zu tun hat.</p>
+</div>
+<div data-mm-detail="beim-start">
+<p class="mx-titel">💡 Doppeltes fällt beim Start auf</p>
+<p>Zwei Module mit demselben Namen und ein Package in zwei Modulen lehnt die JVM beim
+Start ab, der Compiler schon beim Übersetzen (<a href="#pruefungen">Teil 2</a>).</p>
+</div>
+<div data-mm-detail="keine-versionen">
+<p class="mx-titel">⚠️ Grenze: keine Versionen</p>
+<p>Versionen kennt das Modulsystem nicht: Es wählt keine Fassung aus und lädt nicht zwei
+nebeneinander. Welche Fassung es wird, entscheidet weiter der Build.</p>
+</div>
+</div>
 <h2 id="ueberblick">1 · Worum es geht</h2>
 <p>Zwei JARs: <code>app.jar</code> enthält die Klasse <code>Start</code>, <code>katalog.jar</code> die Klassen <code>Artikel</code> und <code>Cache</code> – beide <code>public</code>, aber in verschiedenen Packages. <code>Start</code> braucht beide:</p>
 <pre><code class="language-java">package shop.app;
@@ -523,20 +689,6 @@ Container-Images.</li>
 </code></pre>
 </details>
 <details class="skr-tabs__panel" name="use-cases">
-<summary>Vorteile</summary>
-<ul>
-<li><strong>Zuverlässige Konfiguration.</strong> Fehlende und doppelte Module und geteilte Packages
-fallen beim Start auf, nicht mitten im Betrieb (Teile 1 und 2).</li>
-<li><strong>Starke Kapselung.</strong> <code>public</code> heißt nicht mehr „für alle“. Interna bleiben intern,
-auch gegen Reflection – es sei denn, ein Package wird ausdrücklich geöffnet.</li>
-<li><strong>Deklarative Abhängigkeiten.</strong> Sie stehen im JAR und sind für Compiler, JVM und
-Werkzeuge wie <code>jdeps</code> lesbar, nicht nur für den Build.</li>
-<li><strong>Eine eigene, kleine Laufzeit.</strong> jlink nimmt nur die Module, die gebraucht werden:
-weniger Speicherplatz, weniger Angriffsfläche, kein vorinstalliertes JDK nötig
-(Teil 4).</li>
-</ul>
-</details>
-<details class="skr-tabs__panel" name="use-cases">
 <summary>Spring Boot, Quarkus und Server</summary>
 <p>Die großen Frameworks gehen eigene Wege – meist, um dasselbe Ziel zu erreichen: schneller
 starten, weniger Speicher, kleinere Auslieferung.</p>
@@ -555,6 +707,23 @@ Modulsystem für seine Teile, etwa WildFly mit JBoss Modules.</li>
 <li><strong>Native Image</strong> geht weiter als jlink: Es baut ein natives Programm ohne JVM. Dafür
 verlangt es eine geschlossene Welt – was zur Laufzeit per Reflection gebraucht wird,
 muss beim Bauen bekannt sein.</li>
+</ul>
+</details>
+<details class="skr-tabs__panel" name="use-cases">
+<summary>Das JDK unter dem Server</summary>
+<p>Auch wenn die eigene Anwendung im unbenannten Modul läuft: Das JDK unter dem Server ist
+modular, und das betrifft jede Anwendung.</p>
+<ul>
+<li><strong>Die Kapselung des JDK wirkt auch im unbenannten Modul.</strong> Greift eine Bibliothek der
+Anwendung per Reflection in Interna des JDK, scheitert sie seit Java 16 bzw. 17
+(<a class="skr-doclink skr-doclink--visualization" href="../../../shared/jep-landkarte/jep-landkarte.html#/?jep=396">JEP 396</a>, <a class="skr-doclink skr-doclink--visualization" href="../../../shared/jep-landkarte/jep-landkarte.html#/?jep=403">403</a>). Der Ausweg ist
+<code>--add-opens …=ALL-UNNAMED</code> in der <code>jvm.options</code> des Servers – der häufigste
+Berührungspunkt mit dem Modulsystem.</li>
+<li><strong>Die Java-EE-Module sind aus dem JDK entfernt</strong> (<a class="skr-doclink skr-doclink--visualization" href="../../../shared/jep-landkarte/jep-landkarte.html#/?jep=320">JEP 320</a>, Java 11): JAXB,
+JAX-WS und weitere. Im Server stellt Liberty sie als Features bereit; in einem
+eigenständigen Programm fehlen sie.</li>
+<li><strong>Die Jakarta-API-JARs tragen Modulnamen</strong> (<code>jakarta.ws.rs</code> und andere). Das nützt nur
+außerhalb des Servers, etwa bei JSON-B oder CDI in Java SE.</li>
 </ul>
 </details>
 <details class="skr-tabs__panel" name="use-cases">
