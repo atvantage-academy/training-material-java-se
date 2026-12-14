@@ -11,7 +11,7 @@
 .grafik .alt { fill: var(--skr-color-ink-muted); }
 .grafik .lts { fill: var(--skr-color-accent); }
 .grafik .lts-text { fill: var(--skr-color-accent-contrast); font-weight: 700; }
-.grafik .geplant { fill: var(--skr-color-bg); stroke: var(--skr-color-accent); stroke-width: 3; stroke-dasharray: 6 4; }
+.grafik .jahr line { stroke: var(--skr-color-border); stroke-width: 1; }
 .grafik .heute { stroke: var(--skr-color-danger); stroke-width: 2; stroke-dasharray: 5 4; }
 .grafik .heute-text { fill: var(--skr-color-danger-ink); font-weight: 600; }
 .grafik .kasten { fill: color-mix(in srgb, var(--skr-color-primary) 12%, var(--skr-color-bg)); stroke: var(--skr-color-primary); stroke-width: 2; }
