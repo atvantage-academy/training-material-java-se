@@ -43,7 +43,7 @@
 <script src="../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../" data-index="../skriptorium/search/de.json?v=16e177e2" defer></script>
+        data-base="../" data-index="../skriptorium/search/de.json?v=f6856ec1" defer></script>
 <link rel="stylesheet" href="../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../themes/atvantage/assets/icon-180.png">
@@ -92,7 +92,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../skriptorium/search/de.json?v=16e177e2"
+     data-index="../skriptorium/search/de.json?v=f6856ec1"
      data-base="../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -191,7 +191,7 @@
 <ul>
 <li>Sichere Java-Kenntnisse, etwa aus der Schulung „Java-Aufbau“: objektorientierte Programmierung, Collections, Lambdas, Annotationen; Grundlagen in Maven und JUnit.</li>
 <li>Grundwissen über HTTP: Methoden, Statuscodes, Header.</li>
-<li>Eine eingerichtete Entwicklungsumgebung: JDK 21, ein installiertes Maven (3.9 oder neuer) und eine IDE. Maven muss die Abhängigkeiten laden können, direkt oder über einen Spiegel. Container (Docker, Podman) werden nicht benötigt.</li>
+<li>Eine eingerichtete Entwicklungsumgebung: JDK 21, ein installiertes Maven (3.9 oder neuer) und eine IDE. Maven muss die Abhängigkeiten laden können, direkt oder über einen Spiegel. Container (Docker, Podman) werden nicht benötigt – nur wer im Zusatzblock die Docker-Übung ausprobieren will, braucht Docker mit Compose.</li>
 </ul>
 </div>
 </details>
@@ -250,6 +250,8 @@
 <h3 id="zusatz-batch-und-docker" aria-labelledby="skr-label-zusatz-batch-und-docker"><span id="skr-label-zusatz-batch-und-docker">Zusatz: Batch und Docker</span><a class="skr-heading-anchor" href="#zusatz-batch-und-docker" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <ul>
 <li>Auf Wunsch: Anfragen sicher wiederholen – Tickets idempotent anlegen mit dem Header <code>Idempotency-Key</code>, einem Interceptor als Querschnitt</li>
+<li>Auf Wunsch: Massenimport aus einem Altsystem mit Jakarta Batch – Chunks, Checkpoints, Skip, Retry und Neustart, in einer zweiten Anwendung, die Tickets über die REST-API anlegt</li>
+<li>Auf Wunsch: Ticket-App und Import als Container-Images, gestartet mit Docker Compose – für alle, die Docker lokal nutzen können</li>
 </ul>
 </details>
 </div>
