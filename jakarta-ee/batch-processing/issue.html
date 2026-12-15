@@ -43,7 +43,7 @@
 <script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=6d98583c" defer></script>
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=1c1ec06d" defer></script>
 <link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
@@ -97,7 +97,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=6d98583c"
+     data-index="../../skriptorium/search/de.json?v=1c1ec06d"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -229,6 +229,8 @@ eines ablehnt?</li>
 <li><strong><code>RestTicketTarget</code>:</strong> Wie heißt der <code>Idempotency-Key</code>, und welche Statuscodes führen zu
 welcher Exception?</li>
 <li><strong><code>ImportJobs</code>:</strong> Mit welchen Parametern startet ein Neustart?</li>
+<li><strong><code>LegacyImportJobTest</code> und <code>LegacyImportIT</code>:</strong> Beide Tests führen den ganzen Job aus. Wo
+läuft er jeweils, und wer vertritt die Ticket-App?</li>
 </ul>
 <h3 id="den-stand-holen" aria-labelledby="skr-label-den-stand-holen"><span id="skr-label-den-stand-holen">Den Stand holen</span><a class="skr-heading-anchor" href="#den-stand-holen" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <p>Klon das Repository der Musterlösung in einen eigenen Ordner und wechsle auf den Branch
@@ -322,6 +324,7 @@ wie endet die Ausführung? Starte die Ticket-App wieder und die Ausführung neu.
 <li>Wozu braucht der Import eine eigene Datenbank, obwohl er selbst keine Tickets speichert?</li>
 <li>Du erzeugst die Testdaten mit einem anderen <code>--seed</code> und importierst sie nach dem ersten Lauf. Was zeigt <code>rejected</code> – und was sollte mit diesen Tickets geschehen?</li>
 <li><code>POST /api/imports</code> antwortet sofort mit <code>202 Accepted</code> und einer <code>Location</code>. Warum nicht mit <code>201</code> – oder erst, wenn der Import fertig ist?</li>
+<li><code>LegacyImportJobTest</code> und <code>LegacyImportIT</code> führen beide den ganzen Job aus. Welchen Fehler fände nur der eine, welchen nur der andere – und was prüft keiner der Unit-Tests für Reader, Processor und Writer?</li>
 </ol>
 </div>
 </div>
