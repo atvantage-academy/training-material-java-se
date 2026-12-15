@@ -1,0 +1,451 @@
+/* „Idempotenz in der Onion Architecture“ – HTTP-Nachrichten, Zwiebel aus verschachtelten
+   Ringen mit dem Querschnitt darunter, Typen als Knöpfe mit Popup, Pfeile als SVG darüber
+   (zeichnet idempotenz-schichten.js). Farben aus den Tokens des Skriptoriums (--skr-*), die
+   eine dunkle Fassung mitbringen. */
+
+/* ---------- Auf der Leitung: HTTP-Nachrichten ---------- */
+.is-http {
+  display: grid;
+  gap: var(--skr-space-6);
+  margin: var(--skr-space-4) 0 var(--skr-space-8);
+  container-type: inline-size;
+}
+.is-http__titel {
+  display: flex;
+  align-items: center;
+  gap: var(--skr-space-2);
+  margin: 0 0 var(--skr-space-2);
+  font-weight: var(--skr-fw-bold);
+  color: var(--skr-color-headline);
+}
+.is-http__nr {
+  display: inline-grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: var(--skr-color-accent);
+  color: var(--skr-color-accent-contrast);
+  font-size: var(--skr-fs-sm);
+}
+.is-http__paar {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--skr-space-3);
+}
+@container (min-width: 46rem) {
+  .is-http__paar { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+.is-http__nachricht {
+  min-width: 0;
+  border-left: 4px solid var(--skr-color-border);
+  padding-left: var(--skr-space-3);
+}
+.is-http__nachricht pre { margin: 0; font-size: 0.82rem; }
+.is-http__nachricht--wiederholt { border-left-color: var(--skr-color-success); }
+.is-http__nachricht--fehler { border-left-color: var(--skr-color-danger); }
+.is-http__richtung {
+  margin: 0 0 var(--skr-space-1);
+  font-size: var(--skr-fs-sm);
+  color: var(--skr-color-ink-muted);
+}
+.is-http__marke {
+  display: inline-block;
+  margin-left: var(--skr-space-2);
+  padding: 0 0.4rem;
+  border-radius: var(--skr-radius-sm);
+  border: 1px solid var(--skr-color-border);
+  color: var(--skr-color-ink);
+}
+.is-http__marke--wiederholt {
+  border-color: var(--skr-color-success);
+  color: var(--skr-color-success-ink);
+}
+.is-http__marke--fehler {
+  border-color: var(--skr-color-danger);
+  color: var(--skr-color-danger-ink);
+}
+.is-http__hinweis {
+  margin: var(--skr-space-2) 0 0;
+  font-size: var(--skr-fs-sm);
+  color: var(--skr-color-ink-muted);
+}
+
+/* ---------- Legende ---------- */
+.is-legende {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--skr-space-2) var(--skr-space-4);
+  align-items: center;
+  margin: var(--skr-space-4) 0;
+  font-size: var(--skr-fs-sm);
+  color: var(--skr-color-ink-muted);
+}
+.is-legende__eintrag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--skr-space-2);
+}
+.is-linie {
+  display: inline-block;
+  width: 2.2rem;
+  border-top: 2px solid var(--skr-color-ink-muted);
+}
+.is-linie--implementiert { border-top-style: dashed; }
+.is-linie--beobachtet { border-top-style: dotted; }
+
+/* ---------- Die Zwiebel ---------- */
+.is-zwiebel {
+  position: relative;
+  container-type: inline-size;
+  margin: var(--skr-space-4) 0 var(--skr-space-8);
+}
+
+.is-ring {
+  position: relative;
+  border: 2px solid var(--skr-color-border);
+  /* Oval statt Rechteck – die Zwiebel. Die Polsterung hält die Inhalte aus den Rundungen. */
+  border-radius: 50% / 3.5rem;
+  padding: var(--skr-space-4) clamp(1rem, 4cqi, 3rem);
+}
+.is-ring--aussen {
+  background: var(--skr-color-bg-subtle);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--skr-space-4);
+  align-items: start;
+}
+.is-ring--domain {
+  border-color: var(--skr-color-accent);
+  background: var(--skr-color-bg);
+  border-radius: 50% / 3rem;
+}
+
+.is-ring__name {
+  margin: 0 0 var(--skr-space-2);
+  text-align: center;
+  font-size: var(--skr-fs-sm);
+  color: var(--skr-color-ink-muted);
+}
+.is-ring__name code { font-weight: var(--skr-fw-bold); color: var(--skr-color-headline); }
+.is-ring__name span { display: block; }
+
+.is-mitte {
+  display: grid;
+  gap: var(--skr-space-4);
+}
+
+/* Sektoren des äußeren Rings: gleiche Schicht, getrennt durch eine feine Linie. */
+.is-sektor {
+  border: 1px dashed var(--skr-color-border);
+  border-radius: var(--skr-radius-lg);
+  padding: var(--skr-space-3);
+}
+
+/* Pakete im Sektor boundary: rest und rest.idempotency. */
+.is-paket + .is-paket { margin-top: var(--skr-space-4); }
+.is-paket__name {
+  margin: 0 0 var(--skr-space-2);
+  text-align: center;
+  font-size: var(--skr-fs-sm);
+  color: var(--skr-color-ink-muted);
+}
+.is-paket__name span { display: block; }
+
+/* Der Querschnitt shared.idempotency: kein Ring, sondern ein Feld quer unter der Zwiebel –
+   ein kleines Klassendiagramm mit dem Interceptor in der Mitte. Abstand nach oben: Dort
+   laufen die Pfeile aus der Boundary ein. */
+.is-quer {
+  margin-top: 5.5rem;
+  padding: var(--skr-space-6) var(--skr-space-4) var(--skr-space-4);
+  border: 2px dotted var(--skr-color-accent);
+  border-radius: var(--skr-radius-lg);
+  background: var(--skr-color-bg-subtle);
+}
+.is-quer__raster {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--skr-space-2);
+  justify-items: center;
+}
+.is-quer__name { margin: var(--skr-space-4) 0 0; }
+
+
+.is-gruppe {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--skr-space-2);
+}
+
+/* Breit genug: boundary | domain + infrastructure | persistence nebeneinander. */
+@container (min-width: 52rem) {
+  .is-ring--aussen {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1.1fr);
+    /* Breite Lücke links der Domäne: die Rinne für die Pfeile in den Querschnitt. */
+    column-gap: 3rem;
+    padding-top: var(--skr-space-6);
+    padding-bottom: var(--skr-space-6);
+  }
+  .is-mitte { padding-top: var(--skr-space-8); }
+  .is-sektor--persistence { margin-top: var(--skr-space-4); }
+}
+
+/* Breit genug fürs Klassendiagramm: fünf Spalten, der Interceptor unten in der Mitte. */
+@container (min-width: 64rem) {
+  .is-quer__raster {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    column-gap: var(--skr-space-3);
+    row-gap: 5rem;
+    align-items: center;
+  }
+  /* Die Spalten sind schmaler als die längsten Namen: nicht umbrechen, lieber in die
+     Lücke daneben ragen. */
+  .is-quer__raster .is-typ { max-width: none; white-space: nowrap; }
+  .is-quer__annotation { grid-area: 1 / 1; }
+  .is-quer__holder { grid-area: 1 / 2; }
+  .is-quer__mapper { grid-area: 1 / 3; }
+  .is-quer__exception { grid-area: 1 / 4; }
+  .is-quer__execution { grid-area: 1 / 5; }
+  .is-quer__interceptor { grid-area: 2 / 3; }
+  .is-quer__fingerprint { grid-area: 2 / 5; }
+}
+
+/* ---------- Typen ---------- */
+.is-typ {
+  font: inherit;
+  font-family: var(--skr-font-mono);
+  font-size: 0.85rem;
+  line-height: 1.3;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--skr-color-border);
+  border-radius: var(--skr-radius);
+  background: var(--skr-color-bg);
+  color: var(--skr-color-ink-muted);
+  cursor: pointer;
+  transition: box-shadow var(--skr-transition), border-color var(--skr-transition),
+    transform var(--skr-transition);
+}
+.is-typ small {
+  font-family: var(--skr-font-sans);
+  font-size: 0.75em;
+  margin-left: 0.25rem;
+}
+.is-typ--neu {
+  border: 2px solid var(--skr-color-accent);
+  background: var(--skr-color-accent-soft);
+  color: var(--skr-color-ink);
+}
+.is-typ small { display: block; margin-left: 0; }
+/* Das Herzstück: größer und kräftiger. */
+.is-typ--herz {
+  font-size: 1rem;
+  padding: 0.6rem 1rem;
+  border-width: 3px;
+  box-shadow: var(--skr-shadow-2);
+}
+.is-typ--geaendert {
+  border: 2px dashed var(--skr-color-accent);
+  color: var(--skr-color-ink);
+}
+/* Hover: Der Typ hebt sich; er und seine Verbindungen leuchten (Klasse is-typ--hover setzt
+   das Skript, auch beim Fokus und beim Hover über eine Verbindung). */
+.is-typ:hover,
+.is-typ--hover {
+  border-color: var(--skr-color-accent);
+  box-shadow: 0 0 0 3px var(--skr-color-accent-soft), var(--skr-shadow-1);
+  color: var(--skr-color-ink);
+  transform: translateY(-1px);
+}
+.is-typ:focus-visible {
+  outline: 3px solid var(--skr-color-accent);
+  outline-offset: 2px;
+}
+.is-typ[data-is-aktiv] {
+  background: var(--skr-color-accent);
+  border-color: var(--skr-color-accent);
+  color: var(--skr-color-accent-contrast);
+}
+/* In der Legende nur ein Muster, kein Knopf. */
+.is-typ--muster { cursor: default; font-family: var(--skr-font-sans); }
+.is-typ--muster:hover { box-shadow: none; }
+
+/* ---------- Pfeile (SVG über der Zwiebel) ---------- */
+.is-pfeile {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+.is-pfeil {
+  fill: none;
+  stroke: var(--skr-color-ink-muted);
+  stroke-width: 1.6;
+  opacity: 0.75;
+}
+.is-pfeil--implementiert { stroke-dasharray: 7 5; }
+.is-pfeil--beobachtet { stroke-dasharray: 2 4; }
+.is-pfeil--aktiv {
+  stroke: var(--skr-color-accent);
+  stroke-width: 2.6;
+  opacity: 1;
+}
+/* Spitzen nach UML: offen = Referenz (nutzt, beobachtet), hohles Dreieck = Vererbung bzw.
+   Implementierung. */
+.is-spitze { fill: none; stroke: var(--skr-color-ink-muted); stroke-width: 1.6; stroke-linejoin: miter; }
+/* Beschriftung an den Pfeilen, mit einem Rand in der Hintergrundfarbe, damit sie über
+   Linien lesbar bleibt. */
+.is-beschriftung {
+  font-family: var(--skr-font-sans);
+  font-size: 12px;
+  fill: var(--skr-color-ink-muted);
+  stroke: var(--skr-color-bg-subtle);
+  stroke-width: 4px;
+  paint-order: stroke;
+}
+.is-beschriftung--aktiv { fill: var(--skr-color-accent-ink); }
+.is-spitze--hohl { fill: var(--skr-color-bg); stroke: var(--skr-color-ink-muted); stroke-width: 1.4; }
+.is-spitze--aktiv,
+.is-spitze.is-hover { stroke: var(--skr-color-accent); stroke-width: 2.2; }
+.is-spitze--hohl.is-spitze--aktiv,
+.is-spitze--hohl.is-hover { fill: var(--skr-color-bg); }
+/* Hover über einer Verbindung oder ihrem Typ. */
+.is-pfeil.is-hover {
+  stroke: var(--skr-color-accent);
+  stroke-width: 2.6;
+  opacity: 1;
+}
+.is-beschriftung.is-hover { fill: var(--skr-color-accent-ink); font-weight: var(--skr-fw-bold); }
+/* Eine breite, unsichtbare Linie über jeder Verbindung: Dort reagiert sie auf die Maus. */
+.is-treffer {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 12;
+  pointer-events: stroke;
+}
+/* Verbindungen, die nur mit ihrem Typ erscheinen. */
+.is-still:not(.is-hover):not(.is-pfeil--aktiv):not(.is-spitze--aktiv):not(.is-beschriftung--aktiv) { display: none; }
+
+/* ---------- Popup mit der Erklärung eines Typs (natives popover) ---------- */
+.is-popup {
+  width: min(46rem, calc(100vw - 2rem));
+  max-height: calc(100vh - 4rem);
+  overflow: auto;
+  margin: auto;
+  padding: var(--skr-space-4) var(--skr-space-6) var(--skr-space-4) var(--skr-space-4);
+  border: 1px solid var(--skr-color-border);
+  border-left: 4px solid var(--skr-color-accent);
+  border-radius: var(--skr-radius);
+  background: var(--skr-color-bg);
+  color: var(--skr-color-ink);
+  box-shadow: var(--skr-shadow-2);
+}
+.is-popup::backdrop { background: rgb(0 0 0 / 0.35); }
+.is-popup h3 { margin-top: 0; padding-right: 2rem; }
+.is-popup__zu {
+  position: absolute;
+  top: var(--skr-space-2);
+  right: var(--skr-space-2);
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--skr-color-border);
+  border-radius: 50%;
+  background: var(--skr-color-bg-subtle);
+  color: var(--skr-color-ink);
+  font: inherit;
+  cursor: pointer;
+}
+.is-popup__zu:focus-visible {
+  outline: 3px solid var(--skr-color-accent);
+  outline-offset: 2px;
+}
+.is-info__kopf {
+  margin-top: 0;
+  font-size: var(--skr-fs-sm);
+  color: var(--skr-color-ink-muted);
+}
+
+/* ---------- UML-Aktivitätsdiagramm im Popup des Interceptors (Inline-SVG) ---------- */
+.is-ad {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: var(--skr-space-4) 0;
+}
+.is-ad__aktion {
+  fill: var(--skr-color-bg-subtle);
+  stroke: var(--skr-color-ink-muted);
+  stroke-width: 1.4;
+}
+.is-ad__raute {
+  fill: var(--skr-color-bg);
+  stroke: var(--skr-color-ink-muted);
+  stroke-width: 1.4;
+}
+.is-ad__kante {
+  fill: none;
+  stroke: var(--skr-color-ink-muted);
+  stroke-width: 1.4;
+}
+.is-ad__spitze {
+  fill: none;
+  stroke: var(--skr-color-ink-muted);
+  stroke-width: 1.4;
+}
+.is-ad__start,
+.is-ad__ende { fill: var(--skr-color-ink); }
+.is-ad__endring {
+  fill: none;
+  stroke: var(--skr-color-ink);
+  stroke-width: 1.6;
+}
+.is-ad__text,
+.is-ad__notiztext {
+  font-family: var(--skr-font-sans);
+  font-size: 13px;
+  fill: var(--skr-color-ink);
+}
+.is-ad__text { text-anchor: middle; }
+.is-ad__text--code { font-family: var(--skr-font-mono); font-size: 12px; }
+.is-ad__frage {
+  font-family: var(--skr-font-sans);
+  font-size: 12px;
+  font-weight: var(--skr-fw-bold);
+  fill: var(--skr-color-ink);
+}
+.is-ad__waechter {
+  font-family: var(--skr-font-sans);
+  font-size: 11px;
+  fill: var(--skr-color-ink-muted);
+}
+.is-ad__notiz {
+  fill: var(--skr-color-bg);
+  stroke: var(--skr-color-ink-muted);
+  stroke-width: 1.2;
+}
+.is-ad__notizlinie {
+  fill: none;
+  stroke: var(--skr-color-ink-muted);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 3;
+}
+.is-ad__eselsohr {
+  fill: none;
+  stroke: var(--skr-color-ink-muted);
+  stroke-width: 1.2;
+}
+
+/* ---------- Tabelle ---------- */
+.is-tabelle td[rowspan] { vertical-align: top; }
+
+@media print {
+  .is-pfeile { display: none; }
+}
+
+/* Der Adapter steht mit Abstand unter IdempotencyRecords: Dazwischen läuft sein Pfeil
+   „speichert mit“ samt Beschriftung. */
+.is-sektor--persistence [data-is-typ="jpa-idempotent-execution"] { margin-top: 3rem; }
