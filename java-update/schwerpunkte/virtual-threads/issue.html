@@ -43,7 +43,7 @@
 <script src="../../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../../" data-index="../../../skriptorium/search/de.json?v=09f05674" defer></script>
+        data-base="../../../" data-index="../../../skriptorium/search/de.json?v=0b1117b2" defer></script>
 <link rel="stylesheet" href="../../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../../themes/atvantage/assets/icon-180.png">
@@ -57,6 +57,9 @@
 <script src="../../../skriptorium/guide-layout.js?v=c42b0f29" defer></script>
 <script src="../../../extensions/didaktikon/done.js?v=0b5165e6" defer></script>
 <script src="../../../extensions/didaktikon/exercise.js?v=4e8d8ce3" defer></script>
+
+<link rel="stylesheet" href="../../../extensions/didaktikon/fill-table.css?v=042ae3d4">
+<script src="../../../extensions/didaktikon/fill-table.js?v=c22d4d8c" defer></script>
 
 
 
@@ -97,7 +100,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../../skriptorium/search/de.json?v=09f05674"
+     data-index="../../../skriptorium/search/de.json?v=0b1117b2"
      data-base="../../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -255,7 +258,15 @@ JDK 8 zeigt: je ein weiterer Eintrag in <code>~/.m2/toolchains.xml</code>, mit
 </details>
 </div>
 <p>Der Batch-Import nennt seine Dauer in der ersten Zeile, der Lasttest am Ende. Trag
-beide Werte in die <a class="skr-doclink skr-doclink--visualization" href="../../../java-update/schwerpunkte/virtual-threads/messtabelle.html">Messtabelle</a> ein; sie hält sie in Deinem Browser fest.</p>
+beide Werte in die Messtabelle ein; sie hält sie in Deinem Browser fest:</p>
+<div class="skr-didaktikon-fill-table" id="messtabelle" data-skr-form="yaml" data-skr-data="{&quot;caption&quot;:&quot;Messtabelle: Virtual Threads&quot;,&quot;columns&quot;:[&quot;JDK und Stand&quot;,{&quot;title&quot;:&quot;Batch (ms)&quot;,&quot;type&quot;:&quot;number&quot;,&quot;min&quot;:0},{&quot;title&quot;:&quot;REST (ms)&quot;,&quot;type&quot;:&quot;number&quot;,&quot;min&quot;:0}],&quot;rows&quot;:[&quot;JDK 8 – fester Pool (Ausgangsstand)&quot;,&quot;JDK 21 – virtuelle Threads&quot;,&quot;JDK 25 (optional) – virtuelle Threads&quot;,&quot;JDK 21 – mit ReentrantLock&quot;,&quot;JDK 25 (optional) – mit ReentrantLock&quot;]}"><div class="skr-didaktikon-fill-table__scroll"><table class="skr-didaktikon-fill-table__table"><caption>Messtabelle: Virtual Threads</caption><thead><tr><th scope="col">JDK und Stand</th><th scope="col">Batch (ms)</th><th scope="col">REST (ms)</th></tr></thead><tbody>
+<tr><th scope="row">JDK 8 – fester Pool (Ausgangsstand)</th><td></td><td></td></tr>
+<tr><th scope="row">JDK 21 – virtuelle Threads</th><td></td><td></td></tr>
+<tr><th scope="row">JDK 25 (optional) – virtuelle Threads</th><td></td><td></td></tr>
+<tr><th scope="row">JDK 21 – mit ReentrantLock</th><td></td><td></td></tr>
+<tr><th scope="row">JDK 25 (optional) – mit ReentrantLock</th><td></td><td></td></tr>
+</tbody></table></div>
+</div>
 <blockquote>
 <p><strong>Hinweis:</strong> Miss jeden Stand zweimal und nimm den zweiten Wert – beim ersten Lauf
 wärmt sich die JVM noch auf. Ohne JDK 8 misst Du den Ausgangsstand mit <code>-jdk21</code>; der
