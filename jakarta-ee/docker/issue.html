@@ -43,7 +43,7 @@
 <script src="../../skriptorium/site.js?v=bf4672b2" defer></script>
 
 <script src="../../skriptorium/search-trail.js?v=ca558440" data-skr-search-trail
-        data-base="../../" data-index="../../skriptorium/search/de.json?v=f6856ec1" defer></script>
+        data-base="../../" data-index="../../skriptorium/search/de.json?v=e8fc208e" defer></script>
 <link rel="stylesheet" href="../../skriptorium/highlight.css?v=b66fa35b">
 <script type="module" src="../../skriptorium/highlight.js?v=bb894db9" data-skr-highlight></script>
 <link rel="apple-touch-icon" sizes="180x180" href="../../themes/atvantage/assets/icon-180.png">
@@ -97,7 +97,7 @@
   <div class="skr-header__tools">
 <div class="skr-search" data-skr-search hidden
      data-mode="expand" data-shortcut="double_shift"
-     data-index="../../skriptorium/search/de.json?v=f6856ec1"
+     data-index="../../skriptorium/search/de.json?v=e8fc208e"
      data-base="../../">
   <button type="button" class="skr-tool skr-tool--search" data-skr-search-toggle
           aria-expanded="false" aria-controls="skr-search-dialog"
@@ -274,19 +274,86 @@ neu:</p>
 </code></pre>
 <p>Frag den Stand der neuen Ausführung ab, bis sie <code>COMPLETED</code> meldet. Wie viele Zeilen hat sie
 gelesen? Zähl die Tickets: Ist eines doppelt?</p>
-<h3 id="aufräumen" aria-labelledby="skr-label-aufräumen"><span id="skr-label-aufräumen">Aufräumen</span><a class="skr-heading-anchor" href="#aufräumen" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
-<p>Halte beide Container an und entferne auch die Volumes mit den Datenbanken:</p>
-<pre><code class="language-bash">docker compose down -v
+<h3 id="eine-große-datei-importieren" aria-labelledby="skr-label-eine-große-datei-importieren"><span id="skr-label-eine-große-datei-importieren">Eine große Datei importieren</span><a class="skr-heading-anchor" href="#eine-große-datei-importieren" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
+<p>Wenn Du noch Zeit hast und ein JDK installiert ist: Erzeuge im Ordner <code>ticket-import/</code> eine
+eigene Datei mit 10 000 Zeilen:</p>
+<pre><code class="language-bash">java tools/LegacyCsvGenerator.java --rows 10000 --out target/eigene.csv
 </code></pre>
+<p>Kopiere sie in den laufenden Container:</p>
+<pre><code class="language-bash">docker compose cp target/eigene.csv ticket-import:/imports/eigene.csv
+</code></pre>
+<p>Importiere sie:</p>
+<pre><code class="language-bash">curl -i -H 'Content-Type: application/json' -d '{&quot;file&quot;: &quot;/imports/eigene.csv&quot;}' http://localhost:9082/api/imports
+</code></pre>
+<p>Frag den Stand ab. Die Ausführung endet mit <code>FAILED</code> – das ist so gewollt. Finde heraus, warum:
+Vergleich <code>skipped</code> mit dem <code>&lt;chunk&gt;</code> in
+<code>ticket-import/src/main/resources/META-INF/batch-jobs/legacy-import.xml</code>, und lies, was der
+Generator über seine Daten ausgegeben hat.</p>
+<p>Starte die gescheiterte Ausführung neu und frag den Stand der neuen ab. Warum kommt sie jetzt
+durch?</p>
+<pre><code class="language-bash">curl -i -X POST http://localhost:9082/api/imports/«Nummer»/restart
+</code></pre>
+<p><strong>Willst Du die Grenze ausreizen?</strong> Rechne grob Grenze ÷ Fehlerquote: 100 ÷ 2 % = rund 5000
+Zeilen. Genau hängt es vom Zufall ab. Mit dem voreingestellten Startwert des Generators
+(ohne <code>--seed</code>) ist es so:</p>
+<table>
+	<thead>
+			<tr>
+					<th><code>--rows</code></th>
+					<th>zu überspringen</th>
+					<th><code>skip-limit=&quot;100&quot;</code></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>1000</td>
+					<td>13</td>
+					<td><code>COMPLETED</code></td>
+			</tr>
+			<tr>
+					<td>5000</td>
+					<td>84</td>
+					<td><code>COMPLETED</code></td>
+			</tr>
+			<tr>
+					<td>5687</td>
+					<td>100</td>
+					<td><code>COMPLETED</code> – genau an der Grenze</td>
+			</tr>
+			<tr>
+					<td>5688</td>
+					<td>101</td>
+					<td><code>FAILED</code></td>
+			</tr>
+			<tr>
+					<td>10000</td>
+					<td>192</td>
+					<td><code>FAILED</code>, ein Neustart genügt</td>
+			</tr>
+	</tbody>
+</table>
+<p>Ein gescheiterter Lauf meldet <code>skipped</code> mit 100: Die 101. Zeile überspringt er nicht mehr.</p>
+<p>Empfehlung: Nimm 5000 Zeilen für einen Lauf, der durchkommt, und 6000 für einen, der scheitert.
+Ohne große Datei geht es auch: Setz <code>skip-limit</code> in der <code>legacy-import.xml</code> auf <code>10</code>, baue mit
+<code>docker compose up --build</code> neu und importiere die 1000 Zeilen aus dem Image.</p>
 <h3 id="ausprobieren" aria-labelledby="skr-label-ausprobieren"><span id="skr-label-ausprobieren">Ausprobieren</span><a class="skr-heading-anchor" href="#ausprobieren" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
 <p>Wenn Du noch Zeit hast:</p>
 <ul>
-<li>Erzeuge im Ordner <code>ticket-import/</code> eigene Testdaten mit <code>java tools/LegacyCsvGenerator.java --seed 7 --out target/eigene.csv</code>, kopiere sie mit <code>docker compose cp target/eigene.csv ticket-import:/imports/eigene.csv</code> in den laufenden Container und
-importiere sie. Was zeigt <code>rejected</code>?</li>
 <li>Halte mit <code>docker compose down</code> (ohne <code>-v</code>) beide an und starte sie wieder. Was ist mit den
 Tickets und den Ausführungen?</li>
 <li>Beende statt des Imports die Ticket-App mitten im Import. Wie endet die Ausführung?</li>
 </ul>
+<h3 id="komplett-aufräumen" aria-labelledby="skr-label-komplett-aufräumen"><span id="skr-label-komplett-aufräumen">Komplett aufräumen</span><a class="skr-heading-anchor" href="#komplett-aufräumen" aria-label="Verweis auf diesen Abschnitt"><span class="skr-heading-anchor__icon" aria-hidden="true"></span></a></h3>
+<p>Entferne zum Schluss alles, was Compose angelegt hat: die Container, das Netz, die Volumes mit
+beiden Datenbanken und die gebauten Images. Alle Tickets und Ausführungen sind danach weg:</p>
+<pre><code class="language-bash">docker compose down -v --rmi local
+</code></pre>
+<p>Prüf, dass nichts übrig ist – die Liste ist leer:</p>
+<pre><code class="language-bash">docker compose ps -a
+</code></pre>
+<p>Der nächste <code>docker compose up --build</code> beginnt wieder auf einem sauberen Stand. Willst Du nur
+die Daten loswerden und die Images behalten, lass <code>--rmi local</code> weg; der nächste Start geht dann
+schneller.</p>
 <blockquote>
 <p><strong>Hinweis:</strong> Unter Windows nutzt Du für die Befehle die Git Bash: In der PowerShell heißt
 <code>curl</code> anders (<code>curl.exe</code>), die Anführungszeichen im JSON gehen dort nicht so, und
@@ -300,6 +367,7 @@ Tickets und den Ausführungen?</li>
 <li>In <code>microprofile-config.properties</code> steht <code>http://localhost:9080/api</code>. Warum findet der Import die Ticket-App im Container trotzdem – und warum wäre <code>localhost</code> dort falsch?</li>
 <li>Der Import wartet per <code>depends_on</code> und Healthcheck, bis die Ticket-App antwortet. Ist er damit gegen eine fehlende Ticket-App geschützt?</li>
 <li>Der Container des Imports wird mitten im Lauf beendet. Läuft <code>afterJob()</code> noch? In welchem Zustand steht die Ausführung danach, und warum legt der Neustart trotzdem kein Ticket doppelt an?</li>
+<li>Der Import einer Datei mit 10 000 Zeilen endet mit <code>FAILED</code>, obwohl jede fehlerhafte Zeile übersprungen werden darf. Warum – und warum kommt der Neustart durch?</li>
 <li>Beide Anwendungen behalten ihre H2-Datenbank als Datei, jetzt in einem Volume. Was spricht dagegen, die Ticket-App so zweimal zu starten, um mehr Last zu tragen?</li>
 </ol>
 </div>
@@ -309,7 +377,7 @@ Tickets und den Ausführungen?</li>
   <details class="skr-guide-side skr-guide-side--toc skr-fold" data-skr-toc-box
            data-skr-toc-limit="12">
     <summary class="skr-guide-side__label">Auf dieser Seite</summary>
-    <nav class="skr-toc skr-fold__body" data-skr-toc aria-label="Inhaltsverzeichnis"><a href="#user-story">User Story</a><a href="#lernziele">Lernziele</a><a href="#definition-of-done">Definition of Done</a><a href="#ausgangslage">Ausgangslage</a><a href="#arbeitsschritte">Arbeitsschritte</a><a href="#die-musterlösung-sichten" class="skr-toc--h3">Die Musterlösung sichten</a><a href="#den-stand-holen" class="skr-toc--h3">Den Stand holen</a><a href="#beide-anwendungen-starten" class="skr-toc--h3">Beide Anwendungen starten</a><a href="#den-import-anstoßen" class="skr-toc--h3">Den Import anstoßen</a><a href="#den-container-mitten-im-import-beenden" class="skr-toc--h3">Den Container mitten im Import beenden</a><a href="#aufräumen" class="skr-toc--h3">Aufräumen</a><a href="#ausprobieren" class="skr-toc--h3">Ausprobieren</a><a href="#reflexionsfragen">Reflexionsfragen</a></nav>
+    <nav class="skr-toc skr-fold__body" data-skr-toc aria-label="Inhaltsverzeichnis"><a href="#user-story">User Story</a><a href="#lernziele">Lernziele</a><a href="#definition-of-done">Definition of Done</a><a href="#ausgangslage">Ausgangslage</a><a href="#arbeitsschritte">Arbeitsschritte</a><a href="#die-musterlösung-sichten" class="skr-toc--h3">Die Musterlösung sichten</a><a href="#den-stand-holen" class="skr-toc--h3">Den Stand holen</a><a href="#beide-anwendungen-starten" class="skr-toc--h3">Beide Anwendungen starten</a><a href="#den-import-anstoßen" class="skr-toc--h3">Den Import anstoßen</a><a href="#den-container-mitten-im-import-beenden" class="skr-toc--h3">Den Container mitten im Import beenden</a><a href="#eine-große-datei-importieren" class="skr-toc--h3">Eine große Datei importieren</a><a href="#ausprobieren" class="skr-toc--h3">Ausprobieren</a><a href="#komplett-aufräumen" class="skr-toc--h3">Komplett aufräumen</a><a href="#reflexionsfragen">Reflexionsfragen</a></nav>
   </details>
   <section class="skr-guide-side skr-guide-side--bordered skr-guide-progress" data-skr-card="skriptorium.progress"
            aria-labelledby="skr-card-skriptorium-progress" data-skr-progress-text="{done} / {total} erledigt">
