@@ -370,6 +370,17 @@
   color: var(--skr-color-ink-muted);
 }
 
+/* Die Musterlösung (#617), nur im Bau für Trainer:innen: ohne JavaScript als zweite Tabelle
+   unter der leeren; mit dem Skript (dann steht die Leiste davor) nur im Druck – auf dem
+   Bildschirm trägt „Auflösen“ sie in die Felder ein. */
+.skr-didaktikon-fill-table__solution {
+  margin-block-start: var(--skr-space-3);
+}
+
+@media screen {
+  .skr-didaktikon-fill-table__tools ~ .skr-didaktikon-fill-table__solution { display: none; }
+}
+
 @media print {
   .skr-didaktikon-fill-table__button,
   .skr-didaktikon-fill-table__export,

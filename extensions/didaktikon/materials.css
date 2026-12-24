@@ -14,12 +14,17 @@
   grid-template-columns: 1fr 1fr;
   gap: clamp(1.2rem, .8rem + 2vw, 2.5rem);
 }
-/* Themenblöcke ohne Nachschlage-Spalte behalten die Spaltenbreite – die
+/* Kategorien ohne Nachschlage-Spalte behalten die Spaltenbreite – die
    Übungsspalte soll von Block zu Block nicht springen. Erst auf schmalen
    Anzeigen fallen die Spalten untereinander. */
 @media (max-width: 768px) {
   .skr-didaktikon-materials { grid-template-columns: 1fr; gap: var(--skr-space-6); }
 }
+/* DIE LISTE der Startseite (#640): Übungen und Material einer Kategorie untereinander, in
+   der Reihenfolge der Themen. Was eine Übung ist, sagt die Plakette dahinter (`skr-badge` des
+   Kerns); eine optionale Übung trägt eine zweite. */
+.skr-didaktikon-materials--list { grid-template-columns: 1fr; }
+.skr-didaktikon-materials__tag { margin-left: var(--skr-space-2); vertical-align: middle; }
 
 /* `display: block` gilt für beide Formen: Als `<p>` ist der Kopf ohnehin ein
    Block, als `<span>` (Span-Form, siehe unten) würde er sonst mit dem ersten
@@ -43,7 +48,7 @@
 .skr-didaktikon-materials__col li { margin: 0 0 .45rem; }
 
 /* SPAN-FORM. Wo nur Span-Auszeichnung erlaubt ist – in einer `markdown="span"`-
-   Zelle der gruppierten Tabelle, etwa der Inhaltszelle einer Modulzeile –, steht
+   Zelle der gruppierten Tabelle, etwa der Inhaltszelle einer Themenzeile –, steht
    dieselbe Übersicht aus `<span>` und `<a>`: `span.skr-didaktikon-materials` mit
    `span.…__col`, darin `span.…__head` und die Verweise DIREKT, ohne Liste.
    Dieselben Klassen, keine neuen: Was die Form trägt, ist der Aufbau, nicht ein
@@ -63,7 +68,7 @@
 .skr-didaktikon-materials__col > .skr-doclink::after {
   top: calc((1lh - 1.05em) / 2);
 }
-/* Die Span-Form folgt in ihrer Zelle auf Text – der Modultitel steht davor.
+/* Die Span-Form folgt in ihrer Zelle auf Text – der Thementitel steht davor.
    Abstand darüber und ein knapperer Spaltenabstand, weil die Zelle schmaler ist
    als die Seite. Die Block-Form bleibt unberührt: Sie ist immer ein `<div>`. */
 span.skr-didaktikon-materials {
@@ -162,7 +167,7 @@ span.skr-didaktikon-materials {
 }
 /* Mit dem Anker, den der Bau an die Überschrift hängt, stehen Knopf und Anker in einer Zeile, wie
    am Akkordeon des Kerns: Der Knopf nimmt, was der Anker übrig lässt (#596). Gewählt wird der
-   Anker über seine Lage – das einzige `<a>` direkt in der Überschrift, materials.js lässt ihn
+   Anker über seine Lage – das einzige `<a>` direkt in der Überschrift, materials-view.js lässt ihn
    außerhalb des Knopfs –, weil seine Klasse im Vertrag des Skriptoriums intern ist. */
 .skr-didaktikon-materials__topic > h3:has(> a) { display: flex; align-items: center; }
 .skr-didaktikon-materials__topic > h3 > .skr-didaktikon-materials__toggle { flex: 1 1 auto; min-width: 0; }
@@ -196,10 +201,13 @@ span.skr-didaktikon-materials {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+/* Marke und Knopf stehen im `<li>` hinter dem Verweis, also trifft sie der Flussrhythmus des
+   Kerns (`li > * + *`) mit `margin-top`. Als `inline-flex` sind sie atomare Inline-Kästen,
+   deren oberer Abstand die Zeile anhebt – daher den Außenabstand vollständig setzen. */
 .skr-didaktikon-materials__badge {
   display: inline-flex;
   vertical-align: -.125em;
-  margin-left: var(--skr-space-1);
+  margin: 0 0 0 var(--skr-space-1);
   color: var(--skr-color-success);
 }
 .skr-didaktikon-materials__badge[hidden] { display: none; }
@@ -208,7 +216,7 @@ span.skr-didaktikon-materials {
   align-items: center;
   justify-content: center;
   vertical-align: -.125em;
-  margin-left: var(--skr-space-1);
+  margin: 0 0 0 var(--skr-space-1);
   padding: 2px;
   color: var(--skr-color-ink-muted);
   background: transparent;

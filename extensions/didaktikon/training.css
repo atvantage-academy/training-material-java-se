@@ -26,11 +26,12 @@ p:has(> .skr-didaktikon-hero-links) > a:focus-visible {
 }
 
 /* =============================================================================
-   „Allgemeines zum Kurs“ und der Umschalter der Ansichten (#587), nur für Trainer:innen.
+   „Allgemeines zum Kurs“ (nur für Trainer:innen) und der Umschalter der Ansichten (#587, #640).
    -----------------------------------------------------------------------------
-   Nach dem Text steht der Einschub general als aufklappbarer Abschnitt des Kerns (skr-fold) in
-   dessen Hülle für angeordnete Panels (skr-arranged) – Linien und Abstände kommen vom Kern –,
-   darunter die beiden Ansichten „Module (Trainer)“ und „Materialien (Lernende)“. training-views.js
+   Nach dem Text steht für Trainer:innen der Einschub general als aufklappbarer Abschnitt des
+   Kerns (skr-fold) in dessen Hülle für angeordnete Panels (skr-arranged) – Linien und Abstände
+   kommen vom Kern –, darunter die beiden Ansichten „Themen (Trainer)“ und „Übungen und Material
+   (Lernende)“, für Lernende „Themen“ und „Übungen und Material“. training-views.js
    setzt den Umschalter davor – zwei Segmente in einer Pille – und zeigt eine Ansicht; ohne Skript
    und im Druck stehen beide mit Überschrift untereinander. Farben nur aus den Tokens.
    ============================================================================= */
@@ -95,6 +96,12 @@ p:has(> .skr-didaktikon-hero-links) > a:focus-visible {
   outline: 1px solid color-mix(in srgb, var(--skr-edit-accent, #c026d3) 35%, transparent);
   outline-offset: 3px;
   border-radius: 999px;
+}
+/* Eine Fläche wie die Themenansicht rahmt er mit Ecken wie die Ringe des Kerns um Blöcke, mit Abstand
+   außen herum – runde Enden wären bei ihrer Höhe eine Ellipse quer über dem Inhalt. */
+[data-skr-didaktikon-editable="area"] {
+  outline-offset: 6px;
+  border-radius: calc(var(--skr-edit-radius, 12px) * .5);
 }
 [data-skr-didaktikon-editable]:hover,
 [data-skr-didaktikon-editable]:focus-visible {

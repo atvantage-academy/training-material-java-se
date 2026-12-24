@@ -1,9 +1,10 @@
-/* DER UMSCHALTER DER ANSICHTEN auf der Startseite einer Schulung (#587, nur für Trainer:innen):
-   „Module (Trainer)“ und „Materialien (Lernende)“. Der Bau schreibt beide Ansichten untereinander
+/* DER UMSCHALTER DER ANSICHTEN auf der Startseite einer Schulung (#587, für Lernende #640):
+   für Trainer:innen „Themen (Trainer)“ und „Übungen und Material (Lernende)“, für Lernende
+   „Themen“ und „Übungen und Material“. Der Bau schreibt beide Ansichten untereinander
    (slots/training/content.after.mjs), jede mit Überschrift – so bleibt die Seite ohne Skript und im
    Druck vollständig. Dieses Skript macht daraus eine Pille mit zwei Segmenten, zeigt die gewählte
-   Ansicht und meldet beide bei `skr.state` an: `#/?open=modules` bzw. `#/?open=materials` wählt sie,
-   die Zurück-Taste und ein Verweis wie `#/?open=modules,day-«n»,module-«id»` funktionieren. Pfeiltasten,
+   Ansicht und meldet beide bei `skr.state` an: `#/?open=subjects` bzw. `#/?open=materials` wählt sie,
+   die Zurück-Taste und ein Verweis wie `#/?open=subjects,day-«n»,subject-«id»` funktionieren. Pfeiltasten,
    Pos1 und Ende wechseln wie bei Reitern. Keine Klassen des Kerns – nur eigene und `skr.state`. */
 (function () {
   "use strict";
